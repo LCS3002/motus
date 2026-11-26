@@ -286,7 +286,7 @@ class DesktopApp(App):
     _hub = None                              # one LiveHub per app, made when Live mode opens
     _hub_lock = threading.Lock()
     hub_options = {"port": 8766, "view_port": 8767, "host": "0.0.0.0"}
-    live_files = {"scene.json", "terrain.f32", "aerial.jpg", "tracks.bin", "tracks_index.json",
+    live_files = {"scene.json", "terrain.f32", "aerial.jpg", "tracks.bin", "tracks_birds.bin", "tracks_index.json",
                   "video.mp4", "cloud.json", "cloud.bin"}   # what the view may fetch (no check.png, no log)
 
     def live_dir(self, run: str) -> Path:

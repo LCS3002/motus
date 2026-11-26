@@ -36,6 +36,8 @@ const MAX_GAP = 2;           // frames: rows further apart are not joined (rp_dr
 const MARGIN = 12;           // frames rewritten before the first changed one (the speed's smoothing)
 const DIM = 0.3;             // cause mode: the solid lines' opacity
 const VIOLET_RGB = [0x9b / 255, 0x82 / 255, 0xd9 / 255];      // scene.js VIOLET: the interference
+export const BIRD = 14;                                          // tracks.bin's class code (COCO)
+export const BEIGE = [226 / 255, 206 / 255, 168 / 255];          // colors.py BEIGE: birds in one colour
 export const UNDER = ["same", "dim", "veil"];                    // the crowd below the ground
 const DIM_BELOW = 0.32;      // "dim": below the ground at this brightness
 const BELOW_M = 0.02;        // m: below the ground by more than this
@@ -102,6 +104,7 @@ export class TrackView {
     this.threshold = threshold({ threshold: k });
     this.cfg = this.threshold === 1 ? rules : { ...rules, threshold: this.threshold };
     this.classes = classes;
+    this.hidden = new Uint8Array(256);     // per class code: 1 = not drawn (setHidden: Live's Birds Off)
     const n = data.n, P = data.pairs.n;
     this.mode = "performed";
     // the machine at rest: the start camera's drawing of every point (the rules measure the cause
@@ -181,6 +184,17 @@ export class TrackView {
     if (this.perfFrame >= 0) this.rPerf.all(this.perf.X, this.perf.state);
     this.rWhole = this.whole = null;
     if (this.rest) this.computeReference();
+    this.dirtyFrom = 0;
+    return true;
+  }
+
+  /** Classes (codes) not drawn: no lines, no heads, not counted (Live's Birds: Off). The rules and
+      what is performed stay: shown again, they are as if never hidden. Returns whether it changed. */
+  setHidden(codes) {
+    const h = new Uint8Array(256);
+    for (const c of codes || []) h[c & 255] = 1;
+    if (h.every((v, i) => v === this.hidden[i])) return false;
+    this.hidden = h;
     this.dirtyFrom = 0;
     return true;
   }
@@ -378,7 +392,7 @@ export class TrackView {
     const d = this.d, t0 = performance.now();
     const performed = this.mode === "performed", o = this.out;
     if (!o) return;
-    const X = o.X, kind = o.kind, cause = o.cause, part = o.part, src = d.src;
+    const X = o.X, kind = o.kind, cause = o.cause, part = o.part, src = d.src, cls = d.cls, hid = this.hidden;
     speedAsDrawn(X, d.t, d.index, this.speed, SPEED_WIN, 3);         // in space: tilts move people up and down
     const t1 = performance.now();
     const fEnd = performed ? Math.min(f, this.perfFrame) : d.frames - 1;
@@ -392,6 +406,7 @@ export class TrackView {
       this.atSolid[ff] = si; this.atGuess[ff] = gi;
       for (let s = start[ff]; s < start[ff + 1]; s++) {
         const a = A[s], b = B[s];
+        if (hid[cls[b]]) { arc[b] = 0; continue; }
         // a line joins two drawn points of the same identity (dropped / not yet: nothing)
         if (!near[s] || kind[a] >= DROPPED || kind[b] >= DROPPED || part[a] !== part[b]) { arc[b] = 0; continue; }
         const ja = 3 * a, jb = 3 * b;
@@ -410,7 +425,8 @@ export class TrackView {
           gs.setDist(gi, arc[a], arc[b]);
           gi++;
         } else {
-          rampColor(v[a], _c);
+          if (cls[b] === BIRD) { _c[0] = BEIGE[0]; _c[1] = BEIGE[1]; _c[2] = BEIGE[2]; }   // birds: one colour
+          else rampColor(v[a], _c);
           solid.set(si++, ax, ay, az, bx, by, bz, _c[0] * ka, _c[1] * ka, _c[2] * ka, _c[0] * kb, _c[1] * kb, _c[2] * kb);
         }
       }
@@ -435,11 +451,11 @@ export class TrackView {
     let k = 0;
     if (f >= 0 && f < d.frames)
       for (let i = fs[f]; i < fs[f + 1] && k < d.nTracks; i++) {
-        if (kind[i] >= DROPPED) continue;
+        if (kind[i] >= DROPPED || this.hidden[d.cls[i]]) continue;
         const j = 3 * i;
         if (!(X[j] === X[j])) continue;
         this.headPos[3 * k] = X[j]; this.headPos[3 * k + 1] = X[j + 1]; this.headPos[3 * k + 2] = X[j + 2] + LIFT;
-        if (!guessed(kind, d.src, i)) rampColor(this.speed[i], this.headCol, 3 * k);
+        if (!guessed(kind, d.src, i)) { if (d.cls[i] === BIRD) this.headCol.set(BEIGE, 3 * k); else rampColor(this.speed[i], this.headCol, 3 * k); }
         else if (this.cause && cause[i] === LIVE) this.headCol.set(this.tint, 3 * k);
         else this.headCol.fill(1, 3 * k, 3 * k + 3);
         if (this.under === "dim" && X[j + 2] < groundHeight(this.sc, X[j], X[j + 1]) - BELOW_M)
@@ -460,7 +476,7 @@ export class TrackView {
     let placed = 0, guess = 0, dropped = 0;
     for (let i = fs[f]; i < fs[f + 1]; i++) {
       const k = kind[i];
-      if (k === NOT_YET) continue;
+      if (k === NOT_YET || this.hidden[this.d.cls[i]]) continue;
       if (k === DROPPED) dropped++; else if (k !== SOLID || src[i]) guess++; else placed++;
     }
     return { placed, guessed: guess, dropped };

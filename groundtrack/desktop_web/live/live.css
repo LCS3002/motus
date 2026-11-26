@@ -223,6 +223,8 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 9px; 
 .site-list hr { border: 0; border-top: 1px solid var(--rule-soft); margin: 4px 0; }
 .site-list h4 { margin: 6px 10px 2px; font: var(--t-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
 .site-list button:disabled { opacity: 0.4; cursor: default; }
+.seg button:disabled { opacity: 0.35; cursor: default; }
+#birds-row { align-items: center; margin: 6px 0 10px; }
 #cam-menu { min-width: 236px; }
 
 /* ---------- the phones (bottom left, over the stage): the button, its popup with the QR code */

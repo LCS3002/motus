@@ -49,6 +49,7 @@ TRACK_LAYOUT = (f"packed little-endian records of {TRACK_DTYPE.itemsize} bytes: 
                 "frame u32, t f32, x f32, y f32, z f32, speed f32, class u8, source u8 "
                 "(0 seen, 1 predicted, 2 stitched, 3 interpolated); sorted by frame, then track")
 GRID_M = 5.0                # check.png: ground grid spacing
+BIRDS_FILE = "tracks_birds.bin"   # the tracks with the birds in the run's other mode (scene.json)
 BIRD_HOLD_S = 1.0           # a tracked bird's box keeps the blur off this long before and after
 STILL_CONF = 0.08           # the extra person detection on every frame (calfigure.still_people)
 
@@ -194,6 +195,25 @@ def track_records(points: pd.DataFrame, h: Homography, start: int = 0, stride: i
                                 "last_frame": int(g["fr"].max())}
     classes = {str(COCO_IDS[c]): c for c in sorted(set(p["class"]), key=COCO_IDS.get)}
     return rec, index, classes
+
+
+def birds_other(run, cfg: Config, h: Homography, meta: dict, mode: str, start: int, stride: int,
+                fps: float) -> np.ndarray:
+    """The run's tracks with the birds in the other mode (mode "ground": in height; "height": on
+    the ground), as tracks.bin's records: the run's boxes projected and cleaned again in memory
+    (the run's files stay). Live's Birds switch draws either (26 Nov)."""
+    from .lens import Lens
+    from .config import for_run
+    from .pipeline import load_run_registration
+    from .trajectories import process_tracks
+
+    quiet = lambda *a, **k: None  # noqa: E731
+    bc = (cfg if cfg.birds else for_run(cfg, run.root)).with_birds(True if mode == "height" else "vertical")
+    lens = Lens.load(bc.path("lens")) if bc.get("lens") else None
+    reg = load_run_registration(run.root, h, quiet)
+    pts, _ = process_tracks(pd.read_csv(run.raw_tracks), bc, h, float(meta["fps"]),
+                            int(meta.get("vid_stride", 1)), lens, log=quiet, registration=reg)
+    return track_records(pts, h, start, stride, fps)[0]
 
 
 def reprojection_errors(points: pd.DataFrame, run, cfg: Config, fps: float, stride: int,
@@ -510,6 +530,21 @@ def export_live(run_dir: str | Path, cfg: Config, detect: bool = True,
     (live / "tracks_index.json").write_text(json.dumps(index, indent=1), encoding="utf-8")
     log(f"tracks: {len(rec)} points, {len(index)} tracks ({run.points.name}: "
         f"{points['track_id'].nunique()} tracks), R_max {reach:.1f} m")
+    # birds: the run's other mode too (on the ground / in height), for Live's Birds switch
+    birds_info = None
+    (live / BIRDS_FILE).unlink(missing_ok=True)
+    if (rec["class"] == COCO_IDS["bird"]).any():
+        mode = "height" if "height_m" in points else "ground"
+        birds_info = {"mode": mode, "class": COCO_IDS["bird"]}
+        try:
+            alt = birds_other(run, cfg, h, meta, mode, start, stride, fps)
+            (live / BIRDS_FILE).write_bytes(alt.tobytes())
+            reach = max(reach, r_max(np.column_stack([alt["x"], alt["y"]]).astype(float), C[:2]))
+            other = "ground" if mode == "height" else "height"
+            birds_info["other"] = {"mode": other, "file": BIRDS_FILE, "n_points": int(len(alt))}
+            log(f"birds: {mode} in tracks.bin; {other} in {BIRDS_FILE} ({len(alt)} points)")
+        except Exception as e:               # the package is whole without it: Live shows one mode
+            log(f"birds: only {mode} in this package ({e})")
 
     # ground: terrain and aerial over R_max + the margin around the camera
     z, x0, y1 = terrain_grid(h, C[:2], reach + TERRAIN_MARGIN_M)
@@ -570,7 +605,8 @@ def export_live(run_dir: str | Path, cfg: Config, detect: bool = True,
                     "cell": CELL_M},
         "aerial": {"file": "aerial.jpg", "extent": ext},
         "tracks": {"file": "tracks.bin", "n_points": int(len(rec)), "n_tracks": len(index),
-                   "layout": TRACK_LAYOUT, "classes": classes},
+                   "layout": TRACK_LAYOUT, "classes": classes,
+                   **({"birds": birds_info} if birds_info else {})},
         "video": {"file": "video.mp4", "blurred": True, "stabilized": steadied},
         "R_max": reach,
         "speed_ramp": SPEED_RAMP,

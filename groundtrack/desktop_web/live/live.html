@@ -142,6 +142,14 @@
       <span class="label pass-n" id="pass-n"></span></div>
     <label class="check" title="K: a play adds to its cameras' layers. Off: a play replaces its cameras' layers (every play is saved either way)"><input type="checkbox" id="pass-stack"> Stack passes <span class="key">K</span></label>
     <label class="slider" title="How fast a drawn movement may be and still count as real: the machine's limits times this (1×: the footage's own, people 6 m/s). Higher: at a high gain the lines stay whole instead of cut and dotted. The drawing is judged again at once; the pass records it (T / Shift+T: a step up / down)"><span class="label">Threshold <span class="key">T</span></span><input type="range" id="threshold" min="0" max="6" step="1" value="0"><output id="threshold-v" class="num">1×</output></label>
+    <div class="row" id="birds-row" hidden title="The scene's tracked birds (pigeons), beige. Off: not drawn. Ground: every bird where its view ray meets the ground. Height: how far a bird is comes from the size of its box, so one in the air is drawn above the ground (rough). A change of mode loads the view again">
+      <span class="label">Birds</span><div class="grow"></div>
+      <div class="seg" id="birds" role="tablist" aria-label="Birds">
+        <button data-v="off" role="tab" aria-selected="false" title="The birds are not drawn">Off</button>
+        <button data-v="on" role="tab" aria-selected="false" title="The birds are drawn, as this scene has them">On</button>
+        <button data-v="ground" role="tab" aria-selected="false" title="On the ground: a bird in the air is drawn where its view ray meets the ground">Ground</button>
+        <button data-v="height" role="tab" aria-selected="false" title="In height: how far a bird is comes from the size of its box, so one in the air is drawn above the ground (rough)">Height</button>
+      </div></div>
     <button class="btn sm" id="pass-menu-btn" aria-pressed="false" aria-controls="pass-menu" title="The saved passes: load, replay, delete, their output (L)">Saved passes <span class="key">L</span></button>
     <p class="hint">A <b>play</b> redraws the cameras in play and is saved as a <b>pass</b>; it leaves a <b>layer</b> on each camera it drew. All layers together: the <b>collage</b>. Undo and Clear only change the view.</p>
   </section>

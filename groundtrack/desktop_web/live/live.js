@@ -72,7 +72,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { prepareScene, spaceMatrix } from "./projection.js";
 import { createProjectionPool, defaultWorkers } from "./projection_worker.js";
 import { makeGround, makeCameras, makeDragGrid } from "./scene.js";
-import { parseTracks, appendTracks, TrackView, Past } from "./tracks.js";
+import { parseTracks, appendTracks, TrackView, Past, BIRD } from "./tracks.js";
 import { Timeline, fmtTime } from "./timeline.js";
 import { Section } from "./section.js";
 import { PoseLink, MouseController, PoseInput, cameraDelta, matToQuat, headMatrix, GAIN_MIN, GAIN_MAX, GAINS } from "./pose.js";
@@ -225,6 +225,67 @@ async function postFiles(url, body, files) {
   return d;
 }
 
+/* Birds (26 Nov): Off / Ground / Height for the scene's tracked birds (pigeons), kept on this laptop.
+   Off: not drawn (TrackView.setHidden; the rules and the drawing stay). Ground / Height: a package of a
+   run tracked with birds holds both (scene.json tracks.birds: the run's own mode in tracks.bin, the
+   other in its "other" file); the view loads the one asked for, so a change of mode loads the page
+   again. A package with one mode only (a recording, an older export): that one. */
+const BIRDS = (() => {
+  let on = true, mode = null;                    // mode null: each package's own
+  try {
+    on = localStorage.getItem("motus-live-birds") !== "0";
+    const m = localStorage.getItem("motus-live-birds-mode");
+    mode = m === "ground" || m === "height" ? m : null;
+  } catch {}
+  return { on, mode, any: false, modes: new Set(), shown: new Set() };
+})();
+
+function birdsFile(meta) {                       // the package's tracks for the mode asked for
+  const b = (meta.tracks || {}).birds;
+  return b && b.other && BIRDS.mode && BIRDS.mode !== b.mode && BIRDS.mode === b.other.mode ? b.other.file : "tracks.bin";
+}
+
+function birdsSeen(meta) {                       // a camera built: what its package offers
+  const t = meta.tracks || {}, b = t.birds;
+  if (!(String(BIRD) in (t.classes || {}))) return;
+  BIRDS.any = true;
+  if (b) {
+    BIRDS.modes.add(b.mode);
+    if (b.other) BIRDS.modes.add(b.other.mode);
+    BIRDS.shown.add(birdsFile(meta) === "tracks.bin" ? b.mode : b.other.mode);
+  }
+  showBirds();
+}
+
+function showBirds() {
+  const row = $("#birds-row");
+  if (!row) return;
+  row.hidden = !BIRDS.any;
+  const now = !BIRDS.on ? "off" : BIRDS.shown.has("height") && !BIRDS.shown.has("ground") ? "height"
+    : BIRDS.shown.has("ground") && !BIRDS.shown.has("height") ? "ground" : BIRDS.mode || "on";
+  $$("#birds button").forEach((b) => {
+    const v = b.dataset.v;
+    b.hidden = v === "on" ? BIRDS.modes.size > 0 : v !== "off" && !BIRDS.modes.size;
+    b.disabled = (v === "ground" || v === "height") && !BIRDS.modes.has(v);
+    b.setAttribute("aria-selected", String(v === now));
+  });
+}
+
+function setBirds(v) {
+  const on = v !== "off", mode = v === "ground" || v === "height" ? v : BIRDS.mode;
+  const reload = on && mode && BIRDS.modes.has(mode) && !(BIRDS.shown.size === 1 && BIRDS.shown.has(mode));
+  BIRDS.on = on;
+  BIRDS.mode = mode;
+  try {
+    localStorage.setItem("motus-live-birds", on ? "1" : "0");
+    if (mode) localStorage.setItem("motus-live-birds-mode", mode);
+  } catch {}
+  if (reload) { location.reload(); return; }     // the other mode's tracks: the page again
+  if (L) for (const s of [...L.spots, ...L.parked]) if (s.tracks.setHidden(on ? [] : [BIRD])) s.rebuild = true;
+  showBirds();
+  flash(`Birds: ${on ? (mode === "height" ? "in height" : mode === "ground" ? "on the ground" : "on") : "off"}`);
+}
+
 function loading(text, bad = false) {
   const el = $("#loading");
   el.classList.toggle("done", text === null);
@@ -236,9 +297,10 @@ function loading(text, bad = false) {
     points so far, not its tracks.bin). */
 async function fetchSpot(cam, live = null) {
   const run = cam.run;
-  const [meta, terrainBuf, tracks, rules] = await Promise.all([
-    fetchOk(pkg(run, "scene.json"), "json"), fetchOk(pkg(run, "terrain.f32")),
-    live ? rtFetchTracks(live, 0) : fetchOk(pkg(run, "tracks.bin")),
+  const meta = await fetchOk(pkg(run, "scene.json"), "json");
+  const [terrainBuf, tracks, rules] = await Promise.all([
+    fetchOk(pkg(run, "terrain.f32")),
+    live ? rtFetchTracks(live, 0) : fetchOk(pkg(run, birdsFile(meta))),
     fetchOk(`/api/live/rules?run=${enc(run)}`, "json")]);
   if (!meta.video || !meta.video.blurred)
     throw new Error(`${cam.name}: this package's video is not blurred: it is not shown`);
@@ -277,6 +339,8 @@ function buildSpot(raw, cam, start, tintI) {
   if (canvas) canvas.getContext("2d").fillRect(0, 0, canvas.width, canvas.height);
   const cams = makeCameras(sc, canvas || vid, { tint: rgb });
   const tracks = new TrackView(sc, data, rules, (meta.tracks || {}).classes || {}, { tint: rgb, threshold: S.threshold });
+  tracks.setHidden(BIRDS.on ? [] : [BIRD]);
+  birdsSeen(meta);
   tracks.computeReference();
   tracks.setMode("performed");
   const drag = makeDragGrid(sc);
@@ -1444,7 +1508,7 @@ async function packageData(run) {
   if (s) return { meta: s.meta, data: s.data };
   if (!L.extra.has(run)) {
     const meta = await fetchOk(pkg(run, "scene.json"), "json");
-    L.extra.set(run, { meta, data: parseTracks(await fetchOk(pkg(run, "tracks.bin")), meta) });
+    L.extra.set(run, { meta, data: parseTracks(await fetchOk(pkg(run, birdsFile(meta))), meta) });
   }
   return L.extra.get(run);
 }
@@ -2977,6 +3041,8 @@ function bindPanel() {
   $("#pass-clear").onclick = () => clearPasses();
   $("#pass-stack").onchange = (e) => setStack(e.target.checked);
   $("#threshold").oninput = (e) => setThreshold(THRESHOLDS[+e.target.value] || 1);
+  $$("#birds button").forEach((b) => b.onclick = () => { if (!b.disabled) setBirds(b.dataset.v); });
+  showBirds();
   $("#pass-menu-btn").onclick = () => togglePassMenu();
   $("#pass-menu-close").onclick = () => togglePassMenu(false);
   $$("#views [data-view]").forEach((b) => b.onclick = () => setView(+b.dataset.view));
