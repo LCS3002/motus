@@ -19,7 +19,7 @@ from .colors import cmap  # noqa: E402
 from .config import Config  # noqa: E402
 from .geo import GeoRaster  # noqa: E402
 
-GROUP_LABELS = {"people": "People", "cycles": "Cycles", "vehicles": "Vehicles"}
+GROUP_LABELS = {"people": "People", "cycles": "Cycles", "vehicles": "Vehicles", "birds": "Birds"}
 INK = "#1d1d1f"
 
 

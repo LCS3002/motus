@@ -3480,8 +3480,10 @@ const rtSpot = () => (L && L.spots.find((s) => s.growing)) || null;
 async function rtBegin() {
   let longSide = 1920;
   try { longSide = Number(localStorage.getItem("motus-rt-long-side")) || 1920; } catch {}
+  let birds = false;                 // the Realtime page's Birds switch (off by default)
+  try { birds = localStorage.getItem("motus-rt-birds") === "1"; } catch {}
   try {
-    RT.st = await postJson("/api/live/realtime", { action: "start", long_side: [1920, 1280].includes(longSide) ? longSide : 1920,
+    RT.st = await postJson("/api/live/realtime", { action: "start", long_side: [1920, 1280].includes(longSide) ? longSide : 1920, birds,
                                                   cloud: rtCloudWanted() });
   } catch (e) { loading(`Realtime did not start: ${e.message}`, true); return; }
   rtWaiting();

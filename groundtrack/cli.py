@@ -14,6 +14,8 @@ def _cfg(args, overrides=None):
     ov = dict(overrides or {})
     if getattr(args, "device", None):
         ov["device"] = args.device
+    if getattr(args, "birds", False):
+        ov["birds"] = True
     return load_config(args.config, ov)
 
 
@@ -458,7 +460,7 @@ def cmd_debug_video(args):
 
 def cmd_live_export(args):
     """live/: the scene package of a processed run for the Live view (see live_export.py)."""
-    from .config import load_config
+    from .config import for_run, load_config
     from .live_export import export_live, find_site_config
 
     run_dir = Path(args.run_dir)
@@ -466,7 +468,7 @@ def cmd_live_export(args):
     if config is None:
         raise SystemExit(f"no sites/{run_dir.resolve().parent.name}.yaml for {run_dir}: "
                          "pass --config")
-    res = export_live(run_dir, load_config(config), device=args.device)
+    res = export_live(run_dir, for_run(load_config(config), run_dir), device=args.device)
     print(f"{res['n_points']} points, {res['n_tracks']} tracks, {res['frames']} frames; "
           f"reprojection median {res['reproj_median_px']:.2f} px -> {res['dir']}")
 
@@ -542,6 +544,11 @@ def build_parser() -> argparse.ArgumentParser:
             sp.add_argument("--config", "-c", required=True, help="site YAML")
         sp.add_argument("--device", choices=["auto", "cuda", "mps", "cpu"], default=None,
                         help="override the config's device")
+        if config:
+            sp.add_argument("--birds", action="store_true",
+                            help="birds (pigeons) too, as their own group (off by default; the "
+                                 "same as `birds: true` in the site YAML). One in the air is "
+                                 "drawn where its view ray meets the ground")
         return sp
 
     s = common(sub.add_parser("device", help="show which PyTorch device will be used"), False)

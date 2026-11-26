@@ -12,9 +12,30 @@ import yaml
 # COCO class ids used by YOLO models.
 COCO_IDS = {
     "person": 0, "bicycle": 1, "car": 2, "motorcycle": 3, "bus": 5, "truck": 7,
-    "train": 6, "boat": 8, "dog": 16, "horse": 17,
+    "train": 6, "boat": 8, "bird": 14, "dog": 16, "horse": 17,
 }
 COCO_NAMES = {v: k for k, v in COCO_IDS.items()}
+
+# Birds (pigeons): optional, off by default (`birds: true` in a site yaml, `--birds`, Realtime's
+# Birds switch). The model's class is COCO's "bird": a pigeon is one, there is no finer class. A
+# bird on the ground is where it stands; one in the air is drawn where its view ray meets the
+# ground (further off than it is, and fast: the limits are wide so a flight stays one line), and
+# above the horizon it has no ground point and is left out.
+BIRDS_GROUP: dict[str, Any] = {
+    "classes": ["bird"],
+    "speed_range": [0.0, 10.0],     # walking 0.2-0.5 m/s, a flight 10-20 m/s
+    "max_speed": 45.0,              # a flight projected onto the ground reads faster than it is
+    "jump_tolerance_m": 2.0,        # a small box: a pixel of jitter is more of the bird
+    "stitch_radius_m": 2.5,
+    "smooth_window_s": 0.6,
+    "ground_offset_m": 0.0,
+    "conf": 0.1,                    # the group's own detection confidence: a pigeon on the ground
+                                    # is small and grey, most score 0.1-0.25 (Trafalgar, 26 Nov)
+}
+# groups a site can turn on by name without listing every key (groups.birds: {} takes these)
+OPTIONAL_GROUPS: dict[str, dict] = {"birds": BIRDS_GROUP}
+# classes whose box changes shape as they move (wings): never read as hidden feet
+NO_FEET_CLASSES = ("bird",)
 
 DEFAULTS: dict[str, Any] = {
     "site": "site",
@@ -29,6 +50,7 @@ DEFAULTS: dict[str, Any] = {
     "models_dir": None,           # where bare model names (yolo26m.pt) are downloaded/cached
     "device": "auto",             # auto | cuda | mps | cpu
     "fps": None,                  # override if the container reports a wrong frame rate
+    "birds": False,               # true: birds (pigeons) tracked too, as their own group "birds"
     "detection": {
         "model": "yolo26m.pt",
         "imgsz": 1280,
@@ -184,7 +206,8 @@ def deep_merge(base: dict, override: dict) -> dict:
             # but missing keys inside a group fall back to that group's defaults
             out[k] = {}
             for gname, gcfg in v.items():
-                out[k][gname] = deep_merge(base["groups"].get(gname, {}), gcfg or {})
+                out[k][gname] = deep_merge(
+                    base["groups"].get(gname) or OPTIONAL_GROUPS.get(gname, {}), gcfg or {})
         elif isinstance(v, dict) and isinstance(out.get(k), dict):
             out[k] = deep_merge(out[k], v)
         else:
@@ -209,6 +232,9 @@ class Group:
     # them onto that plane instead of the ground. A number (m above the calibrated ground) or
     # "auto": fitted so the tracks land on the OpenStreetMap rail lines (trains)
     plane_height_m: float | str = 0.0
+    # the group's own detection confidence (None: detection.conf). Lower for what the model is
+    # less sure of (birds); detect.FrameTracker lifts those scores so the tracker starts tracks
+    conf: float | None = None
 
     def offset_for(self, cls: str) -> float:
         off = self.ground_offset_m
@@ -221,6 +247,10 @@ class Config:
     def __init__(self, data: dict, base_dir: Path):
         self.data = data
         self.base_dir = base_dir
+        if data.get("birds") and not any("bird" in (g.get("classes") or [])
+                                         for g in data["groups"].values()):
+            # the optional group: after the site's own, so its legends and stats come last
+            data["groups"]["birds"] = copy.deepcopy(BIRDS_GROUP)
         self.groups: dict[str, Group] = {}
         for name, g in data["groups"].items():
             self.groups[name] = Group(
@@ -236,6 +266,7 @@ class Config:
                 stitch_radius_m=float(g.get("stitch_radius_m", 1.5)),
                 min_displacement_m=float(g.get("min_displacement_m", 0.0)),
                 plane_height_m=g.get("plane_height_m", 0.0) or 0.0,
+                conf=None if g.get("conf") is None else float(g["conf"]),
             )
         self.class_to_group: dict[str, str] = {}
         for g in self.groups.values():
@@ -267,9 +298,36 @@ class Config:
     def class_ids(self) -> list[int]:
         return [COCO_IDS[c] for c in self.classes]
 
+    @property
+    def class_conf(self) -> dict[int, float]:
+        """{class id: confidence} of the classes whose group has its own (groups.<name>.conf)."""
+        return {COCO_IDS[c]: g.conf for g in self.groups.values() if g.conf is not None
+                for c in g.classes}
+
     def group_of(self, cls: str) -> Group | None:
         g = self.class_to_group.get(cls)
         return self.groups[g] if g else None
+
+    @property
+    def birds(self) -> bool:
+        """Birds are tracked (the optional group, or a site's own group with the class)."""
+        return "bird" in self.class_to_group
+
+    def with_birds(self, on: bool = True) -> "Config":
+        """This config with birds on (the optional group added) or off (every group of only birds
+        taken out); the same config when it is already so."""
+        if bool(on) == self.birds:
+            return self
+        data = copy.deepcopy(self.data)
+        data["birds"] = bool(on)
+        if not on:
+            for name in [n for n, g in data["groups"].items() if "bird" in g["classes"]]:
+                rest = [c for c in data["groups"][name]["classes"] if c != "bird"]
+                if rest:
+                    data["groups"][name]["classes"] = rest
+                else:
+                    del data["groups"][name]
+        return Config(data, self.base_dir)
 
     def model_path(self) -> str:
         """YOLO weights: paths resolve relative to the config; bare names go to models_dir."""
@@ -337,3 +395,26 @@ def load_config(path: str | Path, overrides: dict | None = None) -> Config:
 
 def default_config() -> Config:
     return Config(copy.deepcopy(DEFAULTS), Path.cwd())
+
+
+def run_birds(run_dir: str | Path) -> bool:
+    """A run was tracked with birds on (its _working/config_used.yaml says so): what is made from
+    it later (process, the Live package, a pass export) keeps them, whatever the site's yaml says
+    by then."""
+    run_dir = Path(run_dir)
+    for p in (run_dir / "_working" / "config_used.yaml", run_dir / "config_used.yaml"):
+        if p.is_file():
+            try:
+                with open(p, encoding="utf-8") as f:
+                    used = yaml.safe_load(f) or {}
+            except (OSError, yaml.YAMLError):
+                return False
+            return bool(used.get("birds")) or any(
+                "bird" in ((g or {}).get("classes") or [])
+                for g in (used.get("groups") or {}).values())
+    return False
+
+
+def for_run(cfg: Config, run_dir: str | Path) -> Config:
+    """cfg as the run needs it: with birds when the run was tracked with them."""
+    return cfg.with_birds() if not cfg.birds and run_birds(run_dir) else cfg

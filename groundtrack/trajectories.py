@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from scipy.signal import savgol_filter
 
-from .config import Config, Group
+from .config import NO_FEET_CLASSES, Config, Group
 from .homography import Homography
 from .lens import Lens
 
@@ -53,7 +53,8 @@ def recover_feet(raw: pd.DataFrame, rows_per_window: int = 60, squish_ratio: flo
     80th percentile); a box much shorter than that is "squished". We then check which
     edge moved against the trend of the unsquished boxes: if the bottom moved, the feet
     are rebuilt as top + normal height; if the top moved (a gantry, an umbrella) the
-    bottom is real and kept. Tracker predictions are left alone.
+    bottom is real and kept. Tracker predictions are left alone, and so are birds
+    (config.NO_FEET_CLASSES): their box changes with every wing beat, not by being hidden.
     """
     uv = foot_points(raw)
     rec = np.zeros(len(raw), bool)
@@ -64,6 +65,8 @@ def recover_feet(raw: pd.DataFrame, rows_per_window: int = 60, squish_ratio: flo
     fr = raw["frame"].to_numpy()
     pred = raw["predicted"].astype(str).str.lower().isin(["true", "1"]).to_numpy()
     tids = raw["track_id"].to_numpy()
+    if "class" in raw:
+        pred = pred | raw["class"].isin(NO_FEET_CLASSES).to_numpy()
     order = np.lexsort((fr, tids))
     win = max(5, int(rows_per_window))
     for t in np.unique(tids):
@@ -334,7 +337,7 @@ def fit_plane_height(rows: pd.DataFrame, cfg: Config, h: Homography, log=print,
 # --------------------------------------------------------------------------- range
 # Depth resolution (m per pixel of foot jitter) beyond which a group's positions are too
 # coarse to keep, for `projection.max_range_m: auto`.
-DEPTH_RESOLUTION_LIMIT = {"people": 0.25, "cycles": 0.4, "vehicles": 1.0}
+DEPTH_RESOLUTION_LIMIT = {"people": 0.25, "cycles": 0.4, "vehicles": 1.0, "birds": 0.5}
 
 
 def max_range_for(cfg: Config, h: Homography, group: str) -> float | None:

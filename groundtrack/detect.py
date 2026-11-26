@@ -163,15 +163,40 @@ class _NumpyBoxes:
         return _NumpyBoxes(self.xyxy[idx], self.conf[idx], self.cls[idx])
 
 
+def confident(conf: np.ndarray, cls: np.ndarray, base: float, class_conf: dict | None) -> np.ndarray:
+    """Per box: its score reaches its class's confidence (class_conf: {class id: confidence},
+    config.Config.class_conf), every other class's the detection's (base)."""
+    if not class_conf:
+        return conf >= base
+    thr = np.full(len(cls), float(base))
+    for c, v in class_conf.items():
+        thr[cls == c] = v
+    return conf >= thr
+
+
+def predict_conf(base: float, class_conf: dict | None) -> float:
+    """The confidence to ask the model for: the lowest any tracked class takes."""
+    return min([float(base), *(class_conf or {}).values()])
+
+
 class FrameTracker:
     """One frame at a time, as run_tracking tracks a video: the filters (riders, classes, the
     bottom edge, the ROI), the tracker, and the boxes it predicts through an occlusion (kept once
     the track is found again). run_tracking and the realtime tracker (live_track.py) share it, so
     both find the same people in the same frames."""
 
-    def __init__(self, det: dict, tracker, wanted, roi=None, record_predicted: bool = True):
+    def __init__(self, det: dict, tracker, wanted, roi=None, record_predicted: bool = True,
+                 class_conf: dict | None = None):
         self.det, self.tracker, self.wanted, self.roi = det, tracker, set(wanted), roi
         self.record_pred = bool(record_predicted)
+        # classes with a confidence of their own under the detection's (birds): the tracker only
+        # starts a track from a score over its own threshold, so theirs are lifted onto it
+        # (class confidence -> that threshold, 1 -> 1, in order). None: scores as they are
+        base = float(det.get("conf") or 0.0)
+        self.lift = {int(c): float(v) for c, v in (class_conf or {}).items() if v < base}
+        args = getattr(tracker, "args", None)
+        self.lift_to = max(base, float(getattr(args, "track_high_thresh", 0.0) or 0.0),
+                           float(getattr(args, "new_track_thresh", 0.0) or 0.0))
         self.pending: dict[int, list[tuple]] = {}
         self.n_pred_kept = 0
 
@@ -202,6 +227,12 @@ class FrameTracker:
                 foot = cv2.perspectiveTransform(foot.reshape(-1, 1, 2).astype(np.float64),
                                                 H_ref).reshape(-1, 2)
             keep &= point_in_polygon(foot, self.roi)
+        conf = np.asarray(conf, float)
+        for c, v in self.lift.items():
+            m = cls == c
+            if m.any():
+                conf = conf.copy()
+                conf[m] = self.lift_to + (conf[m] - v) * (1 - self.lift_to) / max(1 - v, 1e-9)
         dets = _NumpyBoxes(xyxy[keep], conf[keep], cls[keep])
         out = self.tracker.update(dets, frame)
 
@@ -340,7 +371,9 @@ def run_tracking(cfg: Config, video: Path, out_csv: Path, device: str, log=print
         cap.set(cv2.CAP_PROP_POS_FRAMES, start)
     rows: list[tuple] = []
     privacy_rows: list[tuple] = []
-    ft = FrameTracker(det, tracker, wanted, roi, det.get("record_predicted", True))
+    class_conf = cfg.class_conf
+    conf_min = predict_conf(det["conf"], class_conf)
+    ft = FrameTracker(det, tracker, wanted, roi, det.get("record_predicted", True), class_conf)
 
     it = range(start, end)
     pbar = None
@@ -354,6 +387,9 @@ def run_tracking(cfg: Config, video: Path, out_csv: Path, device: str, log=print
         t = fidx / info.fps
         b = r.boxes.cpu().numpy()
         xyxy, conf, cls = b.xyxy, b.conf, b.cls.astype(int)
+        if conf_min < det["conf"]:          # a class with its own, lower confidence (birds)
+            sure = confident(conf, cls, det["conf"], class_conf)
+            xyxy, conf, cls = xyxy[sure], conf[sure], cls[sure]
         H_ref = None
         if registrar is not None:
             H_ref, n_in = registrar.register(frame, xyxy)
@@ -370,7 +406,7 @@ def run_tracking(cfg: Config, video: Path, out_csv: Path, device: str, log=print
     def flush():
         if not batch:
             return
-        results = model.predict([f for _, f in batch], imgsz=det["imgsz"], conf=det["conf"],
+        results = model.predict([f for _, f in batch], imgsz=det["imgsz"], conf=conf_min,
                                 iou=det["iou"], classes=predict_ids, device=device,
                                 verbose=False, **precision)
         for (fidx, frame), r in zip(batch, results):   # tracking stays strictly in order

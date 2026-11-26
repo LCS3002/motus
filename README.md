@@ -688,6 +688,17 @@ one where the tracks line up with the OpenStreetMap rail lines that are above gr
 underground lines are left out). On the DLR beside the A1261 the trains line up with the mapped
 rail at the calibrated surface itself, 2 m median.
 
+**Birds (pigeons), optional.** Off by default. `--birds` on `run` / `track` (the app: *Also track
+birds* when starting a run; Realtime: the *Birds* switch, from the next recording on), or
+`birds: true` in the site YAML, adds a `birds` group. The model's class is "bird": a pigeon is one,
+there is no finer class. Pigeons on the ground are small and grey and most score 0.1-0.25, so the
+group has its own detection confidence (`conf: 0.1`; people and vehicles keep `detection.conf`).
+A bird on the ground is where it stands. One in the air is drawn where its view ray meets the
+ground: further away than it is, and faster, so the group's limits are wide (`max_speed: 45`) and a
+flight stays one line; above the horizon it has no ground point and is left out. A run tracked with
+birds keeps them when it is processed or exported again; off, nothing changes. To tune, list the
+group yourself: `groups: {birds: {conf: 0.15, max_speed: 60}}` (the keys left out take the defaults).
+
 #### Vehicle ground point (read this for the motorway)
 
 The bottom-centre of a car's box is where the car's footprint is **closest to the camera**. That

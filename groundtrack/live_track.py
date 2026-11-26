@@ -289,6 +289,7 @@ class Recording:
         self.tr_times: deque = deque(maxlen=90)
         self.lag_ms: deque = deque(maxlen=30)
         self.people = 0
+        self.birds = 0                       # birds in the last frame (the Birds switch on)
         self.phone_skip: int | None = None   # frames the phone did not send (its count, in the header)
         # stats.csv
         self.stats_f = open(root / "stats.csv", "w", encoding="utf-8", newline="")  # noqa: SIM115
@@ -794,6 +795,14 @@ class LiveTracker:
     def log(self, msg: str) -> None:
         self._log(f"{time.strftime('%H:%M:%S')} realtime: {msg}")
 
+    def set_birds(self, on) -> None:
+        """Birds (pigeons) tracked too, on or off (config.BIRDS_GROUP; off by default): from the
+        next recording on, the one running keeps what it started with. One on the ground is where
+        it stands; one in the air is drawn where its view ray meets the ground."""
+        if not isinstance(on, bool):
+            raise ValueError("birds: true or false")
+        self.cfg = self.cfg.with_birds(on)
+
     def set_cloud(self, on) -> None:
         """The point cloud while recording (plans/live_controller/11, step 2), on or off. Off (the
         default): nothing of it runs (no thread, no depth model, no files). On: the depth model loads
@@ -972,7 +981,7 @@ class LiveTracker:
     def status(self) -> dict:
         rec = self.rec
         st = {"mode": self.mode, "error": self.error, "saving": list(self.saving),
-              "long_side": self.long_side,
+              "long_side": self.long_side, "birds": self.cfg.birds,
               "saved": self.saved and {**{k: self.saved.get(k) for k in
                                           ("id", "complete", "seconds", "tracks", "notes")},
                                        "run": str(recordings_dir(self.project) / self.saved["id"])}}
@@ -996,7 +1005,7 @@ class LiveTracker:
                 "tracked": rec.n_tracked, "fps_in": rate(list(rec.rx_times)),
                 "fps_tracked": rate(list(rec.tr_times)),
                 "lag_ms": round(float(np.median(rec.lag_ms))) if rec.lag_ms else None,
-                "people": rec.people, "tracks": len(rec.index), "lost": rec.lost_at is not None,
+                "people": rec.people, "birds_now": rec.birds, "tracks": len(rec.index), "lost": rec.lost_at is not None,
                 "calibrated": cp is not None,
                 "camera": cp and {"tilt_deg": round(cp["tilt_deg"], 1),
                                   "roll_deg": round(cp["roll_deg"], 1),
@@ -1030,7 +1039,7 @@ class LiveTracker:
     def _track_loop(self, rec: Recording) -> None:
         from .detect import PRIVACY_IDS, RIDEABLE, FrameTracker, make_tracker
 
-        det = self.cfg["detection"]
+        det = rec.cfg["detection"]
         ft = None
         try:
             while True:
@@ -1052,8 +1061,9 @@ class LiveTracker:
                 if ft is None:
                     tracker, _ = make_tracker(det["tracker"], FPS, det.get("track_buffer_s"),
                                               self.device, rec.log)
-                    wanted = set(self.cfg.class_ids)
-                    ft = FrameTracker(det, tracker, wanted, None, record_predicted=False)
+                    wanted = set(rec.cfg.class_ids)      # the recording's (birds as it started)
+                    ft = FrameTracker(det, tracker, wanted, None, record_predicted=False,
+                                      class_conf=rec.cfg.class_conf)
                     ids = sorted(wanted | (RIDEABLE if det.get("suppress_riders") else set())
                                  | PRIVACY_IDS)
                 self._track(rec, ft, item, det, ids, PRIVACY_IDS)
@@ -1070,16 +1080,19 @@ class LiveTracker:
                 self.saved = meta
 
     def _track(self, rec: Recording, ft, item, det, ids, privacy_ids) -> None:
+        from .detect import confident, predict_conf
+
         k, t, rx, img = item
         if rec.h is None and rec.cal_due(t):
             rec.calibrate()
-        conf_min = min(float(det["conf"]), PRIVACY_CONF)
+        class_conf = rec.cfg.class_conf
+        conf_min = predict_conf(min(float(det["conf"]), PRIVACY_CONF), class_conf)
         r = self.model.predict(img, imgsz=int(det["imgsz"]), conf=conf_min, iou=det["iou"],
                                classes=ids, device=self.device, verbose=False,
                                **getattr(self, "precision", {}))[0]
         b = r.boxes.cpu().numpy()
         xyxy, conf, cls = b.xyxy, b.conf, b.cls.astype(int)
-        sure = conf >= float(det["conf"])
+        sure = confident(conf, cls, float(det["conf"]), class_conf)
         rows = ft.step(k, k / FPS, img, xyxy[sure], conf[sure], cls[sure])
         rec.place(rows)
         rec.write_blurred(k, img, xyxy[np.isin(cls, list(privacy_ids))])
@@ -1088,6 +1101,7 @@ class LiveTracker:
             cb.offer(k, img, xyxy)
         rec.n_tracked += 1
         rec.people = sum(1 for r_ in rows if r_[1] == "person")
+        rec.birds = sum(1 for r_ in rows if r_[1] == "bird")
         rec.person_rows.extend(r_ for r_ in rows if r_[1] == "person")
         now = time.monotonic()
         if rec.h is not None:

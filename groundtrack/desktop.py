@@ -551,7 +551,8 @@ class DesktopApp(App):
         recording saved, the model released: picking another site), end (the recording only),
         size (long_side 1920 or 1280: the next recording's frames; start takes it too), cloud (on:
         the point cloud while recording, plans/live_controller/11; off by default; start takes it
-        too), status.
+        too), birds (on: birds / pigeons tracked too from the next recording on; off by default;
+        start takes it too), status.
         Always with the recordings (runs/live/, newest first), unless "light" (the Live view's
         poll: the status only)."""
         from .live_track import LiveTracker, list_recordings
@@ -570,6 +571,8 @@ class DesktopApp(App):
                     self._realtime.set_long_side(body["long_side"])
                 if body.get("cloud") is not None:
                     self._realtime.set_cloud(body["cloud"] is True)
+                if body.get("birds") is not None:
+                    self._realtime.set_birds(body["birds"] is True)
                 self._realtime.load()
                 self._hub.set_recorder(self._realtime)
             elif action == "stop" and self._realtime is not None:
@@ -584,8 +587,10 @@ class DesktopApp(App):
                 self._realtime.set_long_side(body.get("long_side"))
             elif action == "cloud" and self._realtime is not None:
                 self._realtime.set_cloud(body.get("on") is True)
-            elif action not in ("start", "stop", "end", "size", "cloud", "status"):
-                raise ValueError("action: start, stop, end, size, cloud or status")
+            elif action == "birds" and self._realtime is not None:
+                self._realtime.set_birds(body.get("on") is True)
+            elif action not in ("start", "stop", "end", "size", "cloud", "birds", "status"):
+                raise ValueError("action: start, stop, end, size, cloud, birds or status")
             st = self._realtime.status() if self._realtime is not None else {"mode": "off"}
         if body.get("light"):
             return st

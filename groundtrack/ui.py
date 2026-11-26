@@ -343,6 +343,8 @@ class App:
                 args += ["--max-frames", str(int(opts["max_frames"]))]
             if opts.get("debug_video"):
                 args.append("--debug-video")
+            if opts.get("birds"):
+                args.append("--birds")
         elif kind in ("process", "package", "debug-video", "stabilize", "rhino",
                       "calibration-picture", "process-sequence"):
             self._run_dir(cfg, run)

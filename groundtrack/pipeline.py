@@ -13,7 +13,7 @@ import pandas as pd
 import yaml
 
 from . import exports, visuals
-from .config import Config
+from .config import Config, run_birds
 from .geo import load_geotiff
 from .homography import Homography, snapshot
 from .layout import Run, open_run
@@ -91,6 +91,9 @@ def stage_process(cfg: Config, run_dir: Path, log=print, raw: pd.DataFrame | Non
     t0 = time.time()
     run = open_run(run_dir).make()
     run_dir = run.root
+    if not cfg.birds and run_birds(run_dir):     # tracked with birds: they stay in its results
+        cfg = cfg.with_birds()
+        log("birds: this run was tracked with them, kept")
     meta = json.loads(run.meta.read_text(encoding="utf-8"))
     if raw is None:
         raw = pd.read_csv(run.raw_tracks)

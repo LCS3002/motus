@@ -556,12 +556,13 @@ function viewTrack(el) {
         <label class="field">Only the first … frames (quick test)<input id="r-max" type="number" min="1" step="1" placeholder="all"></label>
       </div>
       <label class="check"><input type="checkbox" id="r-debug"> Also render the overlay video (boxes, ids, trails)</label>
+      <label class="check" title="Off by default. A bird on the ground is where it stands; one in the air is drawn where its view ray meets the ground"><input type="checkbox" id="r-birds"> Also track birds (pigeons), as their own group</label>
       <div class="btns"><button class="btn neon" id="r-start" ${s.video.ok ? "" : "disabled"}>${ICON.play} Start run</button><span class="hint">${esc((A.device && A.device.gpu) || (A.device && A.device.device) || "")}</span></div>
     </div>
     <div class="board" id="board"></div>
   </div>`;
   $("#r-start").onclick = async () => {
-    const opts = { run_name: $("#r-name").value.trim() || undefined, max_frames: $("#r-max").value || undefined, debug_video: $("#r-debug").checked };
+    const opts = { run_name: $("#r-name").value.trim() || undefined, max_frames: $("#r-max").value || undefined, debug_video: $("#r-debug").checked, birds: $("#r-birds").checked };
     const j = await startJob({ kind: "run", config: A.config, options: opts });
     if (j) watch(j, () => { A.run = null; });
   };

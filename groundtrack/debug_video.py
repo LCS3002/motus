@@ -20,7 +20,8 @@ from .colors import group_rgb, ramp_rgb
 from .config import Config
 from .layout import open_run
 
-GROUP_BGR = {"people": (255, 200, 0), "cycles": (0, 220, 120), "vehicles": (60, 80, 255)}
+GROUP_BGR = {"people": (255, 200, 0), "cycles": (0, 220, 120), "vehicles": (60, 80, 255),
+             "birds": (255, 110, 175)}
 
 
 def _dashed_rect(img, p1, p2, color, thickness=1, dash=6):

@@ -242,7 +242,7 @@ def camera_path(run: Path, pass_id: str, cams: list[dict]) -> pd.DataFrame:
 
 
 def _config(run: Path):
-    from .config import load_config
+    from .config import for_run, load_config
     from .live_export import find_site_config
 
     p = find_site_config(run)
@@ -251,7 +251,7 @@ def _config(run: Path):
         if not used.exists():
             raise FileNotFoundError(f"no site config for {run} (sites/<site>.yaml)")
         p = used
-    return load_config(p), p
+    return for_run(load_config(p), run), p        # tracked with birds: the exports keep them
 
 
 def _cameras3d(cams: list[dict]) -> list:
@@ -269,6 +269,7 @@ def _cameras3d(cams: list[dict]) -> list:
 
 def _open_out(out: Path, run: Path):
     """The export folder as a run: its folders, the start camera's homography, the site config."""
+    from .config import load_config
     from .homography import Homography, snapshot
     from .layout import open_run
 
@@ -276,6 +277,11 @@ def _open_out(out: Path, run: Path):
     pr = open_run(out).make()
     snapshot(run / "_working" / "homography_used.json", pr.homography_used)
     shutil.copy2(cfg_path, pr.config_used)
+    if cfg.birds and not load_config(cfg_path).birds:    # birds by --birds / the switch, not the yaml
+        import yaml
+
+        pr.config_used.write_text(yaml.safe_dump(cfg.data, sort_keys=False, allow_unicode=True),
+                                  encoding="utf-8")
     return pr, cfg, cfg_path, Homography.load(pr.homography_used)
 
 
