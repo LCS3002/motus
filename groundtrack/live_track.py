@@ -1116,7 +1116,7 @@ class LiveTracker:
                 self.saved = meta
 
     def _track(self, rec: Recording, ft, item, det, ids, privacy_ids) -> None:
-        from .detect import confident, predict_conf
+        from .detect import confident, not_birds, predict_conf
 
         k, t, rx, img = item
         if rec.h is None and rec.cal_due(t):
@@ -1131,7 +1131,10 @@ class LiveTracker:
         sure = confident(conf, cls, float(det["conf"]), class_conf)
         rows = ft.step(k, k / FPS, img, xyxy[sure], conf[sure], cls[sure])
         rec.place(rows)
-        rec.write_blurred(k, img, xyxy[np.isin(cls, list(privacy_ids))])
+        hide = np.isin(cls, list(privacy_ids))
+        if rec.cfg.birds:                    # a pigeon called a person at a low confidence: no blur
+            hide &= not_birds(xyxy, conf, cls)
+        rec.write_blurred(k, img, xyxy[hide])
         cb = rec.cloud
         if cb is not None:                   # the point cloud (11, on): now and then, to its own thread
             cb.offer(k, img, xyxy)

@@ -174,6 +174,48 @@ def confident(conf: np.ndarray, cls: np.ndarray, base: float, class_conf: dict |
     return conf >= thr
 
 
+def not_birds(xyxy: np.ndarray, conf: np.ndarray, cls: np.ndarray, overlap: float = 0.5) -> np.ndarray:
+    """Per box: False for a person box that is a bird (26 Nov, the user: pigeons need no blur).
+    The blur takes people at a low confidence, and there a pigeon is now and then called a person
+    too: a person box that shares most of its area (IoU over `overlap`) with a bird box the model
+    is at least as sure of is the bird. Every other box: True."""
+    keep = np.ones(len(cls), bool)
+    birds = np.flatnonzero(cls == COCO_IDS["bird"])
+    people = np.flatnonzero(cls == COCO_IDS["person"])
+    if not len(birds) or not len(people):
+        return keep
+    b = xyxy[birds]
+    area_b = (b[:, 2] - b[:, 0]) * (b[:, 3] - b[:, 1])
+    for p in people:
+        x1, y1, x2, y2 = xyxy[p]
+        iw = np.clip(np.minimum(x2, b[:, 2]) - np.maximum(x1, b[:, 0]), 0, None)
+        ih = np.clip(np.minimum(y2, b[:, 3]) - np.maximum(y1, b[:, 1]), 0, None)
+        inter = iw * ih
+        iou = inter / np.maximum((x2 - x1) * (y2 - y1) + area_b - inter, 1e-9)
+        if ((iou > overlap) & (conf[birds] >= conf[p])).any():
+            keep[p] = False
+    return keep
+
+
+def near_birds(people: np.ndarray, birds: np.ndarray, grow: float = 1.0,
+               size: tuple[float, float] = (0.4, 2.5)) -> np.ndarray:
+    """Per person box: True when it is a tracked bird's (the model calls a pigeon a person on
+    some frames, with no bird box on that frame at all): its centre within a bird box grown by
+    `grow` of its size on every side, and its area within `size` times the bird's. birds: the
+    run's bird boxes of the frames around (the bird a little before or after)."""
+    p, b = np.asarray(people, float).reshape(-1, 4), np.asarray(birds, float).reshape(-1, 4)
+    out = np.zeros(len(p), bool)
+    if not len(p) or not len(b):
+        return out
+    bw, bh = b[:, 2] - b[:, 0], b[:, 3] - b[:, 1]
+    for i, (x1, y1, x2, y2) in enumerate(p):
+        cx, cy, ratio = (x1 + x2) / 2, (y1 + y2) / 2, (x2 - x1) * (y2 - y1) / np.maximum(bw * bh, 1e-9)
+        out[i] = bool(((cx > b[:, 0] - grow * bw) & (cx < b[:, 2] + grow * bw)
+                       & (cy > b[:, 1] - grow * bh) & (cy < b[:, 3] + grow * bh)
+                       & (ratio > size[0]) & (ratio < size[1])).any())
+    return out
+
+
 def predict_conf(base: float, class_conf: dict | None) -> float:
     """The confidence to ask the model for: the lowest any tracked class takes."""
     return min([float(base), *(class_conf or {}).values()])

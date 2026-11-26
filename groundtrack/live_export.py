@@ -30,7 +30,7 @@ import cv2
 import numpy as np
 import pandas as pd
 
-from .config import COCO_IDS, Config
+from .config import COCO_IDS, NO_FEET_CLASSES, Config
 from .homography import Homography
 from .layout import open_run
 
@@ -49,6 +49,7 @@ TRACK_LAYOUT = (f"packed little-endian records of {TRACK_DTYPE.itemsize} bytes: 
                 "frame u32, t f32, x f32, y f32, z f32, speed f32, class u8, source u8 "
                 "(0 seen, 1 predicted, 2 stitched, 3 interpolated); sorted by frame, then track")
 GRID_M = 5.0                # check.png: ground grid spacing
+BIRD_HOLD_S = 1.0           # a tracked bird's box keeps the blur off this long before and after
 STILL_CONF = 0.08           # the extra person detection on every frame (calfigure.still_people)
 
 
@@ -302,6 +303,17 @@ def write_video(cfg: Config, run, video: Path, out: Path, frames: range, fps: fl
     hide = privacy_boxes(raw_all(run.root, pd.read_csv(run.raw_tracks)), True, True,
                          int(round(HOLD_S * meta_fps)))
     boxes = {f: g[["x1", "y1", "x2", "y2"]].to_numpy(float) for f, g in hide.groupby("frame")}
+    # birds on: the run's bird boxes, each held BIRD_HOLD_S before and after (the extra detection
+    # calls a pigeon a person on some frames: no blur for those, 26 Nov)
+    birds = {}
+    if cfg.birds:
+        rt = pd.read_csv(run.raw_tracks)
+        bt = rt.loc[rt["class"].isin(NO_FEET_CLASSES), ["frame", "x1", "y1", "x2", "y2"]]
+        offs = np.arange(-int(round(BIRD_HOLD_S * meta_fps)), int(round(BIRD_HOLD_S * meta_fps)) + 1)
+        if len(bt):
+            bt = bt.loc[bt.index.repeat(len(offs))].reset_index(drop=True)
+            bt["frame"] = bt["frame"].to_numpy() + np.tile(offs, len(bt) // len(offs))
+            birds = {f: g[["x1", "y1", "x2", "y2"]].to_numpy(float) for f, g in bt.groupby("frame")}
     reg = None
     if steady and run.registration.exists():
         from .registration import load_registration
@@ -311,7 +323,7 @@ def write_video(cfg: Config, run, video: Path, out: Path, frames: range, fps: fl
     if detect:
         from ultralytics import YOLO
 
-        from .detect import _precision_kwargs
+        from .detect import _precision_kwargs, near_birds, not_birds
         from .device import half_supported, resolve_device
 
         dev = resolve_device(device or cfg["device"])
@@ -335,9 +347,16 @@ def write_video(cfg: Config, run, video: Path, out: Path, frames: range, fps: fl
                 continue
             blur_boxes(img, boxes.get(f, np.zeros((0, 4))))
             if model is not None:
+                # birds on: the birds found too, so a pigeon called a person is not blurred
                 r = model.predict(img, imgsz=int(np.ceil(max(H, W) / 32) * 32), conf=STILL_CONF,
-                                  classes=[0], device=dev, verbose=False, **precision)[0]
-                b = r.boxes.xyxy.cpu().numpy() if len(r.boxes) else np.zeros((0, 4))
+                                  classes=[0, COCO_IDS["bird"]] if cfg.birds else [0], device=dev,
+                                  verbose=False, **precision)[0]
+                bx = r.boxes.cpu().numpy()
+                b = bx.xyxy if len(bx) else np.zeros((0, 4))
+                if cfg.birds and len(bx):
+                    c = bx.cls.astype(int)
+                    b = b[not_birds(b, bx.conf, c) & (c == 0)]
+                    b = b[~near_birds(b, birds.get(f, np.zeros((0, 4))))]
                 pad = 0.15 * np.column_stack([b[:, 2] - b[:, 0], b[:, 3] - b[:, 1]])
                 blur_boxes(img, np.column_stack([b[:, :2] - pad, b[:, 2:] + pad]))
                 extra_n += len(b)

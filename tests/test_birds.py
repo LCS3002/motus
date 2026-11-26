@@ -426,3 +426,39 @@ def test_birds_are_beige_boxes_and_paths():
     person = _segments_from([(xy, sp, fr, 0.0, 10.0, flat_rgb("people"))], 0.0, 10.0, 3)
     assert np.allclose(person[0][2], (speed_rgb(0.0, 0, 10) + speed_rgb(5.0, 0, 10)) / 2)
     assert np.allclose(_segments_from([(xy, sp, fr, 0.0, 10.0)], 0.0, 10.0, 3)[0][2], person[0][2])
+
+
+# --------------------------------------------------------------------------- the blur
+def test_a_pigeon_called_a_person_is_not_blurred():
+    """The blur takes people at a low confidence; a person box that is a bird (the same box, the
+    bird at least as sure) is left out. People, and a person beside or around a bird, stay."""
+    from groundtrack.detect import not_birds
+
+    xyxy = np.array([[100, 900, 140, 930],     # 0 a pigeon, as a bird
+                     [101, 899, 141, 931],     # 1 the same pigeon, called a person
+                     [500, 400, 560, 600],     # 2 a person
+                     [480, 380, 580, 620],     # 3 a person, a bird on the arm (4): a small part
+                     [520, 450, 545, 470],     # 4 that bird
+                     [800, 900, 840, 930],     # 5 a bird, weak
+                     [800, 900, 840, 930]],    # 6 the same box, a person the model is surer of
+                    float)
+    conf = np.array([0.6, 0.09, 0.8, 0.7, 0.5, 0.1, 0.4])
+    cls = np.array([BIRD, 0, 0, 0, BIRD, BIRD, 0])
+    assert not_birds(xyxy, conf, cls).tolist() == [True, False, True, True, True, True, True]
+    people = cls == 0
+    assert not_birds(xyxy[people], conf[people], cls[people]).all()        # no birds found: as before
+    assert not_birds(np.zeros((0, 4)), np.zeros(0), np.zeros(0, int)).tolist() == []
+
+
+def test_a_tracked_pigeon_keeps_the_blur_off_around_it():
+    """On some frames the model calls a pigeon a person and finds no bird: a person box at a
+    tracked bird's place and of its size is the bird; a person next to it, or far larger, stays."""
+    from groundtrack.detect import near_birds
+
+    birds = np.array([[1707, 712, 1721, 731]], float)                 # the track, a little later
+    people = np.array([[1718, 720, 1732, 739],                        # the pigeon, 11 px on
+                       [1700, 600, 1760, 760],                        # a person standing over it
+                       [1400, 712, 1414, 731]], float)                # a far person elsewhere
+    assert near_birds(people, birds).tolist() == [True, False, False]
+    assert near_birds(people, np.zeros((0, 4))).tolist() == [False, False, False]
+    assert near_birds(np.zeros((0, 4)), birds).tolist() == []
