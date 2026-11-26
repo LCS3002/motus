@@ -31,6 +31,11 @@ BIRDS_GROUP: dict[str, Any] = {
     "ground_offset_m": 0.0,
     "conf": 0.1,                    # the group's own detection confidence: a pigeon on the ground
                                     # is small and grey, most score 0.1-0.25 (Trafalgar, 26 Nov)
+    "vertical": False,              # true (`birds: vertical`): placed in height by their size
+                                    # (birds3d.py) instead of on the ground whatever they do
+    "size_m": 0.22,                 # a pigeon's box, the side of the square of its area (Trafalgar,
+                                    # 26 Nov: 0.19 standing; wider with the wings out); fitted
+                                    # to the clip's own walking birds where it has some
 }
 # groups a site can turn on by name without listing every key (groups.birds: {} takes these)
 OPTIONAL_GROUPS: dict[str, dict] = {"birds": BIRDS_GROUP}
@@ -50,7 +55,8 @@ DEFAULTS: dict[str, Any] = {
     "models_dir": None,           # where bare model names (yolo26m.pt) are downloaded/cached
     "device": "auto",             # auto | cuda | mps | cpu
     "fps": None,                  # override if the container reports a wrong frame rate
-    "birds": False,               # true: birds (pigeons) tracked too, as their own group "birds"
+    "birds": False,               # true: birds (pigeons) tracked too, as their own group "birds";
+                                  # "vertical": and placed in height by their size (birds3d.py)
     "detection": {
         "model": "yolo26m.pt",
         "imgsz": 1280,
@@ -235,6 +241,10 @@ class Group:
     # the group's own detection confidence (None: detection.conf). Lower for what the model is
     # less sure of (birds); detect.FrameTracker lifts those scores so the tracker starts tracks
     conf: float | None = None
+    # placed in height by the box's size, not on the ground whatever it does (birds3d.py);
+    # size_m: the real size of its box (the side of the square of its area)
+    vertical: bool = False
+    size_m: float = 0.22
 
     def offset_for(self, cls: str) -> float:
         off = self.ground_offset_m
@@ -251,6 +261,10 @@ class Config:
                                          for g in data["groups"].values()):
             # the optional group: after the site's own, so its legends and stats come last
             data["groups"]["birds"] = copy.deepcopy(BIRDS_GROUP)
+        if str(data.get("birds")).lower() == "vertical":
+            for g in data["groups"].values():
+                if "bird" in (g.get("classes") or []):
+                    g["vertical"] = True
         self.groups: dict[str, Group] = {}
         for name, g in data["groups"].items():
             self.groups[name] = Group(
@@ -267,6 +281,8 @@ class Config:
                 min_displacement_m=float(g.get("min_displacement_m", 0.0)),
                 plane_height_m=g.get("plane_height_m", 0.0) or 0.0,
                 conf=None if g.get("conf") is None else float(g["conf"]),
+                vertical=bool(g.get("vertical", False)),
+                size_m=float(g.get("size_m", 0.22)),
             )
         self.class_to_group: dict[str, str] = {}
         for g in self.groups.values():
@@ -313,13 +329,29 @@ class Config:
         """Birds are tracked (the optional group, or a site's own group with the class)."""
         return "bird" in self.class_to_group
 
-    def with_birds(self, on: bool = True) -> "Config":
-        """This config with birds on (the optional group added) or off (every group of only birds
-        taken out); the same config when it is already so."""
-        if bool(on) == self.birds:
+    @property
+    def birds_vertical(self) -> bool:
+        """Birds are placed in height (birds3d.py)."""
+        g = self.group_of("bird")
+        return bool(g and g.vertical)
+
+    @property
+    def birds_mode(self):
+        """False (no birds), True (on the ground) or "vertical" (in height)."""
+        return "vertical" if self.birds_vertical else self.birds
+
+    def with_birds(self, on=True) -> "Config":
+        """This config with birds on (True: the optional group added, on the ground; "vertical":
+        in height) or off (every group of only birds taken out); the same config when it is
+        already so."""
+        on = "vertical" if str(on).lower() == "vertical" else bool(on)
+        if on == self.birds_mode:
             return self
         data = copy.deepcopy(self.data)
-        data["birds"] = bool(on)
+        data["birds"] = on
+        for g in data["groups"].values():
+            if "bird" in g["classes"]:
+                g["vertical"] = on == "vertical"
         if not on:
             for name in [n for n, g in data["groups"].items() if "bird" in g["classes"]]:
                 rest = [c for c in data["groups"][name]["classes"] if c != "bird"]
@@ -397,8 +429,9 @@ def default_config() -> Config:
     return Config(copy.deepcopy(DEFAULTS), Path.cwd())
 
 
-def run_birds(run_dir: str | Path) -> bool:
-    """A run was tracked with birds on (its _working/config_used.yaml says so): what is made from
+def run_birds(run_dir: str | Path):
+    """False, True or "vertical": a run was tracked with birds on (its _working/config_used.yaml
+    says so; "vertical": placed in height): what is made from
     it later (process, the Live package, a pass export) keeps them, whatever the site's yaml says
     by then."""
     run_dir = Path(run_dir)
@@ -409,12 +442,17 @@ def run_birds(run_dir: str | Path) -> bool:
                     used = yaml.safe_load(f) or {}
             except (OSError, yaml.YAMLError):
                 return False
-            return bool(used.get("birds")) or any(
-                "bird" in ((g or {}).get("classes") or [])
-                for g in (used.get("groups") or {}).values())
+            groups = [g or {} for g in (used.get("groups") or {}).values()
+                      if "bird" in ((g or {}).get("classes") or [])]
+            if str(used.get("birds")).lower() == "vertical" or any(g.get("vertical") for g in groups):
+                return "vertical"
+            return bool(used.get("birds")) or bool(groups)
     return False
 
 
 def for_run(cfg: Config, run_dir: str | Path) -> Config:
-    """cfg as the run needs it: with birds when the run was tracked with them."""
-    return cfg.with_birds() if not cfg.birds and run_birds(run_dir) else cfg
+    """cfg as the run needs it: with birds when the run was tracked with them, as it was (on the
+    ground or in height). A config that has birds itself (the yaml, --birds, --birds-vertical)
+    keeps its own: a run can be processed again the other way."""
+    mode = False if cfg.birds else run_birds(run_dir)
+    return cfg.with_birds(mode) if mode else cfg

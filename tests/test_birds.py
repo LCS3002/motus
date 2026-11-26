@@ -234,3 +234,176 @@ def test_the_apps_run_job_passes_the_flag(tmp_path, monkeypatch):
     app.start_job({"kind": "run", "config": "sites/plaza9.yaml", "options": {"birds": True}})
     app.start_job({"kind": "run", "config": "sites/plaza9.yaml", "options": {}})
     assert "--birds" in seen[0] and "--birds" not in seen[1]
+
+
+# --------------------------------------------------------------------------- birds in height
+SIZE = 0.22
+
+
+def _calibrated(cam, ground_points):
+    """The calibration with its camera estimate (the frame size known, as a real one has)."""
+    h = fit_homography(cam.ground_to_pixel(ground_points), ground_points)
+    h.image_size = (cam.width, cam.height)
+    return h
+
+
+def _bird_box(cam, xyz, size=SIZE):
+    """The box (x1, y1, x2, y2) of a bird of this size at a 3D point (world E, N, z)."""
+    X = np.asarray(xyz, float)
+    u, v = cam.project(X)[0]
+    depth = float((X - cam.C) @ cam.R[2])
+    s = cam.K[0, 0] * size / depth
+    return u - s / 2, v - s / 2, u + s / 2, v + s / 2
+
+
+def _lift_one(cam, h, xyz):
+    from groundtrack import birds3d
+
+    c = birds3d.camera_of(h)
+    x1, y1, x2, y2 = _bird_box(cam, xyz)
+    foot, centre = np.array([[(x1 + x2) / 2, y2]]), np.array([[(x1 + x2) / 2, (y1 + y2) / 2]])
+    return birds3d.lift(h, c, foot, centre, birds3d.box_size(x1, y1, x2, y2), h.to_world(foot), SIZE)
+
+
+def test_height_from_the_size_of_the_box(cam, ground_points):
+    from conftest import ORIGIN
+
+    h = _calibrated(cam, ground_points)
+    # on the ground: the usual ground point, exactly, height 0
+    g = np.r_[ORIGIN + (3, 10), 0.14]                    # the middle of a standing pigeon
+    xy, hz, air = _lift_one(cam, h, g)
+    x1, y1, x2, y2 = _bird_box(cam, g)
+    assert hz[0] == 0 and air[0] == 0
+    assert np.allclose(xy[0], h.to_world(np.array([[(x1 + x2) / 2, y2]]))[0])
+    assert np.allclose(xy[0], g[:2], atol=0.15)
+    # in the air: under the bird, at its height (the ground point alone is far behind it)
+    for off, z in (((3, 10), 4.0), ((-6, 25), 8.0), ((0, 5), 5.0)):
+        b = np.r_[ORIGIN + off, z]
+        xy, hz, air = _lift_one(cam, h, b)
+        assert air[0] == 1
+        assert np.allclose(xy[0], b[:2], atol=0.3) and hz[0] == pytest.approx(z, abs=0.3)
+    x1, y1, x2, y2 = _bird_box(cam, np.r_[ORIGIN + (3, 10), 4.0])
+    on_ground = h.to_world(np.array([[(x1 + x2) / 2, y2]]))[0]
+    assert np.hypot(*(on_ground - (ORIGIN + (3, 10)))) > 5
+    # above the horizon: no ground point, a place in the air all the same
+    sky = np.r_[ORIGIN + (0, 30), 45.0]
+    x1, y1, x2, y2 = _bird_box(cam, sky)
+    assert not np.isfinite(h.to_world(np.array([[(x1 + x2) / 2, y2]]))).all()
+    xy, hz, air = _lift_one(cam, h, sky)
+    assert np.allclose(xy[0], sky[:2], atol=1.0) and hz[0] == pytest.approx(45, abs=1.0)
+
+
+def test_size_fitted_to_the_walking_birds():
+    from groundtrack import birds3d
+
+    assert birds3d.fit_size(np.full(10, 0.4), 0.27) == (0.27, 0)          # too few: as configured
+    assert birds3d.fit_size(np.full(40, 0.33), 0.27) == (pytest.approx(0.33), 40)
+    assert birds3d.fit_size(np.full(40, 2.0), 0.27)[0] == pytest.approx(0.27 * 1.6)   # kept sensible
+    assert birds3d.fit_size(np.r_[np.full(40, 0.3), np.nan, -1], 0.27) == (pytest.approx(0.3), 40)
+
+
+def _flight(cam, tid, p0, vel, n, height, size=SIZE):
+    """A bird track: box rows of a bird at p0 + vel t on the plan, height(k) above the ground."""
+    from conftest import ORIGIN
+
+    rows = []
+    for k in range(n):
+        xyz = np.r_[ORIGIN + np.asarray(p0) + np.asarray(vel) * k * DT, max(height(k), 0.0) + size / 2]
+        rows.append((tid, "bird", BIRD, k, k * DT, *_bird_box(cam, xyz, size), 0.8, False))
+    return pd.DataFrame(rows, columns=["track_id", "class", "class_id", "frame", "time_s", "x1",
+                                       "y1", "x2", "y2", "confidence", "predicted"])
+
+
+def test_birds_in_height_through_the_cleaning(cam, ground_points, cfg):
+    from conftest import ORIGIN
+
+    h = _calibrated(cam, ground_points)
+    raw = pd.concat([
+        _raw(cam, [(1, "person", (-5, 10), (1.4, 0.0), 120, lambda k: (40.0, 100.0))]),
+        _flight(cam, 2, (2, 8), (0.3, 0.0), 120, lambda k: 0.0),                 # walks
+        _flight(cam, 3, (-8, 12), (3.0, 1.5), 180, lambda k: 0.06 * (k - 30)),   # takes off at 1 s
+    ], ignore_index=True)
+    ground, _ = process_tracks(raw, cfg.with_birds(), h, FPS, 1, log=lambda *_: None)
+    assert "height_m" not in ground                       # on the ground: the results as before
+    log = []
+    v = cfg.with_birds("vertical")
+    points, summary = process_tracks(raw, v, h, FPS, 1, log=log.append)
+    assert "height_m" in points and any("in height" in m for m in log)
+    cols = ["x", "y", "speed"]
+    person = points[points["track_id"] == 1]
+    assert np.allclose(person[cols], ground.loc[ground["track_id"] == 1, cols])
+    assert (person["height_m"] == 0).all()
+    walk = points[points["track_id"] == 2]
+    assert (walk["height_m"] == 0).all() and np.allclose(walk["y"], ORIGIN[1] + 8, atol=0.2)
+    fly = points[points["track_id"] == 3].set_index("frame")
+    assert len(fly) == 180                                # one line through the take-off
+    assert (fly["height_m"].iloc[:25] < 0.3).all()
+    assert (np.diff(fly["height_m"].loc[40:170]) > -0.05).all()               # it climbs, no hop
+    assert fly["height_m"].loc[160] == pytest.approx(0.06 * 130, abs=0.6)      # 7.8 m up
+    true_xy = ORIGIN + (-8, 12) + np.array([3.0, 1.5]) * 160 * DT
+    assert np.hypot(*(fly.loc[160, ["x", "y"]].to_numpy(float) - true_xy)) < 0.8
+    assert abs(fly["speed"].loc[120:170].mean() - np.hypot(3, 1.5)) < 0.5      # its real speed
+    # on the ground the same flight reads far off
+    g3 = ground[ground["track_id"] == 3].set_index("frame")
+    assert 160 not in g3.index or np.hypot(*(g3.loc[160, ["x", "y"]].to_numpy(float) - true_xy)) > 3
+    assert summary.set_index("track_id").loc[3, "max_height_m"] > 4
+
+
+def test_vertical_config_and_switches(tmp_path, cfg):
+    from groundtrack.cli import build_parser
+    from groundtrack.live_track import LiveTracker
+
+    v = cfg.with_birds("vertical")
+    assert v.birds and v.birds_vertical and v.birds_mode == "vertical"
+    assert cfg.with_birds().birds_mode is True and not cfg.with_birds().birds_vertical
+    assert v.with_birds(True).birds_mode is True and v.with_birds(False).birds_mode is False
+    p = tmp_path / "s.yaml"
+    p.write_text("site: s\nbirds: vertical\n", encoding="utf-8")
+    assert load_config(p).birds_vertical and load_config(p).groups["birds"].size_m == 0.22
+    p.write_text("site: s\nbirds: true\n", encoding="utf-8")
+    assert not load_config(p).birds_vertical and load_config(p, {"birds": "vertical"}).birds_vertical
+    # a run tracked in height keeps it; a config with birds of its own keeps its own
+    (tmp_path / "_working").mkdir()
+    (tmp_path / "_working" / "config_used.yaml").write_text(yaml.safe_dump(v.data), encoding="utf-8")
+    assert run_birds(tmp_path) == "vertical" and for_run(cfg, tmp_path).birds_vertical
+    assert not for_run(cfg.with_birds(), tmp_path).birds_vertical
+    args = build_parser().parse_args(["process", "-c", "x.yaml", "--birds-vertical"])
+    assert args.birds_vertical is True and args.birds is False
+    rt = LiveTracker(tmp_path, cfg=default_config(), model=object(), log=lambda m: None)
+    rt.set_birds("vertical")
+    assert rt.status()["birds"] == "vertical" and rt.cfg.birds_vertical
+    rt.set_birds(True)
+    assert rt.status()["birds"] is True and not rt.cfg.birds_vertical
+
+
+def test_realtime_places_a_bird_in_height():
+    """Recording._lift_birds on the camera Realtime makes (the pose of the phone, flat ground)."""
+    from groundtrack import birds3d
+    from groundtrack.live_track import Recording, sensor_camera
+
+    h, K, R_cw, C = sensor_camera(None, (1920, 1080), height_m=1.5)
+
+    class Rec:
+        _lift_birds = Recording._lift_birds
+
+    rec = Rec()
+    rec.h, rec.cfg = h, default_config().with_birds("vertical")
+
+    def box(xyz):
+        x = K @ R_cw @ (np.asarray(xyz, float) - C)
+        u, v, s = x[0] / x[2], x[1] / x[2], K[0, 0] * SIZE / x[2]
+        return u - s / 2, v - s / 2, u + s / 2, v + s / 2
+
+    rows = []
+    for tid, xyz in ((1, (0.5, 6.0, SIZE / 2)), (2, (-1.0, 8.0, 3.0)), (3, (0.0, 12.0, 9.0))):
+        rows.append((tid, "bird", BIRD, 0, 0.0, *box(xyz), 0.5, False))
+    rows.append((4, "person", 0, 0, 0.0, 900.0, 500.0, 940.0, 700.0, 0.9, False))
+    foot = np.array([[(r[5] + r[7]) / 2, r[8]] for r in rows], float)
+    ground = h.to_world(foot)
+    xy, z = rec._lift_birds(rows, foot, ground)
+    assert z[0] == 0 and np.allclose(xy[0], ground[0])              # on the ground
+    assert z[1] == pytest.approx(3.0, abs=0.3) and np.allclose(xy[1], (-1.0, 8.0), atol=0.3)
+    assert not np.isfinite(ground[2]).all()                         # over the horizon
+    assert z[2] == pytest.approx(9.0, abs=0.5) and np.allclose(xy[2], (0.0, 12.0), atol=0.5)
+    assert z[3] == 0 and np.allclose(xy[3], ground[3])              # a person: as before
+    assert birds3d.camera_of(h) is not None

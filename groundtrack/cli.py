@@ -16,6 +16,8 @@ def _cfg(args, overrides=None):
         ov["device"] = args.device
     if getattr(args, "birds", False):
         ov["birds"] = True
+    if getattr(args, "birds_vertical", False):
+        ov["birds"] = "vertical"
     return load_config(args.config, ov)
 
 
@@ -549,6 +551,10 @@ def build_parser() -> argparse.ArgumentParser:
                             help="birds (pigeons) too, as their own group (off by default; the "
                                  "same as `birds: true` in the site YAML). One in the air is "
                                  "drawn where its view ray meets the ground")
+            sp.add_argument("--birds-vertical", action="store_true",
+                            help="birds too, placed in height: how far a bird is comes from the "
+                                 "size of its box, so one in the air is drawn above the ground "
+                                 "(rough: within about a third). The same as `birds: vertical`")
         return sp
 
     s = common(sub.add_parser("device", help="show which PyTorch device will be used"), False)

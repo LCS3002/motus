@@ -59,17 +59,19 @@ showCloud(cloudOn);
 // birds (pigeons) tracked too: off by default, kept on this laptop; the next recording takes it
 const BIRDS_KEY = "motus-rt-birds";
 const BIRDS_HINT = $("#rt-birds-st").textContent;
-let birdsOn = (() => { try { return localStorage.getItem(BIRDS_KEY) === "1"; } catch { return false; } })();
+// "0" off, "1" on the ground, "v" in height (placed by the size of the box)
+let birdsOn = (() => { try { const v = localStorage.getItem(BIRDS_KEY); return v === "1" || v === "v" ? v : "0"; } catch { return "0"; } })();
+const birdsWanted = () => (birdsOn === "v" ? "vertical" : birdsOn === "1");
 function showBirds(on) {
-  $$("#rt-birds button").forEach((b) => b.setAttribute("aria-selected", String((b.dataset.on === "1") === on)));
+  $$("#rt-birds button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.on === on)));
 }
 $$("#rt-birds button").forEach((b) => b.onclick = async () => {
-  const on = b.dataset.on === "1";
+  const on = b.dataset.on;
   if (on === birdsOn) return;
   birdsOn = on;
   showBirds(on);
-  try { localStorage.setItem(BIRDS_KEY, on ? "1" : "0"); } catch {}
-  try { show(await postJson("/api/live/realtime", { action: "birds", on })); } catch (e) { $("#rt-state").title = e.message; }
+  try { localStorage.setItem(BIRDS_KEY, on); } catch {}
+  try { show(await postJson("/api/live/realtime", { action: "birds", on: birdsWanted() })); } catch (e) { $("#rt-state").title = e.message; }
 });
 showBirds(birdsOn);
 
@@ -92,7 +94,7 @@ function show(st) {
   $("#rt-cam").textContent = cam ? `${cam.tilt_deg}° down · roll ${cam.roll_deg}°` : rec ? "calibrating" : "–";
   $("#rt-cam").className = "small";
   $("#rt-end").disabled = !rec;
-  $("#rt-birds-st").textContent = rec && st.birds_now != null && birdsOn ? `${st.birds_now} in view` : BIRDS_HINT;
+  $("#rt-birds-st").textContent = rec && st.birds_now != null && birdsOn !== "0" ? `${st.birds_now} in view` : BIRDS_HINT;
   const c = st.cloud;
   $("#rt-cloud-st").textContent = !c ? CLOUD_HINT : c.state === "loading" ? "loading the depth model…"
     : c.state === "error" ? `the depth model did not load: ${c.error}`
@@ -186,7 +188,7 @@ $("#rt-end").onclick = async () => {
   sites();
   try {
     show(await postJson("/api/live/realtime", { action: "start", long_side: longSide, cloud: cloudOn }));
-    if (birdsOn) show(await postJson("/api/live/realtime", { action: "birds", on: true }));   // kept on from last time
+    if (birdsOn !== "0") show(await postJson("/api/live/realtime", { action: "birds", on: birdsWanted() }));   // kept on from last time
   } catch (e) {
     $("#rt-state").textContent = `Realtime did not start: ${e.message}`;
     $("#rt-dot").className = "rt-dot bad";

@@ -91,12 +91,13 @@ def recover_feet(raw: pd.DataFrame, rows_per_window: int = 60, squish_ratio: flo
 
 
 def project_to_ground(raw: pd.DataFrame, h: Homography, lens: Lens | None = None,
-                      registration: dict | None = None, uv: np.ndarray | None = None
-                      ) -> pd.DataFrame:
+                      registration: dict | None = None, uv: np.ndarray | None = None,
+                      keep_all: bool = False) -> pd.DataFrame:
     """Add u, v (foot pixel in the calibration frame) and gx, gy (ground coords) columns.
 
     registration: {frame: 3x3} mapping each frame's pixels to the calibration frame's
     (camera-motion compensation); rows of frames without one are dropped.
+    keep_all: the rows without a ground point stay (NaN), for lift_birds to place.
     """
     if h.undistorted and lens is None:
         raise ValueError("The homography was calibrated on undistorted frames but no `lens:` "
@@ -115,7 +116,66 @@ def project_to_ground(raw: pd.DataFrame, h: Homography, lens: Lens | None = None
     g = h.to_world(uv)
     df["u"], df["v"] = uv[:, 0], uv[:, 1]
     df["gx"], df["gy"] = g[:, 0], g[:, 1]
+    if keep_all:
+        return df
     return df[np.isfinite(df["gx"]) & np.isfinite(df["gy"])]
+
+
+def lift_birds(g: pd.DataFrame, cfg: Config, h: Homography, lens: Lens | None = None,
+               registration: dict | None = None, rate: float = 30.0, log=print) -> pd.DataFrame:
+    """The groups placed in height (groups.<name>.vertical: birds): their rows' gx, gy moved to
+    under the bird and gz, the height above the ground there (birds3d.py). g: project_to_ground's
+    rows with keep_all (a bird above the horizon has no ground point but a place in the air).
+    Every other row: gz 0. Without a camera estimate nothing is lifted (said in the log)."""
+    from . import birds3d
+
+    g = g.copy()
+    g["gz"] = 0.0
+    groups = [grp for grp in cfg.groups.values() if grp.vertical]
+    sel = g["class"].isin([c for grp in groups for c in grp.classes]).to_numpy()
+    if not sel.any():
+        return g
+    cam = birds3d.camera_of(h)
+    if cam is None:
+        log("  birds in height: the calibration has no camera estimate, kept on the ground")
+        return g
+    centre = np.column_stack([(g["x1"] + g["x2"]) / 2, (g["y1"] + g["y2"]) / 2]).astype(float)
+    if registration is not None:
+        from .registration import apply_registration
+
+        centre = apply_registration(g["frame"].to_numpy(), centre, registration)
+    if lens is not None:
+        centre = lens.undistort_points(centre)
+    size = birds3d.box_size(g["x1"], g["y1"], g["x2"], g["y2"])
+    tids, frames = g["track_id"].to_numpy(), g["frame"].to_numpy()
+    foot, ground = g[["u", "v"]].to_numpy(float), g[["gx", "gy"]].to_numpy(float)
+    t = g["time_s"].to_numpy(float)
+    win = max(1, round(birds3d.SIZE_WINDOW_S * rate))
+    for grp in groups:
+        rows = np.flatnonzero(g["class"].isin(grp.classes).to_numpy())
+        if not len(rows):
+            continue
+        slow = np.zeros(len(g), bool)                # birds that walk or stand: on the ground
+        for tid in np.unique(tids[rows]):
+            m = rows[tids[rows] == tid]
+            m = m[np.argsort(frames[m], kind="stable")]
+            size[m] = birds3d.rolling_median(size[m], frames[m], win)
+            ok = m[np.isfinite(ground[m]).all(axis=1)]
+            if len(ok) >= 5 and t[ok[-1]] > t[ok[0]]:
+                step = np.hypot(*np.diff(ground[ok], axis=0).T) / np.maximum(np.diff(t[ok]), 1e-6)
+                slow[ok] = np.median(step) < birds3d.FIT_SPEED
+        size_m, n_fit = birds3d.fit_size(
+            birds3d.implied_size(h, cam, centre[slow], size[slow], ground[slow]), grp.size_m)
+        xy, hz, _ = birds3d.lift(h, cam, foot[rows], centre[rows], size[rows], ground[rows], size_m)
+        g.iloc[rows, g.columns.get_loc("gx")] = xy[:, 0]
+        g.iloc[rows, g.columns.get_loc("gy")] = xy[:, 1]
+        g.iloc[rows, g.columns.get_loc("gz")] = hz
+        up = np.isfinite(hz) & (hz > 0)
+        log(f"  {grp.name} in height: size {size_m:.2f} m ("
+            + (f"fitted to {n_fit} samples of walking birds" if n_fit else "the configured one")
+            + f"); {int(up.sum())} of {len(rows)} samples above the ground"
+            + (f", up to {float(hz[up].max()):.1f} m" if up.any() else ""))
+    return g
 
 
 # --------------------------------------------------------------------------- cleaning
@@ -478,7 +538,10 @@ def process_tracks(raw: pd.DataFrame, cfg: Config, h: Homography, fps: float, st
         uv, rec = recover_feet(raw, win, float(clean.get("squish_ratio", 0.8)))
         if rec.any():
             log(f"  {int(rec.sum())} foot points rebuilt where the lower body was hidden")
-    g = project_to_ground(raw, h, lens, registration, uv)
+    vertical = any(grp.vertical for grp in cfg.groups.values())
+    g = project_to_ground(raw, h, lens, registration, uv, keep_all=vertical)
+    if vertical:
+        g = lift_birds(g, cfg, h, lens, registration, fps / stride, log)
     g = _raise_groups(g, cfg, h, log)
     n_above = len(raw) - len(g)
     if n_above:
@@ -564,7 +627,7 @@ def process_tracks(raw: pd.DataFrame, cfg: Config, h: Homography, fps: float, st
         lim = lim.astype(float).fillna(np.inf).to_numpy()
         dd = np.hypot(points["x"] - cam["E"], points["y"] - cam["N"]).to_numpy()
         points["beyond_limit"] = dd > lim
-    points = points[POINT_COLUMNS]
+    points = points[POINT_COLUMNS + (["height_m"] if vertical else [])]
     summary = pd.DataFrame(summaries).sort_values("track_id").reset_index(drop=True)
     return points, summary
 
@@ -705,6 +768,11 @@ def _process_segment(seg: Segment, group: Group, cfg: Config, h, fps, stride, dt
         "speed": np.round(speed, 3), "heading": np.round(hd, 1),
         "predicted": src != DETECTED, "source": src, "group": group.name,
     })
+    hz = None
+    if "gz" in idx:                          # a group placed in height: above the ground, m
+        hz = np.clip(smooth_and_differentiate(interp("gz"), x, dt, group.smooth_window_s,
+                                              polyorder)[0], 0.0, None)
+        pts["height_m"] = np.round(hz, 2)
     seglen = np.hypot(np.diff(xs), np.diff(ys))
     path = float(seglen.sum())
     straight = float(np.hypot(xs[-1] - xs[0], ys[-1] - ys[0]))
@@ -726,4 +794,6 @@ def _process_segment(seg: Segment, group: Group, cfg: Config, h, fps, stride, dt
         "start_x": round(float(xs[0]), 3), "start_y": round(float(ys[0]), 3),
         "end_x": round(float(xs[-1]), 3), "end_y": round(float(ys[-1]), 3),
     }
+    if hz is not None:
+        summ["max_height_m"] = round(float(hz.max()), 2)
     return pts, summ

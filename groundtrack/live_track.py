@@ -99,6 +99,7 @@ CHECK_ROWS = 3000           # the people rows it keeps (the newest)
 CHECK_TOL = 0.15            # people off 1.7 m by more than this: the phone offers nudges
 FOCAL_1920 = 1597.7         # px at 1920 wide: every Richmond calibration (iPhone, 1x)
 DEFAULT_TILT_DEG = 10.0     # no poses: the camera this far down, level
+BIRD_SIZE_ALPHA = 0.25      # birds in height: a track's box size follows a new box this much
 PRIVACY_CONF = 0.10         # boxes this sure are blurred; the tracker takes the config's conf
 WARM_SHAPES = ((1080, 1920, 3), (1920, 1080, 3))   # the model warmed on both holds at load (a new shape: ~1.2 s)
 BLUR_PAD = 0.15             # each blurred box grown by this much of its size
@@ -534,6 +535,36 @@ class Recording:
         for fr in sorted({r[3] for r in rows}):
             self.place([r for r in rows if r[3] == fr])
 
+    def _lift_birds(self, rows: list[tuple], foot: np.ndarray, xy: np.ndarray):
+        """One frame's rows with the birds placed in height: (xy local, z above the ground). A
+        track's box size is evened out as it comes (wing beats); the size is the configured one
+        (a recording has no time to fit it to its walking birds)."""
+        from . import birds3d
+
+        zs = np.zeros(len(rows))
+        grp = self.cfg.group_of("bird")
+        if getattr(self, "_bird_cam", None) is None:
+            self._bird_cam = birds3d.camera_of(self.h) or False
+            self._bird_size: dict[int, float] = {}
+        k = [i for i, r in enumerate(rows) if str(r[1]) in grp.classes]
+        if not k or not self._bird_cam:
+            return xy, zs
+        origin = np.asarray(self.h.origin)
+        size = []
+        for i in k:
+            r = rows[i]
+            s = float(birds3d.box_size(r[5], r[6], r[7], r[8]))
+            prev = self._bird_size.get(int(r[0]))
+            s = s if prev is None else BIRD_SIZE_ALPHA * s + (1 - BIRD_SIZE_ALPHA) * prev
+            self._bird_size[int(r[0])] = s
+            size.append(s)
+        centre = np.array([[(rows[i][5] + rows[i][7]) / 2, (rows[i][6] + rows[i][8]) / 2] for i in k])
+        bxy, bz, _ = birds3d.lift(self.h, self._bird_cam, foot[k], centre, np.array(size),
+                                  xy[k] + origin, grp.size_m)
+        xy = xy.copy()
+        xy[k], zs[k] = bxy - origin, np.nan_to_num(bz)
+        return xy, zs
+
     # ---- tracked rows -> points on the ground
     def place(self, rows: list[tuple]) -> None:
         """One frame's tracked rows (RAW_COLUMNS) as TRACK_DTYPE records, appended to tracks.bin."""
@@ -545,8 +576,11 @@ class Recording:
         rows = sorted(rows, key=lambda r: r[0])
         foot = np.array([[(r[5] + r[7]) / 2, r[8]] for r in rows], float)
         xy = self.h.to_world(foot) - np.asarray(self.h.origin)
+        zs = np.zeros(len(rows))
+        if self.cfg.birds_vertical:          # birds in height (birds3d.py): by their box's size
+            xy, zs = self._lift_birds(rows, foot, xy)
         out = []
-        for r, (x, y) in zip(rows, xy):
+        for r, (x, y), z in zip(rows, xy, zs):
             if not (np.isfinite(x) and np.isfinite(y)):
                 continue                     # past the horizon: the machine draws nothing
             tid, name, frame, t = int(r[0]), str(r[1]), int(r[3]), float(r[4])
@@ -557,7 +591,7 @@ class Recording:
                 step = math.hypot(x - prev[1], y - prev[2]) / (t - prev[0])
                 speed = step if prev[3] is None else SPEED_ALPHA * step + (1 - SPEED_ALPHA) * prev[3]
             self.last[tid] = (t, x, y, speed)
-            out.append((tid, frame, t, x, y, 0.0, speed or 0.0, COCO_IDS.get(name, int(r[2])), 0))
+            out.append((tid, frame, t, x, y, float(z), speed or 0.0, COCO_IDS.get(name, int(r[2])), 0))
             ix = self.index.get(str(tid))
             if ix is None:
                 self.index[str(tid)] = {"class": name, "group": self.cfg.class_to_group.get(name, ""),
@@ -796,11 +830,13 @@ class LiveTracker:
         self._log(f"{time.strftime('%H:%M:%S')} realtime: {msg}")
 
     def set_birds(self, on) -> None:
-        """Birds (pigeons) tracked too, on or off (config.BIRDS_GROUP; off by default): from the
-        next recording on, the one running keeps what it started with. One on the ground is where
-        it stands; one in the air is drawn where its view ray meets the ground."""
-        if not isinstance(on, bool):
-            raise ValueError("birds: true or false")
+        """Birds (pigeons) tracked too: False, True or "vertical" (config.BIRDS_GROUP; off by
+        default), from the next recording on; the one running keeps what it started with. One on
+        the ground is where it stands. True: one in the air is drawn where its view ray meets the
+        ground. "vertical": it is placed in height, its distance from its box's size
+        (birds3d.py)."""
+        if not isinstance(on, bool) and on != "vertical":
+            raise ValueError('birds: true, false or "vertical"')
         self.cfg = self.cfg.with_birds(on)
 
     def set_cloud(self, on) -> None:
@@ -981,7 +1017,7 @@ class LiveTracker:
     def status(self) -> dict:
         rec = self.rec
         st = {"mode": self.mode, "error": self.error, "saving": list(self.saving),
-              "long_side": self.long_side, "birds": self.cfg.birds,
+              "long_side": self.long_side, "birds": self.cfg.birds_mode,
               "saved": self.saved and {**{k: self.saved.get(k) for k in
                                           ("id", "complete", "seconds", "tracks", "notes")},
                                        "run": str(recordings_dir(self.project) / self.saved["id"])}}

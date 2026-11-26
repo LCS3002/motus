@@ -180,6 +180,8 @@ def track_records(points: pd.DataFrame, h: Homography, start: int = 0, stride: i
     rec["x"] = xy[:, 0] - h.origin[0]
     rec["y"] = xy[:, 1] - h.origin[1]
     rec["z"] = h.ground_height(xy)
+    if "height_m" in p:                      # birds in height: above the ground under them
+        rec["z"] += p["height_m"].fillna(0.0).to_numpy(float)
     rec["speed"] = p["speed"].to_numpy(float)
     rec["class"] = p["class"].map(COCO_IDS).to_numpy()
     rec["source"] = src
@@ -224,6 +226,8 @@ def reprojection_errors(points: pd.DataFrame, run, cfg: Config, fps: float, stri
                         "v": uv[:, 1]})
     seen = points[points["source"] == "detected"] if "source" in points else \
         points[~points["predicted"].astype(str).str.lower().isin(["true", "1"])]
+    if "height_m" in seen:                   # a bird in the air is not at its box's foot
+        seen = seen[~(seen["height_m"].fillna(0.0) > 0)]
     m = (seen[["track_id", "frame", "group", "x", "y"]]
          .merge(pairs[["track_id", "raw_id"]], on="track_id")
          .merge(raw, on=["raw_id", "frame"])

@@ -699,6 +699,21 @@ flight stays one line; above the horizon it has no ground point and is left out.
 birds keeps them when it is processed or exported again; off, nothing changes. To tune, list the
 group yourself: `groups: {birds: {conf: 0.15, max_speed: 60}}` (the keys left out take the defaults).
 
+**Birds in height, optional.** `--birds-vertical` (the app: *Birds in height*; Realtime: Birds >
+*Height*; the YAML: `birds: vertical`) places a bird in the air above the ground instead of far
+behind on it. One camera gives the direction to a bird, not its distance; the second cue is its
+size: a pigeon is about as big wherever it is, so the size of its box says how far away it is, and
+that distance along its view ray is a point above the ground (`birds3d.py`). A bird whose size
+agrees with standing on the ground stays exactly where the ground projection puts it, a take-off
+is one continuous line, and a bird above the horizon, left out before, gets a place. The results
+carry it: `height_m` in `points.csv` (and `z`, the bird's own height), `max_height_m` per track,
+and Live, Rhino and Houdini draw the birds at their heights. People and vehicles are untouched.
+It is rough. The real size is fitted to the clip's own walking birds where it has some (else
+`size_m: 0.22`), heights are right in kind and within about a third in number, and a bird lower
+than about an eighth of the camera's height reads as on the ground (0.2 m from a phone at 1.5 m,
+1.4 m from a window 12 m up): a low camera reads heights best. A run tracked with `--birds` can be
+processed again with `--birds-vertical`, and back, without tracking again.
+
 #### Vehicle ground point (read this for the motorway)
 
 The bottom-centre of a car's box is where the car's footprint is **closest to the camera**. That

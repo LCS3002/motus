@@ -13,7 +13,7 @@ import pandas as pd
 import yaml
 
 from . import exports, visuals
-from .config import Config, run_birds
+from .config import Config, for_run, run_birds
 from .geo import load_geotiff
 from .homography import Homography, snapshot
 from .layout import Run, open_run
@@ -92,8 +92,9 @@ def stage_process(cfg: Config, run_dir: Path, log=print, raw: pd.DataFrame | Non
     run = open_run(run_dir).make()
     run_dir = run.root
     if not cfg.birds and run_birds(run_dir):     # tracked with birds: they stay in its results
-        cfg = cfg.with_birds()
-        log("birds: this run was tracked with them, kept")
+        cfg = for_run(cfg, run_dir)
+        log("birds: this run was tracked with them, kept"
+            + (" (in height)" if cfg.birds_vertical else ""))
     meta = json.loads(run.meta.read_text(encoding="utf-8"))
     if raw is None:
         raw = pd.read_csv(run.raw_tracks)
@@ -113,6 +114,9 @@ def stage_process(cfg: Config, run_dir: Path, log=print, raw: pd.DataFrame | Non
     if h.terrain is not None and len(points):
         # the ground elevation under every sample (m above sea level): terraces, steps
         points["z"] = np.round(h.terrain.height(points[["x", "y"]].to_numpy(float)), 2)
+    if "height_m" in points and len(points):
+        # birds in height: z is the bird's, above the ground under it (flat: above 0)
+        points["z"] = np.round((points["z"] if "z" in points else 0.0) + points["height_m"], 2)
     out = {}
     out["points"] = run.points
     exports.write_points_csv(points, out["points"])
