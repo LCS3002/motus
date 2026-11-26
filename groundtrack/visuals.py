@@ -15,7 +15,7 @@ from matplotlib.colors import LogNorm, Normalize  # noqa: E402
 from matplotlib.patches import FancyArrow, Rectangle  # noqa: E402
 from matplotlib.ticker import MaxNLocator  # noqa: E402
 
-from .colors import cmap  # noqa: E402
+from .colors import cmap, flat_rgb  # noqa: E402
 from .config import Config  # noqa: E402
 from .geo import GeoRaster  # noqa: E402
 
@@ -166,9 +166,14 @@ def plot_topdown(points: pd.DataFrame, raster: GeoRaster | None, cfg: Config, pa
             continue
         segs, spd, pred = (np.concatenate(segs_all), np.concatenate(spd_all),
                            np.concatenate(pred_all))
-        solid = LineCollection(segs[~pred], cmap=cmap(), norm=norm, linewidths=lw,
-                               alpha=0.85, capstyle="round", zorder=2 + gi)
-        solid.set_array(spd[~pred])
+        flat = flat_rgb(gname)
+        if flat is not None:                 # a group in one colour (birds), not on the ramp
+            solid = LineCollection(segs[~pred], colors=[tuple(c / 255 for c in flat)],
+                                   linewidths=lw, alpha=0.85, capstyle="round", zorder=2 + gi)
+        else:
+            solid = LineCollection(segs[~pred], cmap=cmap(), norm=norm, linewidths=lw,
+                                   alpha=0.85, capstyle="round", zorder=2 + gi)
+            solid.set_array(spd[~pred])
         ax.add_collection(solid)
         if vis.get("show_predicted", True) and pred.any():
             dashed = LineCollection(segs[pred], colors="white", linewidths=lw * 0.9,

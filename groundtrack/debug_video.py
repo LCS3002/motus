@@ -16,12 +16,12 @@ import cv2
 import numpy as np
 import pandas as pd
 
-from .colors import group_rgb, ramp_rgb
+from .colors import flat_rgb, group_rgb, ramp_rgb
 from .config import Config
 from .layout import open_run
 
 GROUP_BGR = {"people": (255, 200, 0), "cycles": (0, 220, 120), "vehicles": (60, 80, 255),
-             "birds": (255, 110, 175)}
+             "birds": (168, 206, 226)}
 
 
 def _dashed_rect(img, p1, p2, color, thickness=1, dash=6):
@@ -355,6 +355,9 @@ def render_debug_video(video: Path, raw: pd.DataFrame, cfg: Config, out_path: Pa
                 if not (np.isfinite(pt[0]) and np.isfinite(pt[1])):
                     continue
                 col = _bgr(r.spd, r.spd_lo, r.spd_hi)
+                flat = flat_rgb(cfg.class_to_group.get(r[2], ""))
+                if flat is not None and np.isfinite(r.spd):      # a group in one colour (birds)
+                    col = (flat[2], flat[1], flat[0])
                 prev = last.get(r.track_id)
                 if prev is not None and f - prev[0] <= max_gap:
                     if r.predicted:  # machine-made gap: dotted white

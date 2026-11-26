@@ -13,7 +13,7 @@ import cv2
 import numpy as np
 import pandas as pd
 
-from .colors import ramp_rgb
+from .colors import flat_rgb, ramp_rgb
 from .config import Config
 from .geo import GeoRaster
 
@@ -67,6 +67,10 @@ def render_topdown_video(points: pd.DataFrame, raster: GeoRaster | None, cfg: Co
     hi = pts["group"].map(lambda g: ranges.get(g, (0, 1))[1]).to_numpy(float)
     rgb = np.vstack([ramp_rgb(np.array([s]), a, b) for s, a, b in
                      zip(pts["speed"].to_numpy(), lo, hi)]) if len(pts) else np.zeros((0, 3))
+    for gname in set(pts["group"]):          # a group in one colour (birds), not on the ramp
+        flat = flat_rgb(gname)
+        if flat is not None:
+            rgb[(pts["group"] == gname).to_numpy()] = np.asarray(flat, float) / 255
     pts["b"], pts["g"], pts["r"] = (rgb[:, 2] * 255), (rgb[:, 1] * 255), (rgb[:, 0] * 255)
     by_frame = {f: g for f, g in pts.groupby("frame")}
     frames = sorted(by_frame)

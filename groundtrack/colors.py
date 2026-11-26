@@ -25,15 +25,24 @@ def cmap():
 
 
 # colour per group (overlay boxes, in-situ stills, the master flow field): people blue,
-# cyclists green, buses orange, birds violet, every other group (cars, trucks, trains) red as a
+# cyclists green, buses orange, birds beige, every other group (cars, trucks, trains) red as a
 # vehicle
+BEIGE = (226, 206, 168)
 GROUP_RGB = {"people": (40, 130, 255), "cycles": (40, 190, 80), "buses": (245, 150, 30),
-             "birds": (175, 110, 255)}
+             "birds": BEIGE}
+# groups whose paths are drawn in one colour, not on the speed ramp (26 Nov, the user: birds
+# beige, their tracking and their paths): the overlay and top-down videos, the plans, the stills
+FLAT_RGB = {"birds": BEIGE}
 VEHICLE_RGB = (230, 45, 45)
 
 
 def group_rgb(group: str) -> tuple[int, int, int]:
     return GROUP_RGB.get(group, VEHICLE_RGB)
+
+
+def flat_rgb(group: str) -> tuple[int, int, int] | None:
+    """The one colour (0..255) a group's paths are drawn in, or None: on the speed ramp."""
+    return FLAT_RGB.get(group)
 
 
 def ramp_rgb(values: np.ndarray, lo: float, hi: float) -> np.ndarray:

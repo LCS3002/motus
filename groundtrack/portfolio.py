@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image, ImageDraw, ImageFont
 
-from .colors import cmap, group_rgb
+from .colors import cmap, flat_rgb, group_rgb
 from .config import Config
 from .geo import GeoRaster
 from .layout import open_run
@@ -178,7 +178,8 @@ def insitu_layers(video: Path, run_dir: Path, cfg: Config, fps: float, out_h: in
     sub = raw.assign(px=pos[:, 0] * s, py=pos[:, 1] * s, sp=speed, lo=lo, hi=hi)[keep]
     for _, t in sub.sort_values("frame").groupby("track_id"):  # each on its group's scale
         paths.append((t[["px", "py"]].to_numpy(), t["sp"].to_numpy(), t["frame"].to_numpy(),
-                      float(t["lo"].iloc[0]), float(t["hi"].iloc[0])))
+                      float(t["lo"].iloc[0]), float(t["hi"].iloc[0]),
+                      flat_rgb(cfg.class_to_group.get(t["class"].iloc[0], ""))))
     lo_, hi_ = float(np.nanmin(lo)), float(np.nanmax(hi))
     rgb = cv2.cvtColor(cv2.resize(img, (int(round(W * s)), out_h), interpolation=cv2.INTER_AREA),
                        cv2.COLOR_BGR2RGB)
@@ -187,10 +188,10 @@ def insitu_layers(video: Path, run_dir: Path, cfg: Config, fps: float, out_h: in
     trails = _trail_layer(rgb.shape[:2], _segments_from(paths, lo_, hi_, 3 * stride),
                           max(2, th), casing=0.0)
     dots = []                                  # each object's position at this frame
-    for xy, sp, fr, a, b in paths:
+    for xy, sp, fr, a, b, flat in paths:
         k = np.flatnonzero(fr == frame)
         if len(k):
-            dots.append((xy[k[0]], speed_rgb(sp[k[0]], a, b)))
+            dots.append((xy[k[0]], speed_rgb(sp[k[0]], a, b) if flat is None else flat))
     if dots:
         lay = np.zeros(rgb.shape[:2] + (4,), np.uint8)
         for (x, y), c in dots:
@@ -254,12 +255,15 @@ def insitu_panel(video: Path, run_dir: Path, cfg: Config, fps: float, out_h: int
 
 
 def _segments_from(paths, lo, hi, max_gap):
-    """Coloured segments; a path may carry its own (lo, hi) speed range as items 4 and 5."""
+    """Coloured segments; a path may carry its own (lo, hi) speed range as items 4 and 5, and
+    as item 6 the one colour it is drawn in (colors.flat_rgb: birds) instead of the ramp."""
     segs = []
     for path in paths:
         xy, sp, fr = path[:3]
         a, b = (path[3], path[4]) if len(path) >= 5 else (lo, hi)
         cols = speed_rgb(sp, a, b)
+        if len(path) >= 6 and path[5] is not None:
+            cols = np.tile(np.asarray(path[5], float), (len(xy), 1))
         for k in range(1, len(xy)):
             if fr[k] - fr[k - 1] > max_gap:
                 continue
@@ -329,7 +333,8 @@ def plan_layers(points: pd.DataFrame, raster: GeoRaster | None, ext, out_h: int,
     for _, t in points.sort_values("frame").groupby("track_id"):
         xy = np.column_stack([(t["x"] - x0) * sx, (y1 - t["y"]) * sy])
         rng = ranges.get(t["group"].iloc[0], default) if ranges else default
-        paths.append((xy, t["speed"].to_numpy(), t["frame"].to_numpy(), *rng))
+        paths.append((xy, t["speed"].to_numpy(), t["frame"].to_numpy(), *rng,
+                      flat_rgb(t["group"].iloc[0]) if "group" in t else None))
     stride = max(1, int(np.median(np.diff(np.sort(points["frame"].unique())))))
     trails = _trail_layer((out_h, out_w), _segments_from(paths, *default, 3 * stride), line_px)
     return {"aerial": aerial, "base": base, "trails": trails}

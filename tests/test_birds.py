@@ -407,3 +407,22 @@ def test_realtime_places_a_bird_in_height():
     assert z[2] == pytest.approx(9.0, abs=0.5) and np.allclose(xy[2], (0.0, 12.0), atol=0.5)
     assert z[3] == 0 and np.allclose(xy[3], ground[3])              # a person: as before
     assert birds3d.camera_of(h) is not None
+
+
+# --------------------------------------------------------------------------- the colour
+def test_birds_are_beige_boxes_and_paths():
+    """The birds' boxes and their paths in one colour, beige; every other group on the speed ramp."""
+    from groundtrack.colors import BEIGE, flat_rgb, group_rgb
+    from groundtrack.debug_video import GROUP_BGR
+    from groundtrack.portfolio import _segments_from, speed_rgb
+
+    assert group_rgb("birds") == BEIGE == flat_rgb("birds")
+    assert GROUP_BGR["birds"] == BEIGE[::-1]
+    assert flat_rgb("people") is None and flat_rgb("vehicles") is None
+    xy = np.array([[0.0, 0.0], [1.0, 0.0], [2.0, 0.0]])
+    sp, fr = np.array([0.0, 5.0, 10.0]), np.array([0, 1, 2])
+    bird = _segments_from([(xy, sp, fr, 0.0, 10.0, flat_rgb("birds"))], 0.0, 10.0, 3)
+    assert len(bird) == 2 and all(np.allclose(s[2], BEIGE) for s in bird)      # whatever its speed
+    person = _segments_from([(xy, sp, fr, 0.0, 10.0, flat_rgb("people"))], 0.0, 10.0, 3)
+    assert np.allclose(person[0][2], (speed_rgb(0.0, 0, 10) + speed_rgb(5.0, 0, 10)) / 2)
+    assert np.allclose(_segments_from([(xy, sp, fr, 0.0, 10.0)], 0.0, 10.0, 3)[0][2], person[0][2])
