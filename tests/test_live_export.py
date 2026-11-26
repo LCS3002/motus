@@ -278,3 +278,39 @@ def test_video_steadied_by_the_registration(demo_export, tmp_path):
         assert to_want[changed].mean() < 0.4 * to_plain[changed].mean(), f
         if f >= 30:                                 # black where the camera turned away
             assert b[:, :int(0.4 * f) - 4].mean() < 6 and b[H - int(0.2 * f) + 4:].mean() < 6
+
+
+def test_birds_in_the_other_mode_for_the_live_switch(demo_export, tmp_path):
+    """Live's Birds switch (26 Nov): a package of a run with birds holds the other mode too
+    (birds_other: the run's boxes processed again in memory). A bird flying 3 m up: on the ground
+    it lies far behind its place, in height it is above the ground and nearer; the people are the
+    same in both. A run without birds: no birds entry, no second file."""
+    from groundtrack.live_export import BIRDS_FILE, birds_other
+
+    d = demo_export
+    assert "birds" not in d["scene"]["tracks"] and not (d["live"] / BIRDS_FILE).exists()
+    cam, n = d["site"]["camera"], 50
+    rows = d["raw"][d["raw"]["frame"] < n].to_dict("records")
+    for k in range(n):                                   # a 0.22 m bird, 3 m up, flying east
+        en = ORIGIN + np.array([-4.0 + 0.2 * k, 12.0])
+        c, top = cam.project(np.r_[en, 3.0])[0], cam.project(np.r_[en, 3.22])[0]
+        s = abs(c[1] - top[1])
+        rows.append({"track_id": 9, "class": "bird", "class_id": 14, "frame": k, "time_s": round(k / FPS, 4),
+                     "x1": c[0] - s / 2, "y1": top[1], "x2": c[0] + s / 2, "y2": c[1], "confidence": 0.5,
+                     "predicted": False})
+    run = Run(tmp_path / "runs" / "demo" / "birds").make()
+    snapshot(d["cfg"].path("homography"), run.homography_used)
+    pd.DataFrame(rows).to_csv(run.raw_tracks, index=False)
+    meta = {"fps": FPS, "vid_stride": 1}
+    cfg = d["cfg"].with_birds(True)
+    up = birds_other(run, cfg, d["h"], meta, "ground", 0, 1, FPS)          # the run on the ground: in height
+    down = birds_other(run, cfg, d["h"], meta, "height", 0, 1, FPS)
+    assert up.dtype == TRACK_DTYPE and down.dtype == TRACK_DTYPE
+    bu, bd = up[up["class"] == 14], down[down["class"] == 14]
+    assert len(bu) > 20 and len(bd) > 20
+    assert np.median(bu["z"]) > 1.5 and np.abs(bd["z"]).max() < 0.2
+    cu = np.column_stack([bu["x"], bu["y"]]).mean(0)
+    cd = np.column_stack([bd["x"], bd["y"]]).mean(0)
+    assert np.hypot(*(cu - cd)) > 2.0                                      # not the same place
+    pu, pd_ = up[up["class"] == 0], down[down["class"] == 0]
+    assert len(pu) == len(pd_) and np.allclose(pu["x"], pd_["x"]) and np.allclose(pu["z"], pd_["z"])

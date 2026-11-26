@@ -2269,3 +2269,65 @@ def test_pose_link_against_the_hub_with_a_fake_phone(app, tmp_path):
         except (OSError, subprocess.TimeoutExpired):
             proc.kill()
     assert proc.returncode == 0, proc.stderr.read()
+
+
+BIRDS_LIVE = """
+const sc = P.prepareScene(job.meta, null), zero = mousePose(0, 0), I = new Float64Array([1, 0, 0, 0, 1, 0, 0, 0, 1]);
+const fs = await import("node:fs");
+const d = T.parseTracks(Uint8Array.from(fs.readFileSync(process.argv[2] + "/tracks.bin")).buffer, job.meta);
+const tv = new T.TrackView(sc, d, job.rules, job.classes);
+const c0 = P.poseToCamera(sc, zero, zero, 1, 1);
+const cols = (s) => Array.from({ length: s.n }, (_, k) => Array.from(s.col.slice(6 * k, 6 * k + 3)));
+const heads = () => Array.from({ length: tv.nHeads }, (_, k) => Array.from(tv.headCol.slice(3 * k, 3 * k + 3)));
+const shot = () => ({ solid: cols(tv.solid), heads: heads(), counts: tv.counts(9) });
+tv.perform(9, c0, I, false); tv.build(9);
+out("on", shot());
+out("changed", [tv.setHidden([T.BIRD]), tv.setHidden([T.BIRD])]);
+tv.build(9); out("off", shot());
+tv.setHidden([]); tv.build(9); out("back", shot());
+out("consts", [T.BIRD, T.BEIGE]);
+"""
+
+
+def test_live_draws_birds_beige_and_hides_them(tmp_path):
+    """Live's Birds switch (26 Nov, the user: Live should have the height mode or not for pigeons,
+    and on / off): a bird's lines and head beige, a person's on the ramp; hidden, no lines, heads or
+    counts of theirs, the people's as before; shown again, as it was."""
+    rows = [(tid, f, x + 0.05 * f, 12.0, cls) for f in range(10) for tid, x, cls in ((1, 0.0, 0), (2, 3.0, 14))]
+    a = np.zeros(len(rows), TRACK_DTYPE)
+    for i, (tid, f, x, y, cls) in enumerate(rows):
+        a[i] = (tid, f, f / 30.0, x, y, 0.0, 1.0, cls, 0)
+    (tmp_path / "tracks.bin").write_bytes(a.tobytes())
+    res = run_node(tmp_path, BIRDS_LIVE, {"meta": flat_meta(yaw=0.0, tilt=3.0, frames=10), "rules": RULES,
+                                          "classes": {"0": "thing", "14": "bird"}})
+    bird, beige = res["consts"]
+    assert bird == 14 and beige == pytest.approx([226 / 255, 206 / 255, 168 / 255])
+    is_beige = lambda c: c == pytest.approx(beige, abs=1e-6)
+    on, off = res["on"], res["off"]
+    assert len(on["solid"]) == 18 and sum(is_beige(c) for c in on["solid"]) == 9          # 9 segments each
+    assert len(on["heads"]) == 2 and sum(is_beige(c) for c in on["heads"]) == 1
+    assert len(off["solid"]) == 9 and not any(is_beige(c) for c in off["solid"])
+    assert len(off["heads"]) == 1 and not is_beige(off["heads"][0])
+    assert on["counts"]["placed"] == 2 and off["counts"]["placed"] == 1
+    assert res["changed"] == [True, False] and res["back"] == on
+
+
+def test_birds_switch_in_the_live_panel():
+    """Birds: Off / Ground / Height under Drawing, hidden until a scene has birds; the view loads the
+    package's tracks for the mode asked for (scene.json tracks.birds) and the app serves that file."""
+    from groundtrack.desktop import DesktopApp
+    from groundtrack.live_export import BIRDS_FILE
+
+    page = (LIVE / "live.html").read_text(encoding="utf-8")
+    drawing = page.split('id="part-drawing"')[1].split('id="part-output"')[0]
+    row = drawing.split('id="birds-row"')[1].split("</div></div>")[0]
+    assert drawing.split('id="birds-row"')[0].rstrip().endswith('class="row"') and row.lstrip().startswith("hidden")
+    assert [b.split('"')[0] for b in row.split('data-v="')[1:]] == ["off", "on", "ground", "height"]
+    assert drawing.index('id="threshold"') < drawing.index('id="birds-row"') < drawing.index('id="pass-menu-btn"')
+    js = (LIVE / "live.js").read_text(encoding="utf-8")
+    assert "live ? rtFetchTracks(live, 0) : fetchOk(pkg(run, birdsFile(meta)))," in js
+    assert "parseTracks(await fetchOk(pkg(run, birdsFile(meta))), meta)" in js
+    assert "tracks.setHidden(BIRDS.on ? [] : [BIRD]);" in js and "birdsSeen(meta);" in js
+    assert 'BIRDS.mode !== b.mode && BIRDS.mode === b.other.mode ? b.other.file : "tracks.bin"' in js
+    assert "if (reload) { location.reload(); return; }" in js
+    assert BIRDS_FILE == "tracks_birds.bin" and BIRDS_FILE in DesktopApp.live_files

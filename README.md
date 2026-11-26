@@ -714,6 +714,12 @@ than about an eighth of the camera's height reads as on the ground (0.2 m from a
 1.4 m from a window 12 m up): a low camera reads heights best. A run tracked with `--birds` can be
 processed again with `--birds-vertical`, and back, without tracking again.
 
+**Birds in Live.** A scene with birds has a *Birds* switch under Drawing: *Off* (not drawn),
+*Ground*, *Height*. Its package holds both placings (`tracks.bin` the run's own, `tracks_birds.bin`
+the other), so either can be drawn whatever the run was processed with; a change of mode loads the
+view again. Scenes exported before 26 Nov and Realtime recordings have one placing: *On* / *Off*.
+Birds are beige in Live as in the videos and plans, and they are never blurred.
+
 #### Vehicle ground point (read this for the motorway)
 
 The bottom-centre of a car's box is where the car's footprint is **closest to the camera**. That
