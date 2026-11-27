@@ -1,0 +1,43 @@
+[
+ {"name": "add: list and one item", "component": "Addition", "inputs": [{"type": "number", "tree": {"{0}": [1, 2, 3]}}, {"type": "number", "tree": {"{0}": [10]}}]},
+ {"name": "add: lists of unequal length", "component": "Addition", "inputs": [{"type": "number", "tree": {"{0}": [1, 2, 3]}}, {"type": "number", "tree": {"{0}": [10, 20]}}]},
+ {"name": "add: two branches and one", "component": "Addition", "inputs": [{"type": "number", "tree": {"{0}": [1, 2], "{1}": [3]}}, {"type": "number", "tree": {"{0}": [10]}}]},
+ {"name": "add: one and two branches", "component": "Addition", "inputs": [{"type": "number", "tree": {"{0}": [10]}}, {"type": "number", "tree": {"{0}": [1, 2], "{1}": [3]}}]},
+ {"name": "add: two branches and three deeper", "component": "Addition", "inputs": [{"type": "number", "tree": {"{0}": [1], "{1}": [2]}}, {"type": "number", "tree": {"{0;0}": [10], "{0;1}": [20], "{0;2}": [30]}}]},
+ {"name": "add: same count, deeper paths first", "component": "Addition", "inputs": [{"type": "number", "tree": {"{0;0}": [1], "{0;1}": [2]}}, {"type": "number", "tree": {"{5}": [10], "{6}": [20]}}]},
+ {"name": "add: same count, deeper paths second", "component": "Addition", "inputs": [{"type": "number", "tree": {"{5}": [1], "{6}": [2]}}, {"type": "number", "tree": {"{0;0}": [10], "{0;1}": [20]}}]},
+ {"name": "add: one branch each, other paths", "component": "Addition", "inputs": [{"type": "number", "tree": {"{1}": [1]}}, {"type": "number", "tree": {"{0}": [10]}}]},
+ {"name": "add: one branch each, deeper second", "component": "Addition", "inputs": [{"type": "number", "tree": {"{1}": [1]}}, {"type": "number", "tree": {"{0;4}": [10]}}]},
+ {"name": "add: three branches and two", "component": "Addition", "inputs": [{"type": "number", "tree": {"{0}": [1], "{1}": [2], "{2}": [3]}}, {"type": "number", "tree": {"{0}": [10], "{1}": [20]}}]},
+ {"name": "add: an empty branch", "component": "Addition", "inputs": [{"type": "number", "tree": {"{0}": [1, 2]}}, {"type": "number", "tree": {"{0}": []}}]},
+ {"name": "add: an empty branch among two", "component": "Addition", "inputs": [{"type": "number", "tree": {"{0}": [1, 2], "{1}": [3]}}, {"type": "number", "tree": {"{0}": [], "{1}": [10]}}]},
+ {"name": "add: an input left empty", "component": "Addition", "inputs": [{"type": "number", "tree": {"{0}": [1, 2]}}, null]},
+ {"name": "add: grafted first input", "component": "Addition", "inputs": [{"type": "number", "tree": {"{0}": [1, 2, 3]}, "flags": ["graft"]}, {"type": "number", "tree": {"{0}": [10, 20]}}]},
+ {"name": "add: both grafted", "component": "Addition", "inputs": [{"type": "number", "tree": {"{0}": [1, 2, 3]}, "flags": ["graft"]}, {"type": "number", "tree": {"{0}": [10, 20]}, "flags": ["graft"]}]},
+
+ {"name": "series: one of each", "component": "Series", "inputs": [{"type": "number", "tree": {"{0}": [0]}}, {"type": "number", "tree": {"{0}": [1]}}, {"type": "integer", "tree": {"{0}": [3]}}]},
+ {"name": "series: two starts", "component": "Series", "inputs": [{"type": "number", "tree": {"{0}": [0, 10]}}, {"type": "number", "tree": {"{0}": [1]}}, {"type": "integer", "tree": {"{0}": [3]}}]},
+ {"name": "series: two starts, two counts", "component": "Series", "inputs": [{"type": "number", "tree": {"{0}": [0, 10]}}, {"type": "number", "tree": {"{0}": [1]}}, {"type": "integer", "tree": {"{0}": [2, 3]}}]},
+ {"name": "series: starts in two branches", "component": "Series", "inputs": [{"type": "number", "tree": {"{0}": [0], "{1}": [5]}}, {"type": "number", "tree": {"{0}": [1]}}, {"type": "integer", "tree": {"{0}": [2]}}]},
+ {"name": "series: two branches of two starts", "component": "Series", "inputs": [{"type": "number", "tree": {"{0}": [0, 10], "{1}": [5, 50]}}, {"type": "number", "tree": {"{0}": [1]}}, {"type": "integer", "tree": {"{0}": [2]}}]},
+ {"name": "series: a deep path", "component": "Series", "inputs": [{"type": "number", "tree": {"{2;3}": [0]}}, {"type": "number", "tree": {"{0}": [1]}}, {"type": "integer", "tree": {"{0}": [2]}}]},
+ {"name": "series: count zero", "component": "Series", "inputs": [{"type": "number", "tree": {"{0}": [0]}}, {"type": "number", "tree": {"{0}": [1]}}, {"type": "integer", "tree": {"{0}": [0]}}]},
+
+ {"name": "list item: two indices", "component": "List Item", "inputs": [{"type": "number", "tree": {"{0}": [5, 6, 7]}}, {"type": "integer", "tree": {"{0}": [0, 2]}}, null]},
+ {"name": "list item: one index", "component": "List Item", "inputs": [{"type": "number", "tree": {"{0}": [5, 6, 7]}}, {"type": "integer", "tree": {"{0}": [1]}}, null]},
+ {"name": "list item: two lists, one index", "component": "List Item", "inputs": [{"type": "number", "tree": {"{0}": [5, 6, 7], "{1}": [8, 9]}}, {"type": "integer", "tree": {"{0}": [1]}}, null]},
+ {"name": "list item: two lists, two indices", "component": "List Item", "inputs": [{"type": "number", "tree": {"{0}": [5, 6, 7], "{1}": [8, 9]}}, {"type": "integer", "tree": {"{0}": [0, 1]}}, null]},
+ {"name": "list item: one list, indices in two branches", "component": "List Item", "inputs": [{"type": "number", "tree": {"{0}": [5, 6, 7]}}, {"type": "integer", "tree": {"{0}": [0], "{1}": [1, 2]}}, null]},
+ {"name": "list item: index wraps", "component": "List Item", "inputs": [{"type": "number", "tree": {"{0}": [5, 6, 7]}}, {"type": "integer", "tree": {"{0}": [4, -1]}}, null]},
+
+ {"name": "mass addition: two branches", "component": "Mass Addition", "inputs": [{"type": "number", "tree": {"{0}": [1, 2], "{1}": [3]}}]},
+ {"name": "reverse list: two branches", "component": "Reverse List", "inputs": [{"type": "number", "tree": {"{0}": [1, 2, 3], "{1}": [4, 5]}}]},
+ {"name": "cross reference: three and two", "component": "Cross Reference", "inputs": [{"type": "number", "tree": {"{0}": [1, 2, 3]}}, {"type": "number", "tree": {"{0}": [10, 20]}}]},
+
+ {"name": "divide curve: one line", "component": "Divide Curve", "inputs": [{"type": "line", "tree": {"{0}": [[[0, 0, 0], [10, 0, 0]]]}}, {"type": "integer", "tree": {"{0}": [2]}}, null]},
+ {"name": "divide curve: two lines in a list", "component": "Divide Curve", "inputs": [{"type": "line", "tree": {"{0}": [[[0, 0, 0], [10, 0, 0]], [[0, 5, 0], [0, 9, 0]]]}}, {"type": "integer", "tree": {"{0}": [2]}}, null]},
+ {"name": "divide curve: two lines in two branches", "component": "Divide Curve", "inputs": [{"type": "line", "tree": {"{0}": [[[0, 0, 0], [10, 0, 0]]], "{1}": [[[0, 5, 0], [0, 9, 0]]]}}, {"type": "integer", "tree": {"{0}": [2]}}, null]},
+ {"name": "divide curve: a deep path", "component": "Divide Curve", "inputs": [{"type": "line", "tree": {"{3;1}": [[[0, 0, 0], [10, 0, 0]]]}}, {"type": "integer", "tree": {"{0}": [2]}}, null]},
+ {"name": "divide curve: one line, two counts", "component": "Divide Curve", "inputs": [{"type": "line", "tree": {"{0}": [[[0, 0, 0], [10, 0, 0]]]}}, {"type": "integer", "tree": {"{0}": [1, 2]}}, null]},
+ {"name": "divide curve: a polyline", "component": "Divide Curve", "inputs": [{"type": "polyline", "tree": {"{0}": [[[0, 0, 0], [4, 0, 0], [4, 4, 0]]]}}, {"type": "integer", "tree": {"{0}": [4]}}, null]}
+]

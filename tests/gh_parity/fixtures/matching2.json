@@ -1,0 +1,1017 @@
+{
+ "info": {
+  "rhino": "8.29.26063.11001",
+  "made": "2026-11-26"
+ },
+ "cases": [
+  {
+   "name": "add: three shallow and two deep",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1
+      ],
+      "{1}": [
+       2
+      ],
+      "{2}": [
+       3
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       10
+      ],
+      "{0;1}": [
+       20
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        11
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        22
+       ]
+      ],
+      [
+       "{0;2}",
+       [
+        23
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: two deep and three shallow",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       10
+      ],
+      "{0;1}": [
+       20
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1
+      ],
+      "{1}": [
+       2
+      ],
+      "{2}": [
+       3
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        11
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        22
+       ]
+      ],
+      [
+       "{0;2}",
+       [
+        23
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: one deep and two shallow",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0;7}": [
+       10
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{3}": [
+       1
+      ],
+      "{4}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0;7}",
+       [
+        11
+       ]
+      ],
+      [
+       "{0;0;8}",
+       [
+        12
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: two shallow and one deep",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{3}": [
+       1
+      ],
+      "{4}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0;0;7}": [
+       10
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0;7}",
+       [
+        11
+       ]
+      ],
+      [
+       "{0;0;8}",
+       [
+        12
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: same count and depth, other paths",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{3}": [
+       1
+      ],
+      "{4}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{8}": [
+       10
+      ],
+      "{9}": [
+       20
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{3}",
+       [
+        11
+       ]
+      ],
+      [
+       "{4}",
+       [
+        22
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "line: an empty branch",
+   "component": "Line",
+   "guid": "4c4e56eb-2f04-43f9-95a3-cc46a14f495a",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": []
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "L",
+     "tree": [
+      [
+       "{0}",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "line: an empty branch among two",
+   "component": "Line",
+   "guid": "4c4e56eb-2f04-43f9-95a3-cc46a14f495a",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ],
+      "{1}": [
+       [
+        2,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [],
+      "{1}": [
+       [
+        5,
+        5,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "L",
+     "tree": [
+      [
+       "{0}",
+       []
+      ],
+      [
+       "{1}",
+       [
+        {
+         "type": "line",
+         "points": [
+          [
+           2.0,
+           0.0,
+           0.0
+          ],
+          [
+           5.0,
+           5.0,
+           0.0
+          ]
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "line: an input left empty",
+   "component": "Line",
+   "guid": "4c4e56eb-2f04-43f9-95a3-cc46a14f495a",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "L",
+     "tree": []
+    }
+   ],
+   "messages": [
+    "Input parameter B failed to collect data"
+   ]
+  },
+  {
+   "name": "line: two and one",
+   "component": "Line",
+   "guid": "4c4e56eb-2f04-43f9-95a3-cc46a14f495a",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        5,
+        5,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "L",
+     "tree": [
+      [
+       "{0}",
+       [
+        {
+         "type": "line",
+         "points": [
+          [
+           0.0,
+           0.0,
+           0.0
+          ],
+          [
+           5.0,
+           5.0,
+           0.0
+          ]
+         ]
+        },
+        {
+         "type": "line",
+         "points": [
+          [
+           1.0,
+           0.0,
+           0.0
+          ],
+          [
+           5.0,
+           5.0,
+           0.0
+          ]
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "series: an empty start branch among two",
+   "component": "Series",
+   "guid": "e64c5fb1-845c-4ab1-8911-5f338516ba67",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [],
+      "{1}": [
+       5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "S",
+     "tree": [
+      [
+       "{0;0}",
+       []
+      ],
+      [
+       "{1;0}",
+       [
+        5.0,
+        6.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "simplify: all would empty",
+   "component": "Simplify Tree",
+   "guid": "1303da7b-e339-4e65-a051-82c4dce8224d",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       1
+      ],
+      "{0;0;1}": [
+       2
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        2.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "simplify: three branches, a shared middle",
+   "component": "Simplify Tree",
+   "guid": "1303da7b-e339-4e65-a051-82c4dce8224d",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;5;1}": [
+       1
+      ],
+      "{1;5;1}": [
+       2
+      ],
+      "{2;5;2}": [
+       3
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0;1}",
+       [
+        1.0
+       ]
+      ],
+      [
+       "{1;1}",
+       [
+        2.0
+       ]
+      ],
+      [
+       "{2;2}",
+       [
+        3.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "list item: grafted list of two branches",
+   "component": "List Item",
+   "guid": "59daf374-bc21-4a5e-8282-5504fb7ae9ae",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       5,
+       6,
+       7
+      ],
+      "{1}": [
+       8,
+       9
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       0
+      ],
+      "{1}": [
+       1
+      ],
+      "{2}": [
+       0
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "i",
+     "tree": [
+      [
+       "{0}",
+       [
+        5.0
+       ]
+      ],
+      [
+       "{1}",
+       [
+        9.0
+       ]
+      ],
+      [
+       "{2}",
+       [
+        8.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "divide curve: lines in a deep and counts in two branches",
+   "component": "Divide Curve",
+   "guid": "2162e72e-72fc-4bf8-9459-d4d82fa8aa14",
+   "inputs": [
+    {
+     "type": "line",
+     "tree": {
+      "{3;1}": [
+       [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         10,
+         0,
+         0
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       1
+      ],
+      "{1}": [
+       2
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "P",
+     "tree": [
+      [
+       "{3;1;0}",
+       [
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         10.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ],
+      [
+       "{3;2;0}",
+       [
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         5.0,
+         0.0,
+         0.0
+        ],
+        [
+         10.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{3;1;0}",
+       [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ],
+      [
+       "{3;2;0}",
+       [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "t",
+     "tree": [
+      [
+       "{3;1;0}",
+       [
+        0.0,
+        1.0
+       ]
+      ],
+      [
+       "{3;2;0}",
+       [
+        0.0,
+        0.5,
+        1.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: one branch and two, same depth, other paths",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{3}": [
+       1
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{8}": [
+       10
+      ],
+      "{9}": [
+       20
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{3}",
+       [
+        11
+       ]
+      ],
+      [
+       "{4}",
+       [
+        21
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: two and one, same depth, other paths",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{8}": [
+       10
+      ],
+      "{9}": [
+       20
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{3}": [
+       1
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{8}",
+       [
+        11
+       ]
+      ],
+      [
+       "{9}",
+       [
+        21
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: one and three, same depth, gaps",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{3}": [
+       1
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{8}": [
+       10
+      ],
+      "{12}": [
+       20
+      ],
+      "{20}": [
+       30
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{3}",
+       [
+        11
+       ]
+      ],
+      [
+       "{4}",
+       [
+        21
+       ]
+      ],
+      [
+       "{5}",
+       [
+        31
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: deep one and shallow three with gaps",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;5}": [
+       1
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{8}": [
+       10
+      ],
+      "{12}": [
+       20
+      ],
+      "{20}": [
+       30
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;5}",
+       [
+        11
+       ]
+      ],
+      [
+       "{0;6}",
+       [
+        21
+       ]
+      ],
+      [
+       "{0;7}",
+       [
+        31
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

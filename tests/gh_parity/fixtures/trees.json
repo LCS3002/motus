@@ -1,0 +1,819 @@
+{
+ "info": {
+  "rhino": "8.29.26063.11001",
+  "made": "2026-11-26"
+ },
+ "cases": [
+  {
+   "name": "graft: two branches",
+   "component": "Graft Tree",
+   "guid": "87e1d9ef-088b-4d30-9dda-8a7448a17329",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1,
+       2
+      ],
+      "{1}": [
+       3
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        1.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        2.0
+       ]
+      ],
+      [
+       "{1;0}",
+       [
+        3.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "graft: an empty branch",
+   "component": "Graft Tree",
+   "guid": "87e1d9ef-088b-4d30-9dda-8a7448a17329",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1,
+       2
+      ],
+      "{1}": []
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        1.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        2.0
+       ]
+      ],
+      [
+       "{1;0}",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "graft: a deep path",
+   "component": "Graft Tree",
+   "guid": "87e1d9ef-088b-4d30-9dda-8a7448a17329",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;3}": [
+       1,
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0;3;0}",
+       [
+        1.0
+       ]
+      ],
+      [
+       "{0;3;1}",
+       [
+        2.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "flatten: two branches",
+   "component": "Flatten Tree",
+   "guid": "f80cfe18-9510-4b89-8301-8e58faf423bb",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;1}": [
+       1,
+       2
+      ],
+      "{2}": [
+       3
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.0,
+        2.0,
+        3.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "simplify: one branch",
+   "component": "Simplify Tree",
+   "guid": "1303da7b-e339-4e65-a051-82c4dce8224d",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;3;4}": [
+       9
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0;3;4}",
+       [
+        9.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "simplify: one branch, one index",
+   "component": "Simplify Tree",
+   "guid": "1303da7b-e339-4e65-a051-82c4dce8224d",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{7}": [
+       9
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{7}",
+       [
+        9.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "simplify: a shared front",
+   "component": "Simplify Tree",
+   "guid": "1303da7b-e339-4e65-a051-82c4dce8224d",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0;1}": [
+       1
+      ],
+      "{0;0;2}": [
+       2
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{1}",
+       [
+        1.0
+       ]
+      ],
+      [
+       "{2}",
+       [
+        2.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "simplify: a shared front and back",
+   "component": "Simplify Tree",
+   "guid": "1303da7b-e339-4e65-a051-82c4dce8224d",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;1;0}": [
+       1
+      ],
+      "{0;2;0}": [
+       2
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{1}",
+       [
+        1.0
+       ]
+      ],
+      [
+       "{2}",
+       [
+        2.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "simplify: a path that is the front of another",
+   "component": "Simplify Tree",
+   "guid": "1303da7b-e339-4e65-a051-82c4dce8224d",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1
+      ],
+      "{0;1}": [
+       2
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        2.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "simplify: unequal lengths",
+   "component": "Simplify Tree",
+   "guid": "1303da7b-e339-4e65-a051-82c4dce8224d",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;1}": [
+       1
+      ],
+      "{0;2;3}": [
+       2
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{1}",
+       [
+        1.0
+       ]
+      ],
+      [
+       "{2;3}",
+       [
+        2.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "simplify: nothing shared",
+   "component": "Simplify Tree",
+   "guid": "1303da7b-e339-4e65-a051-82c4dce8224d",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;1}": [
+       1
+      ],
+      "{1;1}": [
+       2
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.0
+       ]
+      ],
+      [
+       "{1}",
+       [
+        2.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "simplify: on the input",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0;1}": [
+       1
+      ],
+      "{0;0;2}": [
+       2
+      ]
+     },
+     "flags": [
+      "simplify"
+     ]
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       10
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{1}",
+       [
+        11
+       ]
+      ],
+      [
+       "{2}",
+       [
+        12
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "trim: one index",
+   "component": "Trim Tree",
+   "guid": "1177d6ee-3993-4226-9558-52b7fd63e1e3",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       1,
+       2
+      ],
+      "{0;1}": [
+       3
+      ],
+      "{1;0}": [
+       4
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       1
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.0,
+        2.0,
+        3.0
+       ]
+      ],
+      [
+       "{1}",
+       [
+        4.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "trim: more than there is",
+   "component": "Trim Tree",
+   "guid": "1177d6ee-3993-4226-9558-52b7fd63e1e3",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       1,
+       2
+      ],
+      "{0;1}": [
+       3
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": []
+    }
+   ],
+   "messages": [
+    "The collapse depth is too large for 2 branches, they were omitted"
+   ]
+  },
+  {
+   "name": "trim: one index path",
+   "component": "Trim Tree",
+   "guid": "1177d6ee-3993-4226-9558-52b7fd63e1e3",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1
+      ],
+      "{1}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       1
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": []
+    }
+   ],
+   "messages": [
+    "The collapse depth is too large for 2 branches, they were omitted"
+   ]
+  },
+  {
+   "name": "shift paths: minus one",
+   "component": "Shift Paths",
+   "guid": "2d61f4e0-47c5-41d6-a41d-6afa96ee63af",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;1}": [
+       1
+      ],
+      "{0;2}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       -1
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "D",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.0,
+        2.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "shift paths: plus one",
+   "component": "Shift Paths",
+   "guid": "2d61f4e0-47c5-41d6-a41d-6afa96ee63af",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;1}": [
+       1
+      ],
+      "{0;2}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       1
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "D",
+     "tree": [
+      [
+       "{1}",
+       [
+        1.0
+       ]
+      ],
+      [
+       "{2}",
+       [
+        2.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "merge: shared and own paths",
+   "component": "Merge",
+   "guid": "3cadddef-1e2b-4c09-9390-0e8f78f7609f",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1
+      ],
+      "{1}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       3
+      ],
+      "{2}": [
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.0,
+        3.0
+       ]
+      ],
+      [
+       "{1}",
+       [
+        2.0
+       ]
+      ],
+      [
+       "{2}",
+       [
+        4.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "reverse: on the input",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1,
+       2,
+       3
+      ],
+      "{1}": [
+       4,
+       5
+      ]
+     },
+     "flags": [
+      "reverse"
+     ]
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        3,
+        2,
+        1
+       ]
+      ],
+      [
+       "{1}",
+       [
+        5,
+        4
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "flatten: on the input",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;1}": [
+       1,
+       2
+      ],
+      "{2}": [
+       3
+      ]
+     },
+     "flags": [
+      "flatten"
+     ]
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        1,
+        2,
+        3
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

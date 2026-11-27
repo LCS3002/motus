@@ -1,0 +1,516 @@
+[
+ {
+  "name": "add: three shallow and two deep",
+  "component": "Addition",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      1
+     ],
+     "{1}": [
+      2
+     ],
+     "{2}": [
+      3
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{0;0}": [
+      10
+     ],
+     "{0;1}": [
+      20
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "add: two deep and three shallow",
+  "component": "Addition",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0;0}": [
+      10
+     ],
+     "{0;1}": [
+      20
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      1
+     ],
+     "{1}": [
+      2
+     ],
+     "{2}": [
+      3
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "add: one deep and two shallow",
+  "component": "Addition",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0;0;7}": [
+      10
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{3}": [
+      1
+     ],
+     "{4}": [
+      2
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "add: two shallow and one deep",
+  "component": "Addition",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{3}": [
+      1
+     ],
+     "{4}": [
+      2
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{0;0;7}": [
+      10
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "add: same count and depth, other paths",
+  "component": "Addition",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{3}": [
+      1
+     ],
+     "{4}": [
+      2
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{8}": [
+      10
+     ],
+     "{9}": [
+      20
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "line: an empty branch",
+  "component": "Line@Curve",
+  "inputs": [
+   {
+    "type": "point",
+    "tree": {
+     "{0}": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "type": "point",
+    "tree": {
+     "{0}": []
+    }
+   }
+  ]
+ },
+ {
+  "name": "line: an empty branch among two",
+  "component": "Line@Curve",
+  "inputs": [
+   {
+    "type": "point",
+    "tree": {
+     "{0}": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ],
+     "{1}": [
+      [
+       2,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "type": "point",
+    "tree": {
+     "{0}": [],
+     "{1}": [
+      [
+       5,
+       5,
+       0
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "line: an input left empty",
+  "component": "Line@Curve",
+  "inputs": [
+   {
+    "type": "point",
+    "tree": {
+     "{0}": [
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   null
+  ]
+ },
+ {
+  "name": "line: two and one",
+  "component": "Line@Curve",
+  "inputs": [
+   {
+    "type": "point",
+    "tree": {
+     "{0}": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
+    "type": "point",
+    "tree": {
+     "{0}": [
+      [
+       5,
+       5,
+       0
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "series: an empty start branch among two",
+  "component": "Series",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [],
+     "{1}": [
+      5
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      1
+     ]
+    }
+   },
+   {
+    "type": "integer",
+    "tree": {
+     "{0}": [
+      2
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "simplify: all would empty",
+  "component": "Simplify Tree",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0;0}": [
+      1
+     ],
+     "{0;0;1}": [
+      2
+     ]
+    }
+   },
+   null
+  ]
+ },
+ {
+  "name": "simplify: three branches, a shared middle",
+  "component": "Simplify Tree",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0;5;1}": [
+      1
+     ],
+     "{1;5;1}": [
+      2
+     ],
+     "{2;5;2}": [
+      3
+     ]
+    }
+   },
+   null
+  ]
+ },
+ {
+  "name": "list item: grafted list of two branches",
+  "component": "List Item",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      5,
+      6,
+      7
+     ],
+     "{1}": [
+      8,
+      9
+     ]
+    }
+   },
+   {
+    "type": "integer",
+    "tree": {
+     "{0}": [
+      0
+     ],
+     "{1}": [
+      1
+     ],
+     "{2}": [
+      0
+     ]
+    }
+   },
+   null
+  ]
+ },
+ {
+  "name": "divide curve: lines in a deep and counts in two branches",
+  "component": "Divide Curve",
+  "inputs": [
+   {
+    "type": "line",
+    "tree": {
+     "{3;1}": [
+      [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        10,
+        0,
+        0
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "type": "integer",
+    "tree": {
+     "{0}": [
+      1
+     ],
+     "{1}": [
+      2
+     ]
+    }
+   },
+   null
+  ]
+ },
+ {
+  "name": "add: one branch and two, same depth, other paths",
+  "component": "Addition",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{3}": [
+      1
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{8}": [
+      10
+     ],
+     "{9}": [
+      20
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "add: two and one, same depth, other paths",
+  "component": "Addition",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{8}": [
+      10
+     ],
+     "{9}": [
+      20
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{3}": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "add: one and three, same depth, gaps",
+  "component": "Addition",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{3}": [
+      1
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{8}": [
+      10
+     ],
+     "{12}": [
+      20
+     ],
+     "{20}": [
+      30
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "add: deep one and shallow three with gaps",
+  "component": "Addition",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0;5}": [
+      1
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{8}": [
+      10
+     ],
+     "{12}": [
+      20
+     ],
+     "{20}": [
+      30
+     ]
+    }
+   }
+  ]
+ }
+]

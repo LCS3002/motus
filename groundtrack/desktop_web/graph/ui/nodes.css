@@ -1,0 +1,198 @@
+/* motus · Nodes, the look prototype. Every value from the app's tokens.css ("drafting black"):
+   black, hairlines, Geist + Spline Sans Mono, square corners, the app's eases and no bounce.
+   Colour only with meaning. The nodes and wires themselves are drawn on a canvas (canvas.js). */
+
+:root { --font-sans: "NE Geist", "Geist", "Segoe UI", system-ui, sans-serif; --font-mono: "NE Mono", "Spline Sans Mono", ui-monospace, "Cascadia Mono", Consolas, monospace; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); overflow: hidden; }
+body { font: var(--t-body); -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; cursor: default; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 1px solid var(--fg); outline-offset: 2px; }
+canvas:focus-visible { outline: none; }
+.label, .btn, .seg button, .tabs button, .key { font: var(--t-label); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.grow { flex: 1; }
+
+/* ---------- the bar (as Live's) ---------- */
+.bar { position: fixed; top: 0; left: 0; right: 0; height: var(--bar-h); z-index: 20; display: flex; align-items: center; gap: 12px;
+       padding: 0 var(--margin); background: var(--bg); }
+.bar::after, .tabs::after, .status::before { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: var(--line);
+       transform-origin: left; transition: transform var(--t-slow) var(--ease-out); }
+.bar::after, .tabs::after { bottom: 0; }
+.status::before { top: 0; }
+.boot .bar::after, .boot .tabs::after, .boot .status::before { transform: scaleX(0); }
+.btn { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border: 1px solid var(--line); background: none; color: var(--fg-2);
+       cursor: pointer; transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.btn:hover { background: var(--hover); border-color: rgb(255 255 255 / 0.45); color: var(--fg); }
+.btn:active { background: var(--press); }
+.logo { width: 20px; height: 20px; flex: none; margin-left: 2px; }
+.title { font: 500 15px/20px var(--font-sans); letter-spacing: -0.01em; white-space: nowrap; }
+.meta { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.key { color: var(--faint); border: 1px solid var(--rule-soft); padding: 0 4px; line-height: 14px; }
+
+/* a row of choices: the chosen one white, its rule slides under it */
+.seg { position: relative; display: inline-flex; gap: 18px; flex: none; }
+.seg button { border: 0; background: none; padding: 4px 0; color: var(--muted); cursor: pointer; transition: color var(--t-fast) var(--ease); }
+.seg button:hover { color: var(--fg-2); }
+.seg button[aria-selected="true"] { color: var(--fg); }
+.seg-thumb { position: absolute; left: 0; bottom: 0; height: 1px; width: 0; background: var(--fg); pointer-events: none;
+             transition: transform 300ms var(--ease), width 300ms var(--ease); }
+
+/* ---------- the palette: Grasshopper's tabs, as text ---------- */
+.tabs { position: fixed; top: var(--bar-h); left: 0; right: 0; height: 30px; z-index: 19; display: flex; align-items: center; gap: 22px;
+        padding: 0 var(--margin); background: var(--bg); transition: transform 340ms var(--ease), opacity var(--t) var(--ease); }
+.tabs button { border: 0; background: none; padding: 0; height: 100%; color: var(--muted); cursor: pointer; transition: color var(--t-fast) var(--ease); }
+.tabs button:hover { color: var(--fg-2); }
+.tabs button[aria-expanded="true"] { color: var(--fg); }
+.tabs .hint { margin-left: auto; color: var(--faint); }
+.tabs .tab-thumb { position: absolute; left: 0; bottom: 0; height: 1px; width: 0; background: var(--fg); opacity: 0; pointer-events: none;
+                   transition: transform 300ms var(--ease), width 300ms var(--ease), opacity var(--t) var(--ease); }
+[data-mode="view"] .tabs { transform: translateY(-30px); opacity: 0; pointer-events: none; }
+
+.sheet { position: fixed; top: calc(var(--bar-h) + 30px); left: 0; right: 0; z-index: 18; max-height: min(64vh, 620px); display: flex; flex-direction: column;
+         background: var(--bg); border-bottom: 1px solid var(--line); animation: sheet-in var(--t) var(--ease) both; }
+/* no backdrop-filter anywhere: the first sheet opened with a blur behind it cost one frame of 120 to 200 ms (measured, 3 of 3) */
+.sheet.out { animation: sheet-out 160ms var(--ease-in-out) both; }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes sheet-out { to { opacity: 0; transform: translateY(-4px); } }
+.sheet .cols { display: flex; overflow: auto; min-height: 0; padding: 4px 0 8px; }
+.sheet .col { flex: 0 0 auto; min-width: 150px; padding: 10px 22px 8px var(--margin); border-right: 1px solid var(--rule-soft); animation: enter 420ms var(--ease) both;
+              animation-delay: calc(min(var(--i, 0), 12) * 22ms); }
+.sheet .col:last-child { border-right: 0; }
+.sheet h6 { margin: 0 0 7px; display: flex; gap: 14px; font: var(--t-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.sheet h6 i { margin-left: auto; font-style: normal; color: var(--faint); }
+.sheet .list { display: grid; grid-auto-flow: column; grid-template-rows: repeat(18, auto); column-gap: 26px; }
+.sheet .it { display: block; border: 0; background: none; text-align: left; padding: 0 6px; margin: 0 -6px; font: 400 12px/18px var(--font-sans); color: var(--fg-2);
+             white-space: nowrap; cursor: pointer; transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.sheet .it.b { color: var(--fg); font-weight: 500; }
+.sheet .it.soon { color: var(--faint); font-weight: 400; cursor: default; }
+.sheet .it:not(.soon):hover { background: var(--hover); color: var(--fg); }
+.sheet .foot { flex: none; display: flex; gap: 18px; align-items: baseline; padding: 8px var(--margin) 9px; border-top: 1px solid var(--rule-soft); font: var(--t-mono); color: var(--muted); min-height: 34px; }
+.sheet .foot b { color: var(--fg); font-weight: 400; }
+.sheet .foot .legend { margin-left: auto; color: var(--faint); white-space: nowrap; }
+@keyframes enter { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---------- the stage: the node canvas and the view ---------- */
+.stage { position: fixed; left: 0; right: 0; top: var(--bar-h); bottom: 26px; overflow: hidden; --split: 50%; --inset: 30px; }
+[data-mode="view"] .stage { --inset: 0px; }                           /* the tabs leave: the panes take their 30 px */
+.pane { position: absolute; top: var(--inset); bottom: 0; overflow: clip; }
+/* a canvas is as large as the stage whatever the layout: a layout only moves the edge of a pane over it,
+   so switching one never makes a canvas anew (canvas.js and view.js draw into the part that shows) */
+.pane canvas { position: absolute; bottom: 0; width: 100vw; height: calc(100vh - var(--bar-h) - 26px); display: block; }
+.pane.nodes canvas { left: 0; }
+.pane.view canvas { right: 0; }
+.pane.view { left: var(--split); right: 0; transition: left 340ms var(--ease), top 340ms var(--ease); }
+.pane.nodes { left: 0; width: var(--split); z-index: 2; background: var(--bg);
+              transition: width 340ms var(--ease), top 340ms var(--ease), opacity var(--t) var(--ease), background-color 340ms var(--ease); }
+[data-mode="over"] .pane.view, [data-mode="view"] .pane.view { left: 0; }
+[data-mode="over"] .pane.nodes { width: 100%; background: transparent; }
+[data-mode="view"] .pane.nodes { width: 100%; background: transparent; opacity: 0; pointer-events: none; }
+.stage.drag .pane, .stage.drag .divider { transition: none; }
+.divider { position: absolute; top: var(--inset); bottom: 0; left: var(--split); width: 1px; background: var(--line); z-index: 3; cursor: ew-resize;
+           transition: opacity var(--t) var(--ease), left 340ms var(--ease), background-color var(--t-fast) var(--ease); transform-origin: top; }
+.divider::before { content: ""; position: absolute; top: 0; bottom: 0; left: -5px; right: -5px; }
+.divider::after { content: ""; position: absolute; left: -5px; top: -6px; width: 11px; height: 11px;
+                  background: linear-gradient(var(--cross), var(--cross)) center / 1px 100% no-repeat, linear-gradient(var(--cross), var(--cross)) center / 100% 1px no-repeat; }
+.divider:hover, .stage.drag .divider { background: rgb(255 255 255 / 0.6); }
+[data-mode="over"] .divider, [data-mode="view"] .divider { opacity: 0; pointer-events: none; }
+.boot .divider { transform: scaleY(0); }
+.divider { transition: opacity var(--t) var(--ease), left 340ms var(--ease), background-color var(--t-fast) var(--ease), transform var(--t-slow) var(--ease-out); }
+
+.view .scrim { position: absolute; inset: 0; background: rgb(0 0 0 / 0.42); opacity: 0; pointer-events: none; transition: opacity 340ms var(--ease); }
+[data-mode="over"] .view .scrim { opacity: 1; }
+/* the clock stands on the drawing: the ground goes dark under it */
+.pane.view::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 96px; z-index: 1; pointer-events: none;
+                    background: linear-gradient(to top, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0)); transition: opacity var(--t) var(--ease); }
+[data-mode="over"] .pane.view::after, .boot .pane.view::after { opacity: 0; }
+.vseg { position: absolute; right: var(--margin); top: 10px; z-index: 2; transition: opacity var(--t) var(--ease); }
+.vopts { position: absolute; right: var(--margin); top: 36px; z-index: 2; display: flex; gap: 14px; transition: opacity var(--t) var(--ease); }
+.vopts button { border: 0; background: none; padding: 4px 0; color: var(--muted); cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; transition: color var(--t-fast) var(--ease); }
+.vopts button:hover { color: var(--fg-2); }
+.vopts button[aria-pressed="true"] { color: var(--fg); }
+.boot .vopts, [data-mode="over"] .vopts { opacity: 0; pointer-events: none; }
+.boot .vseg, .boot .tl, .boot .readout { opacity: 0; }
+[data-mode="over"] .vseg { opacity: 0; pointer-events: none; }
+/* how the view is moved: one faint line, as the node pane has its own */
+.vkeys { position: absolute; left: calc(var(--margin) - 8px); top: 8px; z-index: 2; padding: 4px 8px 5px; background: rgb(0 0 0 / 0.72); font: var(--t-mono); color: var(--faint);
+  pointer-events: none; white-space: nowrap; transition: opacity var(--t) var(--ease); }
+.vkeys b { color: var(--muted); font-weight: 400; }
+[data-mode="over"] .vkeys, .boot .vkeys { opacity: 0; }
+
+/* the clock: dimension ticks, the thumb a pick box on a line (the app's range) */
+.tl { position: absolute; left: var(--margin); right: var(--margin); bottom: 12px; height: 38px; z-index: 2; cursor: ew-resize; transition: opacity var(--t) var(--ease);
+      background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.22) 0 1px, transparent 1px 8px) left bottom / 100% 7px no-repeat,
+                  linear-gradient(var(--line), var(--line)) left bottom / 100% 1px no-repeat; }
+.tl-name { position: absolute; left: 0; top: 0; color: var(--muted); cursor: pointer; padding-right: 10px; transition: color var(--t-fast) var(--ease); }
+.tl-name:hover { color: var(--fg); }
+.tl-time { position: absolute; right: 0; top: -1px; font: var(--t-mono); color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.tl-thumb { position: absolute; left: 0; bottom: 0; width: 1px; height: 17px; background: var(--fg); pointer-events: none; will-change: transform; }
+.tl-thumb::before { content: ""; position: absolute; left: -4px; top: 0; width: 9px; height: 9px; background: var(--fg); }
+.tl-thumb::after { content: ""; position: absolute; left: -3px; top: 1px; width: 7px; height: 7px; background: var(--bg); }
+.tl.idle { opacity: 0.3; }
+[data-mode="over"] .tl { opacity: 0; pointer-events: none; }
+.nodata { position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; text-align: center; font: var(--t-mono); color: var(--muted); }
+
+/* the selected node, read out (as Live's readout) */
+.readout { position: absolute; left: calc(var(--margin) - 8px); bottom: 6px; z-index: 3; max-width: calc(100% - 2 * var(--margin) + 16px); padding: 6px 8px; background: rgb(0 0 0 / 0.78);
+           font: var(--t-mono); color: var(--fg-2);
+           pointer-events: none; transition: opacity var(--t) var(--ease); font-variant-numeric: tabular-nums; }
+.readout .head { font: var(--t-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--fg); margin-bottom: 2px; }
+.readout .head span { color: var(--muted); }
+.readout .desc { color: var(--muted); margin-bottom: 5px; max-width: 520px; white-space: normal; }
+.readout table { border-collapse: collapse; }
+.readout td { padding: 0 14px 0 0; white-space: nowrap; vertical-align: baseline; height: 16px; }
+.readout td.io { font: var(--t-label); letter-spacing: var(--tracking-label); color: var(--faint); text-transform: uppercase; width: 34px; }
+.readout td.k { color: var(--fg); }
+.readout td.n { color: var(--muted); }
+.readout .from { color: var(--faint); }
+.readout .v { pointer-events: auto; color: var(--fg); border-bottom: 1px dotted var(--guide); cursor: ew-resize; padding: 0 1px; }
+.readout .v.pick { cursor: pointer; }
+.readout .v:hover { border-bottom-color: var(--fg); }
+.readout .mark { pointer-events: auto; cursor: pointer; font: 500 8.6px/11px var(--font-mono); letter-spacing: 0.02em; border: 1px solid var(--line); padding: 0 3px; margin-left: 6px; color: var(--faint);
+                 transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+.readout .mark.on { color: var(--fg); border-color: rgb(255 255 255 / 0.6); }
+.readout .keys { color: var(--faint); white-space: normal; }
+.readout .keys b { color: var(--muted); font-weight: 400; }
+.readout.fresh > * { animation: enter 300ms var(--ease) both; }
+
+/* a value typed on a node */
+.edit { position: absolute; z-index: 5; margin: 0; border: 1px solid var(--fg); background: #000; color: var(--fg); padding: 0 7px; font: var(--t-mono); outline: none; }
+
+/* search: double-click the canvas */
+.search { position: absolute; z-index: 6; width: 340px; background: #000; border: 1px solid rgb(255 255 255 / 0.45); animation: pop var(--t) var(--ease) both; transform-origin: top left; }
+.search.out { animation: sheet-out 140ms var(--ease-in-out) both; }
+@keyframes pop { from { opacity: 0; transform: translateY(-4px) scale(0.985); } }
+.search input { display: block; width: 100%; height: 32px; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 0 10px; font: var(--t-mono); color: var(--fg); outline: none; }
+.search input::placeholder { color: var(--faint); }
+.search .hit { display: flex; align-items: center; gap: 10px; height: 25px; padding: 0 10px; cursor: pointer; position: relative; }
+.search .hit span { font: 500 12px/16px var(--font-sans); white-space: nowrap; }
+.search .hit small { font: var(--t-mono); color: var(--muted); }
+.search .hit em { margin-left: auto; font: var(--t-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--faint); font-style: normal; white-space: nowrap; }
+.search .hit.soon span { color: var(--faint); font-weight: 400; }
+.search .hit.on::after { content: ""; position: absolute; inset: 2px 3px; border: 1px solid var(--select); pointer-events: none; animation: pick var(--t-fast) var(--ease-out) both; }
+@keyframes pick { from { opacity: 0; inset: 0 1px; } }
+.search .none { padding: 7px 10px 8px; font: var(--t-mono); color: var(--faint); }
+
+/* ---------- the status line ---------- */
+.status { position: fixed; left: 0; right: 0; bottom: 0; height: 26px; z-index: 20; display: flex; align-items: center; gap: 22px; padding: 0 var(--margin);
+          background: var(--bg); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.status b { color: var(--fg-2); font-weight: 500; }
+.status .proto { color: var(--faint); }
+.status .tog { cursor: pointer; transition: color var(--t-fast) var(--ease); }
+.status .tog:hover { color: var(--fg); }
+
+/* a control explains itself (the app's tips) */
+.tip { position: fixed; z-index: 60; max-width: 300px; padding: 5px 8px 6px; background: var(--bg); border: 1px solid var(--line); font: var(--t-mono); color: var(--fg-2);
+       pointer-events: none; animation: enter 160ms var(--ease) both; }
+.tip b { color: var(--fg); font-weight: 400; }
+.tip i { font-style: normal; color: var(--muted); }
+
+/* ---------- the entrance: rules draw in, the rest rises ---------- */
+.bar > *, .tabs > *, .status > * { transition: opacity 420ms var(--ease), transform 420ms var(--ease); transition-delay: calc(min(var(--i, 0), 16) * 22ms + 120ms); }
+.boot .bar > *, .boot .tabs > *, .boot .status > * { opacity: 0; transform: translateY(6px); }
+.bar > .seg-thumb, .tabs > .tab-thumb { transition: transform 300ms var(--ease), width 300ms var(--ease), opacity var(--t) var(--ease); }
+
+.still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

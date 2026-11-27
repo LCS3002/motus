@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>motus · Nodes</title>
+<!-- motus · Nodes: the node editor (plans/node_editor/). /nodes?site=<site>&pass=<id>.
+     The page of 26 Nov's look prototype, on the app's own saved passes (/api/graph/passes, /api/graph/pass)
+     and on the engine (core/, nodes/, handed over by ui/engine.js). A node computes when the engine has it;
+     every other node of the catalogue can be found, placed and wired but carries nothing yet.
+     ?still: no entrance. ?stress=500: 500 nodes. ?fresh: the opening definition. -->
+<script>
+  addEventListener("error", function (e) {
+    var d = document.documentElement.dataset;
+    d.err = (d.err || "") + " | " + e.message + " @ " + String(e.filename).split("/").pop() + ":" + e.lineno;
+  });
+  addEventListener("unhandledrejection", function (e) {
+    var d = document.documentElement.dataset;
+    d.err = (d.err || "") + " | promise: " + (e.reason && e.reason.message || e.reason);
+  });
+</script>
+<script type="importmap">
+  { "imports": { "three": "/static/vendor/three/three.module.min.js",
+                 "three/addons/": "/static/vendor/three/addons/" } }
+</script>
+<link rel="stylesheet" href="/static/tokens.css">
+<style>
+  @font-face { font-family: "NE Geist"; src: url("/static/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+  @font-face { font-family: "NE Mono"; src: url("/static/fonts/SplineSansMono-Variable.woff2") format("woff2"); font-weight: 300 700; font-display: block; }
+</style>
+<link rel="stylesheet" href="/static/graph/ui/nodes.css">
+</head>
+<body class="boot" data-mode="split">
+
+<header class="bar">
+  <button class="btn back" data-tip="The start menu">&larr; Menu</button>
+  <svg class="logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="19" r="8"/><path d="M3 6.5h26"/></svg>
+  <span class="title">Nodes</span>
+  <span class="meta label" id="meta"></span>
+  <span class="grow"></span>
+  <div class="seg" id="modes" role="tablist">
+    <button data-mode="split" data-tip="The nodes left, the drawing right">Split</button>
+    <button data-mode="over" data-tip="The nodes over the whole drawing">Over</button>
+    <button data-mode="view" data-tip="The drawing alone">View</button>
+    <i class="seg-thumb"></i>
+  </div>
+  <span class="key" data-tip="Tab: the drawing alone, and back to the nodes">Tab</span>
+</header>
+
+<nav class="tabs" id="tabs"></nav>
+<div class="sheet" id="sheet" hidden></div>
+
+<main class="stage" id="stage">
+  <section class="pane view" id="viewPane">
+    <canvas id="gl"></canvas>
+    <div class="scrim"></div>
+    <div class="vopts" id="vopts">
+      <button data-opt="cameras" data-tip="The cameras' footprints on the ground">Cameras</button>
+      <button data-opt="cause" data-tip="Who made a guess: Live's or the footage's (C)">Cause</button>
+    </div>
+    <div class="seg vseg" id="vseg">
+      <button data-view="plan" data-tip="From above, north up (1)">1 Plan</button>
+      <button data-view="axo" data-tip="From the side, through Live's lens (2)">2 Side</button>
+      <i class="seg-thumb"></i>
+    </div>
+    <div class="vkeys"><b>Drag</b> turn, all the way round · <b>right-drag</b> move · <b>wheel</b> zoom · <b>double-click</b> frame</div>
+    <div class="tl" id="tl">
+      <span class="label tl-name" id="tlPlay" data-tip="Space: play or stop. A definition plays when it uses Clock">Clock</span>
+      <span class="tl-time" id="tlTime">0:00.0</span>
+      <i class="tl-thumb" id="tlThumb"></i>
+    </div>
+    <div class="nodata" id="nodata" hidden>
+      <span class="label">No pass</span>
+      <span id="nodataWhy">This site has no saved pass yet. Play one in motus live and save it, then come back.</span>
+    </div>
+  </section>
+  <section class="pane nodes" id="nodePane">
+    <canvas id="cv" tabindex="0"></canvas>
+    <input class="edit" id="edit" type="text" spellcheck="false" autocomplete="off" hidden>
+    <div class="readout" id="readout"></div>
+    <div class="search" id="search" hidden>
+      <input id="searchIn" type="text" spellcheck="false" autocomplete="off" placeholder="a node, 5, 0<5<10, &quot;a note">
+      <div class="hits" id="hits"></div>
+    </div>
+  </section>
+  <div class="divider" id="divider" data-tip="Drag: the split. Double-click: half"></div>
+</main>
+
+<footer class="status label">
+  <span id="stSolve" data-tip="What the last solve cost. A solve longer than a frame runs beside the page from then on, so the canvas never waits for it">Solved</span>
+  <span id="stGraph"></span>
+  <span id="stData"></span>
+  <span class="grow"></span>
+  <span class="proto" id="stCount" data-tip="The nodes the engine has so far: Pass, Filter, Extrude By, Time Trim, Colour By, Clock, Number Slider, Panel, Param Viewer, Move, Rotate, Addition, Multiplication, Series, List Item, Graft, Flatten, Simplify, Merge. Every other node can be placed and wired but carries nothing yet">node types compute</span>
+  <span class="tog" id="stViewer" hidden>Viewer <b>A</b></span>
+  <span class="tog" id="stFile" data-tip="This definition's name. Click: name it, which saves it, or give its file another name"><b id="stName" style="text-transform:none">Untitled</b><span id="stMark"></span></span>
+  <span class="tog" id="stNew" data-tip="Start again from the opening definition. What is on the canvas now is not kept, unless it was saved">New</span>
+  <span class="tog" id="stOpen" data-tip="Open a saved definition (Ctrl+O)">Open</span>
+  <span class="tog" id="stSave" data-tip="Save this definition as a file in runs/_graphs/ (Ctrl+S): its nodes, wires, values and layout. No tracks are written">Save</span>
+  <span class="tog" id="stStill" data-tip="A PNG of the view as it is drawn now, 3840 px wide, in this definition's out folder (runs/_graphs/). Lines, ground and geometry only">Still</span>
+  <span class="tog" id="stVideo" data-tip="The clock from start to end as an MP4, 1920 x 1080 at 25 a second, in the out folder. Click again to stop">Video</span>
+  <span class="tog" id="stCanvas" data-tip="The definition itself, every node, as a PNG at twice its size, in the out folder">Canvas PNG</span>
+  <span class="tog" id="stNames" data-tip="A port's name in full, or Grasshopper's letter. Click">Names <b>full</b></span>
+  <span id="stFrame" data-tip="What the last frame cost: the node canvas + the view"></span>
+  <span id="stZoom">100 %</span>
+</footer>
+
+<div class="tip" id="tip" hidden></div>
+
+<script>
+/* The site's saved passes and the one asked for (?pass=<id>, else the newest that can be read), then the page's
+   scripts in their order. A pass whose cameras were exported again since cannot be read: the next is tried. */
+(async function () {
+  var q = new URLSearchParams(location.search), why = "";
+  var get = async function (url) { var r = await fetch(url), j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); return j; };
+  try {
+    var list = await get("/api/graph/passes?site=" + encodeURIComponent(q.get("site") || ""));
+    window.MOTUS_PASSES = list.passes;
+    var want = list.passes.filter(function (p) { return p.id === q.get("pass"); }), order = want.concat(list.passes.filter(function (p) { return p.id !== q.get("pass"); }));
+    for (var i = 0; i < order.length && !window.MOTUS_PASS; i++) {
+      try { window.MOTUS_PASS = await get("/api/graph/pass?run=" + encodeURIComponent(order[i].run) + "&id=" + encodeURIComponent(order[i].id)); }
+      catch (e) { why = "Pass " + order[i].when + " cannot be read: " + e.message; if (want.length && i === 0) break; }
+    }
+  } catch (e) { why = String(e.message || e); }
+  if (!window.MOTUS_PASS && why) document.getElementById("nodataWhy").textContent = why;
+  try { await import("/static/graph/ui/engine.js"); }
+  catch (e) { document.documentElement.dataset.err = (document.documentElement.dataset.err || "") + " | engine: " + (e.message || e); }
+  if (window.MotusEngine) document.getElementById("stCount").textContent = window.MotusEngine.registry.all().length + " node types compute";
+  var files = ["catalogue", "motion", "graph", "view", "canvas", "app"];
+  for (var k = 0; k < files.length; k++) await new Promise(function (ok, bad) {
+    var s = document.createElement("script");
+    s.src = "/static/graph/ui/" + files[k] + ".js"; s.onload = ok; s.onerror = function () { bad(new Error(files[k] + ".js did not load")); };
+    document.body.appendChild(s);
+  });
+})();
+</script>
+</body>
+</html>

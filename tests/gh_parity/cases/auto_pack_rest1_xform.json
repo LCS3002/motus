@@ -1,0 +1,757 @@
+[
+{
+"name": "Transform/Util/Compound · by hand 1",
+"component": "ca80054a-cde0-4f69-a132-10502b24866d",
+"key": "Transform/Util/Compound",
+"inputs": [
+{
+"type": "transform",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0,
+2,
+0,
+1,
+0,
+3,
+0,
+0,
+1,
+4,
+0,
+0,
+0,
+1
+],
+[
+0,
+-1,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Transform/Util/Compound · by hand 2",
+"component": "ca80054a-cde0-4f69-a132-10502b24866d",
+"key": "Transform/Util/Compound",
+"inputs": [
+{
+"type": "transform",
+"tree": {
+"{0}": [
+[
+0,
+-1,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+],
+[
+1,
+0,
+0,
+2,
+0,
+1,
+0,
+3,
+0,
+0,
+1,
+4,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Transform/Util/Compound · by hand 3",
+"component": "ca80054a-cde0-4f69-a132-10502b24866d",
+"key": "Transform/Util/Compound",
+"inputs": [
+{
+"type": "transform",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0,
+2,
+0,
+1,
+0,
+3,
+0,
+0,
+1,
+4,
+0,
+0,
+0,
+1
+],
+[
+0,
+-1,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+],
+[
+2,
+0,
+0,
+0,
+0,
+3,
+0,
+0,
+0,
+0,
+0.5,
+0,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Transform/Util/Compound · by hand 4",
+"component": "ca80054a-cde0-4f69-a132-10502b24866d",
+"key": "Transform/Util/Compound",
+"inputs": [
+{
+"type": "transform",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0,
+2,
+0,
+1,
+0,
+3,
+0,
+0,
+1,
+4,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Transform/Util/Compound · by hand 5",
+"component": "ca80054a-cde0-4f69-a132-10502b24866d",
+"key": "Transform/Util/Compound",
+"inputs": [
+{
+"type": "transform",
+"tree": {
+"{0}": [
+[
+2,
+0,
+0,
+0,
+0,
+3,
+0,
+0,
+0,
+0,
+0.5,
+0,
+0,
+0,
+0,
+1
+],
+[
+1,
+0,
+0,
+2,
+0,
+1,
+0,
+3,
+0,
+0,
+1,
+4,
+0,
+0,
+0,
+1
+],
+[
+0,
+-1,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+],
+[
+1,
+0,
+0,
+2,
+0,
+1,
+0,
+3,
+0,
+0,
+1,
+4,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Transform/Util/Split · by hand 1",
+"component": "915f8f93-f5d1-4a7b-aecb-c327bab88ffb",
+"key": "Transform/Util/Split",
+"inputs": [
+{
+"type": "transform",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0,
+2,
+0,
+1,
+0,
+3,
+0,
+0,
+1,
+4,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Transform/Util/Split · by hand 2",
+"component": "915f8f93-f5d1-4a7b-aecb-c327bab88ffb",
+"key": "Transform/Util/Split",
+"inputs": [
+{
+"type": "transform",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0,
+2,
+0,
+1,
+0,
+3,
+0,
+0,
+1,
+4,
+0,
+0,
+0,
+1
+],
+[
+0,
+-1,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+],
+[
+2,
+0,
+0,
+0,
+0,
+3,
+0,
+0,
+0,
+0,
+0.5,
+0,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Transform/Util/Inverse Transform · by hand 1",
+"component": "51f61166-7202-45aa-9126-3d83055b269e",
+"key": "Transform/Util/Inverse Transform",
+"inputs": [
+{
+"type": "transform",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0,
+2,
+0,
+1,
+0,
+3,
+0,
+0,
+1,
+4,
+0,
+0,
+0,
+1
+],
+[
+0,
+-1,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+],
+[
+2,
+0,
+0,
+0,
+0,
+3,
+0,
+0,
+0,
+0,
+0.5,
+0,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Transform/Util/Inverse Transform · by hand 2",
+"component": "51f61166-7202-45aa-9126-3d83055b269e",
+"key": "Transform/Util/Inverse Transform",
+"inputs": [
+{
+"type": "transform",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Transform/Util/Inverse Transform · by hand 3",
+"component": "51f61166-7202-45aa-9126-3d83055b269e",
+"key": "Transform/Util/Inverse Transform",
+"inputs": [
+{
+"type": "transform",
+"tree": {
+"{0}": [
+[
+1,
+2,
+0,
+3,
+0,
+1,
+4,
+5,
+2,
+0,
+1,
+6,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Transform/Util/Transform · by hand 1",
+"component": "610e689b-5adc-47b3-af8f-e3a32b7ea341",
+"key": "Transform/Util/Transform",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+2
+]
+],
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+]
+]
+}
+},
+{
+"type": "transform",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0,
+2,
+0,
+1,
+0,
+3,
+0,
+0,
+1,
+4,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Transform/Util/Transform · by hand 2",
+"component": "610e689b-5adc-47b3-af8f-e3a32b7ea341",
+"key": "Transform/Util/Transform",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+2,
+3
+]
+]
+}
+},
+{
+"type": "transform",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0,
+2,
+0,
+1,
+0,
+3,
+0,
+0,
+1,
+4,
+0,
+0,
+0,
+1
+],
+[
+0,
+-1,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+],
+[
+2,
+0,
+0,
+0,
+0,
+3,
+0,
+0,
+0,
+0,
+0.5,
+0,
+0,
+0,
+0,
+1
+],
+[
+1,
+0,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Transform/Util/Transform · by hand 3",
+"component": "610e689b-5adc-47b3-af8f-e3a32b7ea341",
+"key": "Transform/Util/Transform",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+2
+]
+]
+]
+}
+},
+{
+"type": "transform",
+"tree": {
+"{0}": [
+[
+2,
+0,
+0,
+0,
+0,
+3,
+0,
+0,
+0,
+0,
+0.5,
+0,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+}
+]

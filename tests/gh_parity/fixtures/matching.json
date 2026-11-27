@@ -1,0 +1,2281 @@
+{
+ "info": {
+  "rhino": "8.29.26063.11001",
+  "made": "2026-11-26"
+ },
+ "cases": [
+  {
+   "name": "add: list and one item",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       10
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        11,
+        12,
+        13
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: lists of unequal length",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       10,
+       20
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        11,
+        22,
+        23
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: two branches and one",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1,
+       2
+      ],
+      "{1}": [
+       3
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       10
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        11,
+        12
+       ]
+      ],
+      [
+       "{1}",
+       [
+        13
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: one and two branches",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       10
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1,
+       2
+      ],
+      "{1}": [
+       3
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        11,
+        12
+       ]
+      ],
+      [
+       "{1}",
+       [
+        13
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: two branches and three deeper",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1
+      ],
+      "{1}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       10
+      ],
+      "{0;1}": [
+       20
+      ],
+      "{0;2}": [
+       30
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        11
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        22
+       ]
+      ],
+      [
+       "{0;2}",
+       [
+        32
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: same count, deeper paths first",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       1
+      ],
+      "{0;1}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{5}": [
+       10
+      ],
+      "{6}": [
+       20
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        11
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        22
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: same count, deeper paths second",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{5}": [
+       1
+      ],
+      "{6}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       10
+      ],
+      "{0;1}": [
+       20
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        11
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        22
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: one branch each, other paths",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{1}": [
+       1
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       10
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{1}",
+       [
+        11
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: one branch each, deeper second",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{1}": [
+       1
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0;4}": [
+       10
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;4}",
+       [
+        11
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: three branches and two",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1
+      ],
+      "{1}": [
+       2
+      ],
+      "{2}": [
+       3
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       10
+      ],
+      "{1}": [
+       20
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        11
+       ]
+      ],
+      [
+       "{1}",
+       [
+        22
+       ]
+      ],
+      [
+       "{2}",
+       [
+        23
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: an empty branch",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": []
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        1,
+        2
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: an empty branch among two",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1,
+       2
+      ],
+      "{1}": [
+       3
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [],
+      "{1}": [
+       10
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        1,
+        2
+       ]
+      ],
+      [
+       "{1}",
+       [
+        13
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: an input left empty",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1,
+       2
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        1,
+        2
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: grafted first input",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1,
+       2,
+       3
+      ]
+     },
+     "flags": [
+      "graft"
+     ]
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       10,
+       20
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        11,
+        21
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        12,
+        22
+       ]
+      ],
+      [
+       "{0;2}",
+       [
+        13,
+        23
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "add: both grafted",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1,
+       2,
+       3
+      ]
+     },
+     "flags": [
+      "graft"
+     ]
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       10,
+       20
+      ]
+     },
+     "flags": [
+      "graft"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        11
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        22
+       ]
+      ],
+      [
+       "{0;2}",
+       [
+        23
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "series: one of each",
+   "component": "Series",
+   "guid": "e64c5fb1-845c-4ab1-8911-5f338516ba67",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       3
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "S",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.0,
+        1.0,
+        2.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "series: two starts",
+   "component": "Series",
+   "guid": "e64c5fb1-845c-4ab1-8911-5f338516ba67",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0,
+       10
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       3
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "S",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.0,
+        1.0,
+        2.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        10.0,
+        11.0,
+        12.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "series: two starts, two counts",
+   "component": "Series",
+   "guid": "e64c5fb1-845c-4ab1-8911-5f338516ba67",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0,
+       10
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       2,
+       3
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "S",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.0,
+        1.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        10.0,
+        11.0,
+        12.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "series: starts in two branches",
+   "component": "Series",
+   "guid": "e64c5fb1-845c-4ab1-8911-5f338516ba67",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0
+      ],
+      "{1}": [
+       5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "S",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.0,
+        1.0
+       ]
+      ],
+      [
+       "{1;0}",
+       [
+        5.0,
+        6.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "series: two branches of two starts",
+   "component": "Series",
+   "guid": "e64c5fb1-845c-4ab1-8911-5f338516ba67",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0,
+       10
+      ],
+      "{1}": [
+       5,
+       50
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "S",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.0,
+        1.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        10.0,
+        11.0
+       ]
+      ],
+      [
+       "{1;0}",
+       [
+        5.0,
+        6.0
+       ]
+      ],
+      [
+       "{1;1}",
+       [
+        50.0,
+        51.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "series: a deep path",
+   "component": "Series",
+   "guid": "e64c5fb1-845c-4ab1-8911-5f338516ba67",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{2;3}": [
+       0
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "S",
+     "tree": [
+      [
+       "{2;3;0}",
+       [
+        0.0,
+        1.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "series: count zero",
+   "component": "Series",
+   "guid": "e64c5fb1-845c-4ab1-8911-5f338516ba67",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       0
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "S",
+     "tree": [
+      [
+       "{0;0}",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "list item: two indices",
+   "component": "List Item",
+   "guid": "59daf374-bc21-4a5e-8282-5504fb7ae9ae",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       5,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       0,
+       2
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "i",
+     "tree": [
+      [
+       "{0}",
+       [
+        5.0,
+        7.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "list item: one index",
+   "component": "List Item",
+   "guid": "59daf374-bc21-4a5e-8282-5504fb7ae9ae",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       5,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       1
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "i",
+     "tree": [
+      [
+       "{0}",
+       [
+        6.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "list item: two lists, one index",
+   "component": "List Item",
+   "guid": "59daf374-bc21-4a5e-8282-5504fb7ae9ae",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       5,
+       6,
+       7
+      ],
+      "{1}": [
+       8,
+       9
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       1
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "i",
+     "tree": [
+      [
+       "{0}",
+       [
+        6.0
+       ]
+      ],
+      [
+       "{1}",
+       [
+        9.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "list item: two lists, two indices",
+   "component": "List Item",
+   "guid": "59daf374-bc21-4a5e-8282-5504fb7ae9ae",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       5,
+       6,
+       7
+      ],
+      "{1}": [
+       8,
+       9
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       0,
+       1
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "i",
+     "tree": [
+      [
+       "{0}",
+       [
+        5.0,
+        6.0
+       ]
+      ],
+      [
+       "{1}",
+       [
+        8.0,
+        9.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "list item: one list, indices in two branches",
+   "component": "List Item",
+   "guid": "59daf374-bc21-4a5e-8282-5504fb7ae9ae",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       5,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       0
+      ],
+      "{1}": [
+       1,
+       2
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "i",
+     "tree": [
+      [
+       "{0}",
+       [
+        5.0
+       ]
+      ],
+      [
+       "{1}",
+       [
+        6.0,
+        7.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "list item: index wraps",
+   "component": "List Item",
+   "guid": "59daf374-bc21-4a5e-8282-5504fb7ae9ae",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       5,
+       6,
+       7
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       4,
+       -1
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "i",
+     "tree": [
+      [
+       "{0}",
+       [
+        6.0,
+        7.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mass addition: two branches",
+   "component": "Mass Addition",
+   "guid": "5b850221-b527-4bd6-8c62-e94168cd6efa",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1,
+       2
+      ],
+      "{1}": [
+       3
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        3
+       ]
+      ],
+      [
+       "{1}",
+       [
+        3
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "Pr",
+     "tree": [
+      [
+       "{0}",
+       [
+        1,
+        3
+       ]
+      ],
+      [
+       "{1}",
+       [
+        3
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "reverse list: two branches",
+   "component": "Reverse List",
+   "guid": "6ec97ea8-c559-47a2-8d0f-ce80c794d1f4",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1,
+       2,
+       3
+      ],
+      "{1}": [
+       4,
+       5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "L",
+     "tree": [
+      [
+       "{0}",
+       [
+        3.0,
+        2.0,
+        1.0
+       ]
+      ],
+      [
+       "{1}",
+       [
+        5.0,
+        4.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cross reference: three and two",
+   "component": "Cross Reference",
+   "guid": "36947590-f0cb-4807-a8f9-9c90c9b20621",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       10,
+       20
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "A",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.0,
+        2.0,
+        3.0,
+        1.0,
+        2.0,
+        3.0
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "B",
+     "tree": [
+      [
+       "{0}",
+       [
+        10.0,
+        10.0,
+        10.0,
+        20.0,
+        20.0,
+        20.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "divide curve: one line",
+   "component": "Divide Curve",
+   "guid": "2162e72e-72fc-4bf8-9459-d4d82fa8aa14",
+   "inputs": [
+    {
+     "type": "line",
+     "tree": {
+      "{0}": [
+       [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         10,
+         0,
+         0
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "P",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         5.0,
+         0.0,
+         0.0
+        ],
+        [
+         10.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "t",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.0,
+        0.5,
+        1.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "divide curve: two lines in a list",
+   "component": "Divide Curve",
+   "guid": "2162e72e-72fc-4bf8-9459-d4d82fa8aa14",
+   "inputs": [
+    {
+     "type": "line",
+     "tree": {
+      "{0}": [
+       [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         10,
+         0,
+         0
+        ]
+       ],
+       [
+        [
+         0,
+         5,
+         0
+        ],
+        [
+         0,
+         9,
+         0
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "P",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         5.0,
+         0.0,
+         0.0
+        ],
+        [
+         10.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        [
+         0.0,
+         5.0,
+         0.0
+        ],
+        [
+         0.0,
+         7.0,
+         0.0
+        ],
+        [
+         0.0,
+         9.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        [
+         0.0,
+         1.0,
+         0.0
+        ],
+        [
+         0.0,
+         1.0,
+         0.0
+        ],
+        [
+         0.0,
+         1.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "t",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.0,
+        0.5,
+        1.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.0,
+        0.5,
+        1.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "divide curve: two lines in two branches",
+   "component": "Divide Curve",
+   "guid": "2162e72e-72fc-4bf8-9459-d4d82fa8aa14",
+   "inputs": [
+    {
+     "type": "line",
+     "tree": {
+      "{0}": [
+       [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         10,
+         0,
+         0
+        ]
+       ]
+      ],
+      "{1}": [
+       [
+        [
+         0,
+         5,
+         0
+        ],
+        [
+         0,
+         9,
+         0
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "P",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         5.0,
+         0.0,
+         0.0
+        ],
+        [
+         10.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ],
+      [
+       "{1;0}",
+       [
+        [
+         0.0,
+         5.0,
+         0.0
+        ],
+        [
+         0.0,
+         7.0,
+         0.0
+        ],
+        [
+         0.0,
+         9.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ],
+      [
+       "{1;0}",
+       [
+        [
+         0.0,
+         1.0,
+         0.0
+        ],
+        [
+         0.0,
+         1.0,
+         0.0
+        ],
+        [
+         0.0,
+         1.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "t",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.0,
+        0.5,
+        1.0
+       ]
+      ],
+      [
+       "{1;0}",
+       [
+        0.0,
+        0.5,
+        1.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "divide curve: a deep path",
+   "component": "Divide Curve",
+   "guid": "2162e72e-72fc-4bf8-9459-d4d82fa8aa14",
+   "inputs": [
+    {
+     "type": "line",
+     "tree": {
+      "{3;1}": [
+       [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         10,
+         0,
+         0
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "P",
+     "tree": [
+      [
+       "{3;1;0}",
+       [
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         5.0,
+         0.0,
+         0.0
+        ],
+        [
+         10.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{3;1;0}",
+       [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "t",
+     "tree": [
+      [
+       "{3;1;0}",
+       [
+        0.0,
+        0.5,
+        1.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "divide curve: one line, two counts",
+   "component": "Divide Curve",
+   "guid": "2162e72e-72fc-4bf8-9459-d4d82fa8aa14",
+   "inputs": [
+    {
+     "type": "line",
+     "tree": {
+      "{0}": [
+       [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         10,
+         0,
+         0
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       1,
+       2
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "P",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         10.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         5.0,
+         0.0,
+         0.0
+        ],
+        [
+         10.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "t",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.0,
+        1.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.0,
+        0.5,
+        1.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "divide curve: a polyline",
+   "component": "Divide Curve",
+   "guid": "2162e72e-72fc-4bf8-9459-d4d82fa8aa14",
+   "inputs": [
+    {
+     "type": "polyline",
+     "tree": {
+      "{0}": [
+       [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         4,
+         0,
+         0
+        ],
+        [
+         4,
+         4,
+         0
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       4
+      ]
+     }
+    },
+    null
+   ],
+   "outputs": [
+    {
+     "nick": "P",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        [
+         0.0,
+         0.0,
+         0.0
+        ],
+        [
+         2.0,
+         0.0,
+         0.0
+        ],
+        [
+         4.0,
+         0.0,
+         0.0
+        ],
+        [
+         4.0,
+         2.0,
+         0.0
+        ],
+        [
+         4.0,
+         4.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         1.0,
+         0.0
+        ],
+        [
+         0.0,
+         1.0,
+         0.0
+        ],
+        [
+         0.0,
+         1.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "t",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.0,
+        0.5,
+        1.0,
+        1.5,
+        2.0
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

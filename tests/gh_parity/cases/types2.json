@@ -1,0 +1,146 @@
+[
+ {
+  "name": "text from more numbers",
+  "component": "Concatenate",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      12345.678,
+      123456.7,
+      1234567.8,
+      12345678,
+      99999.99,
+      100000,
+      1000000,
+      10000000,
+      100000000,
+      1000000000.0,
+      1e-06,
+      1e-07,
+      1.2345e-05,
+      1234.56789,
+      0.123456789,
+      12.3456789,
+      -1234567.8,
+      999999.5,
+      2.5e-07,
+      0.00099999999,
+      10000000000.0,
+      123456789012,
+      0.5,
+      100.0,
+      3.0000001,
+      2.9999999
+     ]
+    }
+   },
+   {
+    "type": "text",
+    "tree": {
+     "{0}": [
+      "|"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "integer from negative numbers",
+  "component": "Concatenate",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      0
+     ]
+    }
+   },
+   {
+    "type": "text",
+    "tree": {
+     "{0}": [
+      "|"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "integers from negative halves",
+  "component": "Series",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      -0.5,
+      -1.5,
+      -2.5,
+      -0.4,
+      -0.6,
+      2.5,
+      3.5
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      1
+     ]
+    }
+   },
+   {
+    "type": "integer",
+    "tree": {
+     "{0}": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "list item index from numbers",
+  "component": "List Item",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      -0.5,
+      -1.5,
+      -2.5,
+      0.5,
+      1.5,
+      2.5,
+      -0.4,
+      -0.6
+     ]
+    }
+   },
+   null
+  ]
+ }
+]

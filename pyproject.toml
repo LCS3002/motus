@@ -39,6 +39,7 @@ packages = ["groundtrack"]
 
 [tool.setuptools.package-data]
 groundtrack = ["ui.html", "desktop_web/*.*", "desktop_web/fonts/*", "desktop_web/live/*",
+               "desktop_web/graph/*", "desktop_web/graph/core/*", "desktop_web/graph/nodes/*", "desktop_web/graph/ui/*",
                "desktop_web/vendor/three/*", "desktop_web/vendor/three/addons/controls/*",
                "desktop_web/vendor/three/addons/lines/*", "live_phone/*", "live_phone/fonts/*"]
 

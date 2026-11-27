@@ -266,6 +266,7 @@ function go(what) {
   if (what === "live") { const e = sites[si]; if (e) leave(`/live?site=${enc(e.site)}`); }
   else if (what === "realtime") leave("/live?realtime=1");
   else if (what === "recordings") leave("/live/realtime");
+  else if (what === "nodes") { const e = sites[si]; leave(e ? `/nodes?site=${enc(e.site)}` : "/nodes"); }
   else if (what === "workspace") hide();
   else if (what === "quit") { const api = winApi(); if (api) api.close(); }
 }

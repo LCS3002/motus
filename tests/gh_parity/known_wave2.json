@@ -1,0 +1,12 @@
+{
+ "Mesh/Triangulation/Voronoi · lists": "a radius: Grasshopper's cells are then cut by a circle and are curves with arcs; here the node says so and gives nothing",
+ "Mesh/Triangulation/Voronoi · trees": "as above",
+ "Mesh/Triangulation/Voronoi · one": "as above",
+ "Mesh/Triangulation/Voronoi · by hand 2": "as above",
+ "Mesh/Triangulation/Voronoi · by hand 5": "points that are not in one plane and no plane given: Rhino fits a plane whose x and y are its own; here the fitted plane is the same but turned over, so the same cells come the other way round and start at another corner",
+ "Intersect/Mathematical/Mesh | Ray · by hand 2": "a ray that misses: Grasshopper's Hit is nothing; here it is False (a column of booleans has no nothing)",
+ "Surface/Analysis/Volume · by hand 2": "an open mesh: Grasshopper gives a number that means nothing (-3 here) with a warning; here nothing, with the same warning",
+ "Surface/Freeform/Loft · by hand 2": "two polylines with different numbers of segments: Grasshopper's loft refits them (3 faces, area 29.64); here it is the ruled surface between them (30.86)",
+ "Surface/Freeform/Loft · by hand 4": "three curves or more: Grasshopper's loft is smooth through them; here it is straight from each to the next",
+ "Surface/Freeform/Sweep1 · by hand 4": "a rail that leaves its plane: Grasshopper turns the section as it goes round the corner; here the section is carried as it is and mitred (the same area, other bounds)"
+}

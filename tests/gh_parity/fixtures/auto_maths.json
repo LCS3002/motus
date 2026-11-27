@@ -1,0 +1,13692 @@
+{
+ "info": {
+  "rhino": "8.29.26063.11001",
+  "made": "2026-11-26"
+ },
+ "cases": [
+  {
+   "name": "Maths/Domain/Construct Domain · lists",
+   "component": "Construct Domain",
+   "guid": "d1a28e95-cf96-4936-bf34-8bf142d731bf",
+   "key": "Maths/Domain/Construct Domain",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I",
+     "tree": [
+      [
+       "{0}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          -2.5,
+          2.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          0.0,
+          4.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          0.5,
+          4.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          3.0,
+          4.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          7.25,
+          4.0
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Construct Domain · trees",
+   "component": "Construct Domain",
+   "guid": "d1a28e95-cf96-4936-bf34-8bf142d731bf",
+   "key": "Maths/Domain/Construct Domain",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          -2.5,
+          2.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          0.0,
+          4.0
+         ]
+        }
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          0.5,
+          2.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          3.0,
+          4.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          7.25,
+          4.0
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Construct Domain · one",
+   "component": "Construct Domain",
+   "guid": "d1a28e95-cf96-4936-bf34-8bf142d731bf",
+   "key": "Maths/Domain/Construct Domain",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I",
+     "tree": [
+      [
+       "{0}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          1.5,
+          2.0
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Deconstruct Domain · lists",
+   "component": "Deconstruct Domain",
+   "guid": "825ea536-aebb-41e9-af32-8baeb2ecb590",
+   "key": "Maths/Domain/Deconstruct Domain",
+   "inputs": [
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        10
+       ],
+       [
+        -5,
+        5
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "S",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.0,
+        2.0,
+        -5.0
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "E",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.0,
+        10.0,
+        5.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Deconstruct Domain · trees",
+   "component": "Deconstruct Domain",
+   "guid": "825ea536-aebb-41e9-af32-8baeb2ecb590",
+   "key": "Maths/Domain/Deconstruct Domain",
+   "inputs": [
+    {
+     "type": "domain",
+     "tree": {
+      "{0;0}": [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        10
+       ]
+      ],
+      "{0;1}": [
+       [
+        -5,
+        5
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "S",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.0,
+        2.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        -5.0
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "E",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        1.0,
+        10.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        5.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Deconstruct Domain · one",
+   "component": "Deconstruct Domain",
+   "guid": "825ea536-aebb-41e9-af32-8baeb2ecb590",
+   "key": "Maths/Domain/Deconstruct Domain",
+   "inputs": [
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "S",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.0
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "E",
+     "tree": [
+      [
+       "{0}",
+       [
+        4.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Bounds · lists",
+   "component": "Bounds",
+   "guid": "f44b92b0-3b5b-493a-86f4-fd7408c3daf3",
+   "key": "Maths/Domain/Bounds",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I",
+     "tree": [
+      [
+       "{0}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          -2.5,
+          7.25
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Bounds · trees",
+   "component": "Bounds",
+   "guid": "f44b92b0-3b5b-493a-86f4-fd7408c3daf3",
+   "key": "Maths/Domain/Bounds",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          -2.5,
+          0.0
+         ]
+        }
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          0.5,
+          7.25
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Bounds · one",
+   "component": "Bounds",
+   "guid": "f44b92b0-3b5b-493a-86f4-fd7408c3daf3",
+   "key": "Maths/Domain/Bounds",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I",
+     "tree": [
+      [
+       "{0}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          1.5,
+          1.5
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Consecutive Domains · lists",
+   "component": "Consecutive Domains",
+   "guid": "95992b33-89e1-4d36-bd35-2754a11af21e",
+   "key": "Maths/Domain/Consecutive Domains",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "D",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          -2.5,
+          0.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          0.0,
+          0.5
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          0.5,
+          3.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          3.0,
+          7.25
+         ]
+        }
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          -2.5,
+          -2.5
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          -2.5,
+          -2.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          -2.0,
+          1.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          1.0,
+          8.25
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Consecutive Domains · trees",
+   "component": "Consecutive Domains",
+   "guid": "95992b33-89e1-4d36-bd35-2754a11af21e",
+   "key": "Maths/Domain/Consecutive Domains",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "D",
+     "tree": [
+      [
+       "{0;0;0}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          -2.5,
+          0.0
+         ]
+        }
+       ]
+      ],
+      [
+       "{0;0;1}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          -2.5,
+          -2.5
+         ]
+        }
+       ]
+      ],
+      [
+       "{0;1;0}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          0.5,
+          3.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          3.0,
+          7.25
+         ]
+        }
+       ]
+      ],
+      [
+       "{0;1;1}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          0.5,
+          3.5
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          3.5,
+          10.75
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Consecutive Domains · one",
+   "component": "Consecutive Domains",
+   "guid": "95992b33-89e1-4d36-bd35-2754a11af21e",
+   "key": "Maths/Domain/Consecutive Domains",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "D",
+     "tree": [
+      [
+       "{0;0}",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Divide Domain · lists",
+   "component": "Divide Domain",
+   "guid": "75ef4190-91a2-42d9-a245-32a7162b0384",
+   "key": "Maths/Domain/Divide Domain",
+   "inputs": [
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        10
+       ],
+       [
+        -5,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       2,
+       5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "S",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          0.0,
+          0.5
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          0.5,
+          1.0
+         ]
+        }
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          2.0,
+          3.6
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          3.6,
+          5.2
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          5.2,
+          6.8
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          6.8,
+          8.4
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          8.4,
+          10.0
+         ]
+        }
+       ]
+      ],
+      [
+       "{0;2}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          -5.0,
+          -3.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          -3.0,
+          -1.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          -1.0,
+          1.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          1.0,
+          3.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          3.0,
+          5.0
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Divide Domain · trees",
+   "component": "Divide Domain",
+   "guid": "75ef4190-91a2-42d9-a245-32a7162b0384",
+   "key": "Maths/Domain/Divide Domain",
+   "inputs": [
+    {
+     "type": "domain",
+     "tree": {
+      "{0;0}": [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        10
+       ]
+      ],
+      "{0;1}": [
+       [
+        -5,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       2,
+       5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "S",
+     "tree": [
+      [
+       "{0;0;0}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          0.0,
+          0.5
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          0.5,
+          1.0
+         ]
+        }
+       ]
+      ],
+      [
+       "{0;0;1}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          2.0,
+          3.6
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          3.6,
+          5.2
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          5.2,
+          6.8
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          6.8,
+          8.4
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          8.4,
+          10.0
+         ]
+        }
+       ]
+      ],
+      [
+       "{0;1;0}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          -5.0,
+          0.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          0.0,
+          5.0
+         ]
+        }
+       ]
+      ],
+      [
+       "{0;1;1}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          -5.0,
+          -3.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          -3.0,
+          -1.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          -1.0,
+          1.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          1.0,
+          3.0
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          3.0,
+          5.0
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Divide Domain · one",
+   "component": "Divide Domain",
+   "guid": "75ef4190-91a2-42d9-a245-32a7162b0384",
+   "key": "Maths/Domain/Divide Domain",
+   "inputs": [
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "S",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        {
+         "type": "domain",
+         "t": [
+          1.0,
+          2.5
+         ]
+        },
+        {
+         "type": "domain",
+         "t": [
+          2.5,
+          4.0
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Find Domain · lists",
+   "component": "Find Domain",
+   "guid": "0b5c7fad-0473-41aa-bf52-d7a861dcaa29",
+   "key": "Maths/Domain/Find Domain",
+   "inputs": [
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        10
+       ],
+       [
+        -5,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I",
+     "tree": [
+      [
+       "{0}",
+       [
+        1,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "N",
+     "tree": [
+      [
+       "{0}",
+       [
+        1,
+        1
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Find Domain · trees",
+   "component": "Find Domain",
+   "guid": "0b5c7fad-0473-41aa-bf52-d7a861dcaa29",
+   "key": "Maths/Domain/Find Domain",
+   "inputs": [
+    {
+     "type": "domain",
+     "tree": {
+      "{0;0}": [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        10
+       ]
+      ],
+      "{0;1}": [
+       [
+        -5,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        1,
+        1
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "N",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        1,
+        1
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0,
+        0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Find Domain · one",
+   "component": "Find Domain",
+   "guid": "0b5c7fad-0473-41aa-bf52-d7a861dcaa29",
+   "key": "Maths/Domain/Find Domain",
+   "inputs": [
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I",
+     "tree": [
+      [
+       "{0}",
+       [
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "N",
+     "tree": [
+      [
+       "{0}",
+       [
+        0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Find Domain · by hand 1",
+   "component": "Find Domain",
+   "guid": "0b5c7fad-0473-41aa-bf52-d7a861dcaa29",
+   "key": "Maths/Domain/Find Domain",
+   "inputs": [
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        10
+       ],
+       [
+        -5,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       10,
+       20,
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I",
+     "tree": [
+      [
+       "{0}",
+       [
+        2,
+        -1,
+        -1,
+        2
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "N",
+     "tree": [
+      [
+       "{0}",
+       [
+        2,
+        1,
+        1,
+        2
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Includes · lists",
+   "component": "Includes",
+   "guid": "f217f873-92f1-47ae-ad71-ca3c5a45c3f8",
+   "key": "Maths/Domain/Includes",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        10
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I",
+     "tree": [
+      [
+       "{0}",
+       [
+        false,
+        false,
+        false,
+        true,
+        false
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "D",
+     "tree": [
+      [
+       "{0}",
+       [
+        2.5,
+        1.0,
+        0.5,
+        0.0,
+        4.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Includes · trees",
+   "component": "Includes",
+   "guid": "f217f873-92f1-47ae-ad71-ca3c5a45c3f8",
+   "key": "Maths/Domain/Includes",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        10
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        false,
+        false
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        true,
+        true,
+        false
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "D",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        2.5,
+        1.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.0,
+        0.0,
+        4.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Includes · one",
+   "component": "Includes",
+   "guid": "f217f873-92f1-47ae-ad71-ca3c5a45c3f8",
+   "key": "Maths/Domain/Includes",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        10
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I",
+     "tree": [
+      [
+       "{0}",
+       [
+        true
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "D",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Remap Numbers · lists",
+   "component": "Remap Numbers",
+   "guid": "2fcc2743-8339-4cdf-a046-a1f17439191d",
+   "key": "Maths/Domain/Remap Numbers",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        10
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        10
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        -2.5,
+        0.0,
+        0.5,
+        3.0,
+        7.25
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Remap Numbers · trees",
+   "component": "Remap Numbers",
+   "guid": "2fcc2743-8339-4cdf-a046-a1f17439191d",
+   "key": "Maths/Domain/Remap Numbers",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        10
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        10
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -2.5,
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.5,
+        3.0,
+        7.25
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.0,
+        1.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.5,
+        3.0,
+        3.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Remap Numbers · one",
+   "component": "Remap Numbers",
+   "guid": "2fcc2743-8339-4cdf-a046-a1f17439191d",
+   "key": "Maths/Domain/Remap Numbers",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        10
+       ]
+      ]
+     }
+    },
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        10
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.5
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.5
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Construct Domain² · lists",
+   "component": "Construct Domain²",
+   "guid": "8555a743-36c1-42b8-abcc-06d9cb94519f",
+   "key": "Maths/Domain/Construct Domain²",
+   "inputs": [
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        10
+       ],
+       [
+        -5,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        10
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I²",
+     "tree": [
+      [
+       "{0}",
+       [
+        {
+         "type": "domain2",
+         "t": [
+          0.0,
+          1.0,
+          0.0,
+          10.0
+         ]
+        },
+        {
+         "type": "domain2",
+         "t": [
+          2.0,
+          10.0,
+          3.0,
+          1.0
+         ]
+        },
+        {
+         "type": "domain2",
+         "t": [
+          -5.0,
+          5.0,
+          3.0,
+          1.0
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Construct Domain² · trees",
+   "component": "Construct Domain²",
+   "guid": "8555a743-36c1-42b8-abcc-06d9cb94519f",
+   "key": "Maths/Domain/Construct Domain²",
+   "inputs": [
+    {
+     "type": "domain",
+     "tree": {
+      "{0;0}": [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        10
+       ]
+      ],
+      "{0;1}": [
+       [
+        -5,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        10
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I²",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        {
+         "type": "domain2",
+         "t": [
+          0.0,
+          1.0,
+          0.0,
+          10.0
+         ]
+        },
+        {
+         "type": "domain2",
+         "t": [
+          2.0,
+          10.0,
+          3.0,
+          1.0
+         ]
+        }
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        {
+         "type": "domain2",
+         "t": [
+          -5.0,
+          5.0,
+          0.0,
+          10.0
+         ]
+        },
+        {
+         "type": "domain2",
+         "t": [
+          -5.0,
+          5.0,
+          3.0,
+          1.0
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Construct Domain² · one",
+   "component": "Construct Domain²",
+   "guid": "8555a743-36c1-42b8-abcc-06d9cb94519f",
+   "key": "Maths/Domain/Construct Domain²",
+   "inputs": [
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        10
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I²",
+     "tree": [
+      [
+       "{0}",
+       [
+        {
+         "type": "domain2",
+         "t": [
+          1.0,
+          4.0,
+          0.0,
+          10.0
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Construct Domain² #2 · lists",
+   "component": "Construct Domain²",
+   "guid": "9083b87f-a98c-4e41-9591-077ae4220b19",
+   "key": "Maths/Domain/Construct Domain² #2",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I²",
+     "tree": [
+      [
+       "{0}",
+       [
+        {
+         "type": "domain2",
+         "t": [
+          -2.5,
+          2.0,
+          2.0,
+          2.0
+         ]
+        },
+        {
+         "type": "domain2",
+         "t": [
+          0.0,
+          4.0,
+          4.0,
+          4.0
+         ]
+        },
+        {
+         "type": "domain2",
+         "t": [
+          0.5,
+          4.0,
+          4.0,
+          4.0
+         ]
+        },
+        {
+         "type": "domain2",
+         "t": [
+          3.0,
+          4.0,
+          4.0,
+          4.0
+         ]
+        },
+        {
+         "type": "domain2",
+         "t": [
+          7.25,
+          4.0,
+          4.0,
+          4.0
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Construct Domain² #2 · trees",
+   "component": "Construct Domain²",
+   "guid": "9083b87f-a98c-4e41-9591-077ae4220b19",
+   "key": "Maths/Domain/Construct Domain² #2",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I²",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        {
+         "type": "domain2",
+         "t": [
+          -2.5,
+          2.0,
+          2.0,
+          2.0
+         ]
+        },
+        {
+         "type": "domain2",
+         "t": [
+          0.0,
+          4.0,
+          4.0,
+          4.0
+         ]
+        }
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        {
+         "type": "domain2",
+         "t": [
+          0.5,
+          2.0,
+          2.0,
+          2.0
+         ]
+        },
+        {
+         "type": "domain2",
+         "t": [
+          3.0,
+          4.0,
+          4.0,
+          4.0
+         ]
+        },
+        {
+         "type": "domain2",
+         "t": [
+          7.25,
+          4.0,
+          4.0,
+          4.0
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Construct Domain² #2 · one",
+   "component": "Construct Domain²",
+   "guid": "9083b87f-a98c-4e41-9591-077ae4220b19",
+   "key": "Maths/Domain/Construct Domain² #2",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I²",
+     "tree": [
+      [
+       "{0}",
+       [
+        {
+         "type": "domain2",
+         "t": [
+          1.5,
+          2.0,
+          2.0,
+          2.0
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Bounds 2D · lists",
+   "component": "Bounds 2D",
+   "guid": "dd53b24c-003a-4a04-b185-a44d91633cbe",
+   "key": "Maths/Domain/Bounds 2D",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        -4,
+        5,
+        0.5
+       ],
+       [
+        2,
+        2,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I",
+     "tree": [
+      [
+       "{0}",
+       [
+        {
+         "type": "domain2",
+         "t": [
+          -4.0,
+          2.0,
+          0.0,
+          5.0
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Bounds 2D · trees",
+   "component": "Bounds 2D",
+   "guid": "dd53b24c-003a-4a04-b185-a44d91633cbe",
+   "key": "Maths/Domain/Bounds 2D",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0;0}": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        2,
+        3
+       ]
+      ],
+      "{0;1}": [
+       [
+        -4,
+        5,
+        0.5
+       ],
+       [
+        2,
+        2,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        {
+         "type": "domain2",
+         "t": [
+          0.0,
+          1.0,
+          0.0,
+          2.0
+         ]
+        }
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        {
+         "type": "domain2",
+         "t": [
+          -4.0,
+          2.0,
+          2.0,
+          5.0
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Domain/Bounds 2D · one",
+   "component": "Bounds 2D",
+   "guid": "dd53b24c-003a-4a04-b185-a44d91633cbe",
+   "key": "Maths/Domain/Bounds 2D",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        3,
+        4,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I",
+     "tree": [
+      [
+       "{0}",
+       [
+        {
+         "type": "domain2",
+         "t": [
+          3.0,
+          3.0,
+          4.0,
+          4.0
+         ]
+        }
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Addition · lists",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "key": "Maths/Operators/Addition",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        -0.5,
+        4,
+        4.5,
+        7,
+        11.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Addition · trees",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "key": "Maths/Operators/Addition",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -0.5,
+        4
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        2.5,
+        7,
+        11.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Addition · one",
+   "component": "Addition",
+   "guid": "a0d62394-a118-422d-abb3-6af115c75b25",
+   "key": "Maths/Operators/Addition",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        3.5
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Division · lists",
+   "component": "Division",
+   "guid": "9c85271f-89fa-4e9f-9f4a-d75802120ccc",
+   "key": "Maths/Operators/Division",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        -1.25,
+        0.0,
+        0.125,
+        0.75,
+        1.8125
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Division · trees",
+   "component": "Division",
+   "guid": "9c85271f-89fa-4e9f-9f4a-d75802120ccc",
+   "key": "Maths/Operators/Division",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -1.25,
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.25,
+        0.75,
+        1.8125
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Division · one",
+   "component": "Division",
+   "guid": "9c85271f-89fa-4e9f-9f4a-d75802120ccc",
+   "key": "Maths/Operators/Division",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.75
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Multiplication · lists",
+   "component": "Multiplication",
+   "guid": "ce46b74e-00c9-43c4-805a-193b69ea4a11",
+   "key": "Maths/Operators/Multiplication",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        -5.0,
+        0,
+        2.0,
+        12,
+        29.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Multiplication · trees",
+   "component": "Multiplication",
+   "guid": "ce46b74e-00c9-43c4-805a-193b69ea4a11",
+   "key": "Maths/Operators/Multiplication",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -5.0,
+        0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        1.0,
+        12,
+        29.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Multiplication · one",
+   "component": "Multiplication",
+   "guid": "ce46b74e-00c9-43c4-805a-193b69ea4a11",
+   "key": "Maths/Operators/Multiplication",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        3.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Negative · lists",
+   "component": "Negative",
+   "guid": "a3371040-e552-4bc8-b0ff-10a840258e88",
+   "key": "Maths/Operators/Negative",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        2.5,
+        -0.0,
+        -0.5,
+        -3.0,
+        -7.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Negative · trees",
+   "component": "Negative",
+   "guid": "a3371040-e552-4bc8-b0ff-10a840258e88",
+   "key": "Maths/Operators/Negative",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        2.5,
+        -0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        -0.5,
+        -3.0,
+        -7.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Negative · one",
+   "component": "Negative",
+   "guid": "a3371040-e552-4bc8-b0ff-10a840258e88",
+   "key": "Maths/Operators/Negative",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        -1.5
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Power · lists",
+   "component": "Power",
+   "guid": "78fed580-851b-46fe-af2f-6519a9d378e0",
+   "key": "Maths/Operators/Power",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        6.25,
+        0.0,
+        0.0625,
+        81.0,
+        2762.81640625
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Power · trees",
+   "component": "Power",
+   "guid": "78fed580-851b-46fe-af2f-6519a9d378e0",
+   "key": "Maths/Operators/Power",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        6.25,
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.25,
+        81.0,
+        2762.81640625
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Power · one",
+   "component": "Power",
+   "guid": "78fed580-851b-46fe-af2f-6519a9d378e0",
+   "key": "Maths/Operators/Power",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        2.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Subtraction · lists",
+   "component": "Subtraction",
+   "guid": "9c007a04-d0d9-48e4-9da3-9ba142bc4d46",
+   "key": "Maths/Operators/Subtraction",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        -4.5,
+        -4,
+        -3.5,
+        -1,
+        3.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Subtraction · trees",
+   "component": "Subtraction",
+   "guid": "9c007a04-d0d9-48e4-9da3-9ba142bc4d46",
+   "key": "Maths/Operators/Subtraction",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -4.5,
+        -4
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        -1.5,
+        -1,
+        3.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Subtraction · one",
+   "component": "Subtraction",
+   "guid": "9c007a04-d0d9-48e4-9da3-9ba142bc4d46",
+   "key": "Maths/Operators/Subtraction",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        -0.5
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Absolute · lists",
+   "component": "Absolute",
+   "guid": "28124995-cf99-4298-b6f4-c75a8e379f18",
+   "key": "Maths/Operators/Absolute",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        2.5,
+        0.0,
+        0.5,
+        3.0,
+        7.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Absolute · trees",
+   "component": "Absolute",
+   "guid": "28124995-cf99-4298-b6f4-c75a8e379f18",
+   "key": "Maths/Operators/Absolute",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        2.5,
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.5,
+        3.0,
+        7.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Absolute · one",
+   "component": "Absolute",
+   "guid": "28124995-cf99-4298-b6f4-c75a8e379f18",
+   "key": "Maths/Operators/Absolute",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.5
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Factorial · lists",
+   "component": "Factorial",
+   "guid": "a0a38131-c5fc-4984-b05d-34cf57f0c018",
+   "key": "Maths/Operators/Factorial",
+   "inputs": [
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       3,
+       0,
+       7,
+       -2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "F",
+     "tree": [
+      [
+       "{0}",
+       [
+        6,
+        1,
+        5040,
+        null
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Factorial · trees",
+   "component": "Factorial",
+   "guid": "a0a38131-c5fc-4984-b05d-34cf57f0c018",
+   "key": "Maths/Operators/Factorial",
+   "inputs": [
+    {
+     "type": "integer",
+     "tree": {
+      "{0;0}": [
+       3,
+       0
+      ],
+      "{0;1}": [
+       7,
+       -2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "F",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        6,
+        1
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        5040,
+        null
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Factorial · one",
+   "component": "Factorial",
+   "guid": "a0a38131-c5fc-4984-b05d-34cf57f0c018",
+   "key": "Maths/Operators/Factorial",
+   "inputs": [
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "F",
+     "tree": [
+      [
+       "{0}",
+       [
+        24
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Integer Division · lists",
+   "component": "Integer Division",
+   "guid": "54db2568-3441-4ae2-bcef-92c4cc608e11",
+   "key": "Maths/Operators/Integer Division",
+   "inputs": [
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       3,
+       0,
+       7,
+       -2
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       2,
+       5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        1,
+        0,
+        1,
+        0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Integer Division · trees",
+   "component": "Integer Division",
+   "guid": "54db2568-3441-4ae2-bcef-92c4cc608e11",
+   "key": "Maths/Operators/Integer Division",
+   "inputs": [
+    {
+     "type": "integer",
+     "tree": {
+      "{0;0}": [
+       3,
+       0
+      ],
+      "{0;1}": [
+       7,
+       -2
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       2,
+       5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        3,
+        0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Integer Division · one",
+   "component": "Integer Division",
+   "guid": "54db2568-3441-4ae2-bcef-92c4cc608e11",
+   "key": "Maths/Operators/Integer Division",
+   "inputs": [
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       4
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        2
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Modulus · lists",
+   "component": "Modulus",
+   "guid": "431bc610-8ae1-4090-b217-1a9d9c519fe2",
+   "key": "Maths/Operators/Modulus",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        -0.5,
+        0.0,
+        0.5,
+        3.0,
+        3.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Modulus · trees",
+   "component": "Modulus",
+   "guid": "431bc610-8ae1-4090-b217-1a9d9c519fe2",
+   "key": "Maths/Operators/Modulus",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -0.5,
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.5,
+        3.0,
+        3.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Modulus · one",
+   "component": "Modulus",
+   "guid": "431bc610-8ae1-4090-b217-1a9d9c519fe2",
+   "key": "Maths/Operators/Modulus",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.5
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Mass Addition · lists",
+   "component": "Mass Addition",
+   "guid": "5b850221-b527-4bd6-8c62-e94168cd6efa",
+   "key": "Maths/Operators/Mass Addition",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        8.25
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "Pr",
+     "tree": [
+      [
+       "{0}",
+       [
+        -2.5,
+        -2.5,
+        -2.0,
+        1.0,
+        8.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Mass Addition · trees",
+   "component": "Mass Addition",
+   "guid": "5b850221-b527-4bd6-8c62-e94168cd6efa",
+   "key": "Maths/Operators/Mass Addition",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -2.5
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        10.75
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "Pr",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -2.5,
+        -2.5
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.5,
+        3.5,
+        10.75
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Mass Addition · one",
+   "component": "Mass Addition",
+   "guid": "5b850221-b527-4bd6-8c62-e94168cd6efa",
+   "key": "Maths/Operators/Mass Addition",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.5
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "Pr",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.5
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Mass Multiplication · lists",
+   "component": "Mass Multiplication",
+   "guid": "e44c1bd7-72cc-4697-80c9-02787baf7bb4",
+   "key": "Maths/Operators/Mass Multiplication",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        -0.0
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "Pr",
+     "tree": [
+      [
+       "{0}",
+       [
+        -2.5,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Mass Multiplication · trees",
+   "component": "Mass Multiplication",
+   "guid": "e44c1bd7-72cc-4697-80c9-02787baf7bb4",
+   "key": "Maths/Operators/Mass Multiplication",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        10.875
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "Pr",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -2.5,
+        -0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.5,
+        1.5,
+        10.875
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Mass Multiplication · one",
+   "component": "Mass Multiplication",
+   "guid": "e44c1bd7-72cc-4697-80c9-02787baf7bb4",
+   "key": "Maths/Operators/Mass Multiplication",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.5
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "Pr",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.5
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Relative Differences · lists",
+   "component": "Relative Differences",
+   "guid": "dd17d442-3776-40b3-ad5b-5e188b56bd4c",
+   "key": "Maths/Operators/Relative Differences",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "D",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.0,
+        2.5,
+        0.5,
+        2.5,
+        4.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Relative Differences · trees",
+   "component": "Relative Differences",
+   "guid": "dd17d442-3776-40b3-ad5b-5e188b56bd4c",
+   "key": "Maths/Operators/Relative Differences",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "D",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.0,
+        2.5
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.0,
+        2.5,
+        4.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Relative Differences · one",
+   "component": "Relative Differences",
+   "guid": "dd17d442-3776-40b3-ad5b-5e188b56bd4c",
+   "key": "Maths/Operators/Relative Differences",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "D",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Equality · lists",
+   "component": "Equality",
+   "guid": "5db0fb89-4f22-4f09-a777-fa5e55aed7ec",
+   "key": "Maths/Operators/Equality",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "=",
+     "tree": [
+      [
+       "{0}",
+       [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "≠",
+     "tree": [
+      [
+       "{0}",
+       [
+        true,
+        true,
+        true,
+        true,
+        true
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Equality · trees",
+   "component": "Equality",
+   "guid": "5db0fb89-4f22-4f09-a777-fa5e55aed7ec",
+   "key": "Maths/Operators/Equality",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "=",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        false,
+        false
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        false,
+        false,
+        false
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "≠",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        true,
+        true
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        true,
+        true,
+        true
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Equality · one",
+   "component": "Equality",
+   "guid": "5db0fb89-4f22-4f09-a777-fa5e55aed7ec",
+   "key": "Maths/Operators/Equality",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "=",
+     "tree": [
+      [
+       "{0}",
+       [
+        false
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "≠",
+     "tree": [
+      [
+       "{0}",
+       [
+        true
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Larger Than · lists",
+   "component": "Larger Than",
+   "guid": "30d58600-1aab-42db-80a3-f1ea6c4269a0",
+   "key": "Maths/Operators/Larger Than",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": ">",
+     "tree": [
+      [
+       "{0}",
+       [
+        false,
+        false,
+        false,
+        false,
+        true
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": ">=",
+     "tree": [
+      [
+       "{0}",
+       [
+        false,
+        false,
+        false,
+        false,
+        true
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Larger Than · trees",
+   "component": "Larger Than",
+   "guid": "30d58600-1aab-42db-80a3-f1ea6c4269a0",
+   "key": "Maths/Operators/Larger Than",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": ">",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        false,
+        false
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        false,
+        false,
+        true
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": ">=",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        false,
+        false
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        false,
+        false,
+        true
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Larger Than · one",
+   "component": "Larger Than",
+   "guid": "30d58600-1aab-42db-80a3-f1ea6c4269a0",
+   "key": "Maths/Operators/Larger Than",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": ">",
+     "tree": [
+      [
+       "{0}",
+       [
+        false
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": ">=",
+     "tree": [
+      [
+       "{0}",
+       [
+        false
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Similarity · lists",
+   "component": "Similarity",
+   "guid": "40177d8a-a35c-4622-bca7-d150031fe427",
+   "key": "Maths/Operators/Similarity",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "=",
+     "tree": [
+      [
+       "{0}",
+       [
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "dt",
+     "tree": [
+      [
+       "{0}",
+       [
+        4.5,
+        4.0,
+        3.5,
+        1.0,
+        3.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Similarity · trees",
+   "component": "Similarity",
+   "guid": "40177d8a-a35c-4622-bca7-d150031fe427",
+   "key": "Maths/Operators/Similarity",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "=",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        false,
+        false
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        false,
+        false,
+        false
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "dt",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        4.5,
+        4.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        1.5,
+        1.0,
+        3.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Similarity · one",
+   "component": "Similarity",
+   "guid": "40177d8a-a35c-4622-bca7-d150031fe427",
+   "key": "Maths/Operators/Similarity",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "=",
+     "tree": [
+      [
+       "{0}",
+       [
+        false
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "dt",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.5
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Smaller Than · lists",
+   "component": "Smaller Than",
+   "guid": "ae840986-cade-4e5a-96b0-570f007d4fc0",
+   "key": "Maths/Operators/Smaller Than",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "<",
+     "tree": [
+      [
+       "{0}",
+       [
+        true,
+        true,
+        true,
+        true,
+        false
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "<=",
+     "tree": [
+      [
+       "{0}",
+       [
+        true,
+        true,
+        true,
+        true,
+        false
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Smaller Than · trees",
+   "component": "Smaller Than",
+   "guid": "ae840986-cade-4e5a-96b0-570f007d4fc0",
+   "key": "Maths/Operators/Smaller Than",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "<",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        true,
+        true
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        true,
+        true,
+        false
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "<=",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        true,
+        true
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        true,
+        true,
+        false
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Smaller Than · one",
+   "component": "Smaller Than",
+   "guid": "ae840986-cade-4e5a-96b0-570f007d4fc0",
+   "key": "Maths/Operators/Smaller Than",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "<",
+     "tree": [
+      [
+       "{0}",
+       [
+        true
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "<=",
+     "tree": [
+      [
+       "{0}",
+       [
+        true
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate And · lists",
+   "component": "Gate And",
+   "guid": "040f195d-0b4e-4fe0-901f-fedb2fd3db15",
+   "key": "Maths/Operators/Gate And",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true,
+       false,
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        false,
+        false,
+        true
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate And · trees",
+   "component": "Gate And",
+   "guid": "040f195d-0b4e-4fe0-901f-fedb2fd3db15",
+   "key": "Maths/Operators/Gate And",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0;0}": [
+       true,
+       false
+      ],
+      "{0;1}": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        false,
+        false
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        false,
+        true
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate And · one",
+   "component": "Gate And",
+   "guid": "040f195d-0b4e-4fe0-901f-fedb2fd3db15",
+   "key": "Maths/Operators/Gate And",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        false
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Not · lists",
+   "component": "Gate Not",
+   "guid": "cb2c7d3c-41b4-4c6d-a6bd-9235bd2851bb",
+   "key": "Maths/Operators/Gate Not",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true,
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        false,
+        true,
+        false
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Not · trees",
+   "component": "Gate Not",
+   "guid": "cb2c7d3c-41b4-4c6d-a6bd-9235bd2851bb",
+   "key": "Maths/Operators/Gate Not",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0;0}": [
+       true,
+       false
+      ],
+      "{0;1}": [
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        false,
+        true
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        false
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Not · one",
+   "component": "Gate Not",
+   "guid": "cb2c7d3c-41b4-4c6d-a6bd-9235bd2851bb",
+   "key": "Maths/Operators/Gate Not",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        false
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Or · lists",
+   "component": "Gate Or",
+   "guid": "5cad70f9-5a53-4c5c-a782-54a479b4abe3",
+   "key": "Maths/Operators/Gate Or",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true,
+       false,
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        true,
+        true,
+        true
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Or · trees",
+   "component": "Gate Or",
+   "guid": "5cad70f9-5a53-4c5c-a782-54a479b4abe3",
+   "key": "Maths/Operators/Gate Or",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0;0}": [
+       true,
+       false
+      ],
+      "{0;1}": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        true,
+        true
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        true,
+        true
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Or · one",
+   "component": "Gate Or",
+   "guid": "5cad70f9-5a53-4c5c-a782-54a479b4abe3",
+   "key": "Maths/Operators/Gate Or",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        true
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Xor · lists",
+   "component": "Gate Xor",
+   "guid": "de4a0d86-2709-4564-935a-88bf4d40af89",
+   "key": "Maths/Operators/Gate Xor",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true,
+       false,
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        true,
+        true,
+        false
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Xor · trees",
+   "component": "Gate Xor",
+   "guid": "de4a0d86-2709-4564-935a-88bf4d40af89",
+   "key": "Maths/Operators/Gate Xor",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0;0}": [
+       true,
+       false
+      ],
+      "{0;1}": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        true,
+        true
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        true,
+        false
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Xor · one",
+   "component": "Gate Xor",
+   "guid": "de4a0d86-2709-4564-935a-88bf4d40af89",
+   "key": "Maths/Operators/Gate Xor",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        true
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Majority · lists",
+   "component": "Gate Majority",
+   "guid": "78669f9c-4fea-44fd-ab12-2a69eeec58de",
+   "key": "Maths/Operators/Gate Majority",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true,
+       false,
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        false,
+        true,
+        true
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Majority · trees",
+   "component": "Gate Majority",
+   "guid": "78669f9c-4fea-44fd-ab12-2a69eeec58de",
+   "key": "Maths/Operators/Gate Majority",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0;0}": [
+       true,
+       false
+      ],
+      "{0;1}": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        false,
+        true
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        false,
+        true
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Majority · one",
+   "component": "Gate Majority",
+   "guid": "78669f9c-4fea-44fd-ab12-2a69eeec58de",
+   "key": "Maths/Operators/Gate Majority",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        false
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Nand · lists",
+   "component": "Gate Nand",
+   "guid": "5ca5de6b-bc71-46c4-a8f7-7f30d7040acb",
+   "key": "Maths/Operators/Gate Nand",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true,
+       false,
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        true,
+        true,
+        false
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Nand · trees",
+   "component": "Gate Nand",
+   "guid": "5ca5de6b-bc71-46c4-a8f7-7f30d7040acb",
+   "key": "Maths/Operators/Gate Nand",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0;0}": [
+       true,
+       false
+      ],
+      "{0;1}": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        true,
+        true
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        true,
+        false
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Nand · one",
+   "component": "Gate Nand",
+   "guid": "5ca5de6b-bc71-46c4-a8f7-7f30d7040acb",
+   "key": "Maths/Operators/Gate Nand",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        true
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Nor · lists",
+   "component": "Gate Nor",
+   "guid": "548177c2-d1db-4172-b667-bec979e2d38b",
+   "key": "Maths/Operators/Gate Nor",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true,
+       false,
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        false,
+        false,
+        false
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Nor · trees",
+   "component": "Gate Nor",
+   "guid": "548177c2-d1db-4172-b667-bec979e2d38b",
+   "key": "Maths/Operators/Gate Nor",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0;0}": [
+       true,
+       false
+      ],
+      "{0;1}": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        false,
+        false
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        false,
+        false
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Nor · one",
+   "component": "Gate Nor",
+   "guid": "548177c2-d1db-4172-b667-bec979e2d38b",
+   "key": "Maths/Operators/Gate Nor",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        false
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Xnor · lists",
+   "component": "Gate Xnor",
+   "guid": "b6aedcac-bf43-42d4-899e-d763612f834d",
+   "key": "Maths/Operators/Gate Xnor",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true,
+       false,
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        false,
+        false,
+        true
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Xnor · trees",
+   "component": "Gate Xnor",
+   "guid": "b6aedcac-bf43-42d4-899e-d763612f834d",
+   "key": "Maths/Operators/Gate Xnor",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0;0}": [
+       true,
+       false
+      ],
+      "{0;1}": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        false,
+        false
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        false,
+        true
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Operators/Gate Xnor · one",
+   "component": "Gate Xnor",
+   "guid": "b6aedcac-bf43-42d4-899e-d763612f834d",
+   "key": "Maths/Operators/Gate Xnor",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        false
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Cube · lists",
+   "component": "Cube",
+   "guid": "7e3185eb-a38c-4949-bcf2-0e80dee3a344",
+   "key": "Maths/Polynomials/Cube",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        -15.625,
+        0.0,
+        0.125,
+        27.0,
+        381.078125
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Cube · trees",
+   "component": "Cube",
+   "guid": "7e3185eb-a38c-4949-bcf2-0e80dee3a344",
+   "key": "Maths/Polynomials/Cube",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -15.625,
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.125,
+        27.0,
+        381.078125
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Cube · one",
+   "component": "Cube",
+   "guid": "7e3185eb-a38c-4949-bcf2-0e80dee3a344",
+   "key": "Maths/Polynomials/Cube",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        3.375
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Cube Root · lists",
+   "component": "Cube Root",
+   "guid": "5b0be57a-31f5-4446-a11a-ae0d348bca90",
+   "key": "Maths/Polynomials/Cube Root",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        -1.357208808,
+        0,
+        0.793700526,
+        1.44224957,
+        1.93543832
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Cube Root · trees",
+   "component": "Cube Root",
+   "guid": "5b0be57a-31f5-4446-a11a-ae0d348bca90",
+   "key": "Maths/Polynomials/Cube Root",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -1.357208808,
+        0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.793700526,
+        1.44224957,
+        1.93543832
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Cube Root · one",
+   "component": "Cube Root",
+   "guid": "5b0be57a-31f5-4446-a11a-ae0d348bca90",
+   "key": "Maths/Polynomials/Cube Root",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.144714243
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Square · lists",
+   "component": "Square",
+   "guid": "2280dde4-9fa2-4b4a-ae2f-37d554861367",
+   "key": "Maths/Polynomials/Square",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        6.25,
+        0.0,
+        0.25,
+        9.0,
+        52.5625
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Square · trees",
+   "component": "Square",
+   "guid": "2280dde4-9fa2-4b4a-ae2f-37d554861367",
+   "key": "Maths/Polynomials/Square",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        6.25,
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.25,
+        9.0,
+        52.5625
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Square · one",
+   "component": "Square",
+   "guid": "2280dde4-9fa2-4b4a-ae2f-37d554861367",
+   "key": "Maths/Polynomials/Square",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        2.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Square Root · lists",
+   "component": "Square Root",
+   "guid": "ad476cb7-b6d1-41c8-986b-0df243a64146",
+   "key": "Maths/Polynomials/Square Root",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        {
+         "type": "complex",
+         "t": [
+          0.0,
+          1.58113883
+         ]
+        },
+        0.0,
+        0.707106781,
+        1.732050808,
+        2.692582404
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Square Root · trees",
+   "component": "Square Root",
+   "guid": "ad476cb7-b6d1-41c8-986b-0df243a64146",
+   "key": "Maths/Polynomials/Square Root",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        {
+         "type": "complex",
+         "t": [
+          0.0,
+          1.58113883
+         ]
+        },
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.707106781,
+        1.732050808,
+        2.692582404
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Square Root · one",
+   "component": "Square Root",
+   "guid": "ad476cb7-b6d1-41c8-986b-0df243a64146",
+   "key": "Maths/Polynomials/Square Root",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.224744871
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/One Over X · lists",
+   "component": "One Over X",
+   "guid": "797d922f-3a1d-46fe-9155-358b009b5997",
+   "key": "Maths/Polynomials/One Over X",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        -0.4,
+        "inf",
+        2.0,
+        0.333333333,
+        0.137931034
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "Division by zero"
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/One Over X · trees",
+   "component": "One Over X",
+   "guid": "797d922f-3a1d-46fe-9155-358b009b5997",
+   "key": "Maths/Polynomials/One Over X",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -0.4,
+        "inf"
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        2.0,
+        0.333333333,
+        0.137931034
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "Division by zero"
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/One Over X · one",
+   "component": "One Over X",
+   "guid": "797d922f-3a1d-46fe-9155-358b009b5997",
+   "key": "Maths/Polynomials/One Over X",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.666666667
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Power of 10 · lists",
+   "component": "Power of 10",
+   "guid": "2ebb82ef-1f90-4ac9-9a71-1fe0f4ef7044",
+   "key": "Maths/Polynomials/Power of 10",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.003162278,
+        1.0,
+        3.16227766,
+        1000.0,
+        17782794.100389227
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Power of 10 · trees",
+   "component": "Power of 10",
+   "guid": "2ebb82ef-1f90-4ac9-9a71-1fe0f4ef7044",
+   "key": "Maths/Polynomials/Power of 10",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.003162278,
+        1.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        3.16227766,
+        1000.0,
+        17782794.100389227
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Power of 10 · one",
+   "component": "Power of 10",
+   "guid": "2ebb82ef-1f90-4ac9-9a71-1fe0f4ef7044",
+   "key": "Maths/Polynomials/Power of 10",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        31.622776602
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Power of 2 · lists",
+   "component": "Power of 2",
+   "guid": "7a1e5fd7-b7da-4244-a261-f1da66614992",
+   "key": "Maths/Polynomials/Power of 2",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.176776695,
+        1.0,
+        1.414213562,
+        8.0,
+        152.21851072
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Power of 2 · trees",
+   "component": "Power of 2",
+   "guid": "7a1e5fd7-b7da-4244-a261-f1da66614992",
+   "key": "Maths/Polynomials/Power of 2",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.176776695,
+        1.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        1.414213562,
+        8.0,
+        152.21851072
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Power of 2 · one",
+   "component": "Power of 2",
+   "guid": "7a1e5fd7-b7da-4244-a261-f1da66614992",
+   "key": "Maths/Polynomials/Power of 2",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        2.828427125
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Power of E · lists",
+   "component": "Power of E",
+   "guid": "c717f26f-e4a0-475c-8e1c-b8f77af1bc99",
+   "key": "Maths/Polynomials/Power of E",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.082084999,
+        1.0,
+        1.648721271,
+        20.085536923,
+        1408.104848205
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Power of E · trees",
+   "component": "Power of E",
+   "guid": "c717f26f-e4a0-475c-8e1c-b8f77af1bc99",
+   "key": "Maths/Polynomials/Power of E",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.082084999,
+        1.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        1.648721271,
+        20.085536923,
+        1408.104848205
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Power of E · one",
+   "component": "Power of E",
+   "guid": "c717f26f-e4a0-475c-8e1c-b8f77af1bc99",
+   "key": "Maths/Polynomials/Power of E",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        4.48168907
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Log N · lists",
+   "component": "Log N",
+   "guid": "7ab8d289-26a2-4dd4-b4ad-df5b477999d8",
+   "key": "Maths/Polynomials/Log N",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        "nan",
+        "-inf",
+        -0.5,
+        0.79248125,
+        1.428990498
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Log N · trees",
+   "component": "Log N",
+   "guid": "7ab8d289-26a2-4dd4-b4ad-df5b477999d8",
+   "key": "Maths/Polynomials/Log N",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        "nan",
+        "-inf"
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        -1.0,
+        0.79248125,
+        1.428990498
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Log N · one",
+   "component": "Log N",
+   "guid": "7ab8d289-26a2-4dd4-b4ad-df5b477999d8",
+   "key": "Maths/Polynomials/Log N",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.584962501
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Logarithm · lists",
+   "component": "Logarithm",
+   "guid": "27d6f724-a701-4585-992f-3897488abf08",
+   "key": "Maths/Polynomials/Logarithm",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        "nan",
+        "-inf",
+        -0.301029996,
+        0.477121255,
+        0.860338007
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Logarithm · trees",
+   "component": "Logarithm",
+   "guid": "27d6f724-a701-4585-992f-3897488abf08",
+   "key": "Maths/Polynomials/Logarithm",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        "nan",
+        "-inf"
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        -0.301029996,
+        0.477121255,
+        0.860338007
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Logarithm · one",
+   "component": "Logarithm",
+   "guid": "27d6f724-a701-4585-992f-3897488abf08",
+   "key": "Maths/Polynomials/Logarithm",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.176091259
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Natural logarithm · lists",
+   "component": "Natural logarithm",
+   "guid": "23afc7aa-2d2f-4ae7-b876-bf366246b826",
+   "key": "Maths/Polynomials/Natural logarithm",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        "nan",
+        "-inf",
+        -0.693147181,
+        1.098612289,
+        1.981001469
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Natural logarithm · trees",
+   "component": "Natural logarithm",
+   "guid": "23afc7aa-2d2f-4ae7-b876-bf366246b826",
+   "key": "Maths/Polynomials/Natural logarithm",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        "nan",
+        "-inf"
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        -0.693147181,
+        1.098612289,
+        1.981001469
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Polynomials/Natural logarithm · one",
+   "component": "Natural logarithm",
+   "guid": "23afc7aa-2d2f-4ae7-b876-bf366246b826",
+   "key": "Maths/Polynomials/Natural logarithm",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.405465108
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Script/Evaluate · lists",
+   "component": "Evaluate",
+   "guid": "cc2b626f-6eff-4d08-9829-2877560693f4",
+   "key": "Maths/Script/Evaluate",
+   "inputs": [
+    {
+     "type": "text",
+     "tree": {
+      "{0}": [
+       "alpha",
+       "Beta c",
+       "",
+       "12"
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        12
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "Expression generated an error for (x, y): Unknown variable encountered: alpha",
+    "Expression generated an error for (x, y): Unknown variable encountered: Beta"
+   ]
+  },
+  {
+   "name": "Maths/Script/Evaluate · trees",
+   "component": "Evaluate",
+   "guid": "cc2b626f-6eff-4d08-9829-2877560693f4",
+   "key": "Maths/Script/Evaluate",
+   "inputs": [
+    {
+     "type": "text",
+     "tree": {
+      "{0;0}": [
+       "alpha",
+       "Beta c"
+      ],
+      "{0;1}": [
+       "",
+       "12"
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        12
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "Expression generated an error for (x, y): Unknown variable encountered: alpha",
+    "Expression generated an error for (x, y): Unknown variable encountered: Beta"
+   ]
+  },
+  {
+   "name": "Maths/Script/Evaluate · one",
+   "component": "Evaluate",
+   "guid": "cc2b626f-6eff-4d08-9829-2877560693f4",
+   "key": "Maths/Script/Evaluate",
+   "inputs": [
+    {
+     "type": "text",
+     "tree": {
+      "{0}": [
+       "motus"
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "Expression generated an error for (x, y): Unknown variable encountered: motus"
+   ]
+  },
+  {
+   "name": "Maths/Script/Expression · lists",
+   "component": "Expression",
+   "guid": "9df5e896-552d-4c8c-b9ca-4fc147ffa022",
+   "key": "Maths/Script/Expression",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        "-2.5, 2",
+        "0, 4",
+        "0.5, 4",
+        "3, 4",
+        "7.25, 4"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Script/Expression · trees",
+   "component": "Expression",
+   "guid": "9df5e896-552d-4c8c-b9ca-4fc147ffa022",
+   "key": "Maths/Script/Expression",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        "-2.5, 2",
+        "0, 4"
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        "0.5, 2",
+        "3, 4",
+        "7.25, 4"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Script/Expression · one",
+   "component": "Expression",
+   "guid": "9df5e896-552d-4c8c-b9ca-4fc147ffa022",
+   "key": "Maths/Script/Expression",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        "1.5, 2"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Cosine · lists",
+   "component": "Cosine",
+   "guid": "d2d2a900-780c-4d58-9a35-1f9d8d35df6f",
+   "key": "Maths/Trig/Cosine",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        -0.801143616,
+        1.0,
+        0.877582562,
+        -0.989992497,
+        0.567924173
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Cosine · trees",
+   "component": "Cosine",
+   "guid": "d2d2a900-780c-4d58-9a35-1f9d8d35df6f",
+   "key": "Maths/Trig/Cosine",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -0.801143616,
+        1.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.877582562,
+        -0.989992497,
+        0.567924173
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Cosine · one",
+   "component": "Cosine",
+   "guid": "d2d2a900-780c-4d58-9a35-1f9d8d35df6f",
+   "key": "Maths/Trig/Cosine",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.070737202
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Sinc · lists",
+   "component": "Sinc",
+   "guid": "a2d9503d-a83c-4d71-81e0-02af8d09cd0c",
+   "key": "Maths/Trig/Sinc",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.239388858,
+        1.0,
+        0.958851077,
+        0.047040003,
+        0.113528397
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Sinc · trees",
+   "component": "Sinc",
+   "guid": "a2d9503d-a83c-4d71-81e0-02af8d09cd0c",
+   "key": "Maths/Trig/Sinc",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.239388858,
+        1.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.958851077,
+        0.047040003,
+        0.113528397
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Sinc · one",
+   "component": "Sinc",
+   "guid": "a2d9503d-a83c-4d71-81e0-02af8d09cd0c",
+   "key": "Maths/Trig/Sinc",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.664996658
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Sine · lists",
+   "component": "Sine",
+   "guid": "7663efbb-d9b8-4c6a-a0da-c3750a7bbe77",
+   "key": "Maths/Trig/Sine",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        -0.598472144,
+        0.0,
+        0.479425539,
+        0.141120008,
+        0.823080879
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Sine · trees",
+   "component": "Sine",
+   "guid": "7663efbb-d9b8-4c6a-a0da-c3750a7bbe77",
+   "key": "Maths/Trig/Sine",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -0.598472144,
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.479425539,
+        0.141120008,
+        0.823080879
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Sine · one",
+   "component": "Sine",
+   "guid": "7663efbb-d9b8-4c6a-a0da-c3750a7bbe77",
+   "key": "Maths/Trig/Sine",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.997494987
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Tangent · lists",
+   "component": "Tangent",
+   "guid": "0f31784f-7177-4104-8500-1f4f4a306df4",
+   "key": "Maths/Trig/Tangent",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.747022297,
+        0.0,
+        0.54630249,
+        -0.142546543,
+        1.44927953
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Tangent · trees",
+   "component": "Tangent",
+   "guid": "0f31784f-7177-4104-8500-1f4f4a306df4",
+   "key": "Maths/Trig/Tangent",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.747022297,
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.54630249,
+        -0.142546543,
+        1.44927953
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Tangent · one",
+   "component": "Tangent",
+   "guid": "0f31784f-7177-4104-8500-1f4f4a306df4",
+   "key": "Maths/Trig/Tangent",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        14.101419947
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/ArcCosine · lists",
+   "component": "ArcCosine",
+   "guid": "49584390-d541-41f7-b5f6-1f9515ac0f73",
+   "key": "Maths/Trig/ArcCosine",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        "nan",
+        1.570796327,
+        1.047197551,
+        "nan",
+        "nan"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/ArcCosine · trees",
+   "component": "ArcCosine",
+   "guid": "49584390-d541-41f7-b5f6-1f9515ac0f73",
+   "key": "Maths/Trig/ArcCosine",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        "nan",
+        1.570796327
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        1.047197551,
+        "nan",
+        "nan"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/ArcCosine · one",
+   "component": "ArcCosine",
+   "guid": "49584390-d541-41f7-b5f6-1f9515ac0f73",
+   "key": "Maths/Trig/ArcCosine",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        "nan"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/ArcSine · lists",
+   "component": "ArcSine",
+   "guid": "cc15ba56-fae7-4f05-b599-cb7c43b60e11",
+   "key": "Maths/Trig/ArcSine",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        "nan",
+        0.0,
+        0.523598776,
+        "nan",
+        "nan"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/ArcSine · trees",
+   "component": "ArcSine",
+   "guid": "cc15ba56-fae7-4f05-b599-cb7c43b60e11",
+   "key": "Maths/Trig/ArcSine",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        "nan",
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.523598776,
+        "nan",
+        "nan"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/ArcSine · one",
+   "component": "ArcSine",
+   "guid": "cc15ba56-fae7-4f05-b599-cb7c43b60e11",
+   "key": "Maths/Trig/ArcSine",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        "nan"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/ArcTangent · lists",
+   "component": "ArcTangent",
+   "guid": "b4647919-d041-419e-99f5-fa0dc0ddb8b6",
+   "key": "Maths/Trig/ArcTangent",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        -1.19028995,
+        0.0,
+        0.463647609,
+        1.249045772,
+        1.433730152
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/ArcTangent · trees",
+   "component": "ArcTangent",
+   "guid": "b4647919-d041-419e-99f5-fa0dc0ddb8b6",
+   "key": "Maths/Trig/ArcTangent",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -1.19028995,
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.463647609,
+        1.249045772,
+        1.433730152
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/ArcTangent · one",
+   "component": "ArcTangent",
+   "guid": "b4647919-d041-419e-99f5-fa0dc0ddb8b6",
+   "key": "Maths/Trig/ArcTangent",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.982793723
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/CoSecant · lists",
+   "component": "CoSecant",
+   "guid": "d222500b-dfd5-45e0-933e-eabefd07cbfa",
+   "key": "Maths/Trig/CoSecant",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        -1.670921546,
+        1.7976931348623157e+308,
+        2.085829643,
+        7.086167396,
+        1.214947432
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/CoSecant · trees",
+   "component": "CoSecant",
+   "guid": "d222500b-dfd5-45e0-933e-eabefd07cbfa",
+   "key": "Maths/Trig/CoSecant",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -1.670921546,
+        1.7976931348623157e+308
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        2.085829643,
+        7.086167396,
+        1.214947432
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/CoSecant · one",
+   "component": "CoSecant",
+   "guid": "d222500b-dfd5-45e0-933e-eabefd07cbfa",
+   "key": "Maths/Trig/CoSecant",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.002511304
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/CoTangent · lists",
+   "component": "CoTangent",
+   "guid": "1f602c33-f38e-4f47-898b-359f0a4de3c2",
+   "key": "Maths/Trig/CoTangent",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.338648128,
+        1.7976931348623157e+308,
+        1.830487722,
+        -7.015252551,
+        0.689998016
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/CoTangent · trees",
+   "component": "CoTangent",
+   "guid": "1f602c33-f38e-4f47-898b-359f0a4de3c2",
+   "key": "Maths/Trig/CoTangent",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        1.338648128,
+        1.7976931348623157e+308
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        1.830487722,
+        -7.015252551,
+        0.689998016
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/CoTangent · one",
+   "component": "CoTangent",
+   "guid": "1f602c33-f38e-4f47-898b-359f0a4de3c2",
+   "key": "Maths/Trig/CoTangent",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.070914844
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Secant · lists",
+   "component": "Secant",
+   "guid": "60103def-1bb7-4700-b294-3a89100525c4",
+   "key": "Maths/Trig/Secant",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        -1.248215651,
+        1.0,
+        1.139493927,
+        -1.010108666,
+        1.760798443
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Secant · trees",
+   "component": "Secant",
+   "guid": "60103def-1bb7-4700-b294-3a89100525c4",
+   "key": "Maths/Trig/Secant",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -1.248215651,
+        1.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        1.139493927,
+        -1.010108666,
+        1.760798443
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Secant · one",
+   "component": "Secant",
+   "guid": "60103def-1bb7-4700-b294-3a89100525c4",
+   "key": "Maths/Trig/Secant",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        14.136832903
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Degrees · lists",
+   "component": "Degrees",
+   "guid": "0d77c51e-584f-44e8-aed2-c2ddf4803888",
+   "key": "Maths/Trig/Degrees",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "D",
+     "tree": [
+      [
+       "{0}",
+       [
+        -143.239448783,
+        0.0,
+        28.647889757,
+        171.887338539,
+        415.39440147
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Degrees · trees",
+   "component": "Degrees",
+   "guid": "0d77c51e-584f-44e8-aed2-c2ddf4803888",
+   "key": "Maths/Trig/Degrees",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "D",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -143.239448783,
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        28.647889757,
+        171.887338539,
+        415.39440147
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Degrees · one",
+   "component": "Degrees",
+   "guid": "0d77c51e-584f-44e8-aed2-c2ddf4803888",
+   "key": "Maths/Trig/Degrees",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "D",
+     "tree": [
+      [
+       "{0}",
+       [
+        85.94366927
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Radians · lists",
+   "component": "Radians",
+   "guid": "a4cd2751-414d-42ec-8916-476ebf62d7fe",
+   "key": "Maths/Trig/Radians",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        -0.043633231,
+        0.0,
+        0.008726646,
+        0.052359878,
+        0.126536371
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Radians · trees",
+   "component": "Radians",
+   "guid": "a4cd2751-414d-42ec-8916-476ebf62d7fe",
+   "key": "Maths/Trig/Radians",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -0.043633231,
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.008726646,
+        0.052359878,
+        0.126536371
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Radians · one",
+   "component": "Radians",
+   "guid": "a4cd2751-414d-42ec-8916-476ebf62d7fe",
+   "key": "Maths/Trig/Radians",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.026179939
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Right Trigonometry · lists",
+   "component": "Right Trigonometry",
+   "guid": "e75d4624-8ee2-4067-ac8d-c56bdc901d83",
+   "key": "Maths/Trig/Right Trigonometry",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "α",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "β",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "P",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "Q",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "Alpha, Beta and Gamma angles do not sum up to Pi, which precludes a valid triangle.",
+    "Alpha angle is set to zero which precludes a valid triangle."
+   ]
+  },
+  {
+   "name": "Maths/Trig/Right Trigonometry · trees",
+   "component": "Right Trigonometry",
+   "guid": "e75d4624-8ee2-4067-ac8d-c56bdc901d83",
+   "key": "Maths/Trig/Right Trigonometry",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "α",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "β",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "P",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "Q",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "Alpha, Beta and Gamma angles do not sum up to Pi, which precludes a valid triangle.",
+    "Alpha angle is set to zero which precludes a valid triangle."
+   ]
+  },
+  {
+   "name": "Maths/Trig/Right Trigonometry · one",
+   "component": "Right Trigonometry",
+   "guid": "e75d4624-8ee2-4067-ac8d-c56bdc901d83",
+   "key": "Maths/Trig/Right Trigonometry",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "α",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "β",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "P",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "Q",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "Alpha, Beta and Gamma angles do not sum up to Pi, which precludes a valid triangle."
+   ]
+  },
+  {
+   "name": "Maths/Trig/Triangle Trigonometry · lists",
+   "component": "Triangle Trigonometry",
+   "guid": "92af1a02-9b87-43a0-8c45-0ce1b81555ec",
+   "key": "Maths/Trig/Triangle Trigonometry",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "α",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "β",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "γ",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "A",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "B",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "Alpha, Beta and Gamma angles do not sum up to Pi, which precludes a valid triangle.",
+    "Alpha angle is set to zero which precludes a valid triangle."
+   ]
+  },
+  {
+   "name": "Maths/Trig/Triangle Trigonometry · trees",
+   "component": "Triangle Trigonometry",
+   "guid": "92af1a02-9b87-43a0-8c45-0ce1b81555ec",
+   "key": "Maths/Trig/Triangle Trigonometry",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "α",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "β",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "γ",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "A",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "B",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "Alpha, Beta and Gamma angles do not sum up to Pi, which precludes a valid triangle.",
+    "Alpha angle is set to zero which precludes a valid triangle."
+   ]
+  },
+  {
+   "name": "Maths/Trig/Triangle Trigonometry · one",
+   "component": "Triangle Trigonometry",
+   "guid": "92af1a02-9b87-43a0-8c45-0ce1b81555ec",
+   "key": "Maths/Trig/Triangle Trigonometry",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "α",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "β",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "γ",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "A",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "B",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "Alpha, Beta and Gamma angles do not sum up to Pi, which precludes a valid triangle."
+   ]
+  },
+  {
+   "name": "Maths/Trig/Centroid · lists",
+   "component": "Centroid",
+   "guid": "afbcbad4-2a2a-4954-8040-d999e316d2bd",
+   "key": "Maths/Trig/Centroid",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        -4,
+        5,
+        0.5
+       ],
+       [
+        2,
+        2,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "AB",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "BC",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "CA",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Centroid · trees",
+   "component": "Centroid",
+   "guid": "afbcbad4-2a2a-4954-8040-d999e316d2bd",
+   "key": "Maths/Trig/Centroid",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0;0}": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        2,
+        3
+       ]
+      ],
+      "{0;1}": [
+       [
+        -4,
+        5,
+        0.5
+       ],
+       [
+        2,
+        2,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "AB",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "BC",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "CA",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Centroid · one",
+   "component": "Centroid",
+   "guid": "afbcbad4-2a2a-4954-8040-d999e316d2bd",
+   "key": "Maths/Trig/Centroid",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        3,
+        4,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "AB",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "BC",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "CA",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Circumcentre · lists",
+   "component": "Circumcentre",
+   "guid": "21d0767c-5340-4087-aa09-398d0e706908",
+   "key": "Maths/Trig/Circumcentre",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        -4,
+        5,
+        0.5
+       ],
+       [
+        2,
+        2,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "AB",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "BC",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "CA",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Circumcentre · trees",
+   "component": "Circumcentre",
+   "guid": "21d0767c-5340-4087-aa09-398d0e706908",
+   "key": "Maths/Trig/Circumcentre",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0;0}": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        2,
+        3
+       ]
+      ],
+      "{0;1}": [
+       [
+        -4,
+        5,
+        0.5
+       ],
+       [
+        2,
+        2,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "AB",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "BC",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "CA",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Circumcentre · one",
+   "component": "Circumcentre",
+   "guid": "21d0767c-5340-4087-aa09-398d0e706908",
+   "key": "Maths/Trig/Circumcentre",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        3,
+        4,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "AB",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "BC",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "CA",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Incentre · lists",
+   "component": "Incentre",
+   "guid": "c3342ea2-e181-46aa-a9b9-e438ccbfb831",
+   "key": "Maths/Trig/Incentre",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        -4,
+        5,
+        0.5
+       ],
+       [
+        2,
+        2,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "A",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "B",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Incentre · trees",
+   "component": "Incentre",
+   "guid": "c3342ea2-e181-46aa-a9b9-e438ccbfb831",
+   "key": "Maths/Trig/Incentre",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0;0}": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        2,
+        3
+       ]
+      ],
+      "{0;1}": [
+       [
+        -4,
+        5,
+        0.5
+       ],
+       [
+        2,
+        2,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "A",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "B",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Incentre · one",
+   "component": "Incentre",
+   "guid": "c3342ea2-e181-46aa-a9b9-e438ccbfb831",
+   "key": "Maths/Trig/Incentre",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        3,
+        4,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "I",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "A",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "B",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Orthocentre · lists",
+   "component": "Orthocentre",
+   "guid": "36dd5551-b6bd-4246-bd2f-1fd91eb2f02d",
+   "key": "Maths/Trig/Orthocentre",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        -4,
+        5,
+        0.5
+       ],
+       [
+        2,
+        2,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "AB",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "BC",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "CA",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Orthocentre · trees",
+   "component": "Orthocentre",
+   "guid": "36dd5551-b6bd-4246-bd2f-1fd91eb2f02d",
+   "key": "Maths/Trig/Orthocentre",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0;0}": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        2,
+        3
+       ]
+      ],
+      "{0;1}": [
+       [
+        -4,
+        5,
+        0.5
+       ],
+       [
+        2,
+        2,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "AB",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "BC",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "CA",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        null,
+        null
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null,
+        null
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Trig/Orthocentre · one",
+   "component": "Orthocentre",
+   "guid": "36dd5551-b6bd-4246-bd2f-1fd91eb2f02d",
+   "key": "Maths/Trig/Orthocentre",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        3,
+        4,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        0,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "AB",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "BC",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "CA",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Epsilon · lists",
+   "component": "Epsilon",
+   "guid": "deadf87d-99a6-4980-90c3-f98350aa6f0f",
+   "key": "Maths/Util/Epsilon",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Epsilon · trees",
+   "component": "Epsilon",
+   "guid": "deadf87d-99a6-4980-90c3-f98350aa6f0f",
+   "key": "Maths/Util/Epsilon",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -0.0,
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Epsilon · one",
+   "component": "Epsilon",
+   "guid": "deadf87d-99a6-4980-90c3-f98350aa6f0f",
+   "key": "Maths/Util/Epsilon",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Golden Ratio · lists",
+   "component": "Golden Ratio",
+   "guid": "cb22d3ed-93d8-4629-bdf2-c0c7c25afd2c",
+   "key": "Maths/Util/Golden Ratio",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        -4.045084972,
+        0.0,
+        0.809016994,
+        4.854101966,
+        11.730746418
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Golden Ratio · trees",
+   "component": "Golden Ratio",
+   "guid": "cb22d3ed-93d8-4629-bdf2-c0c7c25afd2c",
+   "key": "Maths/Util/Golden Ratio",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -4.045084972,
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.809016994,
+        4.854101966,
+        11.730746418
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Golden Ratio · one",
+   "component": "Golden Ratio",
+   "guid": "cb22d3ed-93d8-4629-bdf2-c0c7c25afd2c",
+   "key": "Maths/Util/Golden Ratio",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        2.427050983
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Natural logarithm · lists",
+   "component": "Natural logarithm",
+   "guid": "b6cac37c-21b9-46c6-bd0d-17ff67796578",
+   "key": "Maths/Util/Natural logarithm",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        -6.795704571,
+        0.0,
+        1.359140914,
+        8.154845485,
+        19.707543256
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Natural logarithm · trees",
+   "component": "Natural logarithm",
+   "guid": "b6cac37c-21b9-46c6-bd0d-17ff67796578",
+   "key": "Maths/Util/Natural logarithm",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -6.795704571,
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        1.359140914,
+        8.154845485,
+        19.707543256
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Natural logarithm · one",
+   "component": "Natural logarithm",
+   "guid": "b6cac37c-21b9-46c6-bd0d-17ff67796578",
+   "key": "Maths/Util/Natural logarithm",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        4.077422743
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Pi · lists",
+   "component": "Pi",
+   "guid": "0d2ccfb3-9d41-4759-9452-da6a522c3eaa",
+   "key": "Maths/Util/Pi",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        -7.853981634,
+        0.0,
+        1.570796327,
+        9.424777961,
+        22.776546739
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Pi · trees",
+   "component": "Pi",
+   "guid": "0d2ccfb3-9d41-4759-9452-da6a522c3eaa",
+   "key": "Maths/Util/Pi",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -7.853981634,
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        1.570796327,
+        9.424777961,
+        22.776546739
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Pi · one",
+   "component": "Pi",
+   "guid": "0d2ccfb3-9d41-4759-9452-da6a522c3eaa",
+   "key": "Maths/Util/Pi",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "y",
+     "tree": [
+      [
+       "{0}",
+       [
+        4.71238898
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Extremes · lists",
+   "component": "Extremes",
+   "guid": "37084b3f-2b66-4f3a-9737-80d0b0b7f0cb",
+   "key": "Maths/Util/Extremes",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "V-",
+     "tree": [
+      [
+       "{0}",
+       [
+        -2.5,
+        0.0,
+        0.5,
+        3.0,
+        4.0
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "V+",
+     "tree": [
+      [
+       "{0}",
+       [
+        2.0,
+        4.0,
+        4.0,
+        4.0,
+        7.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Extremes · trees",
+   "component": "Extremes",
+   "guid": "37084b3f-2b66-4f3a-9737-80d0b0b7f0cb",
+   "key": "Maths/Util/Extremes",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "V-",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -2.5,
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.5,
+        3.0,
+        4.0
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "V+",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        2.0,
+        4.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        2.0,
+        4.0,
+        7.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Extremes · one",
+   "component": "Extremes",
+   "guid": "37084b3f-2b66-4f3a-9737-80d0b0b7f0cb",
+   "key": "Maths/Util/Extremes",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "V-",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.5
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "V+",
+     "tree": [
+      [
+       "{0}",
+       [
+        2.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Maximum · lists",
+   "component": "Maximum",
+   "guid": "0d1e2027-f153-460d-84c0-f9af431b08cb",
+   "key": "Maths/Util/Maximum",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        2.0,
+        4.0,
+        4.0,
+        4.0,
+        7.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Maximum · trees",
+   "component": "Maximum",
+   "guid": "0d1e2027-f153-460d-84c0-f9af431b08cb",
+   "key": "Maths/Util/Maximum",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        2.0,
+        4.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        2.0,
+        4.0,
+        7.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Maximum · one",
+   "component": "Maximum",
+   "guid": "0d1e2027-f153-460d-84c0-f9af431b08cb",
+   "key": "Maths/Util/Maximum",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        2.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Minimum · lists",
+   "component": "Minimum",
+   "guid": "57308b30-772d-4919-ac67-e86c18f3a996",
+   "key": "Maths/Util/Minimum",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        -2.5,
+        0.0,
+        0.5,
+        3.0,
+        4.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Minimum · trees",
+   "component": "Minimum",
+   "guid": "57308b30-772d-4919-ac67-e86c18f3a996",
+   "key": "Maths/Util/Minimum",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -2.5,
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.5,
+        3.0,
+        4.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Minimum · one",
+   "component": "Minimum",
+   "guid": "57308b30-772d-4919-ac67-e86c18f3a996",
+   "key": "Maths/Util/Minimum",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.5
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Round · lists",
+   "component": "Round",
+   "guid": "a50c4a3b-0177-4c91-8556-db95de6c56c8",
+   "key": "Maths/Util/Round",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "N",
+     "tree": [
+      [
+       "{0}",
+       [
+        -3,
+        0,
+        1,
+        3,
+        7
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "F",
+     "tree": [
+      [
+       "{0}",
+       [
+        -3,
+        0,
+        0,
+        3,
+        7
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0}",
+       [
+        -2,
+        0,
+        1,
+        3,
+        8
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Round · trees",
+   "component": "Round",
+   "guid": "a50c4a3b-0177-4c91-8556-db95de6c56c8",
+   "key": "Maths/Util/Round",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "N",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -3,
+        0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        1,
+        3,
+        7
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "F",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -3,
+        0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0,
+        3,
+        7
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -2,
+        0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        1,
+        3,
+        8
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Round · one",
+   "component": "Round",
+   "guid": "a50c4a3b-0177-4c91-8556-db95de6c56c8",
+   "key": "Maths/Util/Round",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "N",
+     "tree": [
+      [
+       "{0}",
+       [
+        2
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "F",
+     "tree": [
+      [
+       "{0}",
+       [
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0}",
+       [
+        2
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Average · lists",
+   "component": "Average",
+   "guid": "7986486c-621a-48fb-8f27-a28a22c91cc9",
+   "key": "Maths/Util/Average",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "AM",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.65
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Average · trees",
+   "component": "Average",
+   "guid": "7986486c-621a-48fb-8f27-a28a22c91cc9",
+   "key": "Maths/Util/Average",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "AM",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -1.25
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        3.583333333
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Average · one",
+   "component": "Average",
+   "guid": "7986486c-621a-48fb-8f27-a28a22c91cc9",
+   "key": "Maths/Util/Average",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "AM",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.5
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Blur Numbers · lists",
+   "component": "Blur Numbers",
+   "guid": "57e1d392-e3fb-4de9-be98-982854a92351",
+   "key": "Maths/Util/Blur Numbers",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       2,
+       5
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "N",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -6.5,
+        7.0,
+        0.25,
+        -3.5,
+        10.75
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        27500.0,
+        -17990.0,
+        1750.5,
+        15200.5,
+        -26452.75
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Blur Numbers · trees",
+   "component": "Blur Numbers",
+   "guid": "57e1d392-e3fb-4de9-be98-982854a92351",
+   "key": "Maths/Util/Blur Numbers",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       2,
+       5
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false,
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "N",
+     "tree": [
+      [
+       "{0;0;0}",
+       [
+        -12.5,
+        10.0
+       ]
+      ],
+      [
+       "{0;0;1}",
+       [
+        -2.5,
+        0.0
+       ]
+      ],
+      [
+       "{0;1;0}",
+       [
+        4.0,
+        -0.5,
+        10.75
+       ]
+      ],
+      [
+       "{0;1;1}",
+       [
+        9639.0,
+        1826.5,
+        -11454.75
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Blur Numbers · one",
+   "component": "Blur Numbers",
+   "guid": "57e1d392-e3fb-4de9-be98-982854a92351",
+   "key": "Maths/Util/Blur Numbers",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "N",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        1.5
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Blur Numbers · by hand 1",
+   "component": "Blur Numbers",
+   "guid": "57e1d392-e3fb-4de9-be98-982854a92351",
+   "key": "Maths/Util/Blur Numbers",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0,
+       10,
+       0,
+       10,
+       0
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0.5
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       1
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "N",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.0,
+        5.0,
+        5.0,
+        5.0,
+        0.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Blur Numbers · by hand 2",
+   "component": "Blur Numbers",
+   "guid": "57e1d392-e3fb-4de9-be98-982854a92351",
+   "key": "Maths/Util/Blur Numbers",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0,
+       10,
+       0,
+       10,
+       0
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0.5
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       false
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "N",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        3.125,
+        4.375,
+        5.0,
+        4.375,
+        3.125
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Blur Numbers · by hand 3",
+   "component": "Blur Numbers",
+   "guid": "57e1d392-e3fb-4de9-be98-982854a92351",
+   "key": "Maths/Util/Blur Numbers",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0,
+       10
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0.5
+      ]
+     }
+    },
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       1
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "N",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.0,
+        10.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Clamp · lists",
+   "component": "Clamp",
+   "guid": "116df248-630e-4045-8c81-58693d1ff3a4",
+   "key": "Maths/Util/Clamp",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        10
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Clamp · trees",
+   "component": "Clamp",
+   "guid": "116df248-630e-4045-8c81-58693d1ff3a4",
+   "key": "Maths/Util/Clamp",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        10
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.0,
+        3.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.5,
+        3.0,
+        3.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Clamp · one",
+   "component": "Clamp",
+   "guid": "116df248-630e-4045-8c81-58693d1ff3a4",
+   "key": "Maths/Util/Clamp",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "domain",
+     "tree": {
+      "{0}": [
+       [
+        0,
+        10
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "C",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.5
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Interpolate data · lists",
+   "component": "Interpolate data",
+   "guid": "e168ff6b-e5c0-48f1-b831-f6996bf3b459",
+   "key": "Maths/Util/Interpolate data",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "V",
+     "tree": [
+      [
+       "{0}",
+       [
+        7.25,
+        7.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Interpolate data · trees",
+   "component": "Interpolate data",
+   "guid": "e168ff6b-e5c0-48f1-b831-f6996bf3b459",
+   "key": "Maths/Util/Interpolate data",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "V",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        7.25,
+        7.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Interpolate data · one",
+   "component": "Interpolate data",
+   "guid": "e168ff6b-e5c0-48f1-b831-f6996bf3b459",
+   "key": "Maths/Util/Interpolate data",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "V",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.5
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "A single value cannot be interpolated"
+   ]
+  },
+  {
+   "name": "Maths/Util/Smooth Numbers · lists",
+   "component": "Smooth Numbers",
+   "guid": "5b424e1c-d061-43cd-8c20-db84564b0502",
+   "key": "Maths/Util/Smooth Numbers",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "N",
+     "tree": [
+      [
+       "{0}",
+       [
+        -2.5,
+        0.0,
+        0.5,
+        3.0,
+        7.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Smooth Numbers · trees",
+   "component": "Smooth Numbers",
+   "guid": "5b424e1c-d061-43cd-8c20-db84564b0502",
+   "key": "Maths/Util/Smooth Numbers",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "N",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -2.5,
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.5,
+        3.0,
+        7.25
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Smooth Numbers · one",
+   "component": "Smooth Numbers",
+   "guid": "5b424e1c-d061-43cd-8c20-db84564b0502",
+   "key": "Maths/Util/Smooth Numbers",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "N",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.5
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Truncate · lists",
+   "component": "Truncate",
+   "guid": "bd96f893-d57b-4f04-90d0-dca0d72ff2f9",
+   "key": "Maths/Util/Truncate",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0;0}",
+       []
+      ],
+      [
+       "{0;1}",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Truncate · trees",
+   "component": "Truncate",
+   "guid": "bd96f893-d57b-4f04-90d0-dca0d72ff2f9",
+   "key": "Maths/Util/Truncate",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0;0;0}",
+       []
+      ],
+      [
+       "{0;0;1}",
+       []
+      ],
+      [
+       "{0;1;0}",
+       []
+      ],
+      [
+       "{0;1;1}",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Truncate · one",
+   "component": "Truncate",
+   "guid": "bd96f893-d57b-4f04-90d0-dca0d72ff2f9",
+   "key": "Maths/Util/Truncate",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0;0}",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Truncate · by hand 1",
+   "component": "Truncate",
+   "guid": "bd96f893-d57b-4f04-90d0-dca0d72ff2f9",
+   "key": "Maths/Util/Truncate",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0.2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Truncate · by hand 2",
+   "component": "Truncate",
+   "guid": "bd96f893-d57b-4f04-90d0-dca0d72ff2f9",
+   "key": "Maths/Util/Truncate",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Truncate · by hand 3",
+   "component": "Truncate",
+   "guid": "bd96f893-d57b-4f04-90d0-dca0d72ff2f9",
+   "key": "Maths/Util/Truncate",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       5,
+       1,
+       4,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0.3
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        2.0,
+        3.0,
+        4.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Truncate · by hand 4",
+   "component": "Truncate",
+   "guid": "bd96f893-d57b-4f04-90d0-dca0d72ff2f9",
+   "key": "Maths/Util/Truncate",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       5,
+       1,
+       4,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0.5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "T",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        2.0,
+        3.0,
+        4.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Maths/Util/Weighted Average · lists",
+   "component": "Weighted Average",
+   "guid": "338666eb-14c5-4d9b-82e2-2b5be60655df",
+   "key": "Maths/Util/Weighted Average",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       -2.5,
+       0,
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "AM",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "You must supply equal amounts of weights and values"
+   ]
+  },
+  {
+   "name": "Maths/Util/Weighted Average · trees",
+   "component": "Weighted Average",
+   "guid": "338666eb-14c5-4d9b-82e2-2b5be60655df",
+   "key": "Maths/Util/Weighted Average",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0;0}": [
+       -2.5,
+       0
+      ],
+      "{0;1}": [
+       0.5,
+       3,
+       7.25
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "AM",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        -0.833333333
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "You must supply equal amounts of weights and values"
+   ]
+  },
+  {
+   "name": "Maths/Util/Weighted Average · one",
+   "component": "Weighted Average",
+   "guid": "338666eb-14c5-4d9b-82e2-2b5be60655df",
+   "key": "Maths/Util/Weighted Average",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       2
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "AM",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.5
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

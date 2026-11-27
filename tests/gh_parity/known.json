@@ -1,0 +1,10 @@
+{
+ "Maths/Polynomials/Square Root · lists": "the root of a negative number is a complex number in Grasshopper; here it is nothing",
+ "Maths/Polynomials/Square Root · trees": "the root of a negative number is a complex number in Grasshopper; here it is nothing",
+ "Sets/List/Replace Items · lists": "Grasshopper's own component throws on an index past the list and gives nothing at all; here the run is empty and the others answer",
+ "Sets/List/Replace Items · trees": "as above",
+ "Curve/Util/Offset Curve · by hand 1": "a curve that is not flat, no plane: Grasshopper gives nothing; here it is moved in the ground plan, its heights kept",
+ "Transform/Array/Linear Array · trees": "an empty branch of geometry against a list: Grasshopper runs it with nothing and answers nulls; here the branch stays empty",
+ "Transform/Array/Polar Array · trees": "an empty branch of geometry against a list: Grasshopper runs it with nothing and answers nulls; here the branch stays empty",
+ "Transform/Euclidean/Move · trees": "an empty branch of geometry against a list: Grasshopper runs it with nothing and answers nulls; here the branch stays empty"
+}

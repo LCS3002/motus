@@ -1,0 +1,610 @@
+[
+ {
+  "name": "integer from numbers",
+  "component": "Series",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      0
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      1
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      0.5,
+      1.5,
+      2.5,
+      3.5,
+      2.4,
+      2.6,
+      0.49999
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "integer from text",
+  "component": "Series",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      0
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      1
+     ]
+    }
+   },
+   {
+    "type": "text",
+    "tree": {
+     "{0}": [
+      "3",
+      "2.6",
+      "abc",
+      " 2 "
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "integer from booleans",
+  "component": "Series",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      0
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      1
+     ]
+    }
+   },
+   {
+    "type": "boolean",
+    "tree": {
+     "{0}": [
+      true,
+      false
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "number from text",
+  "component": "Construct Point",
+  "inputs": [
+   {
+    "type": "text",
+    "tree": {
+     "{0}": [
+      "3.5",
+      "abc",
+      "1e3",
+      " 2 ",
+      "1,5",
+      "-.5",
+      "2*3",
+      "pi"
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      0
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "number from booleans",
+  "component": "Construct Point",
+  "inputs": [
+   {
+    "type": "boolean",
+    "tree": {
+     "{0}": [
+      true,
+      false
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      0
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "number from integers",
+  "component": "Construct Point",
+  "inputs": [
+   {
+    "type": "integer",
+    "tree": {
+     "{0}": [
+      3,
+      -2
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      0
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "number from a point",
+  "component": "Construct Point",
+  "inputs": [
+   {
+    "type": "point",
+    "tree": {
+     "{0}": [
+      [
+       1,
+       2,
+       3
+      ]
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      0
+     ]
+    }
+   },
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "boolean from numbers",
+  "component": "Gate Not",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      0,
+      1,
+      2,
+      -1,
+      0.4
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "boolean from integers",
+  "component": "Gate Not",
+  "inputs": [
+   {
+    "type": "integer",
+    "tree": {
+     "{0}": [
+      0,
+      1,
+      7
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "boolean from text",
+  "component": "Gate Not",
+  "inputs": [
+   {
+    "type": "text",
+    "tree": {
+     "{0}": [
+      "true",
+      "false",
+      "True",
+      "FALSE",
+      "yes",
+      "no",
+      "1",
+      "0",
+      "abc"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "text from numbers",
+  "component": "Concatenate",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      1,
+      1.5,
+      0.1,
+      1e-10,
+      123456789.12345679,
+      1e+20,
+      -0.0,
+      0.30000000000000004,
+      0.3333333333333333,
+      1000000000000000.0,
+      1e+16,
+      0.0001,
+      1e-05
+     ]
+    }
+   },
+   {
+    "type": "text",
+    "tree": {
+     "{0}": [
+      "|"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "text from integers",
+  "component": "Concatenate",
+  "inputs": [
+   {
+    "type": "integer",
+    "tree": {
+     "{0}": [
+      3,
+      -2
+     ]
+    }
+   },
+   {
+    "type": "text",
+    "tree": {
+     "{0}": [
+      "|"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "text from booleans",
+  "component": "Concatenate",
+  "inputs": [
+   {
+    "type": "boolean",
+    "tree": {
+     "{0}": [
+      true,
+      false
+     ]
+    }
+   },
+   {
+    "type": "text",
+    "tree": {
+     "{0}": [
+      "|"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "text from points",
+  "component": "Concatenate",
+  "inputs": [
+   {
+    "type": "point",
+    "tree": {
+     "{0}": [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       0.5,
+       -1.25,
+       0.3333333333333333
+      ]
+     ]
+    }
+   },
+   {
+    "type": "text",
+    "tree": {
+     "{0}": [
+      "|"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "point from text",
+  "component": "Deconstruct",
+  "inputs": [
+   {
+    "type": "text",
+    "tree": {
+     "{0}": [
+      "1,2,3",
+      "{1,2,3}",
+      "1 2 3",
+      "1;2;3",
+      "abc",
+      "1,2"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "point from a number",
+  "component": "Deconstruct",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      5
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "vector from a point",
+  "component": "Vector Length",
+  "inputs": [
+   {
+    "type": "point",
+    "tree": {
+     "{0}": [
+      [
+       3,
+       4,
+       0
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "vector from text",
+  "component": "Vector Length",
+  "inputs": [
+   {
+    "type": "text",
+    "tree": {
+     "{0}": [
+      "3,4,0",
+      "{3,4,0}"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "vector from a number",
+  "component": "Vector Length",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      5
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "domain from numbers",
+  "component": "Deconstruct Domain",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      5,
+      -2,
+      0
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "domain from text",
+  "component": "Deconstruct Domain",
+  "inputs": [
+   {
+    "type": "text",
+    "tree": {
+     "{0}": [
+      "1 to 4",
+      "0,1",
+      "2"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "colour from text",
+  "component": "Split ARGB",
+  "inputs": [
+   {
+    "type": "text",
+    "tree": {
+     "{0}": [
+      "255,0,0",
+      "128,255,0,0",
+      "red",
+      "#ff0000",
+      "abc"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "colour from a point",
+  "component": "Split ARGB",
+  "inputs": [
+   {
+    "type": "point",
+    "tree": {
+     "{0}": [
+      [
+       255,
+       0,
+       0
+      ],
+      [
+       0.5,
+       0.5,
+       0.5
+      ],
+      [
+       300,
+       -5,
+       10
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "colour from numbers",
+  "component": "Split ARGB",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      0.5,
+      128,
+      0,
+      1
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "plane from a point",
+  "component": "Deconstruct Plane",
+  "inputs": [
+   {
+    "type": "point",
+    "tree": {
+     "{0}": [
+      [
+       1,
+       2,
+       3
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "text length of numbers",
+  "component": "Text Length",
+  "inputs": [
+   {
+    "type": "number",
+    "tree": {
+     "{0}": [
+      1.5,
+      10
+     ]
+    }
+   }
+  ]
+ }
+]

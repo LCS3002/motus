@@ -12,6 +12,10 @@ it as it comes, while the other phones turn the camera. Everything runs locally.
 The command is `motus`; `groundtrack` works too (the same command). The Python package keeps the
 code name `groundtrack`.
 
+**The motus family:** this repository (video to tracks, fields and motus live) and
+[**motus for Grasshopper**](https://github.com/LCS3002/motus-grasshopper), the Rhino 8 plugin that shapes the flow
+fields (streamlines, particles, crossings, a timeline) and exports them to Houdini.
+
 [Install](#install) · [Quick start](#quick-start) · [Pipeline](#the-pipeline) ·
 [motus live](#motus-live) · [Exports](#exports) · [Privacy](#privacy) · [Reference](#reference) ·
 [Licence](#licence)
@@ -241,10 +245,54 @@ motus app                               # motus live from the start menu; phones
 
 ---
 
+## motus nodes
+
+A node editor on the tracked paths, in the app: Grasshopper's way of working, without Rhino. A pass
+drawn in motus live comes in as paths that carry their data at every point (speed, time, heading,
+whether it was seen or guessed, and who caused a guess), and nodes filter, shape and colour them
+while the view draws the result as Live does: the same lines, ground, lens and dashed guesses.
+
+```powershell
+motus app                               # Nodes, from the start menu; it opens on a pass drawn in Live
+```
+
+* **Canvas.** Double-click to search, drag a grip to wire, right-drag to pan, `F` to frame, `Tab`
+  for the view alone, `Space` for the clock. A node's lamp says whether the view draws it.
+* **motus's own nodes.** Pass, Clock, Filter (an expression at every point: `speed > 2`), Time Trim,
+  Colour By (speed, time, length, along, cause), Extrude By (walls whose height follows a datum),
+  Walls, Pipe By, Ribbon, Scatter Along, Blend Paths.
+* **Grasshopper's nodes.** About 430 node types compute: Params (toggle, button, value list, number,
+  colour swatch, gradient, graph mapper and the typed containers), Maths, Sets (lists, sequences, text,
+  trees), Vector (points, vectors, planes), Curve, Transform, Mesh, Surface, Intersect and Display
+  (colours, Custom Preview). They take
+  Grasshopper's ports and its data matching (lists, trees, graft, flatten), and each is checked against
+  Rhino 8's own answers on recorded cases (`tests/gh_parity`, `tests/graph/nodes.test.mjs`); the
+  cases that knowingly differ are listed with their reason in `tests/gh_parity/known*.json`.
+* **What differs from Grasshopper.** A curve is a polyline: arcs, circles and free curves are sampled
+  to within a millimetre. A surface is a mesh. A node that makes a curve from a path keeps the path's
+  data. Offset Curve without a plane works in the ground plan and keeps the heights, since a path over
+  terrain is never flat.
+* **View.** Paths, points, planes and meshes; the cameras' footprints (Cameras) and who made a guess
+  (Cause, or `C`); `1` plan, `2` side.
+* **Definitions.** New, Open and Save in the status bar (`Ctrl+S`, `Ctrl+O`): a graph is a small file
+  in `runs/_graphs/<name>/definition.json`. It holds nodes, wires and values, never tracks or people.
+  Undo with `Ctrl+Z`.
+
+* **Output.** Still, Video and Canvas PNG in the status bar: the view at 3840 px wide, the clock from
+  start to end as an MP4 (1920x1080, 25 fps; PNG frames without ffmpeg), and the graph itself at 2x.
+  They land in `runs/_graphs/<name>/out/` and show lines, ground and geometry only, never footage.
+
+A node that does not compute yet can be placed and wired, and is shown dimmed. Not built yet: baking
+to Rhino or Houdini from a graph, text and vector labels in the view.
+
+---
+
 ## Exports
 
 * **QGIS:** drag in `tracks.geojson`; it carries its CRS. Add `points.csv` or `field_grid.csv` as a
   delimited text layer (X = `x` / `cell_x`, Y = `y` / `cell_y`, EPSG:27700).
+* **motus for Grasshopper:** the [plugin](https://github.com/LCS3002/motus-grasshopper) reads these results as live
+  flow fields in Grasshopper.
 * **Rhino 8 and Grasshopper:** `rhino/<site>.3dm` holds a `groundtrack` layer tree with the tracks
   coloured by speed, speed segments, samples, field arrows and cameras, each with its numbers as user
   text. `grasshopper_import.py` goes into a Python 3 Script component: a time slider gives everyone's

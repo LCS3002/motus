@@ -1,0 +1,6831 @@
+[
+{
+"name": "Intersect/Mathematical/Curve | Line · lists",
+"component": "0e3173b6-91c6-4845-a748-e45d4fdbc262",
+"key": "Intersect/Mathematical/Curve | Line",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+],
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+2
+]
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+2
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Curve | Line · trees",
+"component": "0e3173b6-91c6-4845-a748-e45d4fdbc262",
+"key": "Intersect/Mathematical/Curve | Line",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0;0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+],
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+2
+]
+]
+],
+"{0;1}": []
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+2
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Curve | Line · one",
+"component": "0e3173b6-91c6-4845-a748-e45d4fdbc262",
+"key": "Intersect/Mathematical/Curve | Line",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+2
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Curve | Line · by hand 1",
+"component": "0e3173b6-91c6-4845-a748-e45d4fdbc262",
+"key": "Intersect/Mathematical/Curve | Line",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+8,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+3,
+0
+],
+[
+8,
+3,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Curve | Line · by hand 2",
+"component": "0e3173b6-91c6-4845-a748-e45d4fdbc262",
+"key": "Intersect/Mathematical/Curve | Line",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+8,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+5,
+3,
+0
+],
+[
+6,
+3,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Curve | Line · by hand 3",
+"component": "0e3173b6-91c6-4845-a748-e45d4fdbc262",
+"key": "Intersect/Mathematical/Curve | Line",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+1,
+0
+],
+[
+8,
+1,
+0
+],
+[
+8,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+1,
+0,
+0
+],
+[
+1,
+0.5,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Curve | Line · by hand 4",
+"component": "0e3173b6-91c6-4845-a748-e45d4fdbc262",
+"key": "Intersect/Mathematical/Curve | Line",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+8,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+3,
+1
+],
+[
+8,
+3,
+1
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Line | Line · lists",
+"component": "6d4b82a7-8c1d-4bec-af7b-ca321ba4beb1",
+"key": "Intersect/Mathematical/Line | Line",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+],
+[
+[
+1,
+1,
+1
+],
+[
+1,
+5,
+4
+]
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+2
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Line | Line · trees",
+"component": "6d4b82a7-8c1d-4bec-af7b-ca321ba4beb1",
+"key": "Intersect/Mathematical/Line | Line",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0;0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+],
+[
+[
+1,
+1,
+1
+],
+[
+1,
+5,
+4
+]
+]
+],
+"{0;1}": []
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+2
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Line | Line · one",
+"component": "6d4b82a7-8c1d-4bec-af7b-ca321ba4beb1",
+"key": "Intersect/Mathematical/Line | Line",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+2,
+0,
+0
+],
+[
+2,
+6,
+0
+]
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+2
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Line | Line · by hand 1",
+"component": "6d4b82a7-8c1d-4bec-af7b-ca321ba4beb1",
+"key": "Intersect/Mathematical/Line | Line",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+4,
+0
+]
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+4,
+0
+],
+[
+4,
+0,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Line | Line · by hand 2",
+"component": "6d4b82a7-8c1d-4bec-af7b-ca321ba4beb1",
+"key": "Intersect/Mathematical/Line | Line",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+4,
+0
+]
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+4,
+1
+],
+[
+4,
+0,
+1
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Line | Line · by hand 3",
+"component": "6d4b82a7-8c1d-4bec-af7b-ca321ba4beb1",
+"key": "Intersect/Mathematical/Line | Line",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+1,
+1,
+0
+]
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+4,
+0
+],
+[
+1,
+3,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Line | Line · by hand 4",
+"component": "6d4b82a7-8c1d-4bec-af7b-ca321ba4beb1",
+"key": "Intersect/Mathematical/Line | Line",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+1,
+0
+],
+[
+4,
+1,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Line | Line · by hand 5",
+"component": "6d4b82a7-8c1d-4bec-af7b-ca321ba4beb1",
+"key": "Intersect/Mathematical/Line | Line",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+2,
+1
+]
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+1,
+5,
+0
+],
+[
+3,
+-2,
+4
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Curve | Plane · lists",
+"component": "b7c12ed1-b09a-4e15-996f-3fa9f3f16b1c",
+"key": "Intersect/Mathematical/Curve | Plane",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+],
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+2
+]
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Curve | Plane · trees",
+"component": "b7c12ed1-b09a-4e15-996f-3fa9f3f16b1c",
+"key": "Intersect/Mathematical/Curve | Plane",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0;0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+],
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+2
+]
+]
+],
+"{0;1}": []
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Curve | Plane · one",
+"component": "b7c12ed1-b09a-4e15-996f-3fa9f3f16b1c",
+"key": "Intersect/Mathematical/Curve | Plane",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Curve | Plane · by hand 1",
+"component": "b7c12ed1-b09a-4e15-996f-3fa9f3f16b1c",
+"key": "Intersect/Mathematical/Curve | Plane",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+8,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+2,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Curve | Plane · by hand 2",
+"component": "b7c12ed1-b09a-4e15-996f-3fa9f3f16b1c",
+"key": "Intersect/Mathematical/Curve | Plane",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+2
+]
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+1,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Curve | Plane · by hand 3",
+"component": "b7c12ed1-b09a-4e15-996f-3fa9f3f16b1c",
+"key": "Intersect/Mathematical/Curve | Plane",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+8,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+9,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Curve | Plane · by hand 4",
+"component": "b7c12ed1-b09a-4e15-996f-3fa9f3f16b1c",
+"key": "Intersect/Mathematical/Curve | Plane",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+6,
+0,
+0
+],
+[
+6,
+4,
+0
+],
+[
+2,
+4,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+4,
+-2,
+0
+],
+[
+4,
+6,
+0
+]
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+3,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Line | Plane · lists",
+"component": "75d0442c-1aa3-47cf-bd94-457b42c16e9f",
+"key": "Intersect/Mathematical/Line | Plane",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+],
+[
+[
+1,
+1,
+1
+],
+[
+1,
+5,
+4
+]
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Line | Plane · trees",
+"component": "75d0442c-1aa3-47cf-bd94-457b42c16e9f",
+"key": "Intersect/Mathematical/Line | Plane",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0;0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+],
+[
+[
+1,
+1,
+1
+],
+[
+1,
+5,
+4
+]
+]
+],
+"{0;1}": []
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Line | Plane · one",
+"component": "75d0442c-1aa3-47cf-bd94-457b42c16e9f",
+"key": "Intersect/Mathematical/Line | Plane",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+2,
+0,
+0
+],
+[
+2,
+6,
+0
+]
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Line | Plane · by hand 1",
+"component": "75d0442c-1aa3-47cf-bd94-457b42c16e9f",
+"key": "Intersect/Mathematical/Line | Plane",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+-1
+],
+[
+2,
+2,
+3
+]
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Line | Plane · by hand 2",
+"component": "75d0442c-1aa3-47cf-bd94-457b42c16e9f",
+"key": "Intersect/Mathematical/Line | Plane",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+1
+],
+[
+2,
+2,
+3
+]
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Line | Plane · by hand 3",
+"component": "75d0442c-1aa3-47cf-bd94-457b42c16e9f",
+"key": "Intersect/Mathematical/Line | Plane",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+1
+],
+[
+2,
+2,
+1
+]
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Line | Plane · by hand 4",
+"component": "75d0442c-1aa3-47cf-bd94-457b42c16e9f",
+"key": "Intersect/Mathematical/Line | Plane",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+6,
+8
+]
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Plane | Plane · lists",
+"component": "290cf9c4-0711-4704-851e-4c99e3343ac5",
+"key": "Intersect/Mathematical/Plane | Plane",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+],
+[
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Plane | Plane · trees",
+"component": "290cf9c4-0711-4704-851e-4c99e3343ac5",
+"key": "Intersect/Mathematical/Plane | Plane",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0;0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+],
+[
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1
+]
+],
+"{0;1}": []
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Plane | Plane · one",
+"component": "290cf9c4-0711-4704-851e-4c99e3343ac5",
+"key": "Intersect/Mathematical/Plane | Plane",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+2,
+0,
+0,
+0,
+1,
+0,
+-1,
+0,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Plane | Plane · by hand 1",
+"component": "290cf9c4-0711-4704-851e-4c99e3343ac5",
+"key": "Intersect/Mathematical/Plane | Plane",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Plane | Plane · by hand 2",
+"component": "290cf9c4-0711-4704-851e-4c99e3343ac5",
+"key": "Intersect/Mathematical/Plane | Plane",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Plane | Plane · by hand 3",
+"component": "290cf9c4-0711-4704-851e-4c99e3343ac5",
+"key": "Intersect/Mathematical/Plane | Plane",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+1,
+1,
+1,
+0,
+0,
+0,
+1
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+2,
+0,
+0,
+0,
+1,
+0,
+1,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Plane | Plane | Plane · lists",
+"component": "f1ea5a4b-1a4f-4cf4-ad94-1ecfb9302b6e",
+"key": "Intersect/Mathematical/Plane | Plane | Plane",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+],
+[
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Plane | Plane | Plane · trees",
+"component": "f1ea5a4b-1a4f-4cf4-ad94-1ecfb9302b6e",
+"key": "Intersect/Mathematical/Plane | Plane | Plane",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0;0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+],
+[
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1
+]
+],
+"{0;1}": []
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Plane | Plane | Plane · one",
+"component": "f1ea5a4b-1a4f-4cf4-ad94-1ecfb9302b6e",
+"key": "Intersect/Mathematical/Plane | Plane | Plane",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+2,
+0,
+0,
+0,
+1,
+0,
+-1,
+0,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Plane | Plane | Plane · by hand 1",
+"component": "f1ea5a4b-1a4f-4cf4-ad94-1ecfb9302b6e",
+"key": "Intersect/Mathematical/Plane | Plane | Plane",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+5,
+0,
+1,
+0,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Plane | Plane | Plane · by hand 2",
+"component": "f1ea5a4b-1a4f-4cf4-ad94-1ecfb9302b6e",
+"key": "Intersect/Mathematical/Plane | Plane | Plane",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Curve | Curve · lists",
+"component": "84627490-0fb2-4498-8138-ad134ee4cb36",
+"key": "Intersect/Physical/Curve | Curve",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+],
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+2
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+5,
+0
+],
+[
+5,
+5,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Curve | Curve · trees",
+"component": "84627490-0fb2-4498-8138-ad134ee4cb36",
+"key": "Intersect/Physical/Curve | Curve",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0;0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+],
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+2
+]
+]
+],
+"{0;1}": []
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+5,
+0
+],
+[
+5,
+5,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Curve | Curve · one",
+"component": "84627490-0fb2-4498-8138-ad134ee4cb36",
+"key": "Intersect/Physical/Curve | Curve",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+5,
+0
+],
+[
+5,
+5,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Curve | Curve · by hand 1",
+"component": "84627490-0fb2-4498-8138-ad134ee4cb36",
+"key": "Intersect/Physical/Curve | Curve",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+8,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+3,
+0
+],
+[
+8,
+3,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Curve | Curve · by hand 2",
+"component": "84627490-0fb2-4498-8138-ad134ee4cb36",
+"key": "Intersect/Physical/Curve | Curve",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+8,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+1,
+0
+],
+[
+8,
+1,
+0
+],
+[
+8,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Curve | Curve · by hand 3",
+"component": "84627490-0fb2-4498-8138-ad134ee4cb36",
+"key": "Intersect/Physical/Curve | Curve",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+8,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+9,
+0
+],
+[
+8,
+9,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Curve | Curve · by hand 4",
+"component": "84627490-0fb2-4498-8138-ad134ee4cb36",
+"key": "Intersect/Physical/Curve | Curve",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+8,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+3,
+1
+],
+[
+8,
+3,
+1
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Curve | Curve · by hand 5",
+"component": "84627490-0fb2-4498-8138-ad134ee4cb36",
+"key": "Intersect/Physical/Curve | Curve",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+2
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+2,
+-1,
+0
+],
+[
+2,
+4,
+0
+],
+[
+5,
+2,
+0
+],
+[
+-1,
+2,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Curve | Self · lists",
+"component": "0991ac99-6a0b-47a9-b07d-dd510ca57f0f",
+"key": "Intersect/Physical/Curve | Self",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+],
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+2
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Curve | Self · trees",
+"component": "0991ac99-6a0b-47a9-b07d-dd510ca57f0f",
+"key": "Intersect/Physical/Curve | Self",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0;0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+],
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+2
+]
+]
+],
+"{0;1}": []
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Curve | Self · one",
+"component": "0991ac99-6a0b-47a9-b07d-dd510ca57f0f",
+"key": "Intersect/Physical/Curve | Self",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Curve | Self · by hand 1",
+"component": "0991ac99-6a0b-47a9-b07d-dd510ca57f0f",
+"key": "Intersect/Physical/Curve | Self",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+4,
+0,
+0
+],
+[
+0,
+4,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Curve | Self · by hand 2",
+"component": "0991ac99-6a0b-47a9-b07d-dd510ca57f0f",
+"key": "Intersect/Physical/Curve | Self",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+6,
+0,
+0
+],
+[
+6,
+4,
+0
+],
+[
+2,
+4,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+4,
+-2,
+0
+],
+[
+4,
+6,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Curve | Self · by hand 3",
+"component": "0991ac99-6a0b-47a9-b07d-dd510ca57f0f",
+"key": "Intersect/Physical/Curve | Self",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+8,
+0,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Curve | Self · by hand 4",
+"component": "0991ac99-6a0b-47a9-b07d-dd510ca57f0f",
+"key": "Intersect/Physical/Curve | Self",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Multiple Curves · lists",
+"component": "931e6030-ccb3-4a7b-a89a-99dcce8770cd",
+"key": "Intersect/Physical/Multiple Curves",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+],
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+2
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Multiple Curves · trees",
+"component": "931e6030-ccb3-4a7b-a89a-99dcce8770cd",
+"key": "Intersect/Physical/Multiple Curves",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0;0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+],
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+2
+]
+]
+],
+"{0;1}": []
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Multiple Curves · one",
+"component": "931e6030-ccb3-4a7b-a89a-99dcce8770cd",
+"key": "Intersect/Physical/Multiple Curves",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Multiple Curves · by hand 1",
+"component": "931e6030-ccb3-4a7b-a89a-99dcce8770cd",
+"key": "Intersect/Physical/Multiple Curves",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+8,
+0,
+0
+]
+],
+[
+[
+0,
+3,
+0
+],
+[
+8,
+3,
+0
+]
+],
+[
+[
+0,
+1,
+0
+],
+[
+8,
+1,
+0
+],
+[
+8,
+2,
+0
+],
+[
+0,
+2,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Multiple Curves · by hand 2",
+"component": "931e6030-ccb3-4a7b-a89a-99dcce8770cd",
+"key": "Intersect/Physical/Multiple Curves",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+8,
+0,
+0
+]
+],
+[
+[
+0,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+4,
+0,
+0
+],
+[
+0,
+4,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Multiple Curves · by hand 3",
+"component": "931e6030-ccb3-4a7b-a89a-99dcce8770cd",
+"key": "Intersect/Physical/Multiple Curves",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+3,
+0
+],
+[
+8,
+3,
+0
+]
+],
+[
+[
+0,
+9,
+0
+],
+[
+8,
+9,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Convex Hull · lists",
+"component": "9d0c5284-ea24-4f9f-a183-ef57fc48b5b8",
+"key": "Mesh/Triangulation/Convex Hull",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+1,
+2,
+3
+],
+[
+-4,
+5,
+0.5
+],
+[
+2,
+2,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Convex Hull · trees",
+"component": "9d0c5284-ea24-4f9f-a183-ef57fc48b5b8",
+"key": "Mesh/Triangulation/Convex Hull",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0;0}": [
+[
+0,
+0,
+0
+],
+[
+1,
+2,
+3
+]
+],
+"{0;1}": [
+[
+-4,
+5,
+0.5
+],
+[
+2,
+2,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Convex Hull · one",
+"component": "9d0c5284-ea24-4f9f-a183-ef57fc48b5b8",
+"key": "Mesh/Triangulation/Convex Hull",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+3,
+4,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Convex Hull · by hand 1",
+"component": "9d0c5284-ea24-4f9f-a183-ef57fc48b5b8",
+"key": "Mesh/Triangulation/Convex Hull",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+0
+],
+[
+2,
+5,
+0
+],
+[
+-1,
+3,
+0
+],
+[
+2,
+2,
+0
+],
+[
+3,
+1,
+0
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Convex Hull · by hand 2",
+"component": "9d0c5284-ea24-4f9f-a183-ef57fc48b5b8",
+"key": "Mesh/Triangulation/Convex Hull",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+1
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+2
+],
+[
+2,
+5,
+0.5
+],
+[
+-1,
+3,
+1.5
+],
+[
+2,
+2,
+3
+],
+[
+3,
+1,
+-1
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Convex Hull · by hand 3",
+"component": "9d0c5284-ea24-4f9f-a183-ef57fc48b5b8",
+"key": "Mesh/Triangulation/Convex Hull",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+1
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+2
+],
+[
+2,
+5,
+0.5
+],
+[
+-1,
+3,
+1.5
+],
+[
+2,
+2,
+3
+],
+[
+3,
+1,
+-1
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Convex Hull · by hand 4",
+"component": "9d0c5284-ea24-4f9f-a183-ef57fc48b5b8",
+"key": "Mesh/Triangulation/Convex Hull",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+1,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+1,
+1,
+0
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Convex Hull · by hand 5",
+"component": "9d0c5284-ea24-4f9f-a183-ef57fc48b5b8",
+"key": "Mesh/Triangulation/Convex Hull",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.1,
+0
+],
+[
+4.1,
+0.4,
+0
+],
+[
+5.2,
+3.3,
+0
+],
+[
+1.7,
+5.4,
+0
+],
+[
+-1.2,
+2.6,
+0
+],
+[
+2.3,
+2.1,
+0
+],
+[
+3.4,
+0.9,
+0
+],
+[
+0.8,
+3.9,
+0
+],
+[
+6.1,
+1.2,
+0
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Convex Hull · by hand 6",
+"component": "9d0c5284-ea24-4f9f-a183-ef57fc48b5b8",
+"key": "Mesh/Triangulation/Convex Hull",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.1,
+0.0
+],
+[
+4.1,
+0.4,
+0.3
+],
+[
+5.2,
+3.3,
+0.6
+],
+[
+1.7,
+5.4,
+0.8999999999999999
+],
+[
+-1.2,
+2.6,
+1.2
+],
+[
+2.3,
+2.1,
+1.5
+],
+[
+3.4,
+0.9,
+1.7999999999999998
+],
+[
+0.8,
+3.9,
+2.1
+],
+[
+6.1,
+1.2,
+2.4
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Delaunay Edges · lists",
+"component": "db2a4d25-23fa-4887-8983-ee5293cc82c0",
+"key": "Mesh/Triangulation/Delaunay Edges",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+1,
+2,
+3
+],
+[
+-4,
+5,
+0.5
+],
+[
+2,
+2,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Delaunay Edges · trees",
+"component": "db2a4d25-23fa-4887-8983-ee5293cc82c0",
+"key": "Mesh/Triangulation/Delaunay Edges",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0;0}": [
+[
+0,
+0,
+0
+],
+[
+1,
+2,
+3
+]
+],
+"{0;1}": [
+[
+-4,
+5,
+0.5
+],
+[
+2,
+2,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Delaunay Edges · one",
+"component": "db2a4d25-23fa-4887-8983-ee5293cc82c0",
+"key": "Mesh/Triangulation/Delaunay Edges",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+3,
+4,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Delaunay Edges · by hand 1",
+"component": "db2a4d25-23fa-4887-8983-ee5293cc82c0",
+"key": "Mesh/Triangulation/Delaunay Edges",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+0
+],
+[
+2,
+5,
+0
+],
+[
+-1,
+3,
+0
+],
+[
+2,
+2,
+0
+],
+[
+3,
+1,
+0
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Delaunay Edges · by hand 2",
+"component": "db2a4d25-23fa-4887-8983-ee5293cc82c0",
+"key": "Mesh/Triangulation/Delaunay Edges",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+1
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+2
+],
+[
+2,
+5,
+0.5
+],
+[
+-1,
+3,
+1.5
+],
+[
+2,
+2,
+3
+],
+[
+3,
+1,
+-1
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Delaunay Edges · by hand 3",
+"component": "db2a4d25-23fa-4887-8983-ee5293cc82c0",
+"key": "Mesh/Triangulation/Delaunay Edges",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+3,
+0,
+0
+],
+[
+1,
+2,
+0
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Delaunay Edges · by hand 4",
+"component": "db2a4d25-23fa-4887-8983-ee5293cc82c0",
+"key": "Mesh/Triangulation/Delaunay Edges",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+1
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+2
+],
+[
+2,
+5,
+0.5
+],
+[
+-1,
+3,
+1.5
+],
+[
+2,
+2,
+3
+],
+[
+3,
+1,
+-1
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Delaunay Edges · by hand 5",
+"component": "db2a4d25-23fa-4887-8983-ee5293cc82c0",
+"key": "Mesh/Triangulation/Delaunay Edges",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.1,
+0
+],
+[
+4.1,
+0.4,
+0
+],
+[
+5.2,
+3.3,
+0
+],
+[
+1.7,
+5.4,
+0
+],
+[
+-1.2,
+2.6,
+0
+],
+[
+2.3,
+2.1,
+0
+],
+[
+3.4,
+0.9,
+0
+],
+[
+0.8,
+3.9,
+0
+],
+[
+6.1,
+1.2,
+0
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Delaunay Edges · by hand 6",
+"component": "db2a4d25-23fa-4887-8983-ee5293cc82c0",
+"key": "Mesh/Triangulation/Delaunay Edges",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.1,
+0.0
+],
+[
+4.1,
+0.4,
+0.3
+],
+[
+5.2,
+3.3,
+0.6
+],
+[
+1.7,
+5.4,
+0.8999999999999999
+],
+[
+-1.2,
+2.6,
+1.2
+],
+[
+2.3,
+2.1,
+1.5
+],
+[
+3.4,
+0.9,
+1.7999999999999998
+],
+[
+0.8,
+3.9,
+2.1
+],
+[
+6.1,
+1.2,
+2.4
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Voronoi · lists",
+"component": "a4011be0-1c91-45bd-8280-17dd3a9f46f1",
+"key": "Mesh/Triangulation/Voronoi",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+1,
+2,
+3
+],
+[
+-4,
+5,
+0.5
+],
+[
+2,
+2,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2,
+4
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2,
+4
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Voronoi · trees",
+"component": "a4011be0-1c91-45bd-8280-17dd3a9f46f1",
+"key": "Mesh/Triangulation/Voronoi",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0;0}": [
+[
+0,
+0,
+0
+],
+[
+1,
+2,
+3
+]
+],
+"{0;1}": [
+[
+-4,
+5,
+0.5
+],
+[
+2,
+2,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2,
+4
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2,
+4
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Voronoi · one",
+"component": "a4011be0-1c91-45bd-8280-17dd3a9f46f1",
+"key": "Mesh/Triangulation/Voronoi",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+3,
+4,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Voronoi · by hand 1",
+"component": "a4011be0-1c91-45bd-8280-17dd3a9f46f1",
+"key": "Mesh/Triangulation/Voronoi",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+0
+],
+[
+2,
+5,
+0
+],
+[
+-1,
+3,
+0
+],
+[
+2,
+2,
+0
+],
+[
+3,
+1,
+0
+]
+]
+}
+},
+null,
+null,
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Voronoi · by hand 2",
+"component": "a4011be0-1c91-45bd-8280-17dd3a9f46f1",
+"key": "Mesh/Triangulation/Voronoi",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+0
+],
+[
+2,
+5,
+0
+],
+[
+-1,
+3,
+0
+],
+[
+2,
+2,
+0
+],
+[
+3,
+1,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1.5
+]
+}
+},
+null,
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Voronoi · by hand 3",
+"component": "a4011be0-1c91-45bd-8280-17dd3a9f46f1",
+"key": "Mesh/Triangulation/Voronoi",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+0
+],
+[
+2,
+5,
+0
+],
+[
+-1,
+3,
+0
+],
+[
+2,
+2,
+0
+],
+[
+3,
+1,
+0
+]
+]
+}
+},
+null,
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-3,
+-2,
+0
+],
+[
+7,
+-2,
+0
+],
+[
+7,
+7,
+0
+],
+[
+-3,
+7,
+0
+],
+[
+-3,
+-2,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Voronoi · by hand 4",
+"component": "a4011be0-1c91-45bd-8280-17dd3a9f46f1",
+"key": "Mesh/Triangulation/Voronoi",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+4,
+1,
+0
+]
+]
+}
+},
+null,
+null,
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Voronoi · by hand 5",
+"component": "a4011be0-1c91-45bd-8280-17dd3a9f46f1",
+"key": "Mesh/Triangulation/Voronoi",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+1
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+2
+],
+[
+2,
+5,
+0.5
+],
+[
+-1,
+3,
+1.5
+],
+[
+2,
+2,
+3
+],
+[
+3,
+1,
+-1
+]
+]
+}
+},
+null,
+null,
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Voronoi · by hand 6",
+"component": "a4011be0-1c91-45bd-8280-17dd3a9f46f1",
+"key": "Mesh/Triangulation/Voronoi",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0
+]
+]
+}
+},
+null,
+null,
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Voronoi · by hand 7",
+"component": "a4011be0-1c91-45bd-8280-17dd3a9f46f1",
+"key": "Mesh/Triangulation/Voronoi",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.1,
+0
+],
+[
+4.1,
+0.4,
+0
+],
+[
+5.2,
+3.3,
+0
+],
+[
+1.7,
+5.4,
+0
+],
+[
+-1.2,
+2.6,
+0
+],
+[
+2.3,
+2.1,
+0
+],
+[
+3.4,
+0.9,
+0
+],
+[
+0.8,
+3.9,
+0
+],
+[
+6.1,
+1.2,
+0
+]
+]
+}
+},
+null,
+null,
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Voronoi · by hand 8",
+"component": "a4011be0-1c91-45bd-8280-17dd3a9f46f1",
+"key": "Mesh/Triangulation/Voronoi",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.1,
+0
+],
+[
+4.1,
+0.4,
+0
+],
+[
+5.2,
+3.3,
+0
+],
+[
+1.7,
+5.4,
+0
+],
+[
+-1.2,
+2.6,
+0
+],
+[
+2.3,
+2.1,
+0
+],
+[
+3.4,
+0.9,
+0
+],
+[
+0.8,
+3.9,
+0
+],
+[
+6.1,
+1.2,
+0
+]
+]
+}
+},
+null,
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-3,
+-2,
+0
+],
+[
+8,
+-2,
+0
+],
+[
+8,
+7,
+0
+],
+[
+-3,
+7,
+0
+],
+[
+-3,
+-2,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Voronoi · by hand 9",
+"component": "a4011be0-1c91-45bd-8280-17dd3a9f46f1",
+"key": "Mesh/Triangulation/Voronoi",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.1,
+0.0
+],
+[
+4.1,
+0.4,
+0.3
+],
+[
+5.2,
+3.3,
+0.6
+],
+[
+1.7,
+5.4,
+0.8999999999999999
+],
+[
+-1.2,
+2.6,
+1.2
+],
+[
+2.3,
+2.1,
+1.5
+],
+[
+3.4,
+0.9,
+1.7999999999999998
+],
+[
+0.8,
+3.9,
+2.1
+],
+[
+6.1,
+1.2,
+2.4
+]
+]
+}
+},
+null,
+null,
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Voronoi · by hand 10",
+"component": "a4011be0-1c91-45bd-8280-17dd3a9f46f1",
+"key": "Mesh/Triangulation/Voronoi",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.1,
+0.0
+],
+[
+4.1,
+0.4,
+0.3
+],
+[
+5.2,
+3.3,
+0.6
+],
+[
+1.7,
+5.4,
+0.8999999999999999
+],
+[
+-1.2,
+2.6,
+1.2
+],
+[
+2.3,
+2.1,
+1.5
+],
+[
+3.4,
+0.9,
+1.7999999999999998
+],
+[
+0.8,
+3.9,
+2.1
+],
+[
+6.1,
+1.2,
+2.4
+]
+]
+}
+},
+null,
+null,
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Proximity 2D · lists",
+"component": "458ed0e0-19a3-419b-8ead-f524925b8a35",
+"key": "Mesh/Triangulation/Proximity 2D",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+1,
+2,
+3
+],
+[
+-4,
+5,
+0.5
+],
+[
+2,
+2,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2,
+5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2,
+4
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2,
+4
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Proximity 2D · trees",
+"component": "458ed0e0-19a3-419b-8ead-f524925b8a35",
+"key": "Mesh/Triangulation/Proximity 2D",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0;0}": [
+[
+0,
+0,
+0
+],
+[
+1,
+2,
+3
+]
+],
+"{0;1}": [
+[
+-4,
+5,
+0.5
+],
+[
+2,
+2,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2,
+5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2,
+4
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2,
+4
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Proximity 2D · one",
+"component": "458ed0e0-19a3-419b-8ead-f524925b8a35",
+"key": "Mesh/Triangulation/Proximity 2D",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+3,
+4,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Proximity 2D · by hand 1",
+"component": "458ed0e0-19a3-419b-8ead-f524925b8a35",
+"key": "Mesh/Triangulation/Proximity 2D",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+0
+],
+[
+2,
+5,
+0
+],
+[
+-1,
+3,
+0
+],
+[
+2,
+2,
+0
+],
+[
+3,
+1,
+0
+]
+]
+}
+},
+null,
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null,
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Proximity 2D · by hand 2",
+"component": "458ed0e0-19a3-419b-8ead-f524925b8a35",
+"key": "Mesh/Triangulation/Proximity 2D",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+0
+],
+[
+2,
+5,
+0
+],
+[
+-1,
+3,
+0
+],
+[
+2,
+2,
+0
+],
+[
+3,
+1,
+0
+]
+]
+}
+},
+null,
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+3.2
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Proximity 2D · by hand 3",
+"component": "458ed0e0-19a3-419b-8ead-f524925b8a35",
+"key": "Mesh/Triangulation/Proximity 2D",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+0
+],
+[
+2,
+5,
+0
+],
+[
+-1,
+3,
+0
+],
+[
+2,
+2,
+0
+],
+[
+3,
+1,
+0
+]
+]
+}
+},
+null,
+{
+"type": "integer",
+"tree": {
+"{0}": [
+6
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2.5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+4
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Proximity 2D · by hand 4",
+"component": "458ed0e0-19a3-419b-8ead-f524925b8a35",
+"key": "Mesh/Triangulation/Proximity 2D",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+1
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+2
+],
+[
+2,
+5,
+0.5
+],
+[
+-1,
+3,
+1.5
+],
+[
+2,
+2,
+3
+],
+[
+3,
+1,
+-1
+]
+]
+}
+},
+null,
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null,
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Proximity 2D · by hand 5",
+"component": "458ed0e0-19a3-419b-8ead-f524925b8a35",
+"key": "Mesh/Triangulation/Proximity 2D",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.1,
+0
+],
+[
+4.1,
+0.4,
+0
+],
+[
+5.2,
+3.3,
+0
+],
+[
+1.7,
+5.4,
+0
+],
+[
+-1.2,
+2.6,
+0
+],
+[
+2.3,
+2.1,
+0
+],
+[
+3.4,
+0.9,
+0
+],
+[
+0.8,
+3.9,
+0
+],
+[
+6.1,
+1.2,
+0
+]
+]
+}
+},
+null,
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+},
+null,
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Proximity 2D · by hand 6",
+"component": "458ed0e0-19a3-419b-8ead-f524925b8a35",
+"key": "Mesh/Triangulation/Proximity 2D",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.1,
+0.0
+],
+[
+4.1,
+0.4,
+0.3
+],
+[
+5.2,
+3.3,
+0.6
+],
+[
+1.7,
+5.4,
+0.8999999999999999
+],
+[
+-1.2,
+2.6,
+1.2
+],
+[
+2.3,
+2.1,
+1.5
+],
+[
+3.4,
+0.9,
+1.7999999999999998
+],
+[
+0.8,
+3.9,
+2.1
+],
+[
+6.1,
+1.2,
+2.4
+]
+]
+}
+},
+null,
+{
+"type": "integer",
+"tree": {
+"{0}": [
+8
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1.5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+4.5
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Proximity 2D · by hand 7",
+"component": "458ed0e0-19a3-419b-8ead-f524925b8a35",
+"key": "Mesh/Triangulation/Proximity 2D",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.1,
+0.0
+],
+[
+4.1,
+0.4,
+0.3
+],
+[
+5.2,
+3.3,
+0.6
+],
+[
+1.7,
+5.4,
+0.8999999999999999
+],
+[
+-1.2,
+2.6,
+1.2
+],
+[
+2.3,
+2.1,
+1.5
+],
+[
+3.4,
+0.9,
+1.7999999999999998
+],
+[
+0.8,
+3.9,
+2.1
+],
+[
+6.1,
+1.2,
+2.4
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null,
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Proximity 3D · lists",
+"component": "e504d619-4467-437a-92fa-c6822d16b066",
+"key": "Mesh/Triangulation/Proximity 3D",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+1,
+2,
+3
+],
+[
+-4,
+5,
+0.5
+],
+[
+2,
+2,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2,
+5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2,
+4
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2,
+4
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Proximity 3D · trees",
+"component": "e504d619-4467-437a-92fa-c6822d16b066",
+"key": "Mesh/Triangulation/Proximity 3D",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0;0}": [
+[
+0,
+0,
+0
+],
+[
+1,
+2,
+3
+]
+],
+"{0;1}": [
+[
+-4,
+5,
+0.5
+],
+[
+2,
+2,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2,
+5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2,
+4
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2,
+4
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Proximity 3D · one",
+"component": "e504d619-4467-437a-92fa-c6822d16b066",
+"key": "Mesh/Triangulation/Proximity 3D",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+3,
+4,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Proximity 3D · by hand 1",
+"component": "e504d619-4467-437a-92fa-c6822d16b066",
+"key": "Mesh/Triangulation/Proximity 3D",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+1
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+2
+],
+[
+2,
+5,
+0.5
+],
+[
+-1,
+3,
+1.5
+],
+[
+2,
+2,
+3
+],
+[
+3,
+1,
+-1
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null,
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Proximity 3D · by hand 2",
+"component": "e504d619-4467-437a-92fa-c6822d16b066",
+"key": "Mesh/Triangulation/Proximity 3D",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+1
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+2
+],
+[
+2,
+5,
+0.5
+],
+[
+-1,
+3,
+1.5
+],
+[
+2,
+2,
+3
+],
+[
+3,
+1,
+-1
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+3.6
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Proximity 3D · by hand 3",
+"component": "e504d619-4467-437a-92fa-c6822d16b066",
+"key": "Mesh/Triangulation/Proximity 3D",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+0
+],
+[
+2,
+5,
+0
+],
+[
+-1,
+3,
+0
+],
+[
+2,
+2,
+0
+],
+[
+3,
+1,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+6
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2.5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+4
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/Proximity 3D · by hand 4",
+"component": "e504d619-4467-437a-92fa-c6822d16b066",
+"key": "Mesh/Triangulation/Proximity 3D",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.1,
+0.0
+],
+[
+4.1,
+0.4,
+0.3
+],
+[
+5.2,
+3.3,
+0.6
+],
+[
+1.7,
+5.4,
+0.8999999999999999
+],
+[
+-1.2,
+2.6,
+1.2
+],
+[
+2.3,
+2.1,
+1.5
+],
+[
+3.4,
+0.9,
+1.7999999999999998
+],
+[
+0.8,
+3.9,
+2.1
+],
+[
+6.1,
+1.2,
+2.4
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+},
+null,
+null
+]
+},
+{
+"name": "Mesh/Triangulation/Proximity 3D · by hand 5",
+"component": "e504d619-4467-437a-92fa-c6822d16b066",
+"key": "Mesh/Triangulation/Proximity 3D",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.1,
+0.0
+],
+[
+4.1,
+0.4,
+0.3
+],
+[
+5.2,
+3.3,
+0.6
+],
+[
+1.7,
+5.4,
+0.8999999999999999
+],
+[
+-1.2,
+2.6,
+1.2
+],
+[
+2.3,
+2.1,
+1.5
+],
+[
+3.4,
+0.9,
+1.7999999999999998
+],
+[
+0.8,
+3.9,
+2.1
+],
+[
+6.1,
+1.2,
+2.4
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+8
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1.5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+4.5
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/QuadTree · lists",
+"component": "8102032b-9699-4949-ab12-3017a31d1062",
+"key": "Mesh/Triangulation/QuadTree",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+1,
+2,
+3
+],
+[
+-4,
+5,
+0.5
+],
+[
+2,
+2,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false,
+true
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2,
+5
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/QuadTree · trees",
+"component": "8102032b-9699-4949-ab12-3017a31d1062",
+"key": "Mesh/Triangulation/QuadTree",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0;0}": [
+[
+0,
+0,
+0
+],
+[
+1,
+2,
+3
+]
+],
+"{0;1}": [
+[
+-4,
+5,
+0.5
+],
+[
+2,
+2,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false,
+true
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2,
+5
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/QuadTree · one",
+"component": "8102032b-9699-4949-ab12-3017a31d1062",
+"key": "Mesh/Triangulation/QuadTree",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+3,
+4,
+0
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/QuadTree · by hand 1",
+"component": "8102032b-9699-4949-ab12-3017a31d1062",
+"key": "Mesh/Triangulation/QuadTree",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+0
+],
+[
+2,
+5,
+0
+],
+[
+-1,
+3,
+0
+],
+[
+2,
+2,
+0
+],
+[
+3,
+1,
+0
+]
+]
+}
+},
+null,
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/QuadTree · by hand 2",
+"component": "8102032b-9699-4949-ab12-3017a31d1062",
+"key": "Mesh/Triangulation/QuadTree",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+0
+],
+[
+2,
+5,
+0
+],
+[
+-1,
+3,
+0
+],
+[
+2,
+2,
+0
+],
+[
+3,
+1,
+0
+]
+]
+}
+},
+null,
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+true
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/QuadTree · by hand 3",
+"component": "8102032b-9699-4949-ab12-3017a31d1062",
+"key": "Mesh/Triangulation/QuadTree",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+0
+],
+[
+2,
+5,
+0
+],
+[
+-1,
+3,
+0
+],
+[
+2,
+2,
+0
+],
+[
+3,
+1,
+0
+]
+]
+}
+},
+null,
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+5
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/QuadTree · by hand 4",
+"component": "8102032b-9699-4949-ab12-3017a31d1062",
+"key": "Mesh/Triangulation/QuadTree",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+1
+],
+[
+4,
+0,
+0
+],
+[
+5,
+3,
+2
+],
+[
+2,
+5,
+0.5
+],
+[
+-1,
+3,
+1.5
+],
+[
+2,
+2,
+3
+],
+[
+3,
+1,
+-1
+]
+]
+}
+},
+null,
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/QuadTree · by hand 5",
+"component": "8102032b-9699-4949-ab12-3017a31d1062",
+"key": "Mesh/Triangulation/QuadTree",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.1,
+0
+],
+[
+4.1,
+0.4,
+0
+],
+[
+5.2,
+3.3,
+0
+],
+[
+1.7,
+5.4,
+0
+],
+[
+-1.2,
+2.6,
+0
+],
+[
+2.3,
+2.1,
+0
+],
+[
+3.4,
+0.9,
+0
+],
+[
+0.8,
+3.9,
+0
+],
+[
+6.1,
+1.2,
+0
+]
+]
+}
+},
+null,
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Triangulation/QuadTree · by hand 6",
+"component": "8102032b-9699-4949-ab12-3017a31d1062",
+"key": "Mesh/Triangulation/QuadTree",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.1,
+0.0
+],
+[
+4.1,
+0.4,
+0.3
+],
+[
+5.2,
+3.3,
+0.6
+],
+[
+1.7,
+5.4,
+0.8999999999999999
+],
+[
+-1.2,
+2.6,
+1.2
+],
+[
+2.3,
+2.1,
+1.5
+],
+[
+3.4,
+0.9,
+1.7999999999999998
+],
+[
+0.8,
+3.9,
+2.1
+],
+[
+6.1,
+1.2,
+2.4
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+true
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+}
+]

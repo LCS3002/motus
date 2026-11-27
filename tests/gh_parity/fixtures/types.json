@@ -1,0 +1,1430 @@
+{
+ "info": {
+  "rhino": "8.29.26063.11001",
+  "made": "2026-11-26"
+ },
+ "cases": [
+  {
+   "name": "integer from numbers",
+   "component": "Series",
+   "guid": "e64c5fb1-845c-4ab1-8911-5f338516ba67",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0.5,
+       1.5,
+       2.5,
+       3.5,
+       2.4,
+       2.6,
+       0.49999
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "S",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.0,
+        1.0
+       ]
+      ],
+      [
+       "{0;2}",
+       [
+        0.0,
+        1.0,
+        2.0
+       ]
+      ],
+      [
+       "{0;3}",
+       [
+        0.0,
+        1.0,
+        2.0,
+        3.0
+       ]
+      ],
+      [
+       "{0;4}",
+       [
+        0.0,
+        1.0
+       ]
+      ],
+      [
+       "{0;5}",
+       [
+        0.0,
+        1.0,
+        2.0
+       ]
+      ],
+      [
+       "{0;6}",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "integer from text",
+   "component": "Series",
+   "guid": "e64c5fb1-845c-4ab1-8911-5f338516ba67",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1
+      ]
+     }
+    },
+    {
+     "type": "text",
+     "tree": {
+      "{0}": [
+       "3",
+       "2.6",
+       "abc",
+       " 2 "
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "S",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.0,
+        1.0,
+        2.0
+       ]
+      ],
+      [
+       "{0;1}",
+       [
+        0.0,
+        1.0,
+        2.0
+       ]
+      ],
+      [
+       "{0;2}",
+       []
+      ],
+      [
+       "{0;3}",
+       [
+        0.0,
+        1.0
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "Data conversion failed from Text to Integer"
+   ]
+  },
+  {
+   "name": "integer from booleans",
+   "component": "Series",
+   "guid": "e64c5fb1-845c-4ab1-8911-5f338516ba67",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1
+      ]
+     }
+    },
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true,
+       false
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "S",
+     "tree": [
+      [
+       "{0;0}",
+       [
+        0.0
+       ]
+      ],
+      [
+       "{0;1}",
+       []
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "number from text",
+   "component": "Construct Point",
+   "guid": "3581f42a-9592-4549-bd6b-1c0fc39d067b",
+   "inputs": [
+    {
+     "type": "text",
+     "tree": {
+      "{0}": [
+       "3.5",
+       "abc",
+       "1e3",
+       " 2 ",
+       "1,5",
+       "-.5",
+       "2*3",
+       "pi"
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "Pt",
+     "tree": [
+      [
+       "{0}",
+       [
+        [
+         3.5,
+         0.0,
+         0.0
+        ],
+        null,
+        [
+         1000.0,
+         0.0,
+         0.0
+        ],
+        [
+         2.0,
+         0.0,
+         0.0
+        ],
+        [
+         5.099019514,
+         0.0,
+         0.0
+        ],
+        [
+         -0.5,
+         0.0,
+         0.0
+        ],
+        [
+         6.0,
+         0.0,
+         0.0
+        ],
+        [
+         3.141592654,
+         0.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "Data conversion failed from Text to Number"
+   ]
+  },
+  {
+   "name": "number from booleans",
+   "component": "Construct Point",
+   "guid": "3581f42a-9592-4549-bd6b-1c0fc39d067b",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true,
+       false
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "Pt",
+     "tree": [
+      [
+       "{0}",
+       [
+        [
+         1.0,
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "number from integers",
+   "component": "Construct Point",
+   "guid": "3581f42a-9592-4549-bd6b-1c0fc39d067b",
+   "inputs": [
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       3,
+       -2
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "Pt",
+     "tree": [
+      [
+       "{0}",
+       [
+        [
+         3.0,
+         0.0,
+         0.0
+        ],
+        [
+         -2.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "number from a point",
+   "component": "Construct Point",
+   "guid": "3581f42a-9592-4549-bd6b-1c0fc39d067b",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0
+      ]
+     }
+    },
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "Pt",
+     "tree": [
+      [
+       "{0}",
+       [
+        [
+         3.741657387,
+         0.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "boolean from numbers",
+   "component": "Gate Not",
+   "guid": "cb2c7d3c-41b4-4c6d-a6bd-9235bd2851bb",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0,
+       1,
+       2,
+       -1,
+       0.4
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        true,
+        false,
+        false,
+        false,
+        false
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "boolean from integers",
+   "component": "Gate Not",
+   "guid": "cb2c7d3c-41b4-4c6d-a6bd-9235bd2851bb",
+   "inputs": [
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       0,
+       1,
+       7
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        true,
+        false,
+        false
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "boolean from text",
+   "component": "Gate Not",
+   "guid": "cb2c7d3c-41b4-4c6d-a6bd-9235bd2851bb",
+   "inputs": [
+    {
+     "type": "text",
+     "tree": {
+      "{0}": [
+       "true",
+       "false",
+       "True",
+       "FALSE",
+       "yes",
+       "no",
+       "1",
+       "0",
+       "abc"
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "Data conversion failed from Text to Boolean"
+   ]
+  },
+  {
+   "name": "text from numbers",
+   "component": "Concatenate",
+   "guid": "2013e425-8713-42e2-a661-b57e78840337",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1,
+       1.5,
+       0.1,
+       1e-10,
+       123456789.12345679,
+       1e+20,
+       -0.0,
+       0.30000000000000004,
+       0.3333333333333333,
+       1000000000000000.0,
+       1e+16,
+       0.0001,
+       1e-05
+      ]
+     }
+    },
+    {
+     "type": "text",
+     "tree": {
+      "{0}": [
+       "|"
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        "1|",
+        "1.5|",
+        "0.1|",
+        "1.0e-10|",
+        "1.2346e+8|",
+        "1.0e+20|",
+        "0|",
+        "0.3|",
+        "0.333333|",
+        "1.0e+15|",
+        "1.0e+16|",
+        "0.0001|",
+        "0.00001|"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "text from integers",
+   "component": "Concatenate",
+   "guid": "2013e425-8713-42e2-a661-b57e78840337",
+   "inputs": [
+    {
+     "type": "integer",
+     "tree": {
+      "{0}": [
+       3,
+       -2
+      ]
+     }
+    },
+    {
+     "type": "text",
+     "tree": {
+      "{0}": [
+       "|"
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        "3|",
+        "-2|"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "text from booleans",
+   "component": "Concatenate",
+   "guid": "2013e425-8713-42e2-a661-b57e78840337",
+   "inputs": [
+    {
+     "type": "boolean",
+     "tree": {
+      "{0}": [
+       true,
+       false
+      ]
+     }
+    },
+    {
+     "type": "text",
+     "tree": {
+      "{0}": [
+       "|"
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        "True|",
+        "False|"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "text from points",
+   "component": "Concatenate",
+   "guid": "2013e425-8713-42e2-a661-b57e78840337",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        0.5,
+        -1.25,
+        0.3333333333333333
+       ]
+      ]
+     }
+    },
+    {
+     "type": "text",
+     "tree": {
+      "{0}": [
+       "|"
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        "{1, 2, 3}|",
+        "{0.5, -1.25, 0.333333}|"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "point from text",
+   "component": "Deconstruct",
+   "guid": "9abae6b7-fa1d-448c-9209-4a8155345841",
+   "inputs": [
+    {
+     "type": "text",
+     "tree": {
+      "{0}": [
+       "1,2,3",
+       "{1,2,3}",
+       "1 2 3",
+       "1;2;3",
+       "abc",
+       "1,2"
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "X",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.0,
+        1.0,
+        null,
+        null,
+        null,
+        1.0
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "Y",
+     "tree": [
+      [
+       "{0}",
+       [
+        2.0,
+        2.0,
+        null,
+        null,
+        null,
+        2.0
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "Z",
+     "tree": [
+      [
+       "{0}",
+       [
+        3.0,
+        3.0,
+        null,
+        null,
+        null,
+        0.0
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "Data conversion failed from Text to Point"
+   ]
+  },
+  {
+   "name": "point from a number",
+   "component": "Deconstruct",
+   "guid": "9abae6b7-fa1d-448c-9209-4a8155345841",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "X",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "Y",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "Z",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "Data conversion failed from Number to Point"
+   ]
+  },
+  {
+   "name": "vector from a point",
+   "component": "Vector Length",
+   "guid": "675e31bf-1775-48d7-bb8d-76b77786dd53",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        3,
+        4,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "L",
+     "tree": [
+      [
+       "{0}",
+       [
+        5.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "vector from text",
+   "component": "Vector Length",
+   "guid": "675e31bf-1775-48d7-bb8d-76b77786dd53",
+   "inputs": [
+    {
+     "type": "text",
+     "tree": {
+      "{0}": [
+       "3,4,0",
+       "{3,4,0}"
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "L",
+     "tree": [
+      [
+       "{0}",
+       [
+        5.0,
+        5.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "vector from a number",
+   "component": "Vector Length",
+   "guid": "675e31bf-1775-48d7-bb8d-76b77786dd53",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       5
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "L",
+     "tree": [
+      [
+       "{0}",
+       [
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "Data conversion failed from Number to Vector"
+   ]
+  },
+  {
+   "name": "domain from numbers",
+   "component": "Deconstruct Domain",
+   "guid": "825ea536-aebb-41e9-af32-8baeb2ecb590",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       5,
+       -2,
+       0
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "S",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "E",
+     "tree": [
+      [
+       "{0}",
+       [
+        5.0,
+        -2.0,
+        0.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "domain from text",
+   "component": "Deconstruct Domain",
+   "guid": "825ea536-aebb-41e9-af32-8baeb2ecb590",
+   "inputs": [
+    {
+     "type": "text",
+     "tree": {
+      "{0}": [
+       "1 to 4",
+       "0,1",
+       "2"
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "S",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "E",
+     "tree": [
+      [
+       "{0}",
+       [
+        4.0,
+        1.0,
+        2.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "colour from text",
+   "component": "Split ARGB",
+   "guid": "350f7d03-a48f-4121-bcee-328cfe1ed9ef",
+   "inputs": [
+    {
+     "type": "text",
+     "tree": {
+      "{0}": [
+       "255,0,0",
+       "128,255,0,0",
+       "red",
+       "#ff0000",
+       "abc"
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "A",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.0,
+        0.501960784,
+        1.0,
+        1.0,
+        0.0
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "G",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "B",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "colour from a point",
+   "component": "Split ARGB",
+   "guid": "350f7d03-a48f-4121-bcee-328cfe1ed9ef",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        255,
+        0,
+        0
+       ],
+       [
+        0.5,
+        0.5,
+        0.5
+       ],
+       [
+        300,
+        -5,
+        10
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "A",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.0,
+        1.0,
+        1.0
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        1.0,
+        0.749019608,
+        1.0
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "G",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.501960784,
+        0.749019608,
+        0.0
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "B",
+     "tree": [
+      [
+       "{0}",
+       [
+        0.501960784,
+        0.749019608,
+        1.0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "colour from numbers",
+   "component": "Split ARGB",
+   "guid": "350f7d03-a48f-4121-bcee-328cfe1ed9ef",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       0.5,
+       128,
+       0,
+       1
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "A",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "R",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "G",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "B",
+     "tree": [
+      [
+       "{0}",
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ]
+    }
+   ],
+   "messages": [
+    "Data conversion failed from Number to Colour"
+   ]
+  },
+  {
+   "name": "plane from a point",
+   "component": "Deconstruct Plane",
+   "guid": "3cd2949b-4ea8-4ffb-a70c-5c380f9f46ea",
+   "inputs": [
+    {
+     "type": "point",
+     "tree": {
+      "{0}": [
+       [
+        1,
+        2,
+        3
+       ]
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "O",
+     "tree": [
+      [
+       "{0}",
+       [
+        [
+         1.0,
+         2.0,
+         3.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "X",
+     "tree": [
+      [
+       "{0}",
+       [
+        [
+         1.0,
+         0.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "Y",
+     "tree": [
+      [
+       "{0}",
+       [
+        [
+         0.0,
+         1.0,
+         0.0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "nick": "Z",
+     "tree": [
+      [
+       "{0}",
+       [
+        [
+         0.0,
+         0.0,
+         1.0
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "text length of numbers",
+   "component": "Text Length",
+   "guid": "dca05f6f-e3d9-42e3-b3bb-eb20363fb335",
+   "inputs": [
+    {
+     "type": "number",
+     "tree": {
+      "{0}": [
+       1.5,
+       10
+      ]
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "nick": "L",
+     "tree": [
+      [
+       "{0}",
+       [
+        3,
+        2
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

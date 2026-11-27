@@ -364,6 +364,76 @@ class DesktopApp(App):
         runs = [live.parent] + [Path(c["run"]) for c in site_cameras(live.parent, self.config_files())["cameras"]]
         return {"passes": list_passes(runs)}
 
+    # Nodes (plans/node_editor/): the node editor's page reads a site's saved passes
+    def graph_passes(self, site: str = "") -> dict:
+        """The saved passes of a site (the one named, else the first that has any), newest first."""
+        from .graph import pass_index
+        from .live_site import site_list
+
+        sites = site_list(self.config_files())
+        named = [s for s in sites if s["site"] == site]
+        for s in named or sites:
+            passes = pass_index(self.live_passes(s["start_run"])["passes"])
+            if passes or named:
+                return {"site": s["site"], "passes": passes}
+        return {"site": site, "passes": []}
+
+    def graph_pass(self, run: str, pass_id: str) -> dict:
+        """One saved pass as the page draws it (graph.pass_data); kept until the pass's file changes."""
+        from .graph import pass_data
+        from .live_passes import passes_dir
+
+        r = self.live_dir(run).parent
+        f = passes_dir(r) / pass_id / "pass.json"
+        key = (str(r), pass_id, f.stat().st_mtime_ns if f.is_file() else 0)
+        cache = self.__dict__.setdefault("_graph_pass", {})
+        if key not in cache:
+            cache.clear()                                  # one pass at a time: they are tens of MB
+            cache[key] = pass_data(r, pass_id, self.root)
+        return cache[key]
+
+    # Nodes: definitions as files, runs/_graphs/<name>/definition.json (graph.py; no tracks, no people data)
+    def graph_definitions(self) -> dict:
+        from .graph import definition_list
+
+        return {"definitions": definition_list(self.root)}
+
+    def graph_definition(self, name: str) -> dict:
+        from .graph import definition_load
+
+        return definition_load(self.root, name)
+
+    def graph_definition_save(self, body: dict) -> dict:
+        from .graph import definition_save
+
+        return definition_save(self.root, body.get("name"), body.get("definition"), body.get("replace") is True)
+
+    def graph_definition_rename(self, body: dict) -> dict:
+        from .graph import definition_rename
+
+        return definition_rename(self.root, body.get("name"), body.get("to"))
+
+    # Nodes: what a definition gives out, runs/_graphs/<name>/out/ only (graph.py; drawings, never footage)
+    def graph_out_image(self, q: dict, data: bytes) -> dict:
+        from .graph import out_image
+
+        return out_image(self.root, q.get("name"), data, q.get("kind", "still"))
+
+    def graph_out_frame(self, q: dict, data: bytes) -> dict:
+        from .graph import video_frame
+
+        return video_frame(self.root, q.get("name"), q.get("token"), q.get("frame", -1), data)
+
+    def graph_video_begin(self, body: dict) -> dict:
+        from .graph import video_begin
+
+        return video_begin(self.root, body.get("name"))
+
+    def graph_video_end(self, body: dict) -> dict:
+        from .graph import video_end
+
+        return video_end(self.root, body.get("name"), body.get("token"), body.get("fps") or 25, body.get("cancel") is True)
+
     def live_pass(self, run: str, pass_id: str) -> dict:
         from .live_passes import read_pass
 
@@ -650,6 +720,10 @@ def make_desktop_handler(app: DesktopApp, port: int):
         "/api/live/realtime": app.live_realtime,
         "/api/live/render": app.live_render, "/api/live/export": app.live_export,
         "/api/live/cloud": app.live_cloud,
+        "/api/graph/definition/save": app.graph_definition_save,       # Nodes: a definition, runs/_graphs/ only
+        "/api/graph/definition/rename": app.graph_definition_rename,
+        "/api/graph/out/video/begin": app.graph_video_begin, "/api/graph/out/video/end": app.graph_video_end,
+        "/api/graph/out/image": None, "/api/graph/out/frame": None,        # binary bodies: a PNG the page drew
         "/api/live/pass/save": None, "/api/live/render/frame": None,       # binary bodies
         "/api/live/sheet": None,          # the performance sheet (09): the view's PNG in, the sheet out
         "/api/live/export/layers": None,  # the collage / a camera's layer: the layers' drawings in, a job
@@ -698,6 +772,16 @@ def make_desktop_handler(app: DesktopApp, port: int):
                     self._static("live/live.html")
                 elif u.path == "/live/realtime":
                     self._static("live/realtime.html")
+                elif u.path == "/nodes":
+                    self._static("graph/nodes.html")
+                elif u.path == "/api/graph/passes":
+                    self._json(app.graph_passes(q.get("site", "")))
+                elif u.path == "/api/graph/pass":
+                    self._json(app.graph_pass(q["run"], q["id"]))
+                elif u.path == "/api/graph/definitions":
+                    self._json(app.graph_definitions())
+                elif u.path == "/api/graph/definition":
+                    self._json(app.graph_definition(q["name"]))
                 elif u.path == "/api/live/realtime":
                     self._json(app.live_realtime({"action": "status", "light": q.get("light") == "1"}))
                 elif u.path == "/api/live/realtime/tracks":
@@ -767,6 +851,11 @@ def make_desktop_handler(app: DesktopApp, port: int):
                     return
                 if route == "/api/live/export/layers":
                     self._json(app.live_layers_export(self.rfile.read(n)))
+                    return
+                if route in ("/api/graph/out/image", "/api/graph/out/frame"):
+                    q = {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()}
+                    fn = app.graph_out_image if route.endswith("image") else app.graph_out_frame
+                    self._json(fn(q, self.rfile.read(n)))
                     return
                 if route == "/api/live/render/frame":
                     q = {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()}
