@@ -47,7 +47,8 @@ SOURCE = {"number": "3e8ca6be-fda8-4aaf-b5c0-3c54c8bb7312", "integer": "2e3ab970
           "polyline": "d5967b9f-e8ee-436b-a8ad-29fdcecf32d5", "text": "3ede854e-c753-40eb-84cb-b48008f14fd4",
           "boolean": "cb95db89-6165-43b6-9c41-5702bc5bf137"}
 # the other parameters, found by their names in the catalogue (Params > Primitive / Geometry)
-MORE = {"vector": "Vector", "plane": "Plane", "domain": "Domain", "colour": "Colour", "path": "Data Path", "mesh": "Mesh", "box": "Box", "face": "Mesh Face", "transform": "Transform"}
+MORE = {"vector": "Vector", "plane": "Plane", "domain": "Domain", "colour": "Colour", "path": "Data Path", "mesh": "Mesh", "box": "Box", "face": "Mesh Face", "transform": "Transform", "srf": "Surface", "brep": "Brep", "domain2": "Domain²",
+        "complex": "Complex", "time": "Time", "matrix": "Matrix", "group": "Data"}      # a group: held by a Data parameter (Group's own holds none)
 
 
 def impl(o):
@@ -122,6 +123,30 @@ def goo(kind, v):
         for k in range(16):
             setattr(t, "M%d%d" % (k // 4, k % 4), float(v[k]))
         return GT.GH_Transform(t)
+    if kind == "domain2":                                # [u0, u1, v0, v1]
+        return GT.GH_Interval2D((getattr(GT, "UVInterval", None) or getattr(RG, "UVInterval"))(RG.Interval(float(v[0]), float(v[1])), RG.Interval(float(v[2]), float(v[3]))))
+    if kind == "srf":                                    # {"pts": [points, u by u], "nu": rows, "deg": [du, dv]}: a NURBS surface on a grid of control points
+        return GT.GH_Surface(RG.NurbsSurface.CreateFromPoints(System.Array[RG.Point3d]([pt(p) for p in v["pts"]]), int(v["nu"]), len(v["pts"]) // int(v["nu"]), int(v["deg"][0]), int(v["deg"][1])))
+    if kind == "brep":                                   # {"box": 15 numbers} a closed box, {"srf": as above}, or {"mesh": as a mesh}: every face a face
+        if "box" in v:
+            return GT.GH_Brep(RG.Brep.CreateFromBox(goo("box", v["box"]).Value))
+        if "srf" in v:
+            return GT.GH_Brep(goo("srf", v["srf"]).Value)
+        return GT.GH_Brep(RG.Brep.CreateFromMesh(goo("mesh", v["mesh"]).Value, False))
+    if kind == "complex":                                # [real, imaginary]
+        return GT.GH_ComplexNumber(GT.Complex(float(v[0]), float(v[1])))
+    if kind == "time":                                   # "yyyy-MM-dd HH:mm:ss.fffffff" (the fraction may be left out)
+        return GT.GH_Time(System.DateTime.Parse(v, System.Globalization.CultureInfo.InvariantCulture))
+    if kind == "matrix":                                 # {"rows": r, "cols": c, "v": [r * c numbers, row by row]}
+        m = RG.Matrix(int(v["rows"]), int(v["cols"]))
+        for k, x in enumerate(v["v"]):
+            m[k // int(v["cols"]), k % int(v["cols"])] = float(x)
+        return GT.GH_Matrix(m)
+    if kind == "group":                                  # [[kind, value], ...]: what a group holds
+        g = GT.GH_GeometryGroup()
+        for k, x in v:
+            g.Objects.Add(goo(k, x))
+        return g
     raise ValueError(kind)
 
 
@@ -140,12 +165,19 @@ def value(g):
     if g is None:
         return None
     name = g.GetType().Name
+    if name == "GH_GeometryGroup":                      # its objects; a named one's name, read from its text: "Group (name) with 2 objects"
+        text = str(g)
+        return {"type": "group", "items": [value(o) for o in g.Objects], **({"name": text[7:text.rindex(") with")]} if text.startswith("Group (") else {})}
     try:
         v = g.Value
     except Exception:
         return {"type": name, "text": str(g)}
-    if name in ("GH_Number", "GH_Time"):
+    if name == "GH_Number":
         return r9(v)
+    if name == "GH_Time":                                # a date and time, to the tick, in no culture's way
+        return {"type": "time", "t": v.ToString("yyyy-MM-dd HH:mm:ss.fffffff", System.Globalization.CultureInfo.InvariantCulture)}
+    if name == "GH_Matrix":
+        return {"type": "matrix", "rows": int(v.RowCount), "cols": int(v.ColumnCount), "v": [r9(v[i, j]) for i in range(v.RowCount) for j in range(v.ColumnCount)]}
     if name == "GH_Integer":
         return int(v)
     if name == "GH_Boolean":
@@ -208,6 +240,12 @@ def value(g):
                 out["c"] = [[int(c.R), int(c.G), int(c.B), int(c.A)] for c in v.VertexColors]
         else:
             out["faces"] = int(v.Faces.Count)
+            if v.Faces.Count == 1 and v.Faces[0].IsSurface:  # one untrimmed face: its NURBS form, and 5 by 5 points on it at its domain's shares
+                s, n = v.Faces[0].UnderlyingSurface(), v.Faces[0].ToNurbsSurface()
+                du, dv = s.Domain(0), s.Domain(1)
+                out["uv"] = [[r9(c) for q in [s.PointAt(du.ParameterAt(i / 4.0), dv.ParameterAt(j / 4.0))] for c in (q.X, q.Y, q.Z)] for i in range(5) for j in range(5)]
+                out["nurbs"] = {"deg": [int(n.Degree(0)), int(n.Degree(1))], "n": [int(n.Points.CountU), int(n.Points.CountV)], "ku": [r9(k) for k in n.KnotsU], "kv": [r9(k) for k in n.KnotsV],
+                                "cp": [[r9(c) for c in (n.Points.GetControlPoint(i, j).Location.X, n.Points.GetControlPoint(i, j).Location.Y, n.Points.GetControlPoint(i, j).Location.Z, n.Points.GetControlPoint(i, j).Weight)] for i in range(n.Points.CountU) for j in range(n.Points.CountV)]}
         return out
     return {"type": name, "text": str(g)}
 
@@ -215,6 +253,31 @@ def value(g):
 def tree(param):
     data = impl(param).VolatileData
     return [[str(data.get_Path(i)), [value(g) for g in data.get_Branch(i)]] for i in range(data.PathCount)]
+
+
+def sources(doc, spec, by):
+    """What feeds an input: a parameter holding the case's tree; {"type": "node", "component": ..., "inputs": [...], "out": k}:
+    another component's output, its inputs fed the same way (a field made by Point Charge, for Evaluate Field); a list: several."""
+    if isinstance(spec, list):
+        return [s for one in spec for s in sources(doc, one, by)]
+    if spec["type"] == "node":
+        up = impl(CS.EmitObject(System.Guid(by[spec["component"]][0]["guid"])))
+        up.CreateAttributes()
+        doc.AddObject(up, False)
+        for i, s in enumerate(spec["inputs"]):
+            for src in ([] if s is None else sources(doc, s, by)):
+                impl(up.Params.Input[i]).AddSource(src)
+        return [impl(up.Params.Output[spec.get("out", 0)])]
+    src = impl(CS.EmitObject(System.Guid(SOURCE[spec["type"]])))
+    src.CreateAttributes()
+    doc.AddObject(src, False)
+    src.PersistentData.Clear()
+    for p, items in spec["tree"].items():
+        path = path_of(p)
+        src.PersistentData.EnsurePath(path)
+        for v in items:
+            src.PersistentData.Append(goo(spec["type"], v), path)
+    return [src]
 
 
 def run(case, by):
@@ -232,20 +295,16 @@ def run(case, by):
         doc.AddObject(comp, False)
         for k, v in case.get("set", {}).items():             # what a node holds itself (Expression's text): a property of the component
             setattr(comp, k, v)
+        for a, b in case.get("lexers", []):                    # Path Mapper's mappings, source and target: an item of its Lexers
+            lexers = comp.Lexers
+            lexers.Add(System.Activator.CreateInstance(lexers.GetType().GetGenericArguments()[0], System.Array[System.Object]([a, b])))
+        own = not hasattr(comp, "Params")                       # a parameter (Path Mapper): fed and read itself
         for i, spec in enumerate(case["inputs"]):
             if spec is None:
                 continue
-            src = impl(CS.EmitObject(System.Guid(SOURCE[spec["type"]])))
-            src.CreateAttributes()
-            doc.AddObject(src, False)
-            src.PersistentData.Clear()
-            for p, items in spec["tree"].items():
-                path = path_of(p)
-                src.PersistentData.EnsurePath(path)
-                for v in items:
-                    src.PersistentData.Append(goo(spec["type"], v), path)
-            target = impl(comp.Params.Input[i])
-            for flag in spec.get("flags", []):               # graft, flatten, simplify, reverse on the input itself
+            srcs = sources(doc, spec, by)
+            target = comp if own else impl(comp.Params.Input[i])
+            for flag in (spec.get("flags", []) if isinstance(spec, dict) else []):               # graft, flatten, simplify, reverse on the input itself
                 if flag == "graft":
                     target.DataMapping = Grasshopper.Kernel.GH_DataMapping.Graft
                 elif flag == "flatten":
@@ -254,13 +313,21 @@ def run(case, by):
                     target.Simplify = True
                 elif flag == "reverse":
                     target.Reverse = True
-            target.AddSource(src)
+                elif flag == "reparam":
+                    target.Reparameterize = True
+            for src in srcs:
+                target.AddSource(src)
         doc.NewSolution(True)
         msgs = [str(m) for lvl in (GH_RuntimeMessageLevel.Error, GH_RuntimeMessageLevel.Warning) for m in comp.RuntimeMessages(lvl)]
         out = {"name": case["name"], "component": row["name"], "guid": row["guid"], "key": case.get("key"), "inputs": case["inputs"], **({"set": case["set"]} if "set" in case else {}),
-               "outputs": [{"nick": str(impl(p).NickName), "tree": tree(p)} for p in comp.Params.Output]}
+               "outputs": [{"nick": str(impl(p).NickName), "tree": tree(p)} for p in ([comp] if own else comp.Params.Output)]}
+        if "lexers" in case:
+            out["lexers"] = case["lexers"]
         if msgs:
             out["messages"] = msgs
+        if case.get("defaults"):                                 # what each input holds when nothing is wired in
+            out["defaults"] = [[value(g) for k in range(impl(p).PersistentData.PathCount) for g in impl(p).PersistentData.get_Branch(k)] if hasattr(impl(p), "PersistentData") else []
+                               for p in comp.Params.Input]                # a Group input holds none
         return out
     except Exception as e:  # recorded, not hidden: the test then fails on it
         return {"name": case["name"], "component": case["component"], "error": str(e)[:400]}

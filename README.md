@@ -258,32 +258,47 @@ motus app                               # Nodes, from the start menu; it opens o
 
 * **Canvas.** Double-click to search, drag a grip to wire, right-drag to pan, `F` to frame, `Tab`
   for the view alone, `Space` for the clock. A node's lamp says whether the view draws it.
-* **motus's own nodes.** Pass, Clock, Filter (an expression at every point: `speed > 2`), Time Trim,
-  Colour By (speed, time, length, along, cause), Extrude By (walls whose height follows a datum),
-  Walls, Pipe By, Ribbon, Scatter Along, Blend Paths.
-* **Grasshopper's nodes.** About 430 node types compute: Params (toggle, button, value list, number,
-  colour swatch, gradient, graph mapper and the typed containers), Maths, Sets (lists, sequences, text,
-  trees), Vector (points, vectors, planes), Curve, Transform, Mesh, Surface, Intersect and Display
-  (colours, Custom Preview). They take
+* **motus's own nodes.** Source: Pass (drawn and true paths), Run (every track of the clips), Camera,
+  Terrain (the ground as a mesh, contours), Aerial, Recording (the phone's pan, tilt, roll, gain),
+  Field, Clock. Data: Filter (an expression at every point: `speed > 2`), Time Trim, Resample, Split By,
+  Sort By, Promote, Attribute, Set Attribute, Evaluate Data, Deconstruct / Construct Paths, Shift,
+  Colour By (a datum through a gradient). Shape: Extrude By (walls whose height follows a datum), Walls,
+  Pipe By, Ribbon, Scatter Along, Blend Paths. Output: View, Still, Video, Bake.
+* **Grasshopper's nodes.** About 800 node types compute: Params (the widgets: toggle, button, value
+  list, sliders, knob, colour swatch and wheel, gradient, graph mapper, calendar, clock, trigger, data
+  recorder; and the typed containers), Maths (incl. Expression, matrices, time, complex), Sets (lists,
+  sequences, text, trees, Path Mapper), Vector (grids, fields), Curve, Surface, Mesh (incl. booleans,
+  Voronoi 3D, MetaBalls), Intersect (incl. region booleans), Transform (incl. morphs) and Display
+  (colours, Custom Preview, dimensions, Make2D, graphs, Legend), and Kangaroo2 (the solvers, the goals
+  and its mesh tools). Expression's formula and Path Mapper's mappings are typed with a double-click on
+  the node. They take
   Grasshopper's ports and its data matching (lists, trees, graft, flatten), and each is checked against
   Rhino 8's own answers on recorded cases (`tests/gh_parity`, `tests/graph/nodes.test.mjs`); the
   cases that knowingly differ are listed with their reason in `tests/gh_parity/known*.json`.
 * **What differs from Grasshopper.** A curve is a polyline: arcs, circles and free curves are sampled
   to within a millimetre. A surface is a mesh. A node that makes a curve from a path keeps the path's
   data. Offset Curve without a plane works in the ground plan and keeps the heights, since a path over
-  terrain is never flat.
-* **View.** Paths, points, planes and meshes; the cameras' footprints (Cameras) and who made a guess
-  (Cause, or `C`); `1` plan, `2` side.
+  terrain is never flat. Solver and BouncySolver run until settled in one solve; a StepSolver with
+  Animate on steps ten times a second.
+* **View.** Paths, points, planes and meshes, labels and arrows (Text Tag, Point List, Vector
+  Display, dimensions); the cameras' footprints (Cameras) and who made a guess (Cause, or `C`); `1`
+  plan, `2` side.
 * **Definitions.** New, Open and Save in the status bar (`Ctrl+S`, `Ctrl+O`): a graph is a small file
   in `runs/_graphs/<name>/definition.json`. It holds nodes, wires and values, never tracks or people.
   Undo with `Ctrl+Z`.
 
-* **Output.** Still, Video and Canvas PNG in the status bar: the view at 3840 px wide, the clock from
-  start to end as an MP4 (1920x1080, 25 fps; PNG frames without ffmpeg), and the graph itself at 2x.
-  They land in `runs/_graphs/<name>/out/` and show lines, ground and geometry only, never footage.
+* **Output.** Still, Video, Bake and Canvas PNG in the status bar: the view at 3840 px wide
+  (Shift+click: a transparent background), the clock from start to end as an MP4 (1920x1080, 25 fps;
+  PNG frames without ffmpeg), the drawn paths with their data and the meshes as a `.3dm` and Houdini's
+  `points.csv` + import script, and the graph itself at 2x. A Still, Video or Bake node does the same
+  for what is wired into it. They land in `runs/_graphs/<name>/out/` and show lines, ground and
+  geometry only, never footage.
 
-A node that does not compute yet can be placed and wired, and is shown dimmed. Not built yet: baking
-to Rhino or Houdini from a graph, text and vector labels in the view.
+A node that does not compute can be placed and wired, and is shown dimmed. Those are the ones that
+need Rhino itself (the Rhino tab, scripts in C#, Python or VB, clusters, Galapagos, the Get prompts,
+imports of 3DM, SHP or PDB), a true NURBS or SubD kernel (trims, SubD, Network Surface, Patch, Fit
+Loft, Geodesic), surface uv morphs, point clouds, Kangaroo2's rigid-body goals, and a few whose rule
+was not learnt from Grasshopper's answers (Perp Frame, Facet Dome).
 
 ---
 

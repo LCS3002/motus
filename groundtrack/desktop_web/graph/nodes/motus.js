@@ -8,8 +8,7 @@
    - Time Trim, Colour By: how the paths are drawn (look.trim, look.colour); the geometry is not cut.
      A Time Trim fed by the Clock follows the view's clock without solving again.
    - Rotate: about Z through the origin (Grasshopper's Rotate with the XY plane), real geometry.
-   Not yet: Time Trim cutting the geometry (a Length after it still measures the whole path), Rotate's plane,
-   Colour By's gradient. */
+   Not yet: Time Trim cutting the geometry (a Length after it still measures the whole path), Rotate's plane. */
 import { define } from "../core/registry.js";
 import { Tree, Shape } from "../core/tree.js";
 import { Paths, column, gather, follow } from "../core/paths.js";
@@ -20,28 +19,55 @@ const one = (t, fallback) => (t && t.count ? t.values[0] : fallback);
 const paths = (nick, name, more = {}) => ({ nick, name, type: "curve", access: "tree", ...more });
 
 /* ---------- the pass the page has open ---------- */
-let PASS = { drawn: null, cameras: null, info: null, duration: 0 };
-/** A camera's or a pass's paths as the Pass node gives them: `batch` ordered so that branch i is paths offsets[i]..offsets[i+1]. */
-export function setPass({ batch, offsets, cameras, info, duration }) {
-  PASS = { drawn: batch ? new Tree(batch, new Shape(cameras.map((_, i) => [i]), offsets)) : null,
-    cameras: cameras ? new Tree(cameras.slice(), Shape.list(cameras.length)) : null, info: info ? Tree.item(info) : null, duration: duration || 0 };
+let PASS = { drawn: null, truth: null, cameras: null, info: null, duration: 0, rigs: [], aerial: null, recording: null, tracks: null };
+/** The pass as it was set: for the nodes of other files that read it (nodes/data.js, the Camera; nodes/source.js). */
+export const passNow = () => PASS;
+/** A camera's or a pass's paths as the Pass node gives them: `batch` ordered so that branch i is paths offsets[i]..offsets[i+1];
+    `truth` the same paths where the run's tracker put them. aerial, recording, tracks: graph.py pass_data's, as they came. */
+export function setPass({ batch, truth, offsets, cameras, info, duration, rigs, grounds, aerial, recording, tracks }) {
+  const shape = batch ? new Shape(cameras.map((_, i) => [i]), offsets) : null;
+  PASS = { drawn: batch ? new Tree(batch, shape) : null, truth: batch && truth ? new Tree(truth, shape) : null,
+    cameras: cameras ? new Tree(cameras.slice(), Shape.list(cameras.length)) : null, info: info ? Tree.item(info) : null, duration: duration || 0, rigs: rigs || [],
+    grounds: grounds || [], aerial: aerial || null, recording: recording || null, tracks: tracks || null };
 }
+/** The speed's place on the ramp, 0-255 (as graph.py's S). */
+const toneOf = (V) => { const S = new Uint8Array(V.length), L = Math.log(40); for (let i = 0; i < V.length; i++) S[i] = Math.round(Math.min(1, Math.max(0, Math.log(Math.max(V[i], 1)) / L)) * 255); return S; };
+/** Degrees clockwise from north along each path (central differences; a point that does not move keeps the one before). */
+function headings(P, start) {
+  const H = new Float32Array(P.length / 3);
+  for (let p = 0; p + 1 < start.length; p++) {
+    let h = 0;
+    for (let i = start[p], a = start[p], b = start[p + 1] - 1; i <= b; i++) {
+      const j0 = Math.max(a, i - 1), j1 = Math.min(b, i + 1), dx = P[3 * j1] - P[3 * j0], dy = P[3 * j1 + 1] - P[3 * j0 + 1];
+      if (Math.hypot(dx, dy) > 1e-4) h = (Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360;
+      H[i] = h;
+    }
+  }
+  return H;
+}
+export { toneOf, headings };
 /** The page's pass data (ui/graph.js D: P, start, V, T, H, K, C, F, cam, cams, kinds, causes) as the Pass node's batch. */
 export function passFromPage(D) {
   /* flags: 1 a guess, 2 not joined to the point before (a gap in the footage). tone: the speed's place on the ramp, 0-255. */
-  const base = new Paths(D.P, D.start, Object.freeze({ speed: column("number", D.V), time: column("number", D.T), heading: column("angle", D.H),
-    kind: column("name", D.K, D.kinds), cause: column("name", D.C, D.causes), flags: column("number", D.F), tone: column("number", D.S) }),
-    Object.freeze(D.cls && D.classes ? { camera: column("name", D.cam, D.cams), class: column("name", D.cls, D.classes) } : { camera: column("name", D.cam, D.cams) }));
-  const ids = Array.from({ length: D.np }, (_, i) => i).sort((a, b) => D.cam[a] - D.cam[b] || a - b);
+  const cols = (V, H, S) => Object.freeze({ speed: column("number", V), time: column("number", D.T), heading: column("angle", H),
+    kind: column("name", D.K, D.kinds), cause: column("name", D.C, D.causes), flags: column("number", D.F), tone: column("number", S) });
+  const per = Object.freeze(D.cls && D.classes ? { camera: column("name", D.cam, D.cams), class: column("name", D.cls, D.classes) } : { camera: column("name", D.cam, D.cams) });
+  const base = new Paths(D.P, D.start, cols(D.V, D.H, D.S), per);
+  /* True paths: the same points where the run's tracker put them (graph.py Pt), their own speed and heading; the rest as drawn */
+  const Vt = D.Vt && D.Vt.length === D.V.length ? D.Vt : D.V;
+  const truth = D.Pt && D.Pt.length === D.P.length ? new Paths(D.Pt, D.start, cols(Vt, headings(D.Pt, D.start), Vt === D.V ? D.S : toneOf(Vt)), per) : null;
+  const ids = Array.from({ length: D.np }, (_, i) => i).sort((a, b) => D.cam[a] - D.cam[b] || a - b), same = ids.every((v, i) => v === i);
   const offsets = new Uint32Array(D.cams.length + 1);
   for (const i of ids) offsets[D.cam[i] + 1]++;
   for (let c = 0; c < D.cams.length; c++) offsets[c + 1] += offsets[c];
-  return { batch: ids.every((v, i) => v === i) ? base : gather(base, ids), offsets, cameras: D.cams, duration: D.duration };
+  return { batch: same ? base : gather(base, ids), truth: truth && (same ? truth : gather(truth, ids)), offsets, cameras: D.cams, duration: D.duration,
+    rigs: (D.grounds || []).filter((g) => g && g.camera).sort((a, b) => D.cams.indexOf(a.name) - D.cams.indexOf(b.name)),   // each camera as it was calibrated (graph.py pass_data)
+    grounds: (D.grounds || []).filter((g) => g && g.terrain).sort((a, b) => D.cams.indexOf(a.name) - D.cams.indexOf(b.name)), aerial: D.aerial, recording: D.recording, tracks: D.tracks };
 }
 define({ id: "motus.pass", name: "Pass", nick: "Pass", tab: "motus", panel: "Source", form: "tree",
   inputs: [{ nick: "P", name: "Pass", type: "text", access: "tree", optional: true }],
   outputs: [{ nick: "D", name: "Drawn paths", type: "curve" }, { nick: "T", name: "True paths", type: "curve" }, { nick: "Cam", name: "Cameras", type: "text" }, { nick: "I", name: "Info", type: "text" }],
-  run: () => [PASS.drawn, null, PASS.cameras, PASS.info] });
+  run: () => [PASS.drawn, PASS.truth, PASS.cameras, PASS.info] });
 
 /* ---------- the clock: its time is set by the page (the input t), and what it gives is known as live ---------- */
 export const LIVE = new WeakSet();                                 // the columns that hold the clock's time
@@ -114,14 +140,24 @@ define({ id: "motus.time_trim", name: "Time Trim", nick: "Trim", tab: "motus", p
     return [new Tree(c.values.withLook({ trim: LIVE.has(t.values) ? "clock" : t.values[0] }), c.shape)];
   } });
 
-export const COLOUR_KEYS = ["speed", "time", "length", "along", "cause"];
-define({ id: "motus.colour_by", name: "Colour By", nick: "Colour", tab: "motus", panel: "Data", form: "tree",
-  inputs: [paths("C", "Paths"), { nick: "B", name: "By", type: "text", access: "tree", optional: true, value: "speed" }, { nick: "G", name: "Gradient", access: "tree", optional: true }],
-  outputs: [paths("C", "Paths")],
-  run: ([c, by]) => {
-    if (!isPaths(c)) return [null];
-    const key = String(one(by, "speed"));
-    if (!COLOUR_KEYS.includes(key)) throw new Error("Colour By knows speed, time, length, along and cause so far, not " + key);
-    return [new Tree(c.values.withLook({ colour: key }), c.shape)];
+/* ---------- Output (07): a view, and three nodes that take what is wired in. Nothing comes out of those: the page
+   reads their inputs when the node is run (ui/graph.js G.sinks, ui/app.js Out). ---------- */
+const wired = (nick, name, type = "data", more = {}) => ({ nick, name, type, access: "tree", optional: true, ...more });
+/** A camera: where it stands and what it looks at (the page's metres), its lens in mm on a 36 x 24 mm frame. */
+define({ id: "motus.view", name: "View", nick: "View", tab: "motus", panel: "Output", form: "tree",
+  inputs: [wired("P", "Position", "point"), wired("T", "Target", "point"), wired("L", "Lens", "number", { value: 35 })],
+  outputs: [{ nick: "V", name: "View", type: "data" }],
+  run: ([p, t, l]) => {
+    if (!p || !p.count) return [null];
+    const at = (v, i) => +v.values[i] || 0, position = [at(p, 0), at(p, 1), at(p, 2)], target = t && t.count ? [at(t, 0), at(t, 1), at(t, 2)] : [0, 0, 0];
+    if (position.every((v, i) => v === target[i])) throw new Error("Position and Target are the same point");
+    return [new Tree([Object.freeze({ kind: "view", position, target, lens: Math.min(1200, Math.max(4, +one(l, 35) || 35)) })], Shape.list(1))];
   } });
+const sink = (id, name, more) => define({ id, name, nick: name, tab: "motus", panel: "Output", form: "tree", inputs: [wired("G", "Geometry"), ...more], outputs: [], run: () => [] });
+sink("motus.still", "Still", [wired("V", "View"), wired("S", "Size"), wired("T", "Transparent", "boolean", { value: false })]);
+sink("motus.video", "Video", [wired("V", "View"), wired("D", "Domain", "domain")]);
+sink("motus.bake", "Bake", [wired("N", "Name", "text")]);
+
+export const COLOUR_KEYS = ["speed", "time", "length", "along", "cause"];
+/* Colour By itself: nodes/data.js (it reads a Gradient, and the gradients are of nodes/params.js, which comes after this file). */
 

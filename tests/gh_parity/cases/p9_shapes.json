@@ -1,0 +1,14899 @@
+[
+{
+"name": "Surface/Freeform/Surface From Points · p9 1",
+"component": "4b04a1e1-cddf-405d-a7db-335aaa940541",
+"key": "Surface/Freeform/Surface From Points",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+4
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Freeform/Surface From Points · p9 2",
+"component": "4b04a1e1-cddf-405d-a7db-335aaa940541",
+"key": "Surface/Freeform/Surface From Points",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+4
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+true
+]
+}
+}
+]
+},
+{
+"name": "Surface/Freeform/Surface From Points · p9 3",
+"component": "4b04a1e1-cddf-405d-a7db-335aaa940541",
+"key": "Surface/Freeform/Surface From Points",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0.0,
+0.0
+],
+[
+0,
+1.5,
+0.0
+],
+[
+0,
+3.0,
+0.0
+],
+[
+2,
+0.0,
+0.0
+],
+[
+2,
+1.5,
+0.5
+],
+[
+2,
+3.0,
+1.0
+],
+[
+4,
+0.0,
+0.0
+],
+[
+4,
+1.5,
+1.0
+],
+[
+4,
+3.0,
+2.0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+]
+},
+{
+"name": "Surface/Freeform/Surface From Points · p9 4",
+"component": "4b04a1e1-cddf-405d-a7db-335aaa940541",
+"key": "Surface/Freeform/Surface From Points",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+0
+],
+[
+0,
+3.0,
+0
+],
+[
+2,
+0.0,
+0
+],
+[
+2,
+1.5,
+1
+],
+[
+2,
+3.0,
+2
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+0
+],
+[
+4,
+3.0,
+0
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+1
+],
+[
+6,
+3.0,
+2
+],
+[
+8,
+0.0,
+0
+],
+[
+8,
+1.5,
+0
+],
+[
+8,
+3.0,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+5
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+]
+},
+{
+"name": "Surface/Freeform/Surface From Points · p9 5",
+"component": "4b04a1e1-cddf-405d-a7db-335aaa940541",
+"key": "Surface/Freeform/Surface From Points",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+0
+],
+[
+0,
+3.0,
+0
+],
+[
+2,
+0.0,
+0
+],
+[
+2,
+1.5,
+1
+],
+[
+2,
+3.0,
+2
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+0
+],
+[
+4,
+3.0,
+0
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+1
+],
+[
+6,
+3.0,
+2
+],
+[
+8,
+0.0,
+0
+],
+[
+8,
+1.5,
+0
+],
+[
+8,
+3.0,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+5
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+true
+]
+}
+}
+]
+},
+{
+"name": "Surface/Freeform/Loft · p9 1",
+"component": "a7a41d0a-2188-4f7a-82cc-1a2c4e4ec850",
+"key": "Surface/Freeform/Loft",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+],
+[
+[
+1,
+1,
+3
+],
+[
+5,
+2,
+3
+],
+[
+6,
+5,
+4
+]
+],
+[
+[
+0,
+0,
+6
+],
+[
+5,
+0,
+6
+],
+[
+7,
+4,
+6
+]
+]
+]
+}
+},
+{
+"type": "node",
+"component": "45f19d16-1c9f-4b0f-a9a6-45a77f3d206c",
+"inputs": [
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+}
+],
+"out": 0
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Freeform/Loft · p9 2",
+"component": "a7a41d0a-2188-4f7a-82cc-1a2c4e4ec850",
+"key": "Surface/Freeform/Loft",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+],
+[
+[
+1,
+1,
+3
+],
+[
+5,
+2,
+3
+],
+[
+6,
+5,
+4
+]
+],
+[
+[
+0,
+0,
+6
+],
+[
+5,
+0,
+6
+],
+[
+7,
+4,
+6
+]
+]
+]
+}
+},
+{
+"type": "node",
+"component": "45f19d16-1c9f-4b0f-a9a6-45a77f3d206c",
+"inputs": [
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+],
+"out": 0
+}
+]
+},
+{
+"name": "Surface/Freeform/Loft · p9 3",
+"component": "a7a41d0a-2188-4f7a-82cc-1a2c4e4ec850",
+"key": "Surface/Freeform/Loft",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+],
+[
+[
+1,
+1,
+3
+],
+[
+5,
+2,
+3
+],
+[
+6,
+5,
+4
+]
+],
+[
+[
+0,
+0,
+6
+],
+[
+5,
+0,
+6
+],
+[
+7,
+4,
+6
+]
+]
+]
+}
+},
+{
+"type": "node",
+"component": "45f19d16-1c9f-4b0f-a9a6-45a77f3d206c",
+"inputs": [
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+}
+],
+"out": 0
+}
+]
+},
+{
+"name": "Surface/Freeform/Loft · p9 4",
+"component": "a7a41d0a-2188-4f7a-82cc-1a2c4e4ec850",
+"key": "Surface/Freeform/Loft",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+],
+[
+[
+1,
+1,
+3
+],
+[
+5,
+2,
+3
+],
+[
+6,
+5,
+4
+]
+],
+[
+[
+0,
+0,
+6
+],
+[
+5,
+0,
+6
+],
+[
+7,
+4,
+6
+]
+]
+]
+}
+},
+{
+"type": "node",
+"component": "45f19d16-1c9f-4b0f-a9a6-45a77f3d206c",
+"inputs": [
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+}
+],
+"out": 0
+}
+]
+},
+{
+"name": "Surface/Freeform/Loft · p9 5",
+"component": "a7a41d0a-2188-4f7a-82cc-1a2c4e4ec850",
+"key": "Surface/Freeform/Loft",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+],
+[
+[
+1,
+1,
+3
+],
+[
+5,
+2,
+3
+],
+[
+6,
+5,
+4
+]
+],
+[
+[
+0,
+0,
+6
+],
+[
+5,
+0,
+6
+],
+[
+7,
+4,
+6
+]
+],
+[
+[
+1,
+0,
+9
+],
+[
+4,
+1,
+8
+],
+[
+6,
+3,
+9
+]
+]
+]
+}
+},
+{
+"type": "node",
+"component": "45f19d16-1c9f-4b0f-a9a6-45a77f3d206c",
+"inputs": [
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+}
+],
+"out": 0
+}
+]
+},
+{
+"name": "Surface/Freeform/Loft · p9 6",
+"component": "a7a41d0a-2188-4f7a-82cc-1a2c4e4ec850",
+"key": "Surface/Freeform/Loft",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+],
+[
+[
+1,
+1,
+3
+],
+[
+5,
+2,
+3
+],
+[
+6,
+5,
+4
+]
+],
+[
+[
+0,
+0,
+6
+],
+[
+5,
+0,
+6
+],
+[
+7,
+4,
+6
+]
+],
+[
+[
+1,
+0,
+9
+],
+[
+4,
+1,
+8
+],
+[
+6,
+3,
+9
+]
+]
+]
+}
+},
+{
+"type": "node",
+"component": "45f19d16-1c9f-4b0f-a9a6-45a77f3d206c",
+"inputs": [
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+],
+"out": 0
+}
+]
+},
+{
+"name": "Surface/Freeform/Loft · p9 7",
+"component": "a7a41d0a-2188-4f7a-82cc-1a2c4e4ec850",
+"key": "Surface/Freeform/Loft",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+],
+[
+[
+1,
+1,
+3
+],
+[
+5,
+2,
+3
+],
+[
+6,
+5,
+4
+]
+],
+[
+[
+0,
+0,
+6
+],
+[
+5,
+0,
+6
+],
+[
+7,
+4,
+6
+]
+],
+[
+[
+1,
+0,
+9
+],
+[
+4,
+1,
+8
+],
+[
+6,
+3,
+9
+]
+]
+]
+}
+},
+{
+"type": "node",
+"component": "45f19d16-1c9f-4b0f-a9a6-45a77f3d206c",
+"inputs": [
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+5
+]
+}
+}
+],
+"out": 0
+}
+]
+},
+{
+"name": "Surface/Freeform/Loft · p9 8",
+"component": "a7a41d0a-2188-4f7a-82cc-1a2c4e4ec850",
+"key": "Surface/Freeform/Loft",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+],
+[
+[
+1,
+1,
+3
+],
+[
+5,
+2,
+3
+],
+[
+6,
+5,
+4
+]
+],
+[
+[
+0,
+0,
+6
+],
+[
+5,
+0,
+6
+],
+[
+7,
+4,
+6
+]
+],
+[
+[
+1,
+0,
+9
+],
+[
+4,
+1,
+8
+],
+[
+6,
+3,
+9
+]
+]
+]
+}
+},
+{
+"type": "node",
+"component": "45f19d16-1c9f-4b0f-a9a6-45a77f3d206c",
+"inputs": [
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+true
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+}
+],
+"out": 0
+}
+]
+},
+{
+"name": "Surface/Freeform/Loft · p9 9",
+"component": "a7a41d0a-2188-4f7a-82cc-1a2c4e4ec850",
+"key": "Surface/Freeform/Loft",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+],
+[
+[
+1,
+1,
+3
+],
+[
+5,
+2,
+3
+],
+[
+6,
+5,
+4
+]
+],
+[
+[
+0,
+0,
+6
+],
+[
+5,
+0,
+6
+],
+[
+7,
+4,
+6
+]
+],
+[
+[
+1,
+0,
+9
+],
+[
+4,
+1,
+8
+],
+[
+6,
+3,
+9
+]
+]
+]
+}
+},
+{
+"type": "node",
+"component": "45f19d16-1c9f-4b0f-a9a6-45a77f3d206c",
+"inputs": [
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+true
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+}
+],
+"out": 0
+}
+]
+},
+{
+"name": "Surface/Freeform/Loft · p9 10",
+"component": "a7a41d0a-2188-4f7a-82cc-1a2c4e4ec850",
+"key": "Surface/Freeform/Loft",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+],
+[
+[
+1,
+1,
+3
+],
+[
+5,
+2,
+3
+],
+[
+6,
+5,
+4
+]
+],
+[
+[
+0,
+0,
+6
+],
+[
+5,
+0,
+6
+],
+[
+7,
+4,
+6
+]
+],
+[
+[
+1,
+0,
+9
+],
+[
+4,
+1,
+8
+],
+[
+6,
+3,
+9
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Surface/Freeform/Loft · p9 11",
+"component": "a7a41d0a-2188-4f7a-82cc-1a2c4e4ec850",
+"key": "Surface/Freeform/Loft",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+],
+[
+[
+1,
+1,
+3
+],
+[
+5,
+2,
+3
+],
+[
+6,
+5,
+4
+]
+]
+]
+}
+},
+{
+"type": "node",
+"component": "45f19d16-1c9f-4b0f-a9a6-45a77f3d206c",
+"inputs": [
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+}
+],
+"out": 0
+}
+]
+},
+{
+"name": "Surface/Freeform/Loft · p9 12",
+"component": "a7a41d0a-2188-4f7a-82cc-1a2c4e4ec850",
+"key": "Surface/Freeform/Loft",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+],
+[
+[
+1,
+1,
+3
+],
+[
+5,
+2,
+3
+],
+[
+6,
+5,
+4
+]
+],
+[
+[
+0,
+0,
+6
+],
+[
+5,
+0,
+6
+],
+[
+7,
+4,
+6
+]
+],
+[
+[
+1,
+0,
+9
+],
+[
+4,
+1,
+8
+],
+[
+6,
+3,
+9
+]
+]
+]
+}
+},
+{
+"type": "node",
+"component": "45f19d16-1c9f-4b0f-a9a6-45a77f3d206c",
+"inputs": [
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+4
+]
+}
+}
+],
+"out": 0
+}
+]
+},
+{
+"name": "Surface/Freeform/Control Point Loft · p9 1",
+"component": "5c270622-ee80-45a4-b07a-bd8ffede92a2",
+"key": "Surface/Freeform/Control Point Loft",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+],
+[
+[
+1,
+1,
+3
+],
+[
+5,
+2,
+3
+],
+[
+6,
+5,
+4
+]
+],
+[
+[
+0,
+0,
+6
+],
+[
+5,
+0,
+6
+],
+[
+7,
+4,
+6
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Freeform/Control Point Loft · p9 2",
+"component": "5c270622-ee80-45a4-b07a-bd8ffede92a2",
+"key": "Surface/Freeform/Control Point Loft",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+],
+[
+[
+1,
+1,
+3
+],
+[
+5,
+2,
+3
+],
+[
+6,
+5,
+4
+]
+],
+[
+[
+0,
+0,
+6
+],
+[
+5,
+0,
+6
+],
+[
+7,
+4,
+6
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Surface/Freeform/Control Point Loft · p9 3",
+"component": "5c270622-ee80-45a4-b07a-bd8ffede92a2",
+"key": "Surface/Freeform/Control Point Loft",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+],
+[
+[
+1,
+1,
+3
+],
+[
+5,
+2,
+3
+],
+[
+6,
+5,
+4
+]
+],
+[
+[
+0,
+0,
+6
+],
+[
+5,
+0,
+6
+],
+[
+7,
+4,
+6
+]
+],
+[
+[
+1,
+0,
+9
+],
+[
+4,
+1,
+8
+],
+[
+6,
+3,
+9
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+}
+]
+},
+{
+"name": "Surface/Freeform/Control Point Loft · p9 4",
+"component": "5c270622-ee80-45a4-b07a-bd8ffede92a2",
+"key": "Surface/Freeform/Control Point Loft",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+],
+[
+[
+1,
+1,
+3
+],
+[
+5,
+2,
+3
+],
+[
+6,
+5,
+4
+]
+],
+[
+[
+0,
+0,
+6
+],
+[
+5,
+0,
+6
+],
+[
+7,
+4,
+6
+]
+],
+[
+[
+1,
+0,
+9
+],
+[
+4,
+1,
+8
+],
+[
+6,
+3,
+9
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+}
+]
+},
+{
+"name": "Surface/Freeform/Control Point Loft · p9 5",
+"component": "5c270622-ee80-45a4-b07a-bd8ffede92a2",
+"key": "Surface/Freeform/Control Point Loft",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+],
+[
+[
+1,
+1,
+3
+],
+[
+5,
+2,
+3
+],
+[
+6,
+5,
+4
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+}
+]
+},
+{
+"name": "Surface/Freeform/Edge Surface · p9 1",
+"component": "36132830-e2ef-4476-8ea1-6a43922344f0",
+"key": "Surface/Freeform/Edge Surface",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Freeform/Edge Surface · p9 2",
+"component": "36132830-e2ef-4476-8ea1-6a43922344f0",
+"key": "Surface/Freeform/Edge Surface",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+1
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+4,
+3,
+1
+],
+[
+0,
+3,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Freeform/Edge Surface · p9 3",
+"component": "36132830-e2ef-4476-8ea1-6a43922344f0",
+"key": "Surface/Freeform/Edge Surface",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+3,
+1
+],
+[
+4,
+3,
+0
+]
+]
+]
+}
+},
+null,
+null
+]
+},
+{
+"name": "Surface/Freeform/Edge Surface · p9 4",
+"component": "36132830-e2ef-4476-8ea1-6a43922344f0",
+"key": "Surface/Freeform/Edge Surface",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+3
+],
+[
+5,
+2,
+3
+],
+[
+6,
+5,
+4
+]
+]
+]
+}
+},
+null,
+null
+]
+},
+{
+"name": "Surface/Freeform/Extrude Linear · p9 1",
+"component": "8efd5eb9-a896-486e-9f98-d8d1a07a49f3",
+"key": "Surface/Freeform/Extrude Linear",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+2
+]
+]
+]
+}
+},
+null
+],
+"defaults": true
+},
+{
+"name": "Surface/Freeform/Extrude Linear · p9 2",
+"component": "8efd5eb9-a896-486e-9f98-d8d1a07a49f3",
+"key": "Surface/Freeform/Extrude Linear",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+2,
+1,
+3
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Surface/Freeform/Extrude Linear · p9 3",
+"component": "8efd5eb9-a896-486e-9f98-d8d1a07a49f3",
+"key": "Surface/Freeform/Extrude Linear",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+2
+]
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Freeform/Extrude Linear · p9 4",
+"component": "8efd5eb9-a896-486e-9f98-d8d1a07a49f3",
+"key": "Surface/Freeform/Extrude Linear",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+]
+]
+}
+},
+null,
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+2
+]
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+5,
+5,
+0,
+0,
+1,
+0,
+-1,
+0,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Freeform/Revolution · p9 1",
+"component": "cdee962f-4202-456b-a1b4-f3ed9aa0dc29",
+"key": "Surface/Freeform/Revolution",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+2,
+0,
+0
+],
+[
+3,
+0,
+1
+],
+[
+2.5,
+0,
+3
+]
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+1
+]
+]
+]
+}
+},
+{
+"type": "domain",
+"tree": {
+"{0}": [
+[
+0,
+6.283185307179586
+]
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Freeform/Revolution · p9 2",
+"component": "cdee962f-4202-456b-a1b4-f3ed9aa0dc29",
+"key": "Surface/Freeform/Revolution",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+2,
+0,
+0
+],
+[
+3,
+0,
+1
+],
+[
+2.5,
+0,
+3
+]
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+1
+]
+]
+]
+}
+},
+{
+"type": "domain",
+"tree": {
+"{0}": [
+[
+0,
+1.5707963267948966
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Freeform/Revolution · p9 3",
+"component": "cdee962f-4202-456b-a1b4-f3ed9aa0dc29",
+"key": "Surface/Freeform/Revolution",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+2,
+0,
+0
+],
+[
+2,
+0,
+3
+]
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+5
+]
+]
+]
+}
+},
+{
+"type": "domain",
+"tree": {
+"{0}": [
+[
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Freeform/Revolution · p9 4",
+"component": "cdee962f-4202-456b-a1b4-f3ed9aa0dc29",
+"key": "Surface/Freeform/Revolution",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+4,
+0
+]
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+1,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "domain",
+"tree": {
+"{0}": [
+[
+0,
+3.141592653589793
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Freeform/Rail Revolution · p9 1",
+"component": "d8d68c35-f869-486d-adf3-69ee3cc2d501",
+"key": "Surface/Freeform/Rail Revolution",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+2,
+0,
+0
+],
+[
+3,
+0,
+1
+],
+[
+2.5,
+0,
+3
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+-2,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+1
+]
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Freeform/Rail Revolution · p9 2",
+"component": "d8d68c35-f869-486d-adf3-69ee3cc2d501",
+"key": "Surface/Freeform/Rail Revolution",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+2,
+0,
+0
+],
+[
+3,
+0,
+1
+],
+[
+2.5,
+0,
+3
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+-2,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+1
+]
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+true
+]
+}
+}
+]
+},
+{
+"name": "Surface/Freeform/Sweep2 · p9 1",
+"component": "75164624-395a-4d24-b60b-6bf91cab0194",
+"key": "Surface/Freeform/Sweep2",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+4,
+0
+],
+[
+10,
+4,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+2,
+1
+],
+[
+0,
+4,
+0
+]
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Freeform/Sweep2 · p9 2",
+"component": "75164624-395a-4d24-b60b-6bf91cab0194",
+"key": "Surface/Freeform/Sweep2",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+4,
+0
+],
+[
+10,
+6,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+2,
+1
+],
+[
+0,
+4,
+0
+]
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+]
+},
+{
+"name": "Surface/Freeform/Sweep2 · p9 3",
+"component": "75164624-395a-4d24-b60b-6bf91cab0194",
+"key": "Surface/Freeform/Sweep2",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+4,
+0
+],
+[
+10,
+6,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+2,
+1
+],
+[
+0,
+4,
+0
+]
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+true
+]
+}
+}
+]
+},
+{
+"name": "Surface/Freeform/Fragment Patch · p9 1",
+"component": "cb56b26c-2595-4d03-bdb2-eb2e6aeba82d",
+"key": "Surface/Freeform/Fragment Patch",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Freeform/Fragment Patch · p9 2",
+"component": "cb56b26c-2595-4d03-bdb2-eb2e6aeba82d",
+"key": "Surface/Freeform/Fragment Patch",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+6,
+0,
+0
+],
+[
+6,
+2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+2,
+5,
+0
+],
+[
+0,
+5,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Freeform/Fragment Patch · p9 3",
+"component": "cb56b26c-2595-4d03-bdb2-eb2e6aeba82d",
+"key": "Surface/Freeform/Fragment Patch",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+1
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+1
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Freeform/Network Surface · p9 1",
+"component": "71506fa8-9bf0-432d-b897-b2e0c5ac316c",
+"key": "Surface/Freeform/Network Surface",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+4,
+0
+]
+],
+[
+[
+3,
+0,
+1
+],
+[
+3,
+4,
+1
+]
+],
+[
+[
+6,
+0,
+0
+],
+[
+6,
+4,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+3,
+0,
+1
+],
+[
+6,
+0,
+0
+]
+],
+[
+[
+0,
+4,
+0
+],
+[
+3,
+4,
+1
+],
+[
+6,
+4,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Freeform/Pipe Variable · p9 1",
+"component": "3e6bb383-d3dc-4bd2-b44d-d47b5a5d3e45",
+"key": "Surface/Freeform/Pipe Variable",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0,
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1,
+2
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Freeform/Pipe Variable · p9 2",
+"component": "3e6bb383-d3dc-4bd2-b44d-d47b5a5d3e45",
+"key": "Surface/Freeform/Pipe Variable",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0,
+0.5,
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1,
+2,
+1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+]
+},
+{
+"name": "Surface/Freeform/Pipe Variable · p9 3",
+"component": "3e6bb383-d3dc-4bd2-b44d-d47b5a5d3e45",
+"key": "Surface/Freeform/Pipe Variable",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0,
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1,
+1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+]
+},
+{
+"name": "Surface/Primitive/Plane Through Shape · p9 1",
+"component": "d8698126-0e91-4ae7-ba05-2490258573ea",
+"key": "Surface/Primitive/Plane Through Shape",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+3
+],
+[
+5,
+2,
+3
+],
+[
+6,
+5,
+4
+]
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Primitive/Plane Through Shape · p9 2",
+"component": "d8698126-0e91-4ae7-ba05-2490258573ea",
+"key": "Surface/Primitive/Plane Through Shape",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+3
+],
+[
+5,
+2,
+3
+],
+[
+6,
+5,
+4
+]
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Surface/Primitive/Plane Through Shape · p9 3",
+"component": "d8698126-0e91-4ae7-ba05-2490258573ea",
+"key": "Surface/Primitive/Plane Through Shape",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"box": [
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+2,
+-1,
+1,
+0,
+3
+]
+}
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.5
+]
+}
+}
+]
+},
+{
+"name": "Surface/Primitive/Quad Sphere · p9 1",
+"component": "361790d6-9d66-4808-8c5a-8de9c218c227",
+"key": "Surface/Primitive/Quad Sphere",
+"inputs": [
+null,
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Primitive/Quad Sphere · p9 2",
+"component": "361790d6-9d66-4808-8c5a-8de9c218c227",
+"key": "Surface/Primitive/Quad Sphere",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Surface/Primitive/Sphere 4Pt · p9 1",
+"component": "b083c06d-9a71-4f40-b354-1d80bba1e858",
+"key": "Surface/Primitive/Sphere 4Pt",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+3,
+0,
+0
+]
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+3,
+0
+]
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+-3,
+0,
+0
+]
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+3
+]
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Primitive/Sphere 4Pt · p9 2",
+"component": "b083c06d-9a71-4f40-b354-1d80bba1e858",
+"key": "Surface/Primitive/Sphere 4Pt",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+2,
+3
+]
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+4,
+2,
+1
+]
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+2,
+5,
+2
+]
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+3,
+3,
+6
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Primitive/Sphere 4Pt · p9 3",
+"component": "b083c06d-9a71-4f40-b354-1d80bba1e858",
+"key": "Surface/Primitive/Sphere 4Pt",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+]
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Primitive/Sphere Fit · p9 1",
+"component": "e7ffb3af-2d77-4804-a260-755308bf8285",
+"key": "Surface/Primitive/Sphere Fit",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+3,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+-3,
+0,
+0
+],
+[
+0,
+-3,
+0
+],
+[
+0,
+0,
+3
+],
+[
+0,
+0,
+-3
+],
+[
+2.1,
+2.1,
+0.2
+],
+[
+1.7,
+-1.7,
+1.7
+]
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Primitive/Sphere Fit · p9 2",
+"component": "e7ffb3af-2d77-4804-a260-755308bf8285",
+"key": "Surface/Primitive/Sphere Fit",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+4,
+-2,
+0.5
+],
+[
+1,
+1,
+0.5
+],
+[
+-2,
+-2,
+0.5
+],
+[
+1,
+-5,
+0.5
+],
+[
+1,
+-2,
+3.5
+],
+[
+1,
+-2,
+-2.5
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Dimensions · p9 1",
+"component": "f241e42e-8983-4ed3-b869-621c07630b00",
+"key": "Surface/Analysis/Dimensions",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Analysis/Dimensions · p9 2",
+"component": "f241e42e-8983-4ed3-b869-621c07630b00",
+"key": "Surface/Analysis/Dimensions",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+1
+]
+],
+"nu": 2,
+"deg": [
+1,
+1
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+}
+]
+},
+{
+"name": "Surface/Analysis/Dimensions · p9 3",
+"component": "f241e42e-8983-4ed3-b869-621c07630b00",
+"key": "Surface/Analysis/Dimensions",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0.0
+],
+[
+0,
+1.5,
+1.5
+],
+[
+0,
+3.0,
+1.0
+],
+[
+0,
+4.5,
+0.5
+],
+[
+2,
+0.0,
+1.5
+],
+[
+2,
+1.5,
+1.0
+],
+[
+2,
+3.0,
+0.5
+],
+[
+2,
+4.5,
+0.0
+],
+[
+4,
+0.0,
+1.0
+],
+[
+4,
+1.5,
+0.5
+],
+[
+4,
+3.0,
+0.0
+],
+[
+4,
+4.5,
+1.5
+],
+[
+6,
+0.0,
+0.5
+],
+[
+6,
+1.5,
+0.0
+],
+[
+6,
+3.0,
+1.5
+],
+[
+6,
+4.5,
+1.0
+],
+[
+8,
+0.0,
+0.0
+],
+[
+8,
+1.5,
+1.5
+],
+[
+8,
+3.0,
+1.0
+],
+[
+8,
+4.5,
+0.5
+]
+],
+"nu": 5,
+"deg": [
+3,
+2
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+}
+]
+},
+{
+"name": "Surface/Analysis/Is Planar · p9 1",
+"component": "d4bc9653-c770-4bee-a31d-d120cbb75b39",
+"key": "Surface/Analysis/Is Planar",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+0
+],
+[
+0,
+3.0,
+0
+],
+[
+2,
+0.0,
+0
+],
+[
+2,
+1.5,
+0
+],
+[
+2,
+3.0,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+0
+],
+[
+4,
+3.0,
+0
+]
+],
+"nu": 3,
+"deg": [
+1,
+1
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+true
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Analysis/Is Planar · p9 2",
+"component": "d4bc9653-c770-4bee-a31d-d120cbb75b39",
+"key": "Surface/Analysis/Is Planar",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+true
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Is Planar · p9 3",
+"component": "d4bc9653-c770-4bee-a31d-d120cbb75b39",
+"key": "Surface/Analysis/Is Planar",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+1
+]
+],
+"nu": 2,
+"deg": [
+1,
+1
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Surface Points · p9 1",
+"component": "15128198-399d-4d6c-9586-1f65db3ce7bf",
+"key": "Surface/Analysis/Surface Points",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Analysis/Surface Points · p9 2",
+"component": "15128198-399d-4d6c-9586-1f65db3ce7bf",
+"key": "Surface/Analysis/Surface Points",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0.0
+],
+[
+0,
+1.5,
+1.5
+],
+[
+0,
+3.0,
+1.0
+],
+[
+0,
+4.5,
+0.5
+],
+[
+2,
+0.0,
+1.5
+],
+[
+2,
+1.5,
+1.0
+],
+[
+2,
+3.0,
+0.5
+],
+[
+2,
+4.5,
+0.0
+],
+[
+4,
+0.0,
+1.0
+],
+[
+4,
+1.5,
+0.5
+],
+[
+4,
+3.0,
+0.0
+],
+[
+4,
+4.5,
+1.5
+],
+[
+6,
+0.0,
+0.5
+],
+[
+6,
+1.5,
+0.0
+],
+[
+6,
+3.0,
+1.5
+],
+[
+6,
+4.5,
+1.0
+],
+[
+8,
+0.0,
+0.0
+],
+[
+8,
+1.5,
+1.5
+],
+[
+8,
+3.0,
+1.0
+],
+[
+8,
+4.5,
+0.5
+]
+],
+"nu": 5,
+"deg": [
+3,
+2
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+}
+]
+},
+{
+"name": "Surface/Analysis/Surface Points · p9 3",
+"component": "15128198-399d-4d6c-9586-1f65db3ce7bf",
+"key": "Surface/Analysis/Surface Points",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+0
+],
+[
+0,
+3.0,
+0
+],
+[
+2,
+0.0,
+0
+],
+[
+2,
+1.5,
+0
+],
+[
+2,
+3.0,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+0
+],
+[
+4,
+3.0,
+0
+]
+],
+"nu": 3,
+"deg": [
+1,
+1
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+}
+]
+},
+{
+"name": "Surface/Analysis/Evaluate Surface · p9 1",
+"component": "353b206e-bde5-4f02-a913-b3b8a977d4b9",
+"key": "Surface/Analysis/Evaluate Surface",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.6,
+0
+]
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Analysis/Evaluate Surface · p9 2",
+"component": "353b206e-bde5-4f02-a913-b3b8a977d4b9",
+"key": "Surface/Analysis/Evaluate Surface",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+1
+]
+],
+"nu": 2,
+"deg": [
+1,
+1
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.5,
+0.25,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Evaluate Surface · p9 3",
+"component": "353b206e-bde5-4f02-a913-b3b8a977d4b9",
+"key": "Surface/Analysis/Evaluate Surface",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0.0
+],
+[
+0,
+1.5,
+1.5
+],
+[
+0,
+3.0,
+1.0
+],
+[
+0,
+4.5,
+0.5
+],
+[
+2,
+0.0,
+1.5
+],
+[
+2,
+1.5,
+1.0
+],
+[
+2,
+3.0,
+0.5
+],
+[
+2,
+4.5,
+0.0
+],
+[
+4,
+0.0,
+1.0
+],
+[
+4,
+1.5,
+0.5
+],
+[
+4,
+3.0,
+0.0
+],
+[
+4,
+4.5,
+1.5
+],
+[
+6,
+0.0,
+0.5
+],
+[
+6,
+1.5,
+0.0
+],
+[
+6,
+3.0,
+1.5
+],
+[
+6,
+4.5,
+1.0
+],
+[
+8,
+0.0,
+0.0
+],
+[
+8,
+1.5,
+1.5
+],
+[
+8,
+3.0,
+1.0
+],
+[
+8,
+4.5,
+0.5
+]
+],
+"nu": 5,
+"deg": [
+3,
+2
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.7,
+0.2,
+0
+],
+[
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Surface Closest Point · p9 1",
+"component": "4a9e9a8e-0943-4438-b360-129c30f2bb0f",
+"key": "Surface/Analysis/Surface Closest Point",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+2,
+2,
+5
+]
+]
+}
+},
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Analysis/Surface Closest Point · p9 2",
+"component": "4a9e9a8e-0943-4438-b360-129c30f2bb0f",
+"key": "Surface/Analysis/Surface Closest Point",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+3
+]
+]
+}
+},
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+1
+]
+],
+"nu": 2,
+"deg": [
+1,
+1
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+}
+]
+},
+{
+"name": "Surface/Analysis/Surface Closest Point · p9 3",
+"component": "4a9e9a8e-0943-4438-b360-129c30f2bb0f",
+"key": "Surface/Analysis/Surface Closest Point",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+9,
+9,
+0
+]
+]
+}
+},
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+}
+]
+},
+{
+"name": "Surface/Analysis/Brep Closest Point · p9 1",
+"component": "4beead95-8aa2-4613-8bb9-24758a0f5c4c",
+"key": "Surface/Analysis/Brep Closest Point",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+5,
+3,
+1
+]
+]
+}
+},
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"box": [
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+2,
+-1,
+1,
+0,
+3
+]
+}
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Analysis/Brep Closest Point · p9 2",
+"component": "4beead95-8aa2-4613-8bb9-24758a0f5c4c",
+"key": "Surface/Analysis/Brep Closest Point",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1.5,
+0.5,
+0.2
+]
+]
+}
+},
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Brep Closest Point · p9 3",
+"component": "4beead95-8aa2-4613-8bb9-24758a0f5c4c",
+"key": "Surface/Analysis/Brep Closest Point",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+2,
+2,
+5
+]
+]
+}
+},
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"srf": {
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+}
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Point In Brep · p9 1",
+"component": "e03561f8-0e66-41d3-afde-62049f152443",
+"key": "Surface/Analysis/Point In Brep",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+1
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Analysis/Point In Brep · p9 2",
+"component": "e03561f8-0e66-41d3-afde-62049f152443",
+"key": "Surface/Analysis/Point In Brep",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+3,
+1,
+1
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Point In Brep · p9 3",
+"component": "e03561f8-0e66-41d3-afde-62049f152443",
+"key": "Surface/Analysis/Point In Brep",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+2
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+true
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Point In Brep · p9 4",
+"component": "e03561f8-0e66-41d3-afde-62049f152443",
+"key": "Surface/Analysis/Point In Brep",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+2
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Point In Brep · p9 5",
+"component": "e03561f8-0e66-41d3-afde-62049f152443",
+"key": "Surface/Analysis/Point In Brep",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"box": [
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+2,
+-1,
+1,
+0,
+3
+]
+}
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1.5,
+2.5,
+4
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Point In Breps · p9 1",
+"component": "859daa86-3ab7-49cb-9eda-f2811c984070",
+"key": "Surface/Analysis/Point In Breps",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+},
+{
+"box": [
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+2,
+-1,
+1,
+0,
+3
+]
+}
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1.5,
+2.5,
+4
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Analysis/Point In Breps · p9 2",
+"component": "859daa86-3ab7-49cb-9eda-f2811c984070",
+"key": "Surface/Analysis/Point In Breps",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+},
+{
+"box": [
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+2,
+-1,
+1,
+0,
+3
+]
+}
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+9,
+9,
+9
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Point In Breps · p9 3",
+"component": "859daa86-3ab7-49cb-9eda-f2811c984070",
+"key": "Surface/Analysis/Point In Breps",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+},
+{
+"box": [
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+2,
+-1,
+1,
+0,
+3
+]
+}
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+1
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Shape In Brep · p9 1",
+"component": "2ba64356-be21-4c12-bbd4-ced54f04c8ef",
+"key": "Surface/Analysis/Shape In Brep",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0.5,
+0.5,
+0.5
+],
+[
+1.5,
+1.5,
+1.5
+]
+]
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Analysis/Shape In Brep · p9 2",
+"component": "2ba64356-be21-4c12-bbd4-ced54f04c8ef",
+"key": "Surface/Analysis/Shape In Brep",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+1
+],
+[
+5,
+1,
+1
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Shape In Brep · p9 3",
+"component": "2ba64356-be21-4c12-bbd4-ced54f04c8ef",
+"key": "Surface/Analysis/Shape In Brep",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+3,
+1,
+1
+],
+[
+5,
+1,
+1
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Area Moments · p9 1",
+"component": "1eb7b856-ec7d-40b6-a76c-f216a11df37c",
+"key": "Surface/Analysis/Area Moments",
+"inputs": [
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Analysis/Area Moments · p9 2",
+"component": "1eb7b856-ec7d-40b6-a76c-f216a11df37c",
+"key": "Surface/Analysis/Area Moments",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Area Moments · p9 3",
+"component": "1eb7b856-ec7d-40b6-a76c-f216a11df37c",
+"key": "Surface/Analysis/Area Moments",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+}
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Volume Moments · p9 1",
+"component": "2e685fd9-7b8f-461b-b330-44857b099937",
+"key": "Surface/Analysis/Volume Moments",
+"inputs": [
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Analysis/Volume Moments · p9 2",
+"component": "2e685fd9-7b8f-461b-b330-44857b099937",
+"key": "Surface/Analysis/Volume Moments",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"box": [
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+2,
+-1,
+1,
+0,
+3
+]
+}
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Principal Curvature · p9 1",
+"component": "404f75ac-5594-4c48-ad8a-7d0f472bbf8a",
+"key": "Surface/Analysis/Principal Curvature",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.6,
+0
+]
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Analysis/Principal Curvature · p9 2",
+"component": "404f75ac-5594-4c48-ad8a-7d0f472bbf8a",
+"key": "Surface/Analysis/Principal Curvature",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+1
+]
+],
+"nu": 2,
+"deg": [
+1,
+1
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.5,
+0.5,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Principal Curvature · p9 3",
+"component": "404f75ac-5594-4c48-ad8a-7d0f472bbf8a",
+"key": "Surface/Analysis/Principal Curvature",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0.0
+],
+[
+0,
+1.5,
+1.5
+],
+[
+0,
+3.0,
+1.0
+],
+[
+0,
+4.5,
+0.5
+],
+[
+2,
+0.0,
+1.5
+],
+[
+2,
+1.5,
+1.0
+],
+[
+2,
+3.0,
+0.5
+],
+[
+2,
+4.5,
+0.0
+],
+[
+4,
+0.0,
+1.0
+],
+[
+4,
+1.5,
+0.5
+],
+[
+4,
+3.0,
+0.0
+],
+[
+4,
+4.5,
+1.5
+],
+[
+6,
+0.0,
+0.5
+],
+[
+6,
+1.5,
+0.0
+],
+[
+6,
+3.0,
+1.5
+],
+[
+6,
+4.5,
+1.0
+],
+[
+8,
+0.0,
+0.0
+],
+[
+8,
+1.5,
+1.5
+],
+[
+8,
+3.0,
+1.0
+],
+[
+8,
+4.5,
+0.5
+]
+],
+"nu": 5,
+"deg": [
+3,
+2
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.4,
+0.5,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Surface Curvature · p9 1",
+"component": "4139f3a3-cf93-4fc0-b5e0-18a3acd0b003",
+"key": "Surface/Analysis/Surface Curvature",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.6,
+0
+]
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Analysis/Surface Curvature · p9 2",
+"component": "4139f3a3-cf93-4fc0-b5e0-18a3acd0b003",
+"key": "Surface/Analysis/Surface Curvature",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+1
+]
+],
+"nu": 2,
+"deg": [
+1,
+1
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.5,
+0.5,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Surface Curvature · p9 3",
+"component": "4139f3a3-cf93-4fc0-b5e0-18a3acd0b003",
+"key": "Surface/Analysis/Surface Curvature",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0.0
+],
+[
+0,
+1.5,
+1.5
+],
+[
+0,
+3.0,
+1.0
+],
+[
+0,
+4.5,
+0.5
+],
+[
+2,
+0.0,
+1.5
+],
+[
+2,
+1.5,
+1.0
+],
+[
+2,
+3.0,
+0.5
+],
+[
+2,
+4.5,
+0.0
+],
+[
+4,
+0.0,
+1.0
+],
+[
+4,
+1.5,
+0.5
+],
+[
+4,
+3.0,
+0.0
+],
+[
+4,
+4.5,
+1.5
+],
+[
+6,
+0.0,
+0.5
+],
+[
+6,
+1.5,
+0.0
+],
+[
+6,
+3.0,
+1.5
+],
+[
+6,
+4.5,
+1.0
+],
+[
+8,
+0.0,
+0.0
+],
+[
+8,
+1.5,
+1.5
+],
+[
+8,
+3.0,
+1.0
+],
+[
+8,
+4.5,
+0.5
+]
+],
+"nu": 5,
+"deg": [
+3,
+2
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.4,
+0.5,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Osculating Circles · p9 1",
+"component": "b799b7c0-76df-4bdb-b3cc-401b1d021aa5",
+"key": "Surface/Analysis/Osculating Circles",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.6,
+0
+]
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Analysis/Osculating Circles · p9 2",
+"component": "b799b7c0-76df-4bdb-b3cc-401b1d021aa5",
+"key": "Surface/Analysis/Osculating Circles",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0.0
+],
+[
+0,
+1.5,
+1.5
+],
+[
+0,
+3.0,
+1.0
+],
+[
+0,
+4.5,
+0.5
+],
+[
+2,
+0.0,
+1.5
+],
+[
+2,
+1.5,
+1.0
+],
+[
+2,
+3.0,
+0.5
+],
+[
+2,
+4.5,
+0.0
+],
+[
+4,
+0.0,
+1.0
+],
+[
+4,
+1.5,
+0.5
+],
+[
+4,
+3.0,
+0.0
+],
+[
+4,
+4.5,
+1.5
+],
+[
+6,
+0.0,
+0.5
+],
+[
+6,
+1.5,
+0.0
+],
+[
+6,
+3.0,
+1.5
+],
+[
+6,
+4.5,
+1.0
+],
+[
+8,
+0.0,
+0.0
+],
+[
+8,
+1.5,
+1.5
+],
+[
+8,
+3.0,
+1.0
+],
+[
+8,
+4.5,
+0.5
+]
+],
+"nu": 5,
+"deg": [
+3,
+2
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.4,
+0.5,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Brep Edges · p9 1",
+"component": "0148a65d-6f42-414a-9db7-9a9b2eb78437",
+"key": "Surface/Analysis/Brep Edges",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Analysis/Brep Edges · p9 2",
+"component": "0148a65d-6f42-414a-9db7-9a9b2eb78437",
+"key": "Surface/Analysis/Brep Edges",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+}
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Brep Edges · p9 3",
+"component": "0148a65d-6f42-414a-9db7-9a9b2eb78437",
+"key": "Surface/Analysis/Brep Edges",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"srf": {
+"pts": [
+[
+0,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+1
+]
+],
+"nu": 2,
+"deg": [
+1,
+1
+]
+}
+}
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Brep Edges · p9 4",
+"component": "0148a65d-6f42-414a-9db7-9a9b2eb78437",
+"key": "Surface/Analysis/Brep Edges",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+4,
+0,
+1
+],
+[
+4,
+2,
+1
+],
+[
+2,
+0,
+1
+],
+[
+2,
+2,
+1
+]
+],
+"f": [
+[
+0,
+4,
+5,
+3
+],
+[
+4,
+8,
+9,
+5
+],
+[
+8,
+6,
+7,
+9
+]
+]
+}
+}
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Brep Topology · p9 1",
+"component": "866ee39d-9ebf-4e1d-b209-324c56825605",
+"key": "Surface/Analysis/Brep Topology",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Analysis/Brep Topology · p9 2",
+"component": "866ee39d-9ebf-4e1d-b209-324c56825605",
+"key": "Surface/Analysis/Brep Topology",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+}
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Deconstruct Brep · p9 1",
+"component": "8d372bdc-9800-45e9-8a26-6e33c5253e21",
+"key": "Surface/Analysis/Deconstruct Brep",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Analysis/Deconstruct Brep · p9 2",
+"component": "8d372bdc-9800-45e9-8a26-6e33c5253e21",
+"key": "Surface/Analysis/Deconstruct Brep",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+}
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Deconstruct Brep · p9 3",
+"component": "8d372bdc-9800-45e9-8a26-6e33c5253e21",
+"key": "Surface/Analysis/Deconstruct Brep",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"srf": {
+"pts": [
+[
+0,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+1
+]
+],
+"nu": 2,
+"deg": [
+1,
+1
+]
+}
+}
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Brep Wireframe · p9 1",
+"component": "ac750e41-2450-4f98-9658-98fef97b01b2",
+"key": "Surface/Analysis/Brep Wireframe",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"srf": {
+"pts": [
+[
+0,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+1
+]
+],
+"nu": 2,
+"deg": [
+1,
+1
+]
+}
+}
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Analysis/Brep Wireframe · p9 2",
+"component": "ac750e41-2450-4f98-9658-98fef97b01b2",
+"key": "Surface/Analysis/Brep Wireframe",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"srf": {
+"pts": [
+[
+0,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+1
+]
+],
+"nu": 2,
+"deg": [
+1,
+1
+]
+}
+}
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+}
+]
+},
+{
+"name": "Surface/Analysis/Brep Wireframe · p9 3",
+"component": "ac750e41-2450-4f98-9658-98fef97b01b2",
+"key": "Surface/Analysis/Brep Wireframe",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Divide Surface · p9 1",
+"component": "5106bafc-d5d4-4983-83e7-7be3ed07f502",
+"key": "Surface/Util/Divide Surface",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Util/Divide Surface · p9 2",
+"component": "5106bafc-d5d4-4983-83e7-7be3ed07f502",
+"key": "Surface/Util/Divide Surface",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+1
+]
+],
+"nu": 2,
+"deg": [
+1,
+1
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Divide Surface · p9 3",
+"component": "5106bafc-d5d4-4983-83e7-7be3ed07f502",
+"key": "Surface/Util/Divide Surface",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0.0
+],
+[
+0,
+1.5,
+1.5
+],
+[
+0,
+3.0,
+1.0
+],
+[
+0,
+4.5,
+0.5
+],
+[
+2,
+0.0,
+1.5
+],
+[
+2,
+1.5,
+1.0
+],
+[
+2,
+3.0,
+0.5
+],
+[
+2,
+4.5,
+0.0
+],
+[
+4,
+0.0,
+1.0
+],
+[
+4,
+1.5,
+0.5
+],
+[
+4,
+3.0,
+0.0
+],
+[
+4,
+4.5,
+1.5
+],
+[
+6,
+0.0,
+0.5
+],
+[
+6,
+1.5,
+0.0
+],
+[
+6,
+3.0,
+1.5
+],
+[
+6,
+4.5,
+1.0
+],
+[
+8,
+0.0,
+0.0
+],
+[
+8,
+1.5,
+1.5
+],
+[
+8,
+3.0,
+1.0
+],
+[
+8,
+4.5,
+0.5
+]
+],
+"nu": 5,
+"deg": [
+3,
+2
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+4
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Surface Frames · p9 1",
+"component": "332378f4-acb2-43fe-8593-ed22bfeb2721",
+"key": "Surface/Util/Surface Frames",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Util/Surface Frames · p9 2",
+"component": "332378f4-acb2-43fe-8593-ed22bfeb2721",
+"key": "Surface/Util/Surface Frames",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+1
+]
+],
+"nu": 2,
+"deg": [
+1,
+1
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Isotrim · p9 1",
+"component": "6a9ccaab-1b03-484e-bbda-be9c81584a66",
+"key": "Surface/Util/Isotrim",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "domain2",
+"tree": {
+"{0}": [
+[
+0.2,
+0.7,
+0,
+0.5
+]
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Util/Isotrim · p9 2",
+"component": "6a9ccaab-1b03-484e-bbda-be9c81584a66",
+"key": "Surface/Util/Isotrim",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+1
+]
+],
+"nu": 2,
+"deg": [
+1,
+1
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "domain2",
+"tree": {
+"{0}": [
+[
+0,
+0.5,
+0.5,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Reverse Surface · p9 1",
+"component": "847cf05e-e195-4bc7-b472-e05459b9792b",
+"key": "Surface/Util/Reverse Surface",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+true
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Util/Reverse Surface · p9 2",
+"component": "847cf05e-e195-4bc7-b472-e05459b9792b",
+"key": "Surface/Util/Reverse Surface",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+true
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Reverse Surface · p9 3",
+"component": "847cf05e-e195-4bc7-b472-e05459b9792b",
+"key": "Surface/Util/Reverse Surface",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+true
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Reverse Surface · p9 4",
+"component": "847cf05e-e195-4bc7-b472-e05459b9792b",
+"key": "Surface/Util/Reverse Surface",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0.0
+],
+[
+0,
+1.5,
+1.5
+],
+[
+0,
+3.0,
+1.0
+],
+[
+0,
+4.5,
+0.5
+],
+[
+2,
+0.0,
+1.5
+],
+[
+2,
+1.5,
+1.0
+],
+[
+2,
+3.0,
+0.5
+],
+[
+2,
+4.5,
+0.0
+],
+[
+4,
+0.0,
+1.0
+],
+[
+4,
+1.5,
+0.5
+],
+[
+4,
+3.0,
+0.0
+],
+[
+4,
+4.5,
+1.5
+],
+[
+6,
+0.0,
+0.5
+],
+[
+6,
+1.5,
+0.0
+],
+[
+6,
+3.0,
+1.5
+],
+[
+6,
+4.5,
+1.0
+],
+[
+8,
+0.0,
+0.0
+],
+[
+8,
+1.5,
+1.5
+],
+[
+8,
+3.0,
+1.0
+],
+[
+8,
+4.5,
+0.5
+]
+],
+"nu": 5,
+"deg": [
+3,
+2
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+true
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+true
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Transpose Surface · p9 1",
+"component": "f0e090d5-7c99-4bce-8830-6a0f1b311e63",
+"key": "Surface/Util/Transpose Surface",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Util/Transpose Surface · p9 2",
+"component": "f0e090d5-7c99-4bce-8830-6a0f1b311e63",
+"key": "Surface/Util/Transpose Surface",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0.0
+],
+[
+0,
+1.5,
+1.5
+],
+[
+0,
+3.0,
+1.0
+],
+[
+0,
+4.5,
+0.5
+],
+[
+2,
+0.0,
+1.5
+],
+[
+2,
+1.5,
+1.0
+],
+[
+2,
+3.0,
+0.5
+],
+[
+2,
+4.5,
+0.0
+],
+[
+4,
+0.0,
+1.0
+],
+[
+4,
+1.5,
+0.5
+],
+[
+4,
+3.0,
+0.0
+],
+[
+4,
+4.5,
+1.5
+],
+[
+6,
+0.0,
+0.5
+],
+[
+6,
+1.5,
+0.0
+],
+[
+6,
+3.0,
+1.5
+],
+[
+6,
+4.5,
+1.0
+],
+[
+8,
+0.0,
+0.0
+],
+[
+8,
+1.5,
+1.5
+],
+[
+8,
+3.0,
+1.0
+],
+[
+8,
+4.5,
+0.5
+]
+],
+"nu": 5,
+"deg": [
+3,
+2
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+}
+]
+},
+{
+"name": "Surface/Util/Brep Join · p9 1",
+"component": "1addcc85-b04e-46e6-bd4a-6f6c93bf7efd",
+"key": "Surface/Util/Brep Join",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+]
+]
+}
+},
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Util/Brep Join · p9 2",
+"component": "1addcc85-b04e-46e6-bd4a-6f6c93bf7efd",
+"key": "Surface/Util/Brep Join",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+},
+{
+"box": [
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+2,
+-1,
+1,
+0,
+3
+]
+}
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Cap Holes · p9 1",
+"component": "b648d933-ddea-4e75-834c-8f6f3793e311",
+"key": "Surface/Util/Cap Holes",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+}
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Util/Cap Holes · p9 2",
+"component": "b648d933-ddea-4e75-834c-8f6f3793e311",
+"key": "Surface/Util/Cap Holes",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Cap Holes · p9 3",
+"component": "b648d933-ddea-4e75-834c-8f6f3793e311",
+"key": "Surface/Util/Cap Holes",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+}
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Cap Holes Ex · p9 1",
+"component": "f6409a9c-3d2a-4b14-9f2c-e3c3f2cb72f8",
+"key": "Surface/Util/Cap Holes Ex",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+}
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Util/Cap Holes Ex · p9 2",
+"component": "f6409a9c-3d2a-4b14-9f2c-e3c3f2cb72f8",
+"key": "Surface/Util/Cap Holes Ex",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Cap Holes Ex · p9 3",
+"component": "f6409a9c-3d2a-4b14-9f2c-e3c3f2cb72f8",
+"key": "Surface/Util/Cap Holes Ex",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+}
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Merge Faces · p9 1",
+"component": "d6b43673-55dd-4e2f-95c4-6c69a14513a6",
+"key": "Surface/Util/Merge Faces",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+0,
+2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+4,
+2,
+0
+]
+],
+"f": [
+[
+0,
+1,
+4,
+3
+],
+[
+1,
+2,
+5,
+4
+]
+]
+}
+}
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Util/Merge Faces · p9 2",
+"component": "d6b43673-55dd-4e2f-95c4-6c69a14513a6",
+"key": "Surface/Util/Merge Faces",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Offset Surface Loose · p9 1",
+"component": "e7e43403-f913-4d83-8aff-5b1c7a7f9fbc",
+"key": "Surface/Util/Offset Surface Loose",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Util/Offset Surface Loose · p9 2",
+"component": "e7e43403-f913-4d83-8aff-5b1c7a7f9fbc",
+"key": "Surface/Util/Offset Surface Loose",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+1
+]
+],
+"nu": 2,
+"deg": [
+1,
+1
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+-0.5
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Convex Edges · p9 1",
+"component": "8248da39-0729-4e04-8395-267b3259bc2f",
+"key": "Surface/Util/Convex Edges",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Util/Convex Edges · p9 2",
+"component": "8248da39-0729-4e04-8395-267b3259bc2f",
+"key": "Surface/Util/Convex Edges",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+],
+[
+1,
+0,
+3
+],
+[
+1,
+2,
+3
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+8
+],
+[
+6,
+7,
+9
+],
+[
+5,
+6,
+9,
+8
+],
+[
+7,
+4,
+8,
+9
+]
+]
+}
+}
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Convex Edges · p9 3",
+"component": "8248da39-0729-4e04-8395-267b3259bc2f",
+"key": "Surface/Util/Convex Edges",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+4,
+0,
+1
+],
+[
+4,
+2,
+1
+],
+[
+2,
+0,
+1
+],
+[
+2,
+2,
+1
+]
+],
+"f": [
+[
+0,
+4,
+5,
+3
+],
+[
+4,
+8,
+9,
+5
+],
+[
+8,
+6,
+7,
+9
+]
+]
+}
+}
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Edges from Directions · p9 1",
+"component": "64ff9813-8fe8-4708-ac9f-61b825213e83",
+"key": "Surface/Util/Edges from Directions",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "vector",
+"tree": {
+"{0}": [
+[
+0,
+0,
+1
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+true
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.1
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Util/Edges from Directions · p9 2",
+"component": "64ff9813-8fe8-4708-ac9f-61b825213e83",
+"key": "Surface/Util/Edges from Directions",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "vector",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.1
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Edges from Faces · p9 1",
+"component": "71e99dbb-2d79-4f02-a8a6-e87a09d54f47",
+"key": "Surface/Util/Edges from Faces",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+2
+]
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Util/Edges from Faces · p9 2",
+"component": "71e99dbb-2d79-4f02-a8a6-e87a09d54f47",
+"key": "Surface/Util/Edges from Faces",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+2
+],
+[
+0,
+1,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Edges from Length · p9 1",
+"component": "ff187e6a-84bc-4bb9-a572-b39006a0576d",
+"key": "Surface/Util/Edges from Length",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+],
+[
+1,
+0,
+3
+],
+[
+1,
+2,
+3
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+8
+],
+[
+6,
+7,
+9
+],
+[
+5,
+6,
+9,
+8
+],
+[
+7,
+4,
+8,
+9
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2.1
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Util/Edges from Length · p9 2",
+"component": "ff187e6a-84bc-4bb9-a572-b39006a0576d",
+"key": "Surface/Util/Edges from Length",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+],
+[
+1,
+0,
+3
+],
+[
+1,
+2,
+3
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+8
+],
+[
+6,
+7,
+9
+],
+[
+5,
+6,
+9,
+8
+],
+[
+7,
+4,
+8,
+9
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1.5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+9
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Edges from Linearity · p9 1",
+"component": "e4ff8101-73c9-4802-8c5d-704d8721b909",
+"key": "Surface/Util/Edges from Linearity",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Util/Edges from Linearity · p9 2",
+"component": "e4ff8101-73c9-4802-8c5d-704d8721b909",
+"key": "Surface/Util/Edges from Linearity",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"srf": {
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+}
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Surface/Util/Edges from Points · p9 1",
+"component": "73269f6a-9645-4638-8d5e-88064dd289bd",
+"key": "Surface/Util/Edges from Points",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.01
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Surface/Util/Edges from Points · p9 2",
+"component": "73269f6a-9645-4638-8d5e-88064dd289bd",
+"key": "Surface/Util/Edges from Points",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+0,
+0,
+2
+],
+[
+2,
+0,
+2
+],
+[
+2,
+2,
+2
+],
+[
+0,
+2,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+],
+[
+4,
+5,
+6,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.01
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Util/Mesh Surface · p9 1",
+"component": "58cf422f-19f7-42f7-9619-fc198c51c657",
+"key": "Mesh/Util/Mesh Surface",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+4
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+true
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Mesh/Util/Mesh Surface · p9 2",
+"component": "58cf422f-19f7-42f7-9619-fc198c51c657",
+"key": "Mesh/Util/Mesh Surface",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+1
+]
+],
+"nu": 2,
+"deg": [
+1,
+1
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+true
+]
+}
+}
+]
+},
+{
+"name": "Mesh/Util/Mesh Surface · p9 3",
+"component": "58cf422f-19f7-42f7-9619-fc198c51c657",
+"key": "Mesh/Util/Mesh Surface",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0.0
+],
+[
+0,
+1.5,
+1.5
+],
+[
+0,
+3.0,
+1.0
+],
+[
+0,
+4.5,
+0.5
+],
+[
+2,
+0.0,
+1.5
+],
+[
+2,
+1.5,
+1.0
+],
+[
+2,
+3.0,
+0.5
+],
+[
+2,
+4.5,
+0.0
+],
+[
+4,
+0.0,
+1.0
+],
+[
+4,
+1.5,
+0.5
+],
+[
+4,
+3.0,
+0.0
+],
+[
+4,
+4.5,
+1.5
+],
+[
+6,
+0.0,
+0.5
+],
+[
+6,
+1.5,
+0.0
+],
+[
+6,
+3.0,
+1.5
+],
+[
+6,
+4.5,
+1.0
+],
+[
+8,
+0.0,
+0.0
+],
+[
+8,
+1.5,
+1.5
+],
+[
+8,
+3.0,
+1.0
+],
+[
+8,
+4.5,
+0.5
+]
+],
+"nu": 5,
+"deg": [
+3,
+2
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+]
+},
+{
+"name": "Curve/Spline/Iso Curve · p9 1",
+"component": "d1d57181-d594-41e8-8efb-041e29f8a5ca",
+"key": "Curve/Spline/Iso Curve",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.6,
+0
+]
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Curve/Spline/Iso Curve · p9 2",
+"component": "d1d57181-d594-41e8-8efb-041e29f8a5ca",
+"key": "Curve/Spline/Iso Curve",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+1
+]
+],
+"nu": 2,
+"deg": [
+1,
+1
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.5,
+0.25,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Curve/Spline/Curve On Surface · p9 1",
+"component": "ffe2dbed-9b5d-4f91-8fe3-10c8961ac2f8",
+"key": "Curve/Spline/Curve On Surface",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.1,
+0.1,
+0
+],
+[
+0.5,
+0.8,
+0
+],
+[
+0.9,
+0.3,
+0
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+false
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Curve/Spline/Curve On Surface · p9 2",
+"component": "ffe2dbed-9b5d-4f91-8fe3-10c8961ac2f8",
+"key": "Curve/Spline/Curve On Surface",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.1,
+0.1,
+0
+],
+[
+0.5,
+0.8,
+0
+],
+[
+0.9,
+0.3,
+0
+]
+]
+}
+},
+{
+"type": "boolean",
+"tree": {
+"{0}": [
+true
+]
+}
+}
+]
+},
+{
+"name": "Curve/Spline/Geodesic · p9 1",
+"component": "ce5963b4-1cea-4f71-acd2-a3c28ab85662",
+"key": "Curve/Spline/Geodesic",
+"inputs": [
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+1
+],
+[
+0,
+3.0,
+0
+],
+[
+0,
+4.5,
+0
+],
+[
+2,
+0.0,
+1
+],
+[
+2,
+1.5,
+2
+],
+[
+2,
+3.0,
+1
+],
+[
+2,
+4.5,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+1
+],
+[
+4,
+3.0,
+3
+],
+[
+4,
+4.5,
+1
+],
+[
+6,
+0.0,
+0
+],
+[
+6,
+1.5,
+0
+],
+[
+6,
+3.0,
+1
+],
+[
+6,
+4.5,
+2
+]
+],
+"nu": 4,
+"deg": [
+3,
+3
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.1,
+0.1,
+0
+]
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.9,
+0.8,
+0
+]
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Curve/Util/Offset on Srf · p9 1",
+"component": "b6f5cb51-f260-4c74-bf73-deb47de1bf91",
+"key": "Curve/Util/Offset on Srf",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+5,
+2,
+0
+]
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.5
+]
+}
+},
+{
+"type": "srf",
+"tree": {
+"{0}": [
+{
+"pts": [
+[
+0,
+0.0,
+0
+],
+[
+0,
+1.5,
+0
+],
+[
+0,
+3.0,
+0
+],
+[
+2,
+0.0,
+0
+],
+[
+2,
+1.5,
+0
+],
+[
+2,
+3.0,
+0
+],
+[
+4,
+0.0,
+0
+],
+[
+4,
+1.5,
+0
+],
+[
+4,
+3.0,
+0
+]
+],
+"nu": 3,
+"deg": [
+1,
+1
+]
+}
+]
+},
+"flags": [
+"reparam"
+]
+}
+],
+"defaults": true
+}
+]

@@ -175,7 +175,10 @@ def test_nothing_loads_the_cloud_unless_it_is_asked_for():
     imports = ("from .live_cloud", "import live_cloud", "groundtrack.live_cloud", "from . import live_cloud")
     users = sorted(p.name for p in PKG.glob("*.py") if p.name != "live_cloud.py"
                    and any(i in p.read_text(encoding="utf-8") for i in imports))
-    assert users == ["cli.py", "live_pass_export.py", "live_track.py", "live_walk.py"]
+    assert users == ["cli.py", "graph.py", "live_pass_export.py", "live_track.py", "live_walk.py"]
+    gp = _text(PKG / "graph.py")                                    # Nodes' Bake: its .ply writer, only when a graph is baked
+    assert gp.count("from .live_cloud import") == 2
+    assert "from .live_cloud import" in gp.split("def _mesh_ply(")[1].split("\ndef ")[0] and "from .live_cloud import" in gp.split("def bake(")[1].split("\ndef ")[0]
     cli, lt = _text(PKG / "cli.py"), _text(PKG / "live_track.py")
     assert cli.count("from .live_cloud import") == 1 == lt.count("from .live_cloud import")
     assert "from .live_cloud import" in cli.split("def cmd_live_cloud(args):")[1].split("\ndef ")[0]

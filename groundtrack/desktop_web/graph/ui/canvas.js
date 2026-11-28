@@ -13,7 +13,7 @@
   const clamp = M.clamp, smooth = M.smooth, mix = M.mix;
   const SANS = '"NE Geist", "Segoe UI", system-ui, sans-serif', MONO = '"NE Mono", ui-monospace, Consolas, monospace';
   const F = { name: [500, 11.5, SANS], port: [500, 10.5, MONO], val: [400, 10.5, MONO], band: [500, 9, MONO], small: [400, 9, MONO],
-              num: [400, 11, MONO], mark: [500, 7.5, MONO], group: [500, 10.5, MONO] };
+              num: [400, 11, MONO], mark: [500, 7.5, MONO], group: [500, 10.5, MONO], big: [500, 16, SANS] };
   const ROWH = 20, PADX = 9, PADY = 5, BAND = 22, SNAP = 5, REACH = 26, ZMIN = 0.2, ZMAX = 4;
   const wa = (a) => "rgba(255,255,255," + (a <= 0 ? 0 : a >= 1 ? 1 : Math.round(a * 1000) / 1000) + ")";
   const WARN = (a) => "rgba(229,207,106," + a.toFixed(3) + ")";
@@ -89,7 +89,10 @@
       n.h = 24; n.iy = []; n.oy = [12];
       return;
     }
+    if (BOARD[n.kind]) { boardLayout(n); return; }
     if (n.kind === "mapper") { n.w = 96; n.h = 112; n.iy = [48]; n.oy = [48]; return; }
+    if (n.kind === "pad") { n.w = 96; n.h = 112; n.iy = []; n.oy = [48]; return; }
+    if (n.kind === "knob") { n.w = 72; n.h = 86; n.iy = []; n.oy = [34]; return; }
     if (n.kind === "panel") {
       n.lines = G.show(n);
       n.w = Math.round(clamp(Math.max(...n.lines.map((l) => tw(l, F.num))) + 2 * PADX + 2, 96, 280));
@@ -129,6 +132,31 @@
     n.iy = n.ins.map((p, i) => PADY + (n.h - 2 * PADY) * (i + 0.5) / n.ins.length);
     n.oy = n.outs.map((p, i) => PADY + (n.h - 2 * PADY) * (i + 0.5) / n.outs.length);
     if (n.ramp) n.h += 7;                      // a Gradient: its ramp along the foot
+    if (n.legend) { n.lg = G.legend(n).rows.slice(0, 12); n.h += n.lg.length ? n.lg.length * 14 + 8 : 0; }      // a Legend: its rows under it
+  }
+  /* The page's own widgets (ui/graph.js WIDGET): a size each, and where a click does what (n.hits, in the node's own px). */
+  const BOARD = { chart: 1, calendar: 1, clock: 1, wheel: 1, picker: 1, jump: 1, scribble: 1, recorder: 1, trigger: 1 }, WHEEL = { cx: 66, cy: 64, r: 52 };
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function boardLayout(n) {
+    const k = n.kind, H = (x, y, w, h, part) => ({ x, y, w, h, part });
+    n.hits = [];
+    if (k === "chart") { n.w = 212; n.h = 128; n.iy = [64]; n.oy = [64]; n.hits = [H(8, 8, 196, 112, "body")]; return; }
+    if (k === "calendar") {
+      const [y, m] = G.month(n).split("-").map(Number), first = (new Date(y, m - 1, 1).getDay() + 6) % 7, days = new Date(y, m, 0).getDate();
+      n.cal = { y, m, first, days };
+      n.w = 176; n.h = 48 + 18 * Math.ceil((first + days) / 7) + 6; n.iy = []; n.oy = [14];
+      n.hits = [H(4, 4, 26, 22, "prev"), H(146, 4, 26, 22, "next")];
+      for (let d = 1; d <= days; d++) { const c = first + d - 1; n.hits.push(H(11 + 22 * (c % 7), 42 + 18 * Math.floor(c / 7), 22, 18, d)); }
+      return;
+    }
+    if (k === "clock") { n.w = 96; n.h = 106; n.iy = []; n.oy = [44]; return; }
+    if (k === "wheel") { n.w = 132; n.h = 154; n.iy = []; n.oy = [WHEEL.cy]; n.hits = [H(8, 134, 116, 18, "scheme")]; return; }
+    if (k === "picker") { n.w = 176; n.h = 48; n.iy = [24]; n.oy = [24]; n.hits = [H(10, 4, 156, 20, "branch"), H(10, 24, 156, 20, "index")]; return; }
+    if (k === "recorder") { n.w = 176; n.h = 66; n.iy = [33]; n.oy = [33]; n.hits = [H(10, 4, 156, 20, "on"), H(10, 44, 156, 18, "clear")]; return; }
+    if (k === "trigger") { n.w = 168; n.h = 48; n.iy = []; n.oy = [24]; n.hits = [H(GRIP, 4, 140, 20, "on")]; return; }
+    if (k === "jump") { n.w = Math.round(clamp(tw(n.name, F.num) + GRIP + 2 * PADX + 18, 88, 260)); n.h = 24; n.iy = []; n.oy = []; n.hits = [H(GRIP, 0, n.w - GRIP, 24, "go")]; return; }
+    const ls = String(n.text || " ").split("\n");                     // a Scribble: its text, large, without a box
+    n.w = Math.round(clamp(Math.max(...ls.map((l) => tw(l, F.big))) + 16, 40, 640)); n.h = ls.length * 22 + 10; n.iy = []; n.oy = [];
   }
   function layoutAll() {
     wiredIn = new Set(G.wires.map((w) => w.b + ":" + w.i));
@@ -394,6 +422,22 @@
       if (a > 0.01) txt(n.graph, x0 + Math.round(W / 2), y0 + H - px(6), F.num, wa((0.74 + 0.26 * over) * a), "center");
       return;
     }
+    if (k === "pad") {                         // an MD Slider: a place in a square, its x and y under it
+      const m = px(8), gw = W - 2 * m, gh = px(96) - 2 * m, gx = x0 + m, gy = y0 + m, cx = gx + Math.round(n.px * (gw - 1)), cy = gy + Math.round((1 - n.py) * (gh - 1)), d = px(2);
+      ctx.lineWidth = 1; ctx.strokeStyle = wa(0.13 + 0.17 * over); ctx.strokeRect(gx + 0.5, gy + 0.5, gw - 1, gh - 1);
+      ctx.fillStyle = wa(0.13); ctx.fillRect(cx, gy, 1, gh); ctx.fillRect(gx, cy, gw, 1);
+      ctx.fillStyle = "#fff"; ctx.fillRect(cx - d, cy - d, 2 * d + 1, 2 * d + 1);
+      if (a > 0.01) txt(n.px.toFixed(2) + ", " + n.py.toFixed(2), x0 + Math.round(W / 2), y0 + H - px(6), F.num, wa((0.74 + 0.26 * over) * a), "center");
+      return;
+    }
+    if (k === "knob") {                        // a Control Knob: three quarters of a ring, filled up to its number
+      const r = px(24), cx = x0 + Math.round(W / 2), cy = y0 + px(34), f = clamp((n.value - n.min) / (n.max - n.min || 1), 0, 1), a0 = 0.75 * Math.PI, at = a0 + f * 1.5 * Math.PI;
+      ctx.lineWidth = Math.max(1, Math.round(dpr)); ctx.strokeStyle = wa(0.2 + 0.2 * over); ctx.beginPath(); ctx.arc(cx, cy, r, a0, a0 + 1.5 * Math.PI); ctx.stroke();
+      ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.arc(cx, cy, r, a0, at); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx + Math.cos(at) * r * 0.45, cy + Math.sin(at) * r * 0.45); ctx.lineTo(cx + Math.cos(at) * r, cy + Math.sin(at) * r); ctx.stroke(); ctx.lineWidth = 1;
+      if (a > 0.01) txt(String(n.value), cx, y0 + H - px(6), F.num, wa(a), "center");
+      return;
+    }
     ctx.fillStyle = wa(0.13); ctx.fillRect(xg, y0 + 1, 1, H - 2);
     ctx.fillStyle = wa(0.3);
     for (let i = -1; i <= 1; i++) ctx.fillRect(x0 + Math.round(px(GRIP) / 2) - 1, y0 + Math.round(H / 2) + i * px(4) - 1, 2, 2);
@@ -416,6 +460,158 @@
       ctx.fillStyle = "rgb(" + WG.gradientAt(n.ramp, i / (m - 1)).join(",") + ")"; ctx.fillRect(a, y0 + H - h - 1, b - a, h);
     }
   }
+  function legendFoot(n, x0, y0, W, H) {       // a Legend's rows under it: a colour and its tag
+    const L = n.lg || [], top = y0 + H - px(L.length * 14 + 8), b = px(8), a = T.text;
+    if (!L.length) return;
+    ctx.fillStyle = wa(0.13); ctx.fillRect(x0 + 1, top, W - 2, 1);
+    L.forEach((r, i) => {
+      const y = top + px(6 + 14 * i);
+      ctx.fillStyle = "rgb(" + r.colour.join(",") + ")"; ctx.fillRect(x0 + px(PADX), y + 1, b, b);
+      if (a > 0.01) txt(fit(r.text, F.small, F.small[1] * s, W - px(PADX + 16)), x0 + px(PADX + 14), y + px(8), F.small, wa(0.78 * a), "left");
+    });
+  }
+  const box = (x, y, on, over) => { const b = odd(px(9)); ctx.fillStyle = on ? "#fff" : "#000"; ctx.fillRect(x, y, b, b); ctx.lineWidth = 1; ctx.strokeStyle = wa(on || over ? 1 : 0.6); ctx.strokeRect(x + 0.5, y + 0.5, b - 1, b - 1); return b; };
+  const caret = (cx, cy, r, al, left) => { ctx.fillStyle = wa(al); ctx.beginPath(); ctx.moveTo(cx + (left ? r : -r), cy - r); ctx.lineTo(cx + (left ? -r : r), cy); ctx.lineTo(cx + (left ? r : -r), cy + r); ctx.fill(); };
+  /* Display > Graphs on the node: a Bar Graph's bars, a Quick Graph's line (or dots), a Pie Chart's slices and its
+     largest tags, a Value Tracker's numbers over the last solves (one line each, the first eight). */
+  function chart(n, x0, y0, W, H) {
+    const d = G.chart(n), a = T.text, gx = x0 + px(14), gy = y0 + px(12), gw = W - px(28), gh = px(88), lw = Math.max(1, Math.round(dpr)), over = hover.type === "widget" && hover.node === n;
+    ctx.lineWidth = 1; ctx.strokeStyle = wa(0.13); ctx.strokeRect(gx + 0.5, gy + 0.5, gw - 1, gh - 1);
+    let note = d.count ? G.fmt(d.count) + (d.count === 1 ? " item" : " items") : "nothing in";
+    const scale = (vs) => { let lo = 0, hi = 0; for (const v of vs) { lo = Math.min(lo, v); hi = Math.max(hi, v); } if (hi === lo) hi = lo + 1; return { lo, hi, y: (v) => gy + gh - 1 - Math.round((v - lo) / (hi - lo) * (gh - 3)) }; };
+    if (n.chart === "pie") {
+      const sl = d.slices, r = Math.round(gh / 2) - px(6), cx = gx + px(8) + r, cy = gy + Math.round(gh / 2);
+      let t = -Math.PI / 2;
+      sl.forEach((q, i) => {
+        const e = t + q.f * 2 * Math.PI;
+        ctx.fillStyle = wa(0.92 - 0.72 * i / Math.max(1, sl.length - 1)); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, t, e); ctx.closePath(); ctx.fill();
+        if (sl.length > 1) { ctx.strokeStyle = "#000"; ctx.lineWidth = lw; ctx.stroke(); }
+        t = e;
+      });
+      if (a > 0.01) sl.slice(0, 6).forEach((q, i) => {
+        const y = gy + px(12 + 13 * i), x = cx + r + px(12);
+        ctx.fillStyle = wa(0.92 - 0.72 * i / Math.max(1, sl.length - 1)); ctx.fillRect(x, y - px(6), px(6), px(6));
+        txt(fit(q.text, F.small, F.small[1] * s, gx + gw - x - px(40)), x + px(10), y, F.small, wa(0.8 * a), "left");
+        txt(Math.round(q.f * 100) + " %", gx + gw - px(5), y, F.small, wa(0.6 * a), "right");
+      });
+      if (sl.length) note = sl.length + (sl.length === 1 ? " kind" : " kinds") + " · " + note;
+    } else if (n.chart === "tracker") {
+      const hs = n.history || [], m = Math.max(0, ...hs.map((h) => h.v.length)), all = hs.flatMap((h) => h.v), sc = scale(all), at = (i) => gx + px(2) + Math.round(i / Math.max(1, hs.length - 1) * (gw - px(4)));
+      ctx.lineWidth = lw;
+      for (let j = 0; j < m; j++) {
+        ctx.strokeStyle = wa(0.95 - 0.1 * j); ctx.beginPath();
+        let started = false;
+        hs.forEach((h, i) => { if (j >= h.v.length) { started = false; return; } ctx[started ? "lineTo" : "moveTo"](at(i), sc.y(h.v[j])); started = true; });
+        ctx.stroke();
+        if (hs.length === 1) { ctx.fillStyle = "#fff"; ctx.fillRect(at(0) - lw, sc.y(hs[0].v[j]) - lw, 3 * lw, 3 * lw); }
+      }
+      note = hs.length ? hs.length + (hs.length === 1 ? " value" : " values") + " · " + G.nf(sc.lo) + " – " + G.nf(sc.hi) : "waits for a change";
+    } else if (d.values.length) {
+      const vs = d.values, sc = scale(vs), k = vs.length, zero = sc.y(0);
+      ctx.fillStyle = wa(0.2); ctx.fillRect(gx + 1, zero, gw - 2, lw);
+      if (n.chart === "bar") {
+        ctx.fillStyle = wa(over ? 0.95 : 0.82);
+        for (let i = 0; i < k; i++) { const xa = gx + px(2) + Math.floor(i * (gw - px(4)) / k), xb = gx + px(2) + Math.floor((i + 1) * (gw - px(4)) / k), y = sc.y(vs[i]); ctx.fillRect(xa, Math.min(y, zero), Math.max(1, xb - xa - (xb - xa > 3 ? 1 : 0)), Math.max(1, Math.abs(zero - y))); }
+      } else {
+        const at = (i) => gx + px(2) + Math.round(i / Math.max(1, k - 1) * (gw - px(4)));
+        if (n.mode === "dots") { ctx.fillStyle = "#fff"; for (let i = 0; i < k; i++) ctx.fillRect(at(i) - lw, sc.y(vs[i]) - lw, 3 * lw, 3 * lw); }
+        else { ctx.strokeStyle = "#fff"; ctx.lineWidth = lw; ctx.beginPath(); for (let i = 0; i < k; i++) ctx[i ? "lineTo" : "moveTo"](at(i), sc.y(vs[i])); ctx.stroke(); }
+      }
+      note += " · " + G.nf(sc.lo) + " – " + G.nf(sc.hi);
+    }
+    ctx.lineWidth = 1;
+    if (a > 0.01) txt(fit(note, F.small, F.small[1] * s, gw), gx, y0 + H - px(8), F.small, wa(0.55 * a), "left");
+    if (a > 0.01 && n.chart === "quick") txt(n.mode, gx + gw, y0 + H - px(8), F.small, wa((0.55 + 0.45 * over) * a), "right");
+  }
+  /* The page's own widgets: Calendar, Clock, Colour Wheel, Cherry Picker, Data Recorder, Trigger, Jump, Scribble. */
+  function board(n, x0, y0, W, H) {
+    const k = n.kind, a = T.text, lw = Math.max(1, Math.round(dpr)), on = (part) => (hover.type === "widget" && hover.node === n && hover.part === part ? 1 : 0), L = (x) => x0 + px(x), U = (y) => y0 + px(y);
+    if (k === "chart") return chart(n, x0, y0, W, H);
+    if (k === "scribble") { if (a > 0.01) String(n.text || "").split("\n").forEach((l, i) => txt(l, L(8), U(22 + 22 * i), F.big, wa(0.88 * a), "left")); return; }
+    if (k === "calendar") {
+      const c = n.cal;
+      if (a > 0.01) txt(MONTHS[c.m - 1] + " " + c.y, x0 + Math.round(W / 2), U(19), F.port, wa(a), "center");
+      caret(L(17), U(15), px(3.5), 0.45 + 0.55 * on("prev"), true); caret(L(159), U(15), px(3.5), 0.45 + 0.55 * on("next"), false);
+      if (a > 0.01) "MTWTFSS".split("").forEach((d, i) => txt(d, L(22 + 22 * i), U(36), F.mark, wa(0.42 * a), "center"));
+      const today = new Date(), mine = String(n.date || "");
+      for (let d = 1; d <= c.days; d++) {
+        const q = c.first + d - 1, x = L(11 + 22 * (q % 7)), y = U(42 + 18 * Math.floor(q / 7)), day = c.y + "-" + String(c.m).padStart(2, "0") + "-" + String(d).padStart(2, "0"), sel = day === mine;
+        if (sel) { ctx.fillStyle = "#fff"; ctx.fillRect(x + px(2), y + px(1), px(18), px(16)); }
+        else if (on(d)) { ctx.lineWidth = 1; ctx.strokeStyle = wa(0.6); ctx.strokeRect(x + px(2) + 0.5, y + px(1) + 0.5, px(18) - 1, px(16) - 1); }
+        if (a > 0.01) txt(String(d), x + px(11), y + px(13), F.small, sel ? "#000" : wa((today.getFullYear() === c.y && today.getMonth() + 1 === c.m && today.getDate() === d ? 1 : 0.72) * a), "center");
+      }
+      return;
+    }
+    if (k === "clock") {                       // a face and its hands, the time under it
+      const cx = L(48), cy = U(44), r = px(34), [h, m, sec] = String(n.time || "00:00:00").split(":").map(Number), hand = (t, l, w) => { ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.sin(t) * l, cy - Math.cos(t) * l); ctx.stroke(); };
+      ctx.lineWidth = lw; ctx.strokeStyle = wa(0.24); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * Math.PI); ctx.stroke();
+      ctx.fillStyle = wa(0.5);
+      for (let i = 0; i < 12; i++) { const t = i * Math.PI / 6, l = i % 3 ? px(3) : px(6); ctx.fillRect(Math.round(cx + Math.sin(t) * (r - l)), Math.round(cy - Math.cos(t) * (r - l)), lw, lw); for (let q = 1; q < l; q++) ctx.fillRect(Math.round(cx + Math.sin(t) * (r - q)), Math.round(cy - Math.cos(t) * (r - q)), lw, lw); }
+      ctx.strokeStyle = "#fff";
+      hand(((h % 12) + m / 60) * Math.PI / 6, r * 0.5, 2 * lw); hand((m + sec / 60) * Math.PI / 30, r * 0.78, lw);
+      ctx.strokeStyle = wa(0.5); hand(sec * Math.PI / 30, r * 0.88, lw); ctx.lineWidth = 1;
+      if (a > 0.01) txt(n.time || "", x0 + Math.round(W / 2), U(96), F.num, wa(a), "center");
+      return;
+    }
+    if (k === "wheel") {                       // hue round the disc, saturation out from the middle; the scheme's colours under it
+      const cx = L(WHEEL.cx), cy = U(WHEEL.cy), r = px(WHEEL.r);
+      if (WG && ctx.createConicGradient) {
+        const g = ctx.createConicGradient(0, cx, cy);
+        for (let i = 0; i <= 12; i++) g.addColorStop(i / 12, "rgb(" + WG.hsv(i / 12, 1, 1).join(",") + ")");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * Math.PI); ctx.fill();
+        const w = ctx.createRadialGradient(cx, cy, 0, cx, cy, r); w.addColorStop(0, "rgba(255,255,255,1)"); w.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = w; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * Math.PI); ctx.fill();
+      }
+      const t = n.hue * 2 * Math.PI, mx = cx + Math.cos(t) * n.sat * r, my = cy + Math.sin(t) * n.sat * r, d = px(3);
+      ctx.lineWidth = 1; ctx.strokeStyle = "#000"; ctx.strokeRect(Math.round(mx) - d - 0.5, Math.round(my) - d - 0.5, 2 * d + 2, 2 * d + 2); ctx.strokeStyle = "#fff"; ctx.strokeRect(Math.round(mx) - d + 0.5, Math.round(my) - d + 0.5, 2 * d, 2 * d);
+      const cs = WG ? WG.palette(n.hue, n.sat, n.scheme) : [], sw = Math.floor((W - px(16)) / Math.max(1, cs.length));
+      cs.forEach((c, i) => { ctx.fillStyle = "rgb(" + c.slice(0, 3).join(",") + ")"; ctx.fillRect(L(8) + i * sw, U(120), sw - (i < cs.length - 1 ? px(2) : 0), px(10)); });
+      if (a > 0.01) txt(n.scheme, x0 + Math.round(W / 2), U(146), F.small, wa((0.6 + 0.4 * on("scheme")) * a), "center");
+      return;
+    }
+    const row = (y, label, value, part, more) => {            // a line of a widget: what it is, what it holds, a caret when a click changes it
+      if (a > 0.01) { txt(label, L(12), U(y), F.small, wa(0.5 * a), "left"); txt(value, L(more ? 150 : 162), U(y), F.num, wa((0.78 + 0.22 * on(part)) * a), "right"); }
+      if (more) caret(L(158), U(y - 3.5), px(3), 0.4 + 0.6 * on(part), false);
+    };
+    if (k === "picker") {
+      const t = n.args && n.args[0], nb = t ? t.branches : 0, b = nb ? Math.min(n.branch, nb - 1) : 0, m = t && t.count ? t.shape.size(b) : 0;
+      row(18, "Branch", nb ? "{" + t.path(b).join(";") + "}  " + (b + 1) + "/" + nb : "none", "branch", nb > 1);
+      row(38, "Item", m ? (((n.index % m) + m) % m) + "  " + ((((n.index % m) + m) % m) + 1) + "/" + m : "none", "index", m > 1);
+      return;
+    }
+    if (k === "recorder") {
+      const got = G.value(n.id, 0), kept = got ? got.count : 0;
+      box(L(12), U(9), n.on, on("on"));
+      if (a > 0.01) {
+        txt(n.on ? "Recording" : "Paused", L(28), U(17), F.num, wa((n.on ? 1 : 0.74) * a), "left");
+        txt(kept + " of " + n.limit + " kept", L(12), U(37), F.small, wa(0.6 * a), "left");
+        txt("Forget", L(12), U(56), F.small, wa((0.5 + 0.5 * on("clear")) * a), "left");
+      }
+      return;
+    }
+    ctx.fillStyle = wa(0.13); ctx.fillRect(x0 + px(GRIP), y0 + 1, 1, H - 2);       // Trigger, Jump: a grip on the left
+    ctx.fillStyle = wa(0.3);
+    for (let i = -1; i <= 1; i++) ctx.fillRect(x0 + Math.round(px(GRIP) / 2) - 1, y0 + Math.round((k === "jump" ? H : px(24)) / 2) + i * px(4) - 1, 2, 2);
+    if (k === "trigger") {
+      box(L(GRIP + 8), U(8), n.on, on("on"));
+      if (a > 0.01) {
+        txt(n.on ? "Running" : "Stopped", L(GRIP + 24), U(16), F.num, wa((n.on ? 1 : 0.74) * a), "left");
+        txt("every " + n.interval + " ms · " + (n.count | 0), L(GRIP + 8), U(38), F.small, wa(0.55 * a), "left");
+      }
+      return;
+    }
+    if (a > 0.01) txt(n.name, L(GRIP + PADX), y0 + Math.round(H / 2 + 3.9 * s), F.num, wa((0.78 + 0.22 * on("go")) * a), "left");      // a Jump
+    caret(x0 + W - px(11), y0 + Math.round(H / 2), px(3), 0.5 + 0.5 * on("go"), false);
+  }
+  function jumpOn(n) {                         // to the next Jump on the canvas (by its place, left to right, then down), in the middle of the pane
+    const js = G.nodes.filter((q) => q.kind === "jump").sort((p, q) => p.x - q.x || p.y - q.y), t = js[(js.indexOf(n) + 1) % js.length];
+    if (!t || t === n) return false;
+    halt(); C.auto = false;
+    const o = { ease: M.easeInOut };
+    M.to(cam, "x", Math.round(ox + cw / 2 - (t.x + t.w / 2) * cam.z), 420, o); M.to(cam, "y", Math.round(oy + ch / 2 - (t.y + t.h / 2) * cam.z), 420, o);
+    G.select([t.id]);
+    return true;
+  }
   function ticks(x, y, w, h, k, off, len) {    // the pick box's corners
     const o = Math.round(off * k);
     ctx.lineWidth = 1; ctx.strokeStyle = wa(k);
@@ -431,23 +627,27 @@
     const x0 = X(n.x), y0 = Y(n.y + n.dy), W = px(n.w), H = px(n.h), m = 60 * dpr;
     if (x0 + W < vx0 - m || y0 + H < vy0 - m || x0 > vx1 + m || y0 > vy1 + m) return;
     ctx.globalAlpha = n.a;
-    ctx.fillStyle = "rgba(9,9,9,0.92)"; ctx.fillRect(x0, y0, W, H);
-    if (n.kind === "comp") { comp(n, x0, y0, W, H); if (n.ramp) foot(n, x0, y0, W, H); }
-    else if (GRIPPED[n.kind] || n.kind === "field" || n.kind === "mapper") widget(n, x0, y0, W, H);
+    const bare = n.kind === "scribble";                               // a Scribble is its text: a box only while it is pointed at or picked
+    if (!bare) { ctx.fillStyle = "rgba(9,9,9,0.92)"; ctx.fillRect(x0, y0, W, H); }
+    if (n.kind === "comp") { comp(n, x0, y0, W, H); if (n.ramp) foot(n, x0, y0, W, H); if (n.legend) legendFoot(n, x0, y0, W, H); }
+    else if (BOARD[n.kind]) board(n, x0, y0, W, H);
+    else if (GRIPPED[n.kind] || n.kind === "field" || n.kind === "mapper" || n.kind === "pad" || n.kind === "knob") widget(n, x0, y0, W, H);
     else if (n.kind === "slider") slider(n, x0, y0, W, H);
     else if (n.kind === "viewer") viewer(n, x0, y0, W);
     else if (n.kind === "panel") { if (T.text > 0.01) n.lines.forEach((l, i) => txt(l, x0 + px(PADX), y0 + px(17 + 15 * i), F.num, wa(0.78 * T.text), "left")); }
     else if (T.text > 0.01) txt(n.nick, x0 + Math.round(W / 2), y0 + Math.round(H / 2 + 3.7 * s), F.port, wa(0.74 * T.text * (n.state === "proto" ? 0.62 : 1)), "center");
     const warn = n.state === "empty";
     ctx.lineWidth = 1;
-    ctx.strokeStyle = warn ? WARN(0.6 + 0.4 * n.sl) : wa(0.24 + 0.24 * n.hv + 0.76 * n.sl);
+    ctx.strokeStyle = warn ? WARN(0.6 + 0.4 * n.sl) : wa(bare ? 0.5 * n.hv + 0.76 * n.sl : 0.24 + 0.24 * n.hv + 0.76 * n.sl);
     ctx.strokeRect(x0 + 0.5, y0 + 0.5, W - 1, H - 1);
     if (n.sl > 0.01) ticks(x0, y0, W, H, n.sl, Math.round(3 * dpr), Math.round(5 * dpr));
     grips(n, x0, y0, W);
-    if (T.name > 0.01) txt(n.name, x0 + Math.round(W / 2), y0 - px(7), F.name, wa((n.state === "proto" ? 0.5 : 0.74 + 0.26 * Math.max(n.sl, n.hv)) * T.name), "center");
-    if (T.text > 0.01 && n.kind === "comp") {
+    if (T.name > 0.01 && !bare) txt(n.name, x0 + Math.round(W / 2), y0 - px(7), F.name, wa((n.state === "proto" ? 0.5 : 0.74 + 0.26 * Math.max(n.sl, n.hv)) * T.name), "center");
+    if (T.text > 0.01 && (n.kind === "comp" || n.textKey)) {
       const note = warn ? (n.note ? (n.note.length > 44 ? n.note.slice(0, 43) + "…" : n.note) : "no data") : n.state === "proto" ? (n.hv > 0.5 || n.sl > 0.5 ? "carries nothing yet" : "") : n.ms < 0.05 ? "<0.1 ms" : n.ms.toFixed(1) + " ms";
-      if (note) txt(note, x0 + W, y0 + H + px(12), F.small, warn ? WARN(0.9 * T.text) : wa(0.32 * T.text), "right");
+      const own = n.textKey && !warn ? (n[n.textKey] || "double-click: type it").split("\n").join("; ") : "";      // Path Mapper's mappings, Expression's expression
+      if (own) txt((own.length > 44 ? own.slice(0, 43) + "…" : own) + (note ? "  ·  " + note : ""), x0, y0 + H + px(12), F.small, wa(0.6 * T.text), "left");      // the text, then the time, on one line
+      else if (note) txt(note, x0 + W, y0 + H + px(12), F.small, warn ? WARN(0.9 * T.text) : wa(0.32 * T.text), "right");
     }
     ctx.globalAlpha = 1;
   }
@@ -547,6 +747,12 @@
         const tr = track(n), xt = n.x + tr.x0 + tr.w * clamp((n.value - n.min) / (n.max - n.min || 1), 0, 1);
         return { type: Math.abs(wx - xt) < 7 / Math.min(1, cam.z) ? "thumb" : "track", node: n };
       }
+      if ((n.kind === "pad" && wx > n.x + 8 && wx < n.x + n.w - 8 && wy > n.y + 8 && wy < n.y + 88) || (n.kind === "knob" && Math.hypot(wx - n.x - n.w / 2, wy - n.y - 34) < 28)) return { type: "widget", node: n };
+      if (BOARD[n.kind]) {                     // the page's own widgets: the part a click changes
+        const lx = wx - n.x, ly = wy - n.y;
+        if (n.kind === "wheel" && Math.hypot(lx - WHEEL.cx, ly - WHEEL.cy) <= WHEEL.r + 2) return { type: "widget", node: n, part: "disc" };
+        for (const q of n.hits || []) if (lx >= q.x && lx <= q.x + q.w && ly >= q.y && ly <= q.y + q.h) return { type: "widget", node: n, part: q.part };
+      }
       if ((GRIPPED[n.kind] && wx > n.x + GRIP) || (n.kind === "mapper" && wy > n.y + n.h - 18) || (n.ramp && wy > n.y + n.h - 9)) return { type: "widget", node: n };
       if (n.kind === "comp" && n.preview !== undefined && Math.abs(wx - (n.x + n.inW + BAND / 2)) < BAND / 2 && wy - n.y < 15) return { type: "lamp", node: n };
       if (n.kind === "comp" && wx - n.x < n.inW) for (let j = 0; j < n.ins.length; j++) {       // an input's choice: its expression, its datum, degrees
@@ -572,7 +778,7 @@
     }
     return { type: null };
   }
-  const same = (a, b) => a.type === b.type && a.node === b.node && a.index === b.index && a.wire === b.wire;
+  const same = (a, b) => a.type === b.type && a.node === b.node && a.index === b.index && a.wire === b.wire && a.part === b.part;
   function warm(h, v) {
     if (h.type !== "in" && h.type !== "out") return;
     const k = h.node.id + ":" + (h.type === "out" ? 1 : 0) + ":" + h.index;
@@ -614,7 +820,13 @@
       if (p.picks) return "<b>" + esc(p.n) + "</b> " + esc(p.value) + (G.DATA[p.value] ? "<br><i>" + G.DATA[p.value] + "</i>" : "") + "<br><i>Click: " + after(p.picks, p.value) + "</i>";
       return "<b>" + esc(p.n) + "</b> in " + (p.deg ? "degrees" : "radians, as Grasshopper") + "<br><i>Click: " + (p.deg ? "radians" : "degrees") + "</i>";
     }
-    if (h.type === "widget") return "<b>" + esc(n.name) + "</b><br><i>" + (n.kind === "toggle" ? "Click: true or false" : n.kind === "button" ? "True while it is held down" :
+    const BT = { prev: "Click: the month before", next: "Click: the month after", disc: "Drag: the hue round the wheel, the saturation out from the middle", scheme: "Click: the next scheme (" + ((WG && WG.schemes) || []).join(", ") + ")",
+      branch: "Click: the next branch", index: "Click: the next item", go: "Click: to the next Jump on the canvas", clear: "Click: forget what was kept",
+      on: n.kind === "trigger" ? "Click: run or stop · double-click: the interval in ms" : "Click: record or pause · double-click: how many it keeps",
+      body: n.chart === "quick" ? "Click: lines or dots" : n.chart === "tracker" ? "Click: start again" : "What comes in, drawn on the node" };
+    if (h.type === "widget" && h.part !== undefined) return "<b>" + esc(n.name) + "</b><br><i>" + (typeof h.part === "number" ? "Click: this day · double-click: type a date" : BT[h.part] || "") + "</i>";
+    if (n.kind === "scribble") return "<b>Scribble</b><br><i>Double-click: its text (a ; between lines)</i>";
+    if (h.type === "widget") return "<b>" + esc(n.name) + "</b><br><i>" + (n.kind === "pad" ? "Drag: a place in the square, x and y from 0 to 1" : n.kind === "knob" ? "Drag round: a number · double-click: type it" : n.kind === "toggle" ? "Click: true or false" : n.kind === "button" ? "True while it is held down" :
       n.kind === "list" ? "Click: the next item · double-click: the items, name = value; name = value" : n.kind === "swatch" ? "Click: pick a colour" : n.kind === "mapper" ? "Click: the next graph" : "Click: the next gradient") + "</i>";
     if (n.kind === "field") return "<b>" + esc(n.name) + "</b><br><i>Double-click: type a number</i>";
     if (h.type === "lamp") return (n.preview ? "<b>Drawn</b> in the view" : "<b>Not drawn</b> in the view") + "<br><i>Click, or Ctrl+Q</i>";
@@ -723,7 +935,9 @@
     else if (h.type === "widget") {
       if (n.kind === "button") { G.hold(n, "value", true); heat(n.id); drag = { type: "hold", node: n }; }      // true while it is held: no step to undo
       else if (n.kind === "swatch") pickColour(n);
-      else { G.checkpoint(); if (G.press(n)) heat(n.id); else G.drop(); }
+      else if (n.kind === "pad" || n.kind === "knob" || h.part === "disc") { G.checkpoint(); drag = { type: "dial", node: n, changed: dial(n, w) }; if (drag.changed) heat(n.id); }
+      else if (n.kind === "jump") jumpOn(n);                      // the canvas moves: nothing to undo
+      else { G.checkpoint(); if (G.press(n, h.part)) heat(n.id); else G.drop(); }
     }
     else if (h.type === "opt") { G.checkpoint(); if (G.next(n, h.index)) heat(n.id); else G.drop(); }
     else if (h.type === "thumb" || h.type === "track") {
@@ -767,6 +981,7 @@
         if (ids.size !== G.sel.size || [...ids].some((i) => !G.sel.has(i))) G.select([...ids]);
       }
     } else if (drag.type === "wire") { drag.x = w.x; drag.y = w.y; seek(w); }
+    else if (drag.type === "dial") { if (dial(drag.node, w)) drag.changed = true; }
     else if (drag.type === "slide") {
       const n = drag.node, tr = track(n);
       if (e.shiftKey) { drag.raw = clamp(drag.raw + (w.x - drag.x) / tr.w * (n.max - n.min) * 0.1, n.min, n.max); drag.off = w.x - xOf(n, drag.raw); }
@@ -775,6 +990,17 @@
       if (setSlider(n, drag.raw)) drag.changed = true;
     }
     dirty = true; M.wake();
+  }
+  /* An MD Slider or a Control Knob under the pointer (w, on the canvas): the place in the square; the angle round the
+     knob, three quarters of a turn from lower left to lower right. True: its value changed. */
+  function dial(n, w) {
+    if (n.kind === "pad") { const a = G.hold(n, "px", round(clamp((w.x - n.x - 8) / (n.w - 16), 0, 1), 2)), b = G.hold(n, "py", round(clamp(1 - (w.y - n.y - 8) / 80, 0, 1), 2)); return a || b; }
+    if (n.kind === "wheel") {                  // a Colour Wheel: the hue by the angle, the saturation by how far out
+      const dx = w.x - n.x - WHEEL.cx, dy = w.y - n.y - WHEEL.cy, a = G.hold(n, "hue", round((Math.atan2(dy, dx) / (2 * Math.PI) + 1) % 1, 3)), b = G.hold(n, "sat", round(clamp(Math.hypot(dx, dy) / WHEEL.r, 0, 1), 2));
+      return a || b;
+    }
+    const turn = 2 * Math.PI, t = (((Math.atan2(w.y - n.y - 34, w.x - n.x - n.w / 2) - 0.375 * turn) % turn) + turn) % turn, f = t > 0.75 * turn ? (t > 0.875 * turn ? 0 : 1) : t / (0.75 * turn);
+    return G.hold(n, "value", round(n.min + f * (n.max - n.min), 2));
   }
   function up(e) {
     if (!drag || drag.type === "carry") return;
@@ -790,6 +1016,7 @@
     } else if (d.type === "box") {
       if (!d.on && d.mode === "set" && d.had) G.select([]);
     } else if (d.type === "hold") { G.hold(d.node, "value", false); }
+    else if (d.type === "dial") { if (!d.changed) G.drop(); }
     else if (d.type === "slide") {
       if (!d.changed) G.drop();
       M.to(d.node, "press", 0, 260);
@@ -848,10 +1075,12 @@
     picker.style.left = p.x + "px"; picker.style.top = p.y + "px";
     picker.click();
   }
+  const EDITS = { scribble: 1, trigger: 1, recorder: 1, calendar: 1 };       // double-click: what is typed (the text, the interval, the limit, the date)
   function openEdit(n) {
     const sl = n.kind === "slider", p = C.toScreen(n.x, n.y);
     editing = { n };
-    edit.value = sl ? n.value.toFixed(n.dec) : n.kind === "field" ? String(n.value) : n.kind === "list" ? (n.text || "").split("\n").join("; ") : n.text || "";
+    edit.value = sl ? n.value.toFixed(n.dec) : n.kind === "field" || n.kind === "knob" ? String(n.value) : n.kind === "list" || n.kind === "scribble" ? (n.text || "").split("\n").join("; ") :
+      n.kind === "trigger" ? String(n.interval) : n.kind === "recorder" ? String(n.limit) : n.kind === "calendar" ? n.date || "" : n.textKey ? (n[n.textKey] || "").split("\n").join("; ") : n.text || "";
     Object.assign(edit.style, { left: p.x - ox + "px", top: p.y - oy + "px", width: (sl ? n.vw : n.w) * cam.z + "px", height: n.h * cam.z + "px", fontSize: 11 * cam.z + "px", textAlign: sl ? "right" : "left" });
     edit.hidden = false; edit.focus({ preventScroll: true }); edit.select();
   }
@@ -867,12 +1096,22 @@
       G.checkpoint();
       n.min = Math.min(n.min, v); n.max = Math.max(n.max, v); n.value = round(v, n.dec);       // a value past the end moves the end
       G.touch(); heat(n.id);
+    } else if (n.kind === "knob") {
+      const v = parseFloat(edit.value.replace(",", "."));
+      if (isFinite(v) && v !== n.value) { G.checkpoint(); n.min = Math.min(n.min, v); n.max = Math.max(n.max, v); G.hold(n, "value", v); heat(n.id); }      // a number past an end moves the end
     } else if (n.kind === "field") {
       const v = parseFloat(edit.value.replace(",", "."));
       if (isFinite(v) && v !== n.value) { G.checkpoint(); G.hold(n, "value", v); heat(n.id); }
+    } else if (n.kind === "trigger" || n.kind === "recorder") {      // a Trigger's interval (ms, at least 20), a Recorder's limit (items)
+      const v = Math.round(parseFloat(edit.value.replace(",", "."))), key = n.kind === "trigger" ? "interval" : "limit";
+      if (isFinite(v) && v >= (key === "interval" ? 20 : 1) && v !== n[key]) { G.checkpoint(); n.due = 0; G.hold(n, key, v); heat(n.id); }
+    } else if (n.kind === "calendar") {                                // a date typed: 2026-11-28
+      const t = edit.value.trim(), d = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t), day = d ? d[1] + "-" + d[2].padStart(2, "0") + "-" + d[3].padStart(2, "0") : null;
+      if (day && !isNaN(new Date(day + "T00:00:00")) && new Date(day + "T00:00:00").getDate() === +d[3] && day !== n.date) { G.checkpoint(); n.shown = null; G.hold(n, "date", day); heat(n.id); }
     } else {
-      const t = n.kind === "list" ? edit.value.split(";").map((l) => l.trim()).filter(Boolean).join("\n") : edit.value;      // a list's items: one line, a ; between them
-      if (t !== (n.text || "")) { G.checkpoint(); G.hold(n, "text", t); }
+      const t = n.kind === "list" || n.kind === "scribble" ? edit.value.split(";").map((l) => l.trim()).filter(Boolean).join("\n") : edit.value;      // a list's items, a Scribble's lines: one line, a ; between them
+      const key = n.textKey || "text", own = n.textKey === "text" ? edit.value.split(";").map((l) => l.trim()).filter(Boolean).join("\n") : n.textKey ? edit.value.trim() : t;      // Path Mapper's mappings: one line, a ; between them
+      if (own !== (n[key] || "")) { G.checkpoint(); G.hold(n, key, own); }
     }
   }
 
@@ -1045,7 +1284,8 @@
     cv.addEventListener("contextmenu", (e) => e.preventDefault());
     cv.addEventListener("dblclick", (e) => {
       const p = at(e), h = hit(world(p.x, p.y).x, world(p.x, p.y).y);
-      if (h.node && (h.node.kind === "slider" || h.node.kind === "panel" || h.node.kind === "field" || h.node.kind === "list")) openEdit(h.node);
+      if (h.node && (h.node.kind === "slider" || h.node.kind === "panel" || h.node.kind === "field" || h.node.kind === "knob" || h.node.kind === "list" || EDITS[h.node.kind] || h.node.textKey)) openEdit(h.node);
+      else if (h.node && C.onRun && C.onRun(h.node)) return;            // an Output node: made (app.js Out)
       else if (!h.type && C.onSearch) C.onSearch(p.x, p.y, "");
     });
     edit.addEventListener("keydown", (e) => { e.stopPropagation(); if (e.key === "Enter") commitEdit(); else if (e.key === "Escape") commitEdit(true); });

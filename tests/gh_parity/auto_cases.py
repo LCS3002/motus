@@ -60,19 +60,20 @@ def tree(kind, shape, k):
 def cases(tab, table, extra=None, only=None, waves=("w1",)):
     out = []
     for key, c in table.items():
-        if not key.startswith(tab + "/") or c["wave"] not in waves or key.startswith(SKIP_PANELS) or c["kind"] != "component":
+        hand = key in (extra or {})                                  # a parameter or a Display node with hand cases: those only
+        if not key.startswith(tab + "/") or c["wave"] not in waves or (key.startswith(SKIP_PANELS) or c["kind"] != "component") and not hand:
             continue
         if only and not re.search(only, key):
             continue
-        for shape in ("lists", "trees", "one"):
+        for shape in ("lists", "trees", "one") if c["in"] is not None and c["kind"] == "component" and not key.startswith(SKIP_PANELS) else ():
             ins = [tree(p[2] if p[2] in SAMPLES or p[2] == "" else {"circle": "", "arc": "", "rectangle": ""}.get(p[2], p[2]), shape, k) for k, p in enumerate(c["in"])]
             if any(i is None for i in ins):
                 continue
             out.append({"name": f"{key} · {shape}", "component": c["guid"], "key": key, "inputs": ins})
         for j, ins in enumerate((extra or {}).get(key, [])):
             more = {}
-            if isinstance(ins, dict):                                # {"inputs": [...], "set": {a property of the component: its value}}
-                ins, more = ins["inputs"], {"set": ins["set"]}
+            if isinstance(ins, dict):                                # {"inputs": [...], "set": {a property of the component: its value}, "lexers": [[from, to]] ...}
+                ins, more = ins["inputs"], {k: v for k, v in ins.items() if k != "inputs"}
             out.append({"name": f"{key} · by hand {j + 1}", "component": c["guid"], "key": key, "inputs": ins, **more})
     return out
 
@@ -126,6 +127,8 @@ def main():
         scope = dict(N=N, I=I, B=B, T=T, D=D, P=P, V=V, TR=TR, C=C, PL=PL)
         exec(extra_file.read_text(encoding="utf-8"), scope)
         EXTRA.update(scope["EXTRA"])
+        for k, g in scope.get("LATER", {}).items():                # nodes ports.js does not have: their hand cases only
+            table.setdefault(k, {"guid": g, "wave": "later", "kind": "component", "in": None})
     (HERE / "cases").mkdir(exist_ok=True)
     if len(sys.argv) >= 4 and sys.argv[1] == "--pack":                # --pack NAME REGEX [w1,w2]: one work package's nodes only -> cases/auto_pack_NAME.json
         name, only = sys.argv[2], sys.argv[3]

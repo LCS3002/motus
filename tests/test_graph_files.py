@@ -260,5 +260,99 @@ def test_the_out_routes(tmp_path):
         assert call("/api/graph/out/video/end", {"name": "A b", "token": v["token"], "cancel": True})[1] == {"cancelled": True}
         assert sorted(p.name for p in (tmp_path / "runs" / "_graphs").iterdir()) == ["A b"]
         assert all(p.suffix == ".png" for p in (tmp_path / "runs" / "_graphs" / "A b" / "out").iterdir())
+        code, r = call("/api/graph/out/bake", baked(name="A b"))             # geometry as files, the same folder
+        assert code == 200 and r["file"].startswith("runs/_graphs/A b/out/bake_") and (tmp_path / r["file"] / "Walk.3dm").is_file()
+        assert call("/api/graph/out/bake", {"name": "A b"})[0] == 400       # nothing to bake
+        assert call("/api/graph/out/bake", baked(name=".."))[0] == 400
+        assert call("/api/graph/out/bake", baked(name="A b"), header=False)[0] == 403
+        assert sorted(p.name for p in (tmp_path / "runs" / "_graphs").iterdir()) == ["A b"]
     finally:
         srv.shutdown()
+
+
+def b64(a, dtype):
+    import base64
+
+    import numpy as np
+
+    return base64.b64encode(np.asarray(a, dtype).tobytes()).decode()
+
+
+def baked(**more):
+    """Two paths (4 and 3 points) with speed, time and a datum of their own, one coloured triangle, two loose points."""
+    P = [[0, 0, 0], [1, 0, 0], [2, 0, 0], [3, 0, 1], [0, 5, 0], [0, 6, 0], [0, 7, 0]]
+    d = {"name": "Bakes", "label": "Walk", "centre": [530000, 180000, 12],
+         "paths": [{"P": b64(P, "<f4"), "start": b64([0, 4, 7], "<u4"),
+                    "point": {"speed": {"v": b64([1, 1, 2, 2, 3, 3, 3], "<f4")}, "time": {"v": b64([0, 1, 2, 3, 0, 1, 2], "<f4")},
+                              "kind": {"v": b64([0, 0, 1, 0, 0, 0, 0], "<f4"), "names": ["solid", "predicted"]},
+                              "height": {"v": b64([0, .5, 1, 1.5, 0, 0, 0], "<f4")}},
+                    "path": {"camera": {"v": b64([0, 1], "<f4"), "names": ["North", "South"]}}}],
+         "meshes": [{"P": b64([[0, 0, 0], [4, 0, 0], [0, 4, 2]], "<f4"), "tri": b64([0, 1, 2], "<u4"), "colour": b64([255, 0, 0, 0, 255, 0, 0, 0, 255], "u1")}],
+         "points": [b64([[1, 1, 1], [2, 2, 2]], "<f4")]}
+    d.update(more)
+    return d
+
+
+def test_a_bake_is_a_3dm_and_houdini_files_in_the_out_folder(tmp_path):
+    import csv
+
+    import rhino3dm as r3
+
+    r = graph.bake(tmp_path, "Bakes", baked())
+    d = tmp_path / r["file"]
+    assert r["file"].startswith("runs/_graphs/Bakes/out/bake_") and (r["paths"], r["path_points"], r["meshes"], r["points"]) == (2, 7, 1, 2)
+    assert sorted(p.relative_to(d).as_posix() for p in d.rglob("*") if p.is_file()) == [
+        "Walk.3dm", "houdini/Walk_mesh_1.ply", "houdini/Walk_points.ply", "houdini/houdini_import.py", "houdini/points.csv", "meta.json"]
+    m = r3.File3dm.Read(str(d / "Walk.3dm"))                                  # read back with the library that wrote it
+    layers = {la.Index: la.Name for la in m.Layers}
+    tracks = [o for o in m.Objects if layers[o.Attributes.LayerIndex].startswith("tracks_")]
+    assert sorted(o.Geometry.PointCount for o in tracks) == [3, 4]            # the paths, with their points
+    four = next(o for o in tracks if o.Geometry.PointCount == 4)
+    assert four.Attributes.GetUserString("mean_speed") == "1.5"              # their data on the curve
+    p = four.Geometry.Point(3)
+    assert (round(p.X, 3), round(p.Y, 3), round(p.Z, 3)) == (3, 0, 1)         # metres from the centre, which the top layer says
+    top = next(la for la in m.Layers if la.Name == "groundtrack")
+    assert float(top.GetUserString("origin_E")) == 530000 and {"North", "South", "meshes", "point cloud"} <= set(layers.values())
+    mesh = next(o.Geometry for o in m.Objects if layers[o.Attributes.LayerIndex] == "meshes")
+    assert (len(mesh.Vertices), len(mesh.Faces), len(mesh.VertexColors)) == (3, 1, 3)
+    rows = list(csv.DictReader((d / "houdini" / "points.csv").open(newline="")))          # every datum a column, at every point
+    assert len(rows) == 7 and rows[3]["x"] == "530003.0" and rows[3]["z"] == "13.0" and rows[3]["height"] == "1.5"
+    assert [x["predicted"] for x in rows[:4]] == ["False", "False", "True", "False"] and rows[4]["camera"] == "South"
+    assert {x["track_id"] for x in rows} == {"1", "2"} and rows[1]["time_s"] == "1.0" and rows[1]["speed"] == "1.0"
+    assert "points.csv" in (d / "houdini" / "houdini_import.py").read_text(encoding="utf-8")
+    ply = (d / "houdini" / "Walk_mesh_1.ply").read_bytes()
+    assert ply.startswith(b"ply\n") and b"element vertex 3\n" in ply and b"element face 1\n" in ply
+    assert len(ply.partition(b"end_header\n")[2]) == 3 * 15 + 13             # Y up: the third vertex (0, 4, 2) is (0, 2, -4)
+    import numpy as np
+    assert np.frombuffer(ply.partition(b"end_header\n")[2][30:42], "<f4").tolist() == [0, 2, -4]
+
+
+def test_a_bake_is_refused_outside_the_out_folder_and_when_it_is_not_geometry(tmp_path):
+    base = tmp_path / "runs" / "_graphs"
+    r = graph.bake(tmp_path, "../../up", baked(label="../..\\evil:con"))      # a path is no name: its letters only
+    assert r["file"].startswith("runs/_graphs/up/out/bake_") and (tmp_path / r["file"] / "evilcon.3dm").is_file()
+    assert (tmp_path / graph.bake(tmp_path, "up", baked(label="con"))["file"] / "bake.3dm").is_file()
+    for bad in (baked(paths=[], meshes=[], points=[]), baked(paths=[{"P": "!!", "start": "x"}]), baked(paths=[{"P": b64([[0, 0, 0]], "<f4"), "start": b64([0, 9], "<u4")}]),
+                baked(paths="no", meshes=[], points=[]), {"label": "x"}):
+        with pytest.raises(ValueError):
+            graph.bake(tmp_path, "Refused", bad)
+    with pytest.raises(ValueError):
+        graph.bake(tmp_path, "..", baked())
+    assert not (base / "Refused" / "out").exists() or not list((base / "Refused" / "out").iterdir())
+    assert all(base.resolve() in p.resolve().parents for p in tmp_path.rglob("*") if p.is_file())
+
+
+def test_a_video_left_half_made_goes_at_the_next_one(tmp_path, monkeypatch):
+    out = tmp_path / "runs" / "_graphs" / "Film" / "out"
+    monkeypatch.setattr(graph.shutil, "which", lambda name: None)             # no ffmpeg: frames kept are a result
+    kept = graph.video_begin(tmp_path, "Film")["token"]
+    graph.video_frame(tmp_path, "Film", kept, 0, png())
+    graph.video_end(tmp_path, "Film", kept)
+    left = graph.video_begin(tmp_path, "Film")["token"]                       # the page closes here
+    graph.video_frame(tmp_path, "Film", left, 0, png())
+    other = graph.video_begin(tmp_path, "Other")["token"]                     # another definition's: not touched
+    new = graph.video_begin(tmp_path, "Film")["token"]
+    assert sorted(p.name for p in out.iterdir()) == sorted([f"video_{kept}", f"video_{new}", f"video_{new}.making"])
+    assert (out.parent.parent / "Other" / "out" / f"video_{other}").is_dir()
+    assert graph.video_end(tmp_path, "Film", new, cancel=True) == {"cancelled": True}
+    assert [p.name for p in out.iterdir()] == [f"video_{kept}"]

@@ -434,6 +434,11 @@ class DesktopApp(App):
 
         return video_end(self.root, body.get("name"), body.get("token"), body.get("fps") or 25, body.get("cancel") is True)
 
+    def graph_bake(self, body: dict) -> dict:
+        from .graph import bake
+
+        return bake(self.root, body.get("name"), body)
+
     def live_pass(self, run: str, pass_id: str) -> dict:
         from .live_passes import read_pass
 
@@ -723,6 +728,7 @@ def make_desktop_handler(app: DesktopApp, port: int):
         "/api/graph/definition/save": app.graph_definition_save,       # Nodes: a definition, runs/_graphs/ only
         "/api/graph/definition/rename": app.graph_definition_rename,
         "/api/graph/out/video/begin": app.graph_video_begin, "/api/graph/out/video/end": app.graph_video_end,
+        "/api/graph/out/bake": app.graph_bake,                          # geometry the page sends, as .3dm and Houdini's files
         "/api/graph/out/image": None, "/api/graph/out/frame": None,        # binary bodies: a PNG the page drew
         "/api/live/pass/save": None, "/api/live/render/frame": None,       # binary bodies
         "/api/live/sheet": None,          # the performance sheet (09): the view's PNG in, the sheet out

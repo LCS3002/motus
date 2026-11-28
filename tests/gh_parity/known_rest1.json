@@ -1,12 +1,6 @@
 {
- "Maths/Script/Expression · by hand 12": "the engine's expressions (core/expr.js) do not have & (joining text)",
- "Maths/Script/Expression · by hand 16": "the engine's expressions (core/expr.js) do not have Grasshopper's % for negative numbers (-7 % 3 is -1 there, 2 here)",
- "Maths/Script/Expression · by hand 25": "the engine's expressions (core/expr.js) do not have x.x (one coordinate of a point)",
- "Maths/Script/Expression · by hand 27": "a boolean is a number in the engine: a boolean passed through comes out as 1 / 0",
  "Sets/Sets/Find similar member · by hand 9": "Grasshopper compares vectors by their length; an item here does not say whether it is a vector or a point, and is compared as a point",
- "Sets/Sets/Find similar member · by hand 11": "a boolean is a number in the engine: the hit comes out as 1, not True",
  "Sets/Sets/Find similar member · by hand 14": "planes cannot be compared: no hit in both, but an integer output cannot say nothing, the index reads 0",
- "Sets/Text/Format · by hand 7": "a boolean is a number in the engine: it is written 1, not True",
  "Sets/Text/Match Text · by hand 15": "a broken RegEx stops Grasshopper's whole component (no output); here that item is an error and reads false",
  "Sets/Tree/Split Tree · by hand 23": "a tree of curves cannot hold an empty place between curves, which an item rule on curves needs",
  "Transform/Array/Kaleidoscope · trees": "for a branch without geometry Grasshopper puts out a pattern of points (10 along the plane's x); here nothing: an output is curves or points, not both"

@@ -8,7 +8,8 @@
    - Display: colours made and split (hue, saturation and the rest 0 to 1, as Grasshopper; Split ARGB gives
      0 to 255: not asked of Grasshopper yet), and the previews. A preview gives nothing out: the page reads what
      came in and hands it to the view with its colour (ui/graph.js solve, SHOWN).
-   Not here: MD Slider, Control Knob, Image Sampler, Data Dam, Text Tag, Point List, Vector Display, Legend. */
+   - MD Slider, Control Knob, Data Dam. Text Tag, Point List and Vector Display are in display.js.
+   Not here: Image Sampler, Jump, Legend. */
 import { define, get } from "../core/registry.js";
 import { Tree, Shape } from "../core/tree.js";
 import { TYPES, convert, failure } from "../core/types.js";
@@ -29,6 +30,14 @@ const bool = (x) => new Tree(Uint8Array.of(x ? 1 : 0), Shape.list(1));
 param("Params/Input/Boolean Toggle", "params.toggle", { inputs: [], outputs: [{ nick: "B", name: "Boolean", type: "boolean" }], run: (_, node) => [bool(node.params.value)] });
 param("Params/Input/Button", "params.button", { inputs: [], outputs: [{ nick: "B", name: "Boolean", type: "boolean" }], run: (_, node) => [bool(node.params.value)] });
 param("Params/Input/Digit Scroller", "params.digit_scroller", { inputs: [], outputs: [{ nick: "N", name: "Number", type: "number" }], run: (_, node) => [number(+node.params.value || 0)] });
+
+/* An MD Slider: a place in a square, x and y from 0 to 1, as a point. A Control Knob: a number between its two ends.
+   A Data Dam lets what comes in through at once (Grasshopper's holds it back until it is clicked). */
+const part = (x) => Math.max(0, Math.min(1, +x || 0));
+param("Params/Input/MD Slider", "params.md_slider", { inputs: [], outputs: [{ nick: "P", name: "Point", type: "point" }],
+  run: (_, node) => [new Tree(Float32Array.of(part(node.params.px), part(node.params.py), 0), Shape.list(1), 3)] });
+param("Params/Input/Control Knob", "params.control_knob", { inputs: [], outputs: [{ nick: "N", name: "Number", type: "number" }], run: (_, node) => [number(+node.params.value || 0)] });
+gh("Params/Util/Data Dam", { form: "tree", run: ([t]) => [t] });
 
 /** A Value List's items from its text: a line an item, "name = value"; a line without "=" is its own value. */
 export function listItems(text) {
@@ -79,7 +88,7 @@ param("Params/Input/Graph Mapper", "params.graph_mapper", { inputs: [{ nick: "N"
 /* ---------- Geometry, Primitive, Relay: containers ---------- */
 const kindOf = (v) => (typeof v === "number" ? "number" : typeof v === "boolean" ? "boolean" : typeof v === "string" ? "text" : null);
 /** A tree whose items carry no type (plain items: a Panel's lines) as the type `to`. */
-function settle(t, to) {
+export function settle(t, to) {
   const T = TYPES[to];
   if (!t || !T || !T.column || t.stride !== 1 || !Array.isArray(t.values) || T.stride === t.stride && to === "data") return t;
   const out = [];
@@ -135,5 +144,5 @@ gh("Display/Preview/Custom Preview", { form: "tree", run: nothing, in: { M: COLO
 gh("Display/Preview/Custom Curve Preview", { form: "tree", run: nothing, in: { C2: COLOUR, L: { optional: true } } });
 gh("Display/Preview/Dot Display", { form: "tree", run: nothing, in: { C: COLOUR, S: { optional: true } } });
 gh("Display/Preview/Cloud Display", { form: "tree", run: nothing, in: { C: COLOUR, S: { optional: true } } });
-/** A preview node's inputs: [what is drawn, its colour], by the engine's id. */
-export const SHOWN = { "display.custom_preview": [0, 1], "display.custom_curve_preview": [0, 2], "display.dot_display": [0, 1], "display.cloud_display": [0, 1] };
+/** A preview node's inputs: [what is drawn, its colour, its size (dots: metres across), "soft": a cloud], by the engine's id. */
+export const SHOWN = { "display.custom_preview": [0, 1], "display.custom_curve_preview": [0, 2], "display.dot_display": [0, 1, 2], "display.cloud_display": [0, 1, 2, "soft"] };

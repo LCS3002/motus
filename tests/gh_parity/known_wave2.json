@@ -7,6 +7,7 @@
  "Intersect/Mathematical/Mesh | Ray · by hand 2": "a ray that misses: Grasshopper's Hit is nothing; here it is False (a column of booleans has no nothing)",
  "Surface/Analysis/Volume · by hand 2": "an open mesh: Grasshopper gives a number that means nothing (-3 here) with a warning; here nothing, with the same warning",
  "Surface/Freeform/Loft · by hand 2": "two polylines with different numbers of segments: Grasshopper's loft refits them (3 faces, area 29.64); here it is the ruled surface between them (30.86)",
- "Surface/Freeform/Loft · by hand 4": "three curves or more: Grasshopper's loft is smooth through them; here it is straight from each to the next",
+ "Surface/Freeform/Pipe Variable · by hand 3": "a rail with a corner and the pipe as thick as the corner is near: Rhino gives two pieces, each running 3 past the corner along its own segment; here one tube mitred at the corner (on straight rails the areas agree to 1e-8 of the radius rule)",
+ "Surface/Freeform/Pipe Variable · by hand 4": "a rail with a corner: Rhino's pipe is 29.56 and no wider than 0.5 at the corner side (its box 5.5), whatever rule it uses there; here a tube mitred at the corner with the radius 1 at it (33.44, box 6)",
  "Surface/Freeform/Sweep1 · by hand 4": "a rail that leaves its plane: Grasshopper turns the section as it goes round the corner; here the section is carried as it is and mitred (the same area, other bounds)"
 }

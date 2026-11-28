@@ -75,13 +75,14 @@ def _field_z(field: pd.DataFrame, heights: dict) -> np.ndarray:
 # --------------------------------------------------------------------------- .3dm
 def write_3dm(path: Path, points: pd.DataFrame, fields: dict, origin, z0: float | None,
               cfg: Config, cell: float, cameras=(), outlines=(), title: str = "",
-              by_camera: dict | None = None, clouds=()) -> Path:
+              by_camera: dict | None = None, clouds=(), meshes=()) -> Path:
     """points: points.csv rows (x, y[, z], speed, group, track_id, ...); fields: group ->
     vector-field DataFrame (smooth_field columns); cameras: [(name, E, N, height above Z0)];
     outlines: [(name, [(E, N), ...])] closed view outlines. by_camera: {points' camera: layer
     name}, the tracks layered per camera, its groups under it (a Live layers export only).
     clouds: [{camera, label, P (n x 3, metres from origin, Z up from z0), rgb, ...}]
-    (live_cloud.export_clouds): a "point cloud" layer, one sublayer per camera."""
+    (live_cloud.export_clouds): a "point cloud" layer, one sublayer per camera.
+    meshes: [{label, P (n x 3, as clouds), tri (m x 3), rgb (n x 3) or None}]: a "meshes" layer."""
     import rhino3dm as r3
 
     ox, oy = float(origin[0]), float(origin[1])
@@ -209,6 +210,20 @@ def write_3dm(path: Path, points: pd.DataFrame, fields: dict, origin, z0: float 
             m.Objects.AddPointCloud(pc, attrs(layer(str(c["label"]), (120, 120, 120), lk.Id), None,
                                               f"cloud {c['label']}", camera=c["camera"], points=len(c["P"]),
                                               source=c.get("source") or "", rough=bool(c.get("rough"))))
+
+    if len(meshes):                      # a definition's meshes (graph.bake): one layer, a mesh an object
+        lm = layer("meshes", (120, 120, 120), root.Id)
+        for i, g in enumerate(meshes):
+            me = r3.Mesh()
+            for q in np.asarray(g["P"], float).reshape(-1, 3).tolist():
+                me.Vertices.Add(*q)
+            for f in np.asarray(g["tri"], int).reshape(-1, 3).tolist():
+                me.Faces.AddFace(*f)
+            if g.get("rgb") is not None:
+                for c in np.asarray(g["rgb"], int).reshape(-1, 3).tolist():
+                    me.VertexColors.Add(*c)
+            me.Normals.ComputeNormals()
+            m.Objects.AddMesh(me, attrs(lm, None, str(g.get("label") or f"mesh {i + 1}")))
 
     if len(cameras) or len(outlines):
         lc = layer("cameras", (20, 20, 20), root.Id)

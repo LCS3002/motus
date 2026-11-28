@@ -20,7 +20,7 @@ import { Paths } from "../../groundtrack/desktop_web/graph/core/paths.js";
 import * as MS from "../../groundtrack/desktop_web/graph/core/mesh.js";
 import "../../groundtrack/desktop_web/graph/nodes/index.js";
 
-const ROUND = /^Surface\/(Freeform\/Pipe|Primitive\/(Sphere|Cylinder|Cone))$/, TWISTED = /^Surface\/Freeform\/(Ruled Surface|Loft|4Point Surface)$/, LOOSE = /^Intersect\/Mathematical\/Mesh \| Plane$/;
+const ROUND = /^Surface\/(Freeform\/Pipe( Variable)?|Primitive\/(Sphere|Cylinder|Cone))$/, TWISTED = /^Surface\/Freeform\/(Ruled Surface|Loft|4Point Surface)$/, LOOSE = /^Intersect\/Mathematical\/Mesh \| Plane$/;
 
 for (const type of ["number", "integer", "boolean", "text", "point", "vector", "plane", "domain", "colour", "curve", "mesh", "face", "box"])
   define({ id: "test.w2." + type, name: "src " + type, nick: "src", tab: "Test", panel: "Test", form: "tree", inputs: [], outputs: [{ nick: "D", name: "Data", type }], run: (_, node) => [node.params.tree] });

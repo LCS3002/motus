@@ -10,10 +10,10 @@
    their words, index, along (0-1), distance (m), length (m), points; short forms t, i, u, len. pi, e.
    Not asked of Grasshopper yet: its full function list and the exact spelling of each. */
 import { distances, lengths } from "./paths.js";
-import { setEvaluator } from "./types.js";
+import { setEvaluator, numberText } from "./types.js";
 
 /* ---------- reading ---------- */
-const OPS = ["<=", ">=", "==", "!=", "<>", "&&", "||", "+", "-", "*", "/", "^", "%", "\\", "<", ">", "=", "!", "(", ")", "{", "}", ","];
+const OPS = ["<=", ">=", "==", "!=", "<>", "&&", "||", "+", "-", "*", "/", "^", "%", "\\", "<", ">", "=", "!", "(", ")", "{", "}", ",", "&", "."];
 function tokens(text) {
   const out = [];
   let i = 0;
@@ -32,8 +32,8 @@ function tokens(text) {
   }
   return out;
 }
-const LEVELS = [["||", "or"], ["&&", "and"], ["==", "=", "!=", "<>", "<", ">", "<=", ">="], ["+", "-"], ["*", "/", "%", "\\"]];
-/** A text as a tree: { op, a, b } | { num } | { id } | { text } | { call, args } | { vec: [x, y, z] } | { neg } | { not }. */
+const LEVELS = [["||", "or"], ["&&", "and"], ["==", "=", "!=", "<>", "<", ">", "<=", ">="], ["&"], ["+", "-"], ["*", "/", "%", "\\"]];
+/** A text as a tree: { op, a, b } | { num } | { id } | { text } | { call, args } | { vec: [x, y, z] } | { neg } | { not } | { member: 0-2, of }. */
 export function parse(text) {
   const ts = tokens(text);
   let p = 0;
@@ -54,7 +54,13 @@ export function parse(text) {
     if (is("-")) { p++; return { neg: unary() }; }
     if (is("+")) { p++; return unary(); }
     if (is("!") || is("not")) { p++; return { not: unary() }; }
-    const a = primary();
+    let a = primary();
+    while (is(".")) {                                               // x.x, x.y, x.z: one coordinate of a point or a vector
+      p++;
+      const t = peek(), k = t && t.t === "id" ? "xyz".indexOf(t.v.toLowerCase()) : -1;
+      if (k < 0 || t.v.length !== 1) throw new Error("after a point comes x, y or z");
+      p++; a = { member: k, of: a };
+    }
     if (is("^")) { p++; return { op: "^", a, b: unary() }; }
     return a;
   }
@@ -98,7 +104,7 @@ function arith(op, a, b, n) {
   else { if (ca && cb) for (let j = 0; j < n; j++) o[j] = a[j] / b[j]; else if (ca) for (let j = 0; j < n; j++) o[j] = a[j] / b; else for (let j = 0; j < n; j++) o[j] = a / b[j]; }
   return o;
 }
-const BIN = Object.assign(Object.create(null), { "^": Math.pow, "%": (a, b) => a - b * Math.floor(a / b), "\\": (a, b) => Math.trunc(a / b),
+const BIN = Object.assign(Object.create(null), { "^": Math.pow, "%": (a, b) => a % b, "\\": (a, b) => Math.trunc(a / b),      // % as Grasshopper: the sign of the first (-7 % 3 is -1)
   "<": (a, b) => +(a < b), ">": (a, b) => +(a > b), "<=": (a, b) => +(a <= b), ">=": (a, b) => +(a >= b), "==": (a, b) => +(a === b), "!=": (a, b) => +(a !== b),
   "&&": (a, b) => +(a !== 0 && b !== 0), "||": (a, b) => +(a !== 0 || b !== 0) });
 const RAD = Math.PI / 180;
@@ -106,9 +112,17 @@ const away = (x) => (x < 0 ? -Math.floor(0.5 - x) : Math.floor(x + 0.5));
 const F1 = Object.assign(Object.create(null), { sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan, sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh,
   sqrt: Math.sqrt, abs: Math.abs, exp: Math.exp, ln: Math.log, log: Math.log10, log10: Math.log10, floor: Math.floor, ceil: Math.ceil, trunc: Math.trunc, fix: Math.trunc,
   sign: Math.sign, rad: (x) => x * RAD, deg: (x) => x / RAD, sqr: (x) => x * x });
-const F2 = Object.assign(Object.create(null), { atan2: Math.atan2, pow: Math.pow, mod: BIN["%"], min: Math.min, max: Math.max });
+const F2 = Object.assign(Object.create(null), { atan2: Math.atan2, pow: Math.pow, mod: (a, b) => a - b * Math.floor(a / b), min: Math.min, max: Math.max });
 const CONST = Object.assign(Object.create(null), { pi: Math.PI, e: Math.E, true: 1, false: 0 });
 
+/** A single value as text, for &: a number as Grasshopper writes it. */
+function said(v) {
+  if (v.k === "text") return v.s;
+  if (v.k === "word") return v.w;
+  if (v.k === "n" && !col(v.v)) return numberText(v.v);
+  if (v.k === "v" && v.c.every((x) => !col(x))) return "{" + v.c.map(numberText).join(", ") + "}";
+  throw new Error("& joins single values");
+}
 function num(v, what) { if (v.k !== "n") throw new Error(what + " needs numbers"); return v.v; }
 function compare(op, a, b, n) {                                     // names against words: by code
   const eq = op === "==";
@@ -136,8 +150,10 @@ function work(t, env, n) {
   if (t.neg) { const a = work(t.neg, env, n); if (a.k === "v") return { k: "v", c: a.c.map((x) => map1(x, (y) => -y, n)) }; return N(map1(num(a, "-"), (y) => -y, n)); }
   if (t.not) return N(map1(num(work(t.not, env, n), "not"), (y) => +(y === 0), n));
   if (t.vec) return { k: "v", c: t.vec.map((x) => num(work(x, env, n), "a vector")) };
+  if (t.of) { const a = work(t.of, env, n); if (a.k !== "v") throw new Error("only a point or a vector has x, y and z"); return N(a.c[t.member]); }
   if (t.op) {
     const a = work(t.a, env, n), b = work(t.b, env, n), op = t.op;
+    if (op === "&") return { k: "text", s: said(a) + said(b) };       // joined as text
     if (a.k !== "n" && a.k !== "v" || b.k !== "n" && b.k !== "v") return compare(op, a, b, n);
     if (a.k === "v" || b.k === "v") {                               // vectors: + and - with a vector, * and / with a number
       if (op === "+" || op === "-") { if (a.k !== "v" || b.k !== "v") throw new Error("a vector and a number cannot be added"); return { k: "v", c: a.c.map((x, i) => arith(op, x, b.c[i], n)) }; }
@@ -168,7 +184,7 @@ function work(t, env, n) {
 function names(t, out = new Set()) {
   if (!t || typeof t !== "object") return out;
   if (t.id !== undefined) out.add(t.id);
-  for (const k of ["a", "b", "neg", "not"]) if (t[k]) names(t[k], out);
+  for (const k of ["a", "b", "neg", "not", "of"]) if (t[k]) names(t[k], out);
   for (const x of t.args || t.vec || []) names(x, out);
   return out;
 }
@@ -178,7 +194,7 @@ const SHORT = Object.assign(Object.create(null), { t: "time", i: "index", u: "al
  * A text made ready: { text, tree, names, run(env, n) }.
  * run: env is { name: a number | a column of n numbers | { codes, names } (a name column) | [x, y, z] of numbers or columns }
  * or a function of a name; n the number of items. -> { kind: "number", values (Float64Array n) } or
- * { kind: "vector", values (Float32Array 3n) }.
+ * { kind: "vector", values (Float32Array 3n) }, or (x & y, single values) { kind: "text", values: [the text] }.
  */
 export function compile(text) {
   const tree = parse(text);
@@ -188,12 +204,14 @@ export function compile(text) {
       const v = look(id);
       if (v === undefined || v === null) return undefined;
       if (typeof v === "number" || ArrayBuffer.isView(v)) return N(v);
+      if (typeof v === "string") return { k: "text", s: v };
       if (Array.isArray(v)) return { k: "v", c: v };
       if (v.codes) return { k: "name", codes: v.codes, names: v.names };
       return undefined;
     }, n);
     if (r.k === "n") { if (col(r.v)) return { kind: "number", values: r.v instanceof Float64Array ? r.v : Float64Array.from(r.v) }; return { kind: "number", values: new Float64Array(n).fill(r.v) }; }
     if (r.k === "v") { const o = new Float32Array(3 * n); r.c.forEach((x, c) => { if (col(x)) for (let j = 0; j < n; j++) o[3 * j + c] = x[j]; else for (let j = 0; j < n; j++) o[3 * j + c] = x; }); return { kind: "vector", values: o }; }
+    if (r.k === "text" && tree.op === "&") return { kind: "text", values: [r.s] };
     throw new Error("the expression gives no number");
   };
   return Object.freeze({ text, tree, names: names(tree), run });
@@ -230,4 +248,4 @@ function spread(b, per) { const o = new (per.constructor === Uint8Array || per.c
 export const onPaths = (compiled, b, x) => compiled.run(pathEnv(b, x), b.points);
 
 // text that is plugged into a number is an expression (types.js)
-setEvaluator((text) => { try { const r = compile(text).run({}, 1); return r.kind === "number" ? r.values[0] : Array.from(r.values); } catch { return undefined; } });
+setEvaluator((text) => { try { const r = compile(text).run({}, 1); return r.kind === "number" ? r.values[0] : r.kind === "vector" ? Array.from(r.values) : undefined; } catch { return undefined; } });

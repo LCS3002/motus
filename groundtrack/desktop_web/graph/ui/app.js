@@ -539,12 +539,103 @@
       still: () => new Promise((ok) => setTimeout(ok, 2500)).then(() => Out.still(+q.get("w") || 0)).then((r) => { document.documentElement.dataset.out = JSON.stringify(r); }),
       canvaspng: () => Out.canvas().then((r) => { document.documentElement.dataset.out = JSON.stringify(r); }),
       video: () => Out.film({ to: +q.get("to") || 0 }).then((r) => { document.documentElement.dataset.out = JSON.stringify(r); }),
+      bake: () => new Promise((ok) => setTimeout(ok, 2500)).then(() => Out.bake()).then((r) => { document.documentElement.dataset.out = JSON.stringify(r); }),
+      clear: () => new Promise((ok) => setTimeout(ok, 2500)).then(() => Out.still(+q.get("w") || 0, 0, { clear: true })).then((r) => { document.documentElement.dataset.out = JSON.stringify(r); }),
+      sinks: () => {                                           // the Output nodes on the Filter's paths, through a View, each run as a double-click runs it
+        const f = by("Filter"), put = (k, dx, dy) => G.add(G.ROW.get(k), f.x + dx, f.y + dy), pt = put("Vector/Construct Point", 200, 260), vw = put("motus/View", 420, 260), dm = put("Maths/Construct Domain", 420, 400);
+        [60, -80, 50].forEach((v, i) => { pt.ins[i].value = v; });
+        dm.ins[0].value = 0; dm.ins[1].value = 0.4;
+        G.connect(pt.id, 0, vw.id, 0);
+        const ns = { still: put("motus/Still", 640, 120), video: put("motus/Video", 640, 260), bake: put("motus/Bake", 640, 400) }, made = {};
+        for (const k in ns) { G.connect(f.id, 0, ns[k].id, 0); if (k !== "bake") G.connect(vw.id, 0, ns[k].id, 1); }
+        G.connect(dm.id, 0, ns.video.id, 2);
+        if (q.get("clear")) ns.still.ins[3].value = 1;
+        G.touch(); C.fit(false);
+        return new Promise((ok) => setTimeout(ok, 2500)).then(async () => { for (const k in ns) made[k] = await Out.run(G.sinks.get(ns[k].id)); document.documentElement.dataset.out = JSON.stringify(made); });
+      },
       name: () => Files.rename(),
       saveas: () => { if (q.get("as")) Files.write(q.get("as")); },
       twins: () => { ["Maths/Polynomials/Natural logarithm", "Maths/Util/Natural logarithm"].forEach((k, i) => { const n = G.add(G.ROW.get(k), 40 + i * 260, 420); if (i) G.select([n.id]); }); },
       undo: () => { G.checkpoint(); by("Height scale").value = 1.5; G.touch(); G.checkpoint(); G.remove([by("Filter").id]); G.undo(); },      // a slider moved, a node deleted, the deletion taken back
+      mouse: () => { document.documentElement.dataset.out = JSON.stringify(mouseCheck()); },
     };
     for (const n of names.split(",")) if (acts[n]) acts[n]();
+  }
+  /* ?shot=mouse: every widget placed beside the definition and driven by the pointer as a hand would (events on the
+     canvas and on its typing field; ?thread=page), what each then holds written to data-out: { check: [got, wanted] }. */
+  function mouseCheck() {
+    const cv = $("#cv"), ed = $("#edit"), out = {}, made = [], x0 = Math.max(0, ...G.nodes.map((n) => n.x + n.w)) + 200;
+    let col = 0, row = 0;
+    const put = (key, o) => { const n = G.add(G.ROW.get(key), x0 + col * 260, 40 + row * 190, o); made.push(n); if (++col > 5) { col = 0; row++; } return n; };
+    const ptAt = (n, lx, ly) => { const p = C.toScreen(n.x + lx, n.y + ly), r = cv.getBoundingClientRect(); return { clientX: r.left + p.x, clientY: r.top + p.y }; };
+    const fire = (type, n, lx, ly) => cv.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 1, isPrimary: true, button: 0, buttons: type === "pointerup" ? 0 : 1, ...ptAt(n, lx, ly) }));
+    const click = (n, lx, ly) => { fire("pointerdown", n, lx, ly); fire("pointerup", n, lx, ly); };
+    const dbl = (n, lx, ly) => cv.dispatchEvent(new MouseEvent("dblclick", { bubbles: true, ...ptAt(n, lx, ly) }));
+    const type = (text) => { ed.value = text; ed.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })); };
+    const check = (k, got, want) => { out[k] = [got, want]; };
+    const val = (n) => { const t = G.value(n.id, 0); return t ? Array.from(t.values).map((v) => (typeof v === "number" ? Math.round(v * 1000) / 1000 : v)) : null; };
+    const run = (k, f) => { try { f(); } catch (e) { out[k] = ["threw: " + (e.message || e), "no error"]; } };
+    G.select([]); C.auto = false; C.cam.z = 1; C.cam.x = 40 - x0; C.cam.y = C.size().y + 40;      // at 100 %: a grip is 9 px across, as a hand finds it
+    run("toggle", () => { const n = put("Params/Boolean Toggle"); click(n, 40, 12); check("toggle", [n.value, val(n)], [true, [1]]); });
+    run("button", () => { const n = put("Params/Button"); fire("pointerdown", n, 40, 12); const held = val(n); fire("pointerup", n, 40, 12); check("button", [held, val(n)], [[1], [0]]); });
+    run("list", () => { const n = put("Params/Value List"); click(n, 40, 12); const a = [n.index, val(n)]; dbl(n, 40, 12); type("A = 5; B = 7"); check("list", [a, G.items(n).length, val(n)], [[1, [2]], 2, [7]]); });
+    run("digits", () => { const n = put("Params/Digit Scroller"); dbl(n, 40, 12); type("3,25"); check("digits", val(n), [3.25]); });
+    run("swatch", () => { const n = put("Params/Colour Swatch"); click(n, 40, 12); const p = document.querySelector("input[type=color]"); p.value = "#3366cc"; p.dispatchEvent(new Event("input")); check("swatch", val(n), [51, 102, 204, 255]); });
+    run("slider", () => {
+      const n = put("Params/Number Slider"), x = (f) => n.vw + 12 + (n.w - n.vw - 24) * f;
+      fire("pointerdown", n, x(0.2), 12); fire("pointermove", n, x(0.8), 12); fire("pointerup", n, x(0.8), 12);
+      const dragged = n.value; dbl(n, 20, 12); type("4");
+      check("slider", [dragged, val(n)], [8, [4]]);
+    });
+    run("mapper", () => { const n = put("Params/Graph Mapper"), was = n.graph; click(n, 48, n.h - 6); check("mapper", n.graph !== was, true); });
+    run("gradient", () => { const n = put("Params/Gradient"), was = n.ramp; click(n, n.w / 2, n.h - 3); check("gradient", n.ramp !== was, true); });
+    run("pad", () => { const n = put("Params/MD Slider"); fire("pointerdown", n, 8 + 0.25 * (n.w - 16), 8 + 80 * 0.25); fire("pointermove", n, 8 + 0.5 * (n.w - 16), 8 + 80 * 0.5); fire("pointerup", n, 8 + 0.5 * (n.w - 16), 8 + 80 * 0.5); check("pad", val(n), [0.5, 0.5, 0]); });
+    run("knob", () => { const n = put("Params/Control Knob"); fire("pointerdown", n, n.w / 2, 14); fire("pointerup", n, n.w / 2, 14); const a = n.value; dbl(n, n.w / 2, 34); type("12"); check("knob", [a, n.value, n.max], [5, 12, 12]); });
+    run("calendar", () => {
+      const n = put("Params/Input/Calendar"), m0 = G.month(n);
+      click(n, 158, 15); const m1 = G.month(n);
+      const hit = n.hits.find((h) => h.part === 15); click(n, hit.x + 10, hit.y + 9);
+      const picked = n.date; dbl(n, 88, 100); type("2026-02-03");
+      check("calendar", [m1 !== m0, picked === m1 + "-15", val(n)], [true, true, ["2026-02-03"]]);
+    });
+    run("clock", () => { const n = put("Params/Input/Clock"), a = val(n)[0]; G.beat(Date.now() + 2000); check("clock", [/^\d\d:\d\d:\d\d$/.test(a), val(n)[0] !== a], [true, true]); });
+    run("wheel", () => {
+      const n = put("Params/Input/Colour Wheel");
+      fire("pointerdown", n, 66 + 26, 64); fire("pointermove", n, 66, 64 + 52); fire("pointerup", n, 66, 64 + 52);
+      const hs = [n.hue, n.sat], k = val(n).length / 4, was = n.scheme; click(n, 66, 143);
+      check("wheel", [hs, k, n.scheme !== was, val(n).length / 4], [[0.25, 1], 3, true, 4]);
+    });
+    run("picker", () => {
+      const n = put("Params/Util/Cherry Picker"), p = put("Params/Panel"); G.hold(p, "text", "a\nb\nc"); G.connect(p.id, 0, n.id, 0);
+      click(n, 80, 34); click(n, 80, 34); check("picker", [n.index, val(n)], [2, ["c"]]);
+    });
+    run("jump", () => { const a = put("Params/Util/Jump"), b = put("Params/Util/Jump"); click(a, 40, 12); check("jump", G.sel.has(b.id), true); G.select([]); });
+    run("scribble", () => { const n = put("Params/Util/Scribble"); dbl(n, 10, 10); type("A note; on two lines"); check("scribble", n.text, "A note\non two lines"); });
+    run("recorder", () => {
+      const n = put("Params/Util/Data Recorder"), s = put("Params/Number Slider"); G.connect(s.id, 0, n.id, 0);
+      G.hold(s, "value", 2); G.hold(s, "value", 3);
+      const kept = val(n); click(n, 40, 14); G.hold(s, "value", 4); const paused = val(n); click(n, 30, 53);
+      check("recorder", [kept, paused, val(n), n.on], [[5, 2, 3], [5, 2, 3], null, false]);
+    });
+    run("trigger", () => {
+      const n = put("Params/Util/Trigger"), t = Date.now() + 100000; click(n, 60, 14);
+      G.beat(t); G.beat(t + 600); const one = val(n); dbl(n, 60, 38); type("250"); G.beat(t + 700); G.beat(t + 1000);
+      check("trigger", [n.on, one, n.interval, val(n)], [true, [1], 250, [2]]);
+      click(n, 60, 14);
+    });
+    run("charts", () => {
+      const p = put("Params/Panel"), b = put("Display/Graphs/Bar Graph"), q = put("Display/Graphs/Quick Graph"), pie = put("Display/Graphs/Pie Chart"), tr = put("Display/Graphs/Value Tracker"), s = put("Params/Number Slider");
+      G.hold(p, "text", "3\n1\n4\n1\n5\n9\n2\n6"); for (const c of [b, q, pie]) G.connect(p.id, 0, c.id, 0);
+      G.connect(s.id, 0, tr.id, 0); G.hold(s, "value", 2); G.hold(s, "value", 7);
+      const hist = (tr.history || []).map((h) => h.v[0]);
+      click(q, 100, 60); const mode = q.mode; click(tr, 100, 60);
+      check("charts", [G.chart(b).values.length, mode, G.chart(pie).slices.length, hist.slice(-2), (tr.history || []).length], [8, "dots", 7, [2, 7], 0]);
+    });
+    run("legend", () => { const n = put("Display/Graphs/Legend"); C.relayout(); const d = G.draws.find((x) => x.id === n.id); check("legend", [(n.lg || []).length, !!(d && d.marks && d.marks.legend)], [4, true]); });
+    C.relayout(); G.select(made.map((n) => n.id)); C.fit(false, true); G.select([]);
+    if (+q.get("z") > 0) { const z = +q.get("z"); C.cam.z = z; C.cam.x = 20 - made[+q.get("from") || 0].x * z; C.cam.y = C.size().y + 30 - made[+q.get("from") || 0].y * z; C.onZoom(z); C.invalidate(); }      // &z=1&from=12: a closer look
+    out.failed = Object.keys(out).filter((k) => JSON.stringify(out[k][0]) !== JSON.stringify(out[k][1]));
+    return out;
   }
 
   /* ---------- out (07): a still, a video over the clock, the canvas; runs/_graphs/<name>/out/ ---------- */
@@ -574,7 +665,59 @@
         return r;
       } catch (e) { say(el, esc(e.message || e), 6000); return null; }
     }
-    const still = (w, h) => image($("#stStill"), "still", () => V.capture(w || 3840, h));
+    /* o: { only, camera, clear } (view.js capture): an Output node's wired geometry, its View, nothing behind. */
+    const still = async (w, h, o) => { const r = await image($("#stStill"), "still", () => V.capture(w || 3840, h, o)); V.release(); return r; };
+    /* An Output node (graph.js G.sinks): what is wired into its inputs, read when it is run. */
+    const arg = (n, i) => (n.args && n.args[i] && n.args[i].count ? n.args[i] : null);
+    const viewOf = (n) => { const v = arg(n, 1), c = v && v.values[0]; return c && c.kind === "view" ? c : null; };
+    const px = (v) => Math.min(16384, Math.max(0, Math.round(+v || 0)));
+    function run(s) {                                               // a double-click on the node
+      const n = s.node, el = $(s.kind === "still" ? "#stStill" : s.kind === "video" ? "#stVideo" : "#stBake");
+      if (s.kind === "video" && video) return film();               // again: stop
+      if (!s.draw) { say(el, "nothing wired into " + esc(n.name), 4000); return Promise.resolve(null); }
+      if (s.kind === "bake") return bake(n);
+      if (s.kind === "still") { const z = arg(n, 2), t = arg(n, 3); return still(z ? px(z.values[0]) : 0, z && z.values.length > 1 ? px(z.values[1]) : 0, { only: [s.draw], camera: viewOf(n), clear: !!(t && t.values[0]) }); }
+      const d = arg(n, 2);
+      return film({ sink: n.id, from: d ? +d.values[0] || 0 : 0, to: d ? +d.values[1] || 0 : 0 });
+    }
+
+    /* Bake: geometry as files (graph.py bake). The arrays go as base64; a datum goes when it has one value a point or a path. */
+    const b64 = (a) => { const u = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
+    const f32 = (a) => (a instanceof Float32Array ? a : Float32Array.from(a));
+    function data(cols, n) {
+      const r = {};
+      for (const k in cols) {
+        const c = cols[k], v = c && c.values;
+        if (!v || v.length !== n || !(ArrayBuffer.isView(v) || typeof v[0] === "number")) continue;
+        r[k] = c.kind === "name" && c.names ? { v: b64(Float32Array.from(v)), names: Array.from(c.names, String) } : { v: b64(Float32Array.from(v)) };
+      }
+      return r;
+    }
+    function geometry(list) {
+      const g = { paths: [], meshes: [], points: [] }, seen = new Set();
+      const once = (x) => !seen.has(x) && !!seen.add(x);
+      for (const d of list) {
+        const b = d.batch;
+        if (b && once(b)) g.paths.push({ P: b64(f32(b.P)), start: b64(Uint32Array.from(b.start)), point: data(b.point, b.points), path: data(b.path, b.count) });
+        for (const m of d.meshes || []) if (once(m)) g.meshes.push(Object.assign({ P: b64(f32(m.P)), tri: b64(Uint32Array.from(m.tri)) }, m.colour ? { colour: b64(Uint8Array.from(m.colour)) } : {}));
+        for (const p of d.points || []) if (once(p)) g.points.push(b64(f32(p)));
+      }
+      return g;
+    }
+    /* node: that Bake node. Without one: every Bake node with something wired in, or, with none, everything drawn. */
+    async function bake(node) {
+      const el = $("#stBake"), sinks = [...G.sinks.values()].filter((s) => s.kind === "bake" && s.draw && (!node || s.node === node));
+      const label = (s) => { const t = arg(s.node, 1); return String((t && t.values[0]) || s.node.name || "bake"); };
+      const jobs = sinks.length ? sinks.map((s) => ({ label: label(s), list: [s.draw] })) : node ? [] : [{ label: G.name || "bake", list: G.draws }];
+      let r = null;
+      try {
+        if (!jobs.some((j) => j.list.length)) { say(el, "nothing to bake", 3000); return null; }
+        say(el, "baking");
+        for (const j of jobs) r = await json("/api/graph/out/bake", Object.assign({ name: G.name || "", label: j.label, centre: (D && D.centre) || [0, 0, 0] }, geometry(j.list)));
+        say(el, "<b>" + leaf(r.file) + "</b> " + r.paths + " paths" + (r.meshes ? ", " + r.meshes + " meshes" : "") + (r.points ? ", " + r.points + " points" : "") + (jobs.length > 1 ? " · " + jobs.length + " bakes" : ""), 8000);
+      } catch (e) { say(el, esc(e.message || e), 7000); return null; }
+      return r;
+    }
     const canvas = () => image($("#stCanvas"), "canvas", () => C.capture(2, getComputedStyle(document.body).backgroundColor));
 
     async function film(o) {
@@ -585,11 +728,15 @@
       const name = G.name || "", was = V.clock, job = video = { stop: false };
       const t0 = Math.max(0, o.from || 0), t1 = Math.min(D.duration, o.to || D.duration), n = Math.max(1, Math.round((t1 - t0) * FPS) + 1);
       let token = "", r = null;
+      const how = () => {                                           // a Video node: what is wired into it at this frame, through its View
+        const s = o.sink ? G.sinks.get(o.sink) : null;
+        return s ? { only: s.draw ? [s.draw] : [], camera: viewOf(s.node) } : undefined;
+      };
       try {
         token = (await json("/api/graph/out/video/begin", { name })).token;
         for (let i = 0; i < n && !job.stop; i++) {
           await V.frameAt(Math.min(t1, t0 + i / FPS));
-          await send("/api/graph/out/frame", { name, token, frame: i }, V.capture(o.w || 1920, o.h || 1080));
+          await send("/api/graph/out/frame", { name, token, frame: i }, V.capture(o.w || 1920, o.h || 1080, how()));
           say(el, "Video <b>" + Math.round(100 * (i + 1) / n) + " %</b> · stop");
         }
         if (!job.stop) say(el, "Video · writing");
@@ -600,13 +747,16 @@
         say(el, esc(e.message || e), 7000);
       }
       video = null;
+      V.release();
       V.setClock(was);
       return r;
     }
-    $("#stStill").addEventListener("click", () => still());
+    $("#stStill").addEventListener("click", (e) => still(0, 0, e.shiftKey ? { clear: true } : undefined));
     $("#stCanvas").addEventListener("click", () => canvas());
     $("#stVideo").addEventListener("click", () => film());
-    return { still, canvas, film };
+    $("#stBake").addEventListener("click", () => bake());
+    C.onRun = (n) => { const s = G.sinks && G.sinks.get(n.id); if (s) run(s); return !!s; };
+    return { still, canvas, film, bake, run };
   })();
   window.Out = Out;
 

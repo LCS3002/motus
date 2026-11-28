@@ -4,7 +4,7 @@
    - a flat or folded shape from polylines (Extrude, Boundary Surfaces, Loft through two, a box) is exact;
    - a round one (Pipe, Sphere, Cylinder, Cone) is a polygon of SIDES sides: within 2 % of Grasshopper's area;
    - a twisted four-sided piece (Ruled Surface, Loft, 4Point between lines that are not in one plane) is cut 8 by 8;
-   - Loft goes straight from curve to curve (Grasshopper's default bends through three or more).
+   - Loft (with Loft Options) is in surface2.js, with the surfaces that can be evaluated.
    A curve keeps its data in what is made from it: every vertex has the colour of the path point it came from.
    A box is a plane and its x, y and z from-to (15 numbers). */
 import { gh } from "./kit.js";
@@ -128,12 +128,6 @@ function strip(a, b, cols = null) {
 /** Between two polylines: the corners of both, each at its share of the other. */
 function ruled(a, b) { const us = sharesOf(a, b); return strip(us.map((u) => atShare(a, u)), us.map((u) => atShare(b, u)), coloursAt(a, us)); }
 gh("Surface/Freeform/Ruled Surface", { form: E, out: { S: MESH }, run: ([a, b]) => [ruled(curve(a), curve(b))] });
-gh("Surface/Freeform/Loft", { form: E, out: { L: MESH }, in: { O: { optional: true } }, run: ([cs]) => {      // straight from each curve to the next; the options are not read
-  const all = Array.from(cs).map(curve);
-  if (all.length < 2) throw new Error("Loft needs two curves or more");
-  const parts = all.slice(1).map((c, i) => ruled(all[i], c));
-  return [parts.length === 1 ? parts[0] : MS.welded(MS.merge(parts))];
-} });
 gh("Surface/Freeform/4Point Surface", { form: E, out: { S: MESH }, run: ([a, b, c, d]) => {
   if (d === undefined) return [MS.fromFaces([...a, ...b, ...c], [[0, 1, 2]])];
   return [strip([Array.from(a), Array.from(b)], [Array.from(d), Array.from(c)])];

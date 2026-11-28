@@ -30,6 +30,9 @@ KINDS = ["solid", "predicted", "stitched", "interpolated"]
 CAUSES = ["none", "footage", "live"]
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 AERIAL_PX = 1280
+GREY_PX = 256          # the aerial as Image Sampler reads it
+TERRAIN_CELLS = 100    # the Terrain node's grid, a side at most
+EVENTS_MAX = 5000
 
 
 def _b64(a) -> str:
@@ -50,7 +53,7 @@ def pass_index(passes: list[dict]) -> list[dict]:
              "duration": p.get("duration_s") or p.get("clock_s") or 0} for p in passes]
 
 
-def _aerial(cam: dict, cx: float, cy: float) -> dict | None:
+def _aerial(cam: dict, cx: float, cy: float, z0: float = 0.0) -> dict | None:
     from PIL import Image
 
     a = (cam.get("scene") or {}).get("aerial") or {}
@@ -61,8 +64,112 @@ def _aerial(cam: dict, cx: float, cy: float) -> dict | None:
     buf = io.BytesIO()
     im.save(buf, "JPEG", quality=80)
     e, ox, oy = a["extent"], cam["origin"][0] - cx, cam["origin"][1] - cy       # x0, x1, y0, y1 from the camera's origin
+    grey = np.asarray(im.resize((GREY_PX, GREY_PX), Image.BILINEAR), np.uint8)   # for Image Sampler: row 0 the north edge
     return {"jpg": "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii"),
-            "extent": [round(ox + e[0], 2), round(ox + e[1], 2), round(oy + e[2], 2), round(oy + e[3], 2)]}
+            "extent": [round(ox + e[0], 2), round(ox + e[1], 2), round(oy + e[2], 2), round(oy + e[3], 2)],
+            "grey": _b64(grey), "px": GREY_PX, "z": round(float(cam["origin"][2]) - z0, 3)}
+
+
+def _terrain(cam: dict, off) -> dict | None:
+    """A camera's terrain (its package's terrain.f32) for the Terrain node: cell centres in the page's frame, from the
+    north-west one, east then south, every `step` metres (thinned to TERRAIN_CELLS a side at most)."""
+    t = (cam.get("scene") or {}).get("terrain") or {}
+    f = Path(cam["run"]) / "live" / str(t.get("file") or "terrain.f32")
+    try:
+        nx, ny, cell = int(t["nx"]), int(t["ny"]), float(t.get("cell") or 1)
+        z = np.fromfile(f, "<f4").reshape(ny, nx)
+    except (KeyError, TypeError, ValueError, OSError):
+        return None
+    k = max(1, -(-max(nx, ny) // TERRAIN_CELLS))
+    z = np.nan_to_num(z[::k, ::k]) + off[2]
+    return {"nx": int(z.shape[1]), "ny": int(z.shape[0]), "step": cell * k, "z": _b64(z.astype("<f4")),
+            "x": round(float(t["x0"]) + 0.5 * cell + off[0], 3), "y": round(float(t["y1"]) - 0.5 * cell + off[1], 3)}
+
+
+def _recording(run: Path, pass_id: str) -> dict | None:
+    """The pass's recording for the Recording node, a camera at a time: the pass's time and the clip's at each row, the
+    virtual camera's pan (clockwise from north), tilt (down positive) and roll (its right side down positive), degrees,
+    its gain, the phone holding it (0: the mouse), held; and the events. None: a pass without one."""
+    from .live_passes import HELD, read_recording
+
+    try:
+        rec = read_recording(run, pass_id)
+    except (OSError, ValueError, KeyError):
+        return None
+    if rec is None:
+        return None
+    clock, out = rec["clock"], []
+    for name, rows in rec["cameras"].items():
+        if not len(rows):
+            continue
+        k = np.minimum(rows["k"].astype(int), max(len(clock) - 1, 0))
+        f, r = rows["R_wc"][:, :, 2], rows["R_wc"][:, :, 0]
+        t = clock["t"][k] if len(clock) else np.zeros(len(rows))
+        T = clock["T"][k] if len(clock) else np.zeros(len(rows))
+        deg = lambda a: _b64(np.degrees(a).astype("<f4"))           # noqa: E731
+        out.append({"name": str(name), "rows": int(len(rows)), "t": _b64(t.astype("<f4")), "T": _b64(T.astype("<f4")),
+                    "pan": _b64(((np.degrees(np.arctan2(f[:, 0], f[:, 1])) + 360) % 360).astype("<f4")),
+                    "tilt": deg(np.arcsin(np.clip(-f[:, 2], -1, 1))), "roll": deg(np.arcsin(np.clip(-r[:, 2], -1, 1))),
+                    "gain": _b64(np.nan_to_num(rows["gain"], nan=1.0).astype("<f4")), "phone": _b64(rows["player"].astype(np.uint8)),
+                    "held": _b64(((rows["flags"] & HELD) > 0).astype(np.uint8))})
+    ev = [[round(float(e.get("t") or 0), 3), str(e.get("type") or ""), str(e.get("camera") or "")] for e in rec["events"][:EVENTS_MAX]]
+    return {"cameras": out, "events": ev}
+
+
+def _run_tracks(cams: list[dict], cx: float, cy: float, z0: float) -> dict | None:
+    """Every track of the pass's packages (tracks.bin, the whole clip, as the run's tracker put them), for the Run node:
+    the keys of the pass (P, T, V, K, F, start, cam, cls, classes) and each camera's clip."""
+    from .live_export import TRACK_DTYPE
+
+    P, T, V, K, F, start, cam, cls, classes, clips, n = [], [], [], [], [], [0], [], [], [], [], 0
+    for i, c in enumerate(cams):
+        try:
+            rec = np.fromfile(Path(c["run"]) / "live" / "tracks.bin", TRACK_DTYPE)
+        except OSError:
+            continue
+        rec = rec[np.lexsort((rec["frame"], rec["track_id"]))]
+        sc = c.get("scene") or {}
+        names = {int(k): v for k, v in ((sc.get("tracks") or {}).get("classes") or {}).items()}
+        o = (c["origin"][0] - cx, c["origin"][1] - cy, c["origin"][2] - z0)
+        tid, fr = rec["track_id"].astype(np.int64), rec["frame"].astype(np.int64)
+        first = np.ones(len(rec), bool)
+        first[1:] = tid[1:] != tid[:-1]
+        gap = first.copy()
+        gap[1:] |= fr[1:] - fr[:-1] > MAX_GAP
+        s = np.flatnonzero(first)
+        P.append(np.column_stack([rec["x"] + o[0], rec["y"] + o[1], np.nan_to_num(rec["z"]) + o[2]]))
+        T.append(rec["t"]); V.append(np.nan_to_num(rec["speed"])); K.append(np.minimum(rec["source"], len(KINDS) - 1))
+        F.append((rec["source"] != 0).astype(np.uint8) | (gap.astype(np.uint8) << 1))
+        start += list(s[1:] + n) + [n + len(rec)] if len(rec) else []
+        for code in rec["class"][s]:
+            nm = names.get(int(code), "person")
+            if nm not in classes:
+                classes.append(nm)
+            cls.append(classes.index(nm))
+        cam += [i] * len(s)
+        n += len(rec)
+        clips.append({"name": c["name"], "clip": Path(c["run"]).parent.name + "/" + Path(c["run"]).name, "fps": float(sc.get("fps") or 0),
+                      "frames": int(sc.get("frames") or 0), "points": int(len(rec)), "tracks": int(len(s))})
+    if not n:
+        return None
+    cat = lambda a, t: _b64(np.concatenate(a).astype(t))             # noqa: E731
+    return {"cameras": [c["name"] for c in cams], "clips": clips, "points": n, "paths": len(start) - 1, "classes": classes or ["person"], "kinds": KINDS,
+            "P": cat(P, "<f4"), "T": cat(T, "<f4"), "V": cat(V, "<f4"), "K": cat(K, np.uint8), "F": cat(F, np.uint8),
+            "start": _b64(np.asarray(start, "<u4")), "cam": _b64(np.asarray(cam, np.uint8)), "cls": _b64(np.asarray(cls, np.uint8))}
+
+
+def _lens(cam: dict) -> dict | None:
+    """A camera as it was calibrated, for the Camera node: where it stands (C, in its own frame), its axes (R: the rows are
+    its right, its down and where it looks), its focal lengths and centre in pixels, its image's size and how far it sees."""
+    scene = cam.get("scene") or {}
+    k = scene.get("camera") or {}
+    try:
+        K, R, C = np.asarray(k["K"], float).reshape(3, 3), np.asarray(k["R_cw"], float).reshape(3, 3), np.asarray(k["C"], float).reshape(3)
+        size = [float(v) for v in scene["image_size"][:2]]
+    except (KeyError, TypeError, ValueError):
+        return None
+    return {"C": [round(float(v), 4) for v in C], "R": [round(float(v), 6) for v in R.ravel()], "f": [round(float(K[0, 0]), 3), round(float(K[1, 1]), 3)],
+            "c": [round(float(K[0, 2]), 3), round(float(K[1, 2]), 3)], "size": size, "far": float(scene.get("R_max") or 0)}
 
 
 def pass_data(run: Path, pass_id: str, root: Path | None = None) -> dict:
@@ -72,7 +179,7 @@ def pass_data(run: Path, pass_id: str, root: Path | None = None) -> dict:
     from .live_passes import read_pass
 
     run = Path(run)
-    df, cams = pass_points(run, pass_id, root)
+    df, cams = pass_points(run, pass_id, root, true=True)
     if df is None or not len(df):
         raise ValueError("this pass has no drawn points")
     df = df.sort_values(["track_id", "frame"]).reset_index(drop=True)
@@ -102,6 +209,8 @@ def pass_data(run: Path, pass_id: str, root: Path | None = None) -> dict:
     cls = (df["class"].astype(str).map({c: i for i, c in enumerate(classes)}).to_numpy() if "class" in df else np.zeros(len(df), int))[start]
     most = max(cams, key=lambda c: c.get("drawn") or 0)                      # the aerial of the camera that drew most
     site = read_pass(run, pass_id).get("site") or run.parent.name
+    Pt = np.column_stack([df.x_true.to_numpy() - cx, df.y_true.to_numpy() - cy, np.nan_to_num(df.z_true.to_numpy()) - z0])
+    off = {c["name"]: (round(c["origin"][0] - cx, 3), round(c["origin"][1] - cy, 3), round(c["origin"][2] - z0, 3)) for c in cams}
     return {
         "site": str(site)[:1].upper() + str(site)[1:], "run": f"{run.parent.name}/{run.name}", "id": pass_id, "when": when(pass_id),
         "cameras": names, "kinds": KINDS, "causes": CAUSES, "K": _b64(kind), "C": _b64(cause),
@@ -111,11 +220,13 @@ def pass_data(run: Path, pass_id: str, root: Path | None = None) -> dict:
         "P": _b64(np.column_stack([x, y, z]).astype("<f4")), "S": _b64((speed * 255).round().astype(np.uint8)),
         "F": _b64(flags), "T": _b64(df.time_s.to_numpy().astype("<f4")), "V": _b64(v.astype("<f4")),
         "start": _b64(np.append(start, len(df)).astype("<u4")), "len": _b64(length.astype("<f4")),
-        "cam": _b64(cam_of[start].astype(np.uint8)), "cls": _b64(cls.astype(np.uint8)), "classes": classes, "ramp": _b64(ramp), "aerial": _aerial(most, cx, cy),
-        # each camera's Live package (the view makes its ground as Live does) and where its frame sits in the page's
-        "grounds": [{"name": c["name"], "run": str(c["run"]),
-                     "offset": [round(c["origin"][0] - cx, 3), round(c["origin"][1] - cy, 3), round(c["origin"][2] - z0, 3)]}
+        "cam": _b64(cam_of[start].astype(np.uint8)), "cls": _b64(cls.astype(np.uint8)), "classes": classes, "ramp": _b64(ramp), "aerial": _aerial(most, cx, cy, z0),
+        # the same points where the run's tracker put them (the Pass node's True paths), and their speed
+        "Pt": _b64(Pt.astype("<f4")), "Vt": _b64(np.nan_to_num(df.speed_true.to_numpy()).astype("<f4")),
+        # each camera's Live package (the view makes its ground as Live does), where its frame sits in the page's, its terrain
+        "grounds": [{"name": c["name"], "run": str(c["run"]), "camera": _lens(c), "offset": list(off[c["name"]]), "terrain": _terrain(c, off[c["name"]])}
                     for c in cams if c.get("drawn")],
+        "recording": _recording(run, pass_id), "tracks": _run_tracks(cams, cx, cy, z0),
     }
 
 
@@ -376,9 +487,19 @@ def _frames(root: Path, name, token) -> Path:
     return d
 
 
+MAKING = ".making"              # video_<token>.making beside a frames folder while its video is being made
+
+
 def video_begin(root: Path, name) -> dict:
-    d = _stamp(out_dir(root, name), "video")
+    """A new frames folder. One left by a video whose page closed mid-way (still marked as being made) goes
+    first; frames kept as the result (no ffmpeg) are not marked and stay."""
+    out = out_dir(root, name)
+    for mark in out.glob("video_*" + MAKING):
+        shutil.rmtree(mark.with_name(mark.name[:-len(MAKING)]), ignore_errors=True)
+        mark.unlink(missing_ok=True)
+    d = _stamp(out, "video")
     d.mkdir()
+    d.with_name(d.name + MAKING).write_bytes(b"")
     return {"token": d.name[len("video_"):], "ffmpeg": bool(shutil.which("ffmpeg"))}
 
 
@@ -395,6 +516,7 @@ def video_end(root: Path, name, token, fps=25, cancel: bool = False) -> dict:
     cancel: the frames go, nothing else is written."""
     d = _frames(root, name, token)
     n = len(list(d.glob("*.png")))
+    d.with_name(d.name + MAKING).unlink(missing_ok=True)       # no longer being made, whatever follows
     if cancel or not n:
         shutil.rmtree(d, ignore_errors=True)
         return {"cancelled": True}
@@ -415,3 +537,175 @@ def video_end(root: Path, name, token, fps=25, cancel: bool = False) -> dict:
     tmp.replace(out)
     shutil.rmtree(d, ignore_errors=True)
     return {"file": _shown(root, out), "path": str(out), "frames": n, "video": True}
+
+
+# --------------------------------------------------------------------------- bake (07): geometry as files
+# out/bake_<stamp>/: <label>.3dm (rhino.write_3dm: the paths as curves with their speed segments and samples,
+# the meshes on a layer, loose points as a cloud), houdini/points.csv (a column a datum) with houdini_import.py
+# (exports.write_houdini_script: curves with point attributes) and the meshes and points as .ply in Houdini's
+# axes (live_cloud.ply_bytes for points). The page sends what its definition gave: geometry and its data only.
+BAKE_POINTS_MAX = 4_000_000
+BAKE_FPS = 25.0
+OWN = {"track_id", "class", "frame", "time_s", "x", "y", "z", "vx", "vy", "speed", "heading", "predicted", "group", "camera"}
+
+
+def _label(s, fallback: str = "bake") -> str:
+    s = re.sub(r"\s+", " ", re.sub(r"[^A-Za-z0-9 _-]+", "", str(s or ""))).strip(" .-_")[:40].strip()
+    return s if s and s.lower() not in RESERVED else fallback
+
+
+def _arr(s, dtype, width: int = 1) -> np.ndarray:
+    a = np.frombuffer(base64.b64decode(str(s or ""), validate=True), dtype)
+    if len(a) % width or len(a) > 3 * BAKE_POINTS_MAX:
+        raise ValueError("the geometry is not as expected")
+    return a.reshape(-1, width) if width > 1 else a
+
+
+def _datum(c, n: int):
+    """A datum the page sent ({v: float32, names?}) as n values: numbers, or the names they stand for."""
+    c = c if isinstance(c, dict) else {}
+    v = _arr(c.get("v"), "<f4")
+    if len(v) != n:
+        raise ValueError("a datum does not match its paths")
+    names = c.get("names")
+    if isinstance(names, list) and names:
+        names = [str(x)[:60] for x in names[:4096]]
+        return np.array(names, object)[np.clip(np.nan_to_num(v).astype(int), 0, len(names) - 1)]
+    return np.nan_to_num(v.astype(float))
+
+
+def _column(name) -> str:
+    return re.sub(r"[^A-Za-z0-9_]+", "_", str(name))[:40].strip("_") or "datum"
+
+
+def _numbers(d: dict, k: str):
+    return d[k] if k in d and d[k].dtype != object else None
+
+
+def _bake_points(batches, centre):
+    """The paths as points.csv rows (the columns the repo's writers read), every other datum a column of its own."""
+    import pandas as pd
+
+    cx, cy, cz = centre
+    frames, next_id = [], 1
+    for b in batches if isinstance(batches, list) else []:
+        P, start = _arr(b.get("P"), "<f4", 3).astype(float), _arr(b.get("start"), "<u4").astype(np.int64)
+        n, m = len(P), len(start) - 1
+        if m < 1 or start[0] != 0 or start[-1] != n or (np.diff(start) < 0).any():
+            raise ValueError("the paths are not as expected")
+        size = np.diff(start)
+        of = np.repeat(np.arange(m), size)
+        idx = np.arange(n) - np.repeat(start[:-1], size)
+        pt = {str(k): _datum(c, n) for k, c in (b.get("point") or {}).items()}
+        pa = {str(k): _datum(c, m)[of] for k, c in (b.get("path") or {}).items()}
+        t = _numbers(pt, "time")
+        t = idx / BAKE_FPS if t is None else t
+        vx, vy = np.zeros(n), np.zeros(n)
+        for a, e in zip(start[:-1], start[1:]):
+            if e - a > 1:
+                dt = np.gradient(t[a:e])
+                with np.errstate(divide="ignore", invalid="ignore"):
+                    vx[a:e] = np.nan_to_num(np.gradient(P[a:e, 0]) / np.where(dt > 0, dt, np.nan))
+                    vy[a:e] = np.nan_to_num(np.gradient(P[a:e, 1]) / np.where(dt > 0, dt, np.nan))
+        speed, heading = _numbers(pt, "speed"), _numbers(pt, "heading")
+        kind, flags = pt.get("kind"), _numbers(pt, "flags")
+        cls = pa["class"].astype(str) if "class" in pa else np.full(n, "path", object)
+        guess = ((kind.astype(str) != "solid") if kind is not None and kind.dtype == object
+                 else (flags.astype(int) & 1).astype(bool) if flags is not None else np.zeros(n, bool))
+        df = pd.DataFrame({
+            "track_id": next_id + of, "class": cls, "frame": idx, "time_s": np.round(t, 3),
+            "x": np.round(P[:, 0] + cx, 3), "y": np.round(P[:, 1] + cy, 3), "vx": vx.round(3), "vy": vy.round(3),
+            "speed": np.round(np.hypot(vx, vy) if speed is None else speed, 3),
+            "heading": np.round((np.degrees(np.arctan2(vx, vy)) + 360.0) % 360.0 if heading is None else heading, 1),
+            "predicted": guess, "group": cls, "z": np.round(P[:, 2] + cz, 3),
+            "camera": pa["camera"].astype(str) if "camera" in pa else np.full(n, "", object)})
+        for k, v in list(pt.items()) + list(pa.items()):
+            if k not in ("time", "speed", "heading", "class", "camera", "tone"):
+                c = _column(k)
+                df[c + "_" if c in OWN or c in df else c] = v if v.dtype == object else np.round(v, 4)
+        frames.append(df)
+        next_id += m
+    cols = ["track_id", "class", "frame", "time_s", "x", "y", "vx", "vy", "speed", "heading", "predicted", "group", "z", "camera"]
+    return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame({c: [] for c in cols})
+
+
+def _mesh_ply(P: np.ndarray, tri: np.ndarray, rgb: np.ndarray, comment: str) -> bytes:
+    """A mesh as a binary .ply: live_cloud.ply_bytes' vertices (x y z float, red green blue uchar) and its faces."""
+    from .live_cloud import ply_bytes
+
+    head, _, body = ply_bytes(P, rgb, comment).partition(b"end_header\n")
+    f = np.zeros(len(tri), [("n", "u1"), ("v", "<i4", 3)])
+    f["n"], f["v"] = 3, tri
+    return head + f"element face {len(tri)}\nproperty list uchar int vertex_indices\nend_header\n".encode("ascii") + body + f.tobytes()
+
+
+def _white(n: int) -> np.ndarray:
+    return np.full((n, 3), 255, np.uint8)
+
+
+def _yup(P: np.ndarray) -> np.ndarray:
+    """houdini_import.py's axes: Easting +X, height +Y, Northing -Z."""
+    return np.column_stack([P[:, 0], P[:, 2], -P[:, 1]])
+
+
+def bake(root: Path, name, body: dict) -> dict:
+    """What a definition gave, as files for Rhino and Houdini in out/bake_<stamp>/. body: {label, centre [E, N, Z0],
+    paths [{P, start, point {name: {v, names?}}, path {...}}], meshes [{P, tri, colour?}], points [P]}; arrays as
+    base64 (float32, uint32, uint8), positions in the page's metres from centre. Neither program is started."""
+    from types import SimpleNamespace
+
+    from . import exports
+    from .live_cloud import ply_bytes
+    from .rhino import write_3dm
+
+    if not isinstance(body, dict):
+        raise ValueError("nothing to bake")
+    label = _label(body.get("label"))
+    c = body.get("centre") if isinstance(body.get("centre"), list) and len(body.get("centre")) == 3 else [0, 0, 0]
+    centre = [float(v) if _number(v) else 0.0 for v in c]
+    try:
+        points = _bake_points(body.get("paths"), centre)
+        meshes = []
+        for g in body.get("meshes") if isinstance(body.get("meshes"), list) else []:
+            P, tri = _arr(g.get("P"), "<f4", 3).astype(float), _arr(g.get("tri"), "<u4", 3).astype(np.int64)
+            if not len(P) or not len(tri) or tri.max() >= len(P):
+                continue
+            rgb = _arr(g.get("colour"), "u1", 3) if g.get("colour") else None
+            meshes.append({"label": f"mesh {len(meshes) + 1}", "P": P, "tri": tri, "rgb": rgb if rgb is not None and len(rgb) == len(P) else None})
+        loose = [_arr(p, "<f4", 3).astype(float) for p in (body.get("points") if isinstance(body.get("points"), list) else [])]
+    except (AttributeError, TypeError, KeyError) as e:
+        raise ValueError("the geometry is not as expected") from e
+    loose = np.vstack(loose) if loose else np.zeros((0, 3))
+    paths = int(points.track_id.nunique()) if len(points) else 0
+    if not paths and not meshes and not len(loose):
+        raise ValueError("nothing to bake: no paths, meshes or points")
+    if len(points) + len(loose) + sum(len(g["P"]) for g in meshes) > BAKE_POINTS_MAX:
+        raise ValueError("too much to bake at once")
+
+    d = _stamp(out_dir(root, name), "bake")
+    hou = d / "houdini"
+    hou.mkdir(parents=True)
+    groups = {g: SimpleNamespace(name=g, speed_range=(0.0, max(float(np.percentile(points.speed[points.group == g], 95)), 0.1)))
+              for g in (sorted(points.group.unique()) if len(points) else [])}
+    cfg = SimpleNamespace(groups=groups or {"path": SimpleNamespace(name="path", speed_range=(0.0, 1.0))})
+    cams = [k for k in (sorted(points.camera.unique()) if len(points) else []) if k]
+    clouds = [{"camera": "", "label": "points", "P": loose, "rgb": _white(len(loose))}] if len(loose) else []
+    files = [write_3dm(d / f"{label}.3dm", points, {}, centre[:2], centre[2], cfg, 1.0, title=label,
+                       by_camera={k: k for k in cams} if cams and (points.camera != "").all() else None, clouds=clouds, meshes=meshes)]
+    if paths:
+        exports.write_points_csv(points, hou / "points.csv")
+        exports.write_houdini_script(hou / "houdini_import.py", hou / "points.csv", centre[:2], cfg, z0=centre[2])
+        files += [hou / "points.csv", hou / "houdini_import.py"]
+    for i, g in enumerate(meshes):
+        f = hou / f"{label}_mesh_{i + 1}.ply"
+        f.write_bytes(_mesh_ply(_yup(g["P"]), g["tri"], _white(len(g["P"])) if g["rgb"] is None else g["rgb"], f"motus {label}: Y up"))
+        files.append(f)
+    if len(loose):
+        f = hou / f"{label}_points.ply"
+        f.write_bytes(ply_bytes(_yup(loose), _white(len(loose)), f"motus {label}: Y up"))
+        files.append(f)
+    meta = {"definition": clean_name(name or "Untitled"), "label": label, "centre": centre, "epsg": 27700, "paths": paths,
+            "path_points": int(len(points)), "meshes": len(meshes), "points": int(len(loose)),
+            "files": [f.relative_to(d).as_posix() for f in files]}
+    (d / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    return {"file": _shown(root, d), "path": str(d), **{k: meta[k] for k in ("paths", "path_points", "meshes", "points", "files")}}

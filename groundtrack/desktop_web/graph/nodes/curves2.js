@@ -10,7 +10,7 @@ import { add, sub, mul, dot, cross, len, unit, O, X, Y, Z, plane, perp, planeN }
 import { need, closed, pts, poly, at, tangent, paramAt, through, arcPts, nurbsPts, nurbsLength, nurbsDomain, clampedKnots } from "./curve.js";
 
 const E = "each", CURVE = { type: "curve" }, TAU = 2 * Math.PI;
-const loop = (p) => { p[p.length - 1] = p[0].slice(); return p; };      // a closed curve ends on its first point exactly
+export const loop = (p) => { p[p.length - 1] = p[0].slice(); return p; };      // a closed curve ends on its first point exactly
 const mod = (a) => ((a % TAU) + TAU) % TAU;
 
 /* ---------- circles, arcs, ellipses ---------- */
@@ -18,13 +18,13 @@ const circle = (p, r) => poly(loop(arcPts(p, r, 0, TAU)));
 gh("Curve/Primitive/Circle", { form: E, run: ([p, r]) => [circle(p, r)] });
 gh("Curve/Primitive/Circle CNR", { form: E, run: ([c, n, r]) => [circle(planeN(c, n), r)] });
 /** The circle through three points: its plane (the origin in the middle, x towards the first point, turning the way the points go) and radius; null when they lie on a line. */
-function circle3(a, b, c) {
+export function circle3(a, b, c) {
   const u = sub(b, a), v = sub(c, a), n = cross(u, v), n2 = dot(n, n);
   if (n2 < 1e-18 * Math.max(1, dot(u, u) * dot(v, v))) return null;
   const o = add(a, mul(add(mul(cross(n, u), dot(v, v)), mul(cross(v, n), dot(u, u))), 1 / (2 * n2))), x = unit(sub(a, o)), z = unit(n);
   return { p: plane(o, x, cross(z, x)), r: len(sub(a, o)) };
 }
-const angleIn = (p, q) => { const d = sub(q, O(p)); return mod(Math.atan2(dot(d, Y(p)), dot(d, X(p)))); };
+export const angleIn = (p, q) => { const d = sub(q, O(p)); return mod(Math.atan2(dot(d, Y(p)), dot(d, X(p)))); };
 const straight = (a, c) => { const x = unit(sub(c, a)); return [poly([Array.from(a), Array.from(c)]), plane(Array.from(a), x, unit(perp(x))), Infinity]; };      // no arc: a line, as Grasshopper gives
 gh("Curve/Primitive/Circle 3Pt", { form: E, run: ([a, b, c]) => { const k = circle3(a, b, c); if (!k) throw new Error("Points should not be co-linear"); return [circle(k.p, k.r), k.p, k.r]; } });
 gh("Curve/Primitive/Arc", { form: E, run: ([p, r, a]) => {
@@ -50,7 +50,7 @@ gh("Curve/Primitive/Ellipse", { form: E, run: ([p, r1, r2]) => {
   return [poly(loop(arcPts(p, r1, 0, TAU, r2))), add(o, mul(ax, wide ? -f : f)), add(o, mul(ax, wide ? f : -f))];
 } });
 /** An arc found again in a curve's points: all of them on one circle, in even steps. { p, r, sweep } or null. */
-function arcOf(c) {
+export function arcOf(c) {
   const n = c.points, P = pts(c), shut = closed(c);
   if (n < 4) return null;
   const k = shut ? circle3(P[0], P[Math.floor(n / 3)], P[Math.floor(2 * n / 3)]) : circle3(P[0], P[n >> 1], P[n - 1]);
@@ -114,9 +114,9 @@ function solve(A, B) {
   }
   return B;
 }
-const curveOf = (degree, cps, knots) => ({ degree, cp: cps.flat(), weights: null, knots });
+export const curveOf = (degree, cps, knots) => ({ degree, cp: cps.flat(), weights: null, knots });
 /** A free curve as a node gives it out: the curve (a polyline on it), its length, its domain. */
-function sampled(nc, shut) { const q = nurbsPts(nc).pts; return [poly(shut ? loop(q) : q), nurbsLength(nc), nurbsDomain(nc)]; }
+export function sampled(nc, shut) { const q = nurbsPts(nc).pts; return [poly(shut ? loop(q) : q), nurbsLength(nc), nurbsDomain(nc)]; }
 const line2 = (a, b, dom) => [poly([Array.from(a), Array.from(b)]), len(sub(b, a)), dom];
 /** A closed free curve of a degree round the control points: the first ones again at the end, the knots even. */
 function ring(degree, cps) { const all = cps.concat(cps.slice(0, degree)), k = []; for (let i = 0; i < all.length + degree + 1; i++) k.push(i - degree); return curveOf(degree, all, k); }
@@ -138,11 +138,11 @@ function leaving(a, b, c) {
   return unit(add(d0, mul(sub(d0, d1), h0 / (h0 + h1))));
 }
 /** A cubic curve through points at the parameters ts (Rhino's: each end leaves as the parabola through its three first points does). */
-function cubicThrough(P, ts) {
+export function cubicThrough(P, ts, ts0 = null, te0 = null) {      // ts0, te0: the directions the ends leave in, when given
   const n = P.length, knots = [ts[0], ts[0], ts[0], ...ts, ts[n - 1], ts[n - 1], ts[n - 1]], m = n + 2, Q = new Array(m);
   Q[0] = P[0]; Q[m - 1] = P[n - 1];
-  Q[1] = add(P[0], mul(leaving(P[0], P[1], P[2]), len(sub(P[1], P[0])) / 3));
-  Q[m - 2] = add(P[n - 1], mul(leaving(P[n - 1], P[n - 2], P[n - 3]), len(sub(P[n - 2], P[n - 1])) / 3));
+  Q[1] = add(P[0], mul(ts0 || leaving(P[0], P[1], P[2]), len(sub(P[1], P[0])) / 3));
+  Q[m - 2] = add(P[n - 1], mul(te0 || leaving(P[n - 1], P[n - 2], P[n - 3]), len(sub(P[n - 2], P[n - 1])) / 3));
   const k = n - 2, A = Array.from({ length: k }, () => new Array(k).fill(0)), B = [];
   for (let i = 1; i <= k; i++) {
     const [first, N] = pieces(3, knots, m, ts[i]);
@@ -162,7 +162,7 @@ function cubicRing(P, ts) {
   const Q = solve(A, B);
   return curveOf(3, Q.concat(Q.slice(0, 3)), knots);
 }
-const spacing = (P, kind, shut) => { const ts = [0]; for (let i = 1; i < P.length + (shut ? 1 : 0); i++) { const d = len(sub(P[i % P.length], P[i - 1])); ts.push(ts[i - 1] + (kind === 0 ? 1 : kind === 1 ? d : Math.sqrt(d))); } return ts; };
+export const spacing = (P, kind, shut) => { const ts = [0]; for (let i = 1; i < P.length + (shut ? 1 : 0); i++) { const d = len(sub(P[i % P.length], P[i - 1])); ts.push(ts[i - 1] + (kind === 0 ? 1 : kind === 1 ? d : Math.sqrt(d))); } return ts; };
 gh("Curve/Spline/Interpolate", { form: E, run: ([v, d, periodic, kind]) => {
   if (kind < 0 || kind > 2) throw new Error("Valid knot spacing values are 0, 1 and 2");
   const P = Array.from(v, (p) => Array.from(p)).filter((p, i, a) => !i || len(sub(p, a[i - 1])) > 0), n = P.length;
@@ -207,7 +207,7 @@ gh("Curve/Util/Rebuild Curve", { form: E, run: ([c, deg, count, tangents]) => { 
 gh("Curve/Util/Fit Curve", { form: E, run: ([c]) => [need(c)] });      // a fit keeps a curve's kinks, and a path is made of kinks: it stays as it is (Grasshopper answers the same)
 gh("Curve/Util/Simplify Curve", { form: E, run: ([c, tol, ang]) => {      // corners that turn less than the angle and lie nearer than the tolerance to the line past them go
   need(c);
-  const t = tol === undefined ? 0.001 : tol, a = ang === undefined ? Math.PI / 180 : ang, n = c.points, P = pts(c), keep = [0];
+  const t = tol === undefined ? 0.001 : tol, a = Math.min(ang === undefined ? Math.PI / 180 : ang, Math.PI / 2 - 1e-9), n = c.points, P = pts(c), keep = [0];      // a right angle or more is never taken out, whatever the angle given (seen in Grasshopper up to 6 radians)
   for (let i = 0; i < n - 1;) {
     let j = i + 1;
     for (let k = i + 2; k < n; k++) {                                   // how far one straight piece from i can reach
@@ -285,7 +285,7 @@ gh("Curve/Division/Perp Frames", { form: E, run: ([c, n, align]) => {      // al
 /* ---------- the shape of a curve ---------- */
 gh("Curve/Analysis/Curvature", { form: E, run: ([c, t]) => { const p = at(need(c), t), T = tangent(c, t); return [p, [0, 0, 0], poly([sub(p, mul(T, 100)), add(p, mul(T, 100))])]; } });      // a path is straight between its corners: no curvature, and Grasshopper's line where the circle would be
 /** The directions a cloud of points lies along: its middle, and the axes of its spread with their sizes, largest first (Jacobi). */
-function spread(P) {
+export function spread(P) {
   const n = P.length, m = mul(P.reduce(add, [0, 0, 0]), 1 / n), A = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], V = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
   for (const p of P) { const d = sub(p, m); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) A[i][j] += d[i] * d[j]; }
   for (let sweep = 0; sweep < 60; sweep++) {

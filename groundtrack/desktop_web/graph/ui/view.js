@@ -32,6 +32,7 @@
   V.cause = asked.get("cause") === "1"; V.cameras = asked.get("cameras") !== "0";
   let liveParts = null;          // Live's scene.js and tracks.js, asked for once (init)
   const draws = new Map();       // node id -> what it draws: Live's segments of its paths, and how it fades in or out
+  let pick = null, lens = null;  // while a picture is made (capture): the only entries drawn, a View node's camera
   const grounds = [], frames = [];
 
   /* ---------- what a wire's value draws, if it is not paths ---------- */
@@ -44,12 +45,24 @@
     const a = v.values;
     if (told.has(a)) return told.get(a);
     let w = null;
-    if (v.stride === 1 && Array.isArray(a)) { const m = a.filter(isMesh); if (m.length) w = { meshes: m }; }
+    if (v.stride === 1 && Array.isArray(a)) {
+      const m = a.filter(isMesh), im = a.filter((x) => !!x && x.kind === "image" && !!x.jpg && x.extent);
+      if (m.length || im.length) w = { ...(m.length ? { meshes: m } : {}), ...(im.length ? { images: im } : {}) };
+    }
     else if (type === "point" && v.stride === 3) w = { points: a instanceof Float32Array ? a : Float32Array.from(a) };
     else if (type === "plane" && v.stride === 9) w = { planes: a };
     told.set(a, w);
     return w;
   };
+  const MANY_EDGES = 6000;
+  /** The edges that belong to one face only (a mesh's outline and holes), from its faces and all its edges. */
+  function outline(tri, all) {
+    const count = new Map(), key = (a, b) => (a < b ? a * 4294967296 + b : b * 4294967296 + a);
+    for (let i = 0; i + 2 < tri.length; i += 3) for (const [a, b] of [[tri[i], tri[i + 1]], [tri[i + 1], tri[i + 2]], [tri[i + 2], tri[i]]]) { const k = key(a, b); count.set(k, (count.get(k) || 0) + 1); }
+    const out = [];
+    for (let k = 0; k < all.length; k += 2) if (count.get(key(all[k], all[k + 1])) === 1) out.push(all[k], all[k + 1]);
+    return Uint32Array.from(out);
+  }
   /** A mesh's edges, each once: pairs of vertex numbers from its faces (3 a face). */
   V.edges = (tri, nv) => {
     const keys = new Float64Array(tri.length);
@@ -76,16 +89,34 @@ void main() { if (vT > uTrim) discard; gl_FragColor = vec4(vC, uAlpha * ${WALL} 
 void main() { vC = col; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
   const MESH_FS = `uniform float uAlpha; varying vec3 vC;
 void main() { gl_FragColor = vec4(vC, uAlpha * ${WALL}); }`;
+  const FILL_FS = `uniform float uAlpha; varying vec3 vC;
+void main() { gl_FragColor = vec4(vC, uAlpha); }`;
+  /** Faces filled in their colours (P: x y z a vertex, tri, C: r g b 0-1 a vertex), alpha of their own: a hatch, a picture's mesh. */
+  function filledFaces(P, tri, C, alpha, order) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(P, 3)); g.setAttribute("col", new THREE.BufferAttribute(C, 3));
+    g.setIndex(new THREE.BufferAttribute(tri, 1));
+    const o = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: MESH_VS, fragmentShader: FILL_FS, transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uAlpha: { value: 1 } } }));
+    o.frustumCulled = false; o.renderOrder = order; o.userData.alpha = alpha;
+    return o;
+  }
   /** A preview node's one colour (d.tint, 0xrrggbb; ui/graph.js solve) as [r, g, b] 0 to 1; null: the look's own colours. */
   const tintOf = (d) => (typeof d.tint === "number" ? [(d.tint >> 16 & 255) / 255, (d.tint >> 8 & 255) / 255, (d.tint & 255) / 255] : null);
+  /** A preview's colour an item (d.tints: r, g, b, a for each, 0-255; the last again): (item, out, at) writes it 0 to 1. null: one colour. */
+  const tintsOf = (d) => {
+    const T = d.tints, n = T ? T.length >> 2 : 0;
+    return n > 1 ? (k, out, o) => { const j = 4 * Math.min(k, n - 1); out[o] = T[j] / 255; out[o + 1] = T[j + 1] / 255; out[o + 2] = T[j + 2] / 255; } : null;
+  };
   function free(q) {
     if (!q.group) return;
+    for (const o of q.tags || []) { o.material.map.dispose(); o.material.dispose(); if (o.userData.flat) o.geometry.dispose(); }
+    q.tags = [];
     scene.remove(q.group);
     for (const s of q.segs) s.dispose();
     if (q.walls3) { q.walls3.geometry.dispose(); q.walls3.material.dispose(); }
     if (q.heads) { q.heads.geometry.dispose(); q.heads.material.map.dispose(); q.heads.material.dispose(); }
     for (const o of q.dots || []) { o.geometry.dispose(); o.material.map.dispose(); o.material.dispose(); }
-    for (const o of q.faces || []) { o.geometry.dispose(); o.material.dispose(); }
+    for (const o of q.faces || []) { o.geometry.dispose(); if (o.material.map) o.material.map.dispose(); o.material.dispose(); }
     q.group = null;
   }
   function build(q, d) {
@@ -93,6 +124,7 @@ void main() { gl_FragColor = vec4(vC, uAlpha * ${WALL}); }`;
     if (d.batch) paths(q, d);
     else { q.group = new THREE.Group(); q.segs = []; q.parts = []; q.walls3 = null; q.heads = null; q.headsAt = null; }
     extras(q, d);
+    marks(q, d);
     scene.add(q.group);
     q.at = undefined;
   }
@@ -100,8 +132,8 @@ void main() { gl_FragColor = vec4(vC, uAlpha * ${WALL}); }`;
   function extras(q, d) {
     const w = WIDTH * dpr, line = () => L.lineMaterial({ width: w, vertexColors: true });
     q.dots = []; q.faces = [];
-    const tint = tintOf(d);
-    const count = (list, per) => (list || []).reduce((s, a) => s + Math.floor(a.length / per), 0);
+    const tint = tintOf(d), per = tintsOf(d);
+    const count = (list, each) => (list || []).reduce((s, a) => s + Math.floor(a.length / each), 0);
     const np = count(d.points, 3), npl = count(d.planes, 9);
     if (np) {                                                             // as Live's heads: a round dot, 4 px, white (a point carries no speed)
       const p = new Float32Array(3 * np);
@@ -110,8 +142,10 @@ void main() { gl_FragColor = vec4(vC, uAlpha * ${WALL}); }`;
       for (let i = 2; i < p.length; i += 3) p[i] += LIFT;
       const g = new THREE.BufferGeometry();
       g.setAttribute("position", new THREE.BufferAttribute(p, 3));
-      const dots = new THREE.Points(g, new THREE.PointsMaterial({ size: HEAD * dpr, sizeAttenuation: false, color: tint ? d.tint : 0xffffff, map: L.dotTexture(), alphaTest: 0.5, transparent: true, depthWrite: false }));
+      if (per) { const cc = new Float32Array(3 * np); for (let k = 0; k < np; k++) per(k, cc, 3 * k); g.setAttribute("color", new THREE.BufferAttribute(cc, 3)); }
+      const dots = new THREE.Points(g, new THREE.PointsMaterial({ size: HEAD * dpr, sizeAttenuation: !!d.size, vertexColors: !!per, color: tint && !per ? d.tint : 0xffffff, map: L.dotTexture(), alphaTest: d.soft ? 0.05 : 0.5, transparent: true, depthWrite: false }));
       dots.frustumCulled = false; dots.renderOrder = 12;
+      dots.userData.across = d.size || 0; dots.userData.soft = !!d.soft;      // Dot Display, Cloud Display: that many metres across; a cloud faint
       q.dots.push(dots); q.group.add(dots);
     }
     if (npl) {                                                            // a frame: the x axis white, the y axis grey, from the origin
@@ -126,13 +160,22 @@ void main() { gl_FragColor = vec4(vC, uAlpha * ${WALL}); }`;
       s.commit(k);
       q.segs.push(s); q.parts.push({ s, t: null, a: 1 }); q.group.add(s.obj);
     }
-    const ms = d.meshes || [];
+    const ms = (d.meshes || []).filter((m) => !m.opaque);
+    for (const m of d.meshes || []) if (m.opaque) {                      // a picture's mesh (Import Image): solid, in its own colours, no edges
+      const n = Math.floor(m.P.length / 3), P = new Float32Array(3 * n), C = new Float32Array(3 * n).fill(1);
+      for (let i = 0; i < 3 * n; i++) { P[i] = m.P[i] + (i % 3 === 2 ? LIFT : 0); if (m.colour && m.colour.length >= 3 * n) C[i] = m.colour[i] / 255; }
+      const f = filledFaces(P, Uint32Array.from(m.tri), C, 1, 3);
+      q.faces.push(f); q.group.add(f);
+    }
     let nv = 0, nt = 0;
     for (const m of ms) { nv += Math.floor(m.P.length / 3); nt += Math.floor(m.tri.length / 3); }
     if (nv && nt) {                                                       // every mesh of the node in one: faces as the walls are, edges as lines
       const pos = new Float32Array(3 * nv), cc = new Float32Array(3 * nv).fill(1), idx = new Uint32Array(3 * nt);
-      let v0 = 0, t0 = 0;
+      let v0 = 0, t0 = 0, mi = 0;
+      const own = [1, 1, 1], one = tint;
       for (const m of ms) {
+        if (per) per(mi++, own, 0);
+        const tint = per ? own : one;                                     // a preview with a colour a mesh
         const n = Math.floor(m.P.length / 3), f = 3 * Math.floor(m.tri.length / 3), C = !tint && m.colour && m.colour.length >= 3 * n ? m.colour : null;
         for (let i = 0; i < 3 * n; i++) { pos[3 * v0 + i] = m.P[i] + (i % 3 === 2 ? LIFT : 0); if (C) cc[3 * v0 + i] = C[i] / 255; else if (tint) cc[3 * v0 + i] = tint[i % 3]; }
         for (let i = 0; i < f; i += 3) {                                  // a face that names a vertex the mesh has not: left out
@@ -148,7 +191,7 @@ void main() { gl_FragColor = vec4(vC, uAlpha * ${WALL}); }`;
         uniforms: { uAlpha: { value: 1 } } }));
       faces.frustumCulled = false; faces.renderOrder = 8;
       q.faces.push(faces); q.group.add(faces);
-      const ed = V.edges(tri, nv), s = new L.Segs(ed.length / 2, line(), { order: 9 });
+      const all = V.edges(tri, nv), ed = all.length / 2 > MANY_EDGES ? outline(tri, all) : all, s = new L.Segs(ed.length / 2, line(), { order: 9 });      // a dense mesh (a ground): its outline only
       for (let k = 0; k < ed.length; k += 2) {
         const a = 3 * ed[k], e = 3 * ed[k + 1];
         s.set(k / 2, pos[a], pos[a + 1], pos[a + 2], pos[e], pos[e + 1], pos[e + 2], cc[a], cc[a + 1], cc[a + 2], cc[e], cc[e + 1], cc[e + 2]);
@@ -156,6 +199,161 @@ void main() { gl_FragColor = vec4(vC, uAlpha * ${WALL}); }`;
       s.commit(ed.length / 2);
       q.segs.push(s); q.parts.push({ s, t: null, a: EDGE }); q.group.add(s.obj);
     }
+    for (const im of d.images || []) {                                    // an image (the Aerial, nodes/source.js): a picture on the ground, over its extent
+      const [x0, x1, y0, y1] = im.extent, tex = new THREE.TextureLoader().load(im.jpg, () => { dirty = true; M.wake(); });
+      const o = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, y1 - y0), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.85, depthWrite: false, side: THREE.DoubleSide }));
+      o.position.set((x0 + x1) / 2, (y0 + y1) / 2, (im.z || 0) + LIFT); o.renderOrder = 2; o.frustumCulled = false;
+      q.faces.push(o); q.group.add(o);
+    }
+  }
+  /* tags and arrows: what Display's nodes write and point (d.marks, nodes/display.js). A tag is a small picture of
+     its text: one that faces the eye, 20 px high whatever the distance, or one that lies in its plane, in metres.
+     An arrow is three lines: its shaft and a head a quarter of its length (0.6 m at most), or as long as it says.
+     Beside them (nodes/display2.js): a dimension's lines, a hatch's fill, a symbol at a point (so many px across,
+     facing the eye), a Legend (in its rectangle, or in the view's top right corner). Drawn in stills too. */
+  const TAG_H = 40, TAG_FONT = 26, TAG_PAD = 8, TAG_PX = 20;
+  function written(text, colour) {
+    const c = document.createElement("canvas"), face = getComputedStyle(document.body).fontFamily || "sans-serif", font = "500 " + TAG_FONT + "px " + face;
+    let x = c.getContext("2d");
+    x.font = font;
+    c.width = Math.max(8, Math.ceil(x.measureText(text).width) + 2 * TAG_PAD); c.height = TAG_H;
+    x = c.getContext("2d");
+    x.font = font; x.textBaseline = "middle"; x.fillStyle = colour ? "rgb(" + colour.join(",") + ")" : "#fff";
+    x.fillText(text, TAG_PAD, TAG_H / 2 + 1);
+    const t = new THREE.CanvasTexture(c);
+    t.minFilter = THREE.LinearFilter; t.generateMipmaps = false;
+    if (THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace;
+    return { t, ratio: c.width / c.height };
+  }
+  function marks(q, d) {
+    q.tags = [];
+    const m = d.marks;
+    if (!m) return;
+    if (m.arrows.length) {
+      const s = new L.Segs(3 * m.arrows.length, L.lineMaterial({ width: WIDTH * dpr, vertexColors: true }), { order: 12 });
+      let k = 0;
+      for (const { a, b, colour, head } of m.arrows) {
+        const r = colour ? colour[0] / 255 : 1, g = colour ? colour[1] / 255 : 1, bl = colour ? colour[2] / 255 : 1;
+        const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], len = Math.hypot(dx, dy, dz) || 1, h = head > 0 ? Math.min(head, len) : Math.min(0.25 * len, 0.6);
+        let sx = -dy, sy = dx, sl = Math.hypot(sx, sy);                   // across the arrow, level
+        if (sl < 1e-6 * len) { sx = 1; sy = 0; sl = 1; }
+        sx *= 0.4 * h / sl; sy *= 0.4 * h / sl;
+        const bz = b[2] + LIFT, hx = b[0] - dx / len * h, hy = b[1] - dy / len * h, hz = bz - dz / len * h;
+        s.set(k++, a[0], a[1], a[2] + LIFT, b[0], b[1], bz, r, g, bl);
+        s.set(k++, b[0], b[1], bz, hx + sx, hy + sy, hz, r, g, bl);
+        s.set(k++, b[0], b[1], bz, hx - sx, hy - sy, hz, r, g, bl);
+      }
+      s.commit(k);
+      q.segs.push(s); q.parts.push({ s, t: null, a: 1 }); q.group.add(s.obj);
+    }
+    for (const l of m.labels) {
+      const w = written(String(l.text).slice(0, 80), l.colour);
+      let o;
+      if (l.plane) {                                                      // Text Tag 3D: in its plane, its letters `size` metres high
+        const p = l.plane, hm = l.size * TAG_H / TAG_FONT, wm = hm * w.ratio, j = Math.max(0, Math.min(8, l.just | 0)), g = new THREE.PlaneGeometry(wm, hm);
+        g.translate((1 - j % 3) * wm / 2, (Math.floor(j / 3) - 1) * hm / 2, 0);
+        o = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: w.t, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+        const X = new THREE.Vector3(p[3], p[4], p[5]), Y = new THREE.Vector3(p[6], p[7], p[8]);
+        o.matrixAutoUpdate = false;
+        o.matrix.makeBasis(X, Y, new THREE.Vector3().crossVectors(X, Y)).setPosition(p[0], p[1], p[2] + LIFT);
+        o.userData.flat = true;
+      } else {
+        o = new THREE.Sprite(new THREE.SpriteMaterial({ map: w.t, transparent: true, depthTest: false, depthWrite: false, sizeAttenuation: false }));
+        o.center.set(0, 0);
+        o.position.set(l.at[0], l.at[1], l.at[2] + LIFT);
+        o.userData.ratio = w.ratio;
+      }
+      o.frustumCulled = false; o.renderOrder = 13;
+      q.tags.push(o); q.group.add(o);
+    }
+    const ls = m.lines || [];
+    if (ls.length) {                                                      // a dimension's lines, a hatch's pattern
+      const s = new L.Segs(ls.length, L.lineMaterial({ width: WIDTH * dpr, vertexColors: true }), { order: 12 });
+      ls.forEach(({ a, b, colour }, k) => { const c = colour ? colour.map((x) => x / 255) : [1, 1, 1]; s.set(k, a[0], a[1], a[2] + LIFT, b[0], b[1], b[2] + LIFT, c[0], c[1], c[2]); });
+      s.commit(ls.length);
+      q.segs.push(s); q.parts.push({ s, t: null, a: 0.9 }); q.group.add(s.obj);
+    }
+    for (const f of m.fills || []) {                                     // a hatch's region: its colours a vertex, or one
+      const n = f.P.length / 3, P = new Float32Array(f.P), C = new Float32Array(3 * n);
+      for (let i = 0; i < n; i++) { P[3 * i + 2] += LIFT * 0.5; for (let c = 0; c < 3; c++) C[3 * i + c] = (f.C ? f.C[4 * i + c] : f.colour ? f.colour[c] : 255) / 255; }
+      const o = filledFaces(P, f.tri, C, f.alpha === undefined ? 0.9 : f.alpha, 7);
+      q.faces.push(o); q.group.add(o);
+    }
+    const looks = new Map();
+    for (const y of m.symbols || []) {                                    // a symbol: a small picture, facing the eye, its size in px
+      const key = [y.style, y.size, y.size2, y.fill, y.edge, y.width].join("|");
+      if (!looks.has(key)) looks.set(key, symbolPicture(y));
+      const p = looks.get(key), o = new THREE.Sprite(new THREE.SpriteMaterial({ map: p.t, transparent: true, depthTest: false, depthWrite: false, sizeAttenuation: false, rotation: y.rotation || 0 }));
+      o.position.set(y.at[0], y.at[1], y.at[2] + LIFT);
+      o.userData.ratio = 1; o.userData.k = p.px / TAG_PX;
+      o.frustumCulled = false; o.renderOrder = 13;
+      q.tags.push(o); q.group.add(o);
+    }
+    if (m.legend && m.legend.rows.length) {                              // a Legend: its colours and tags as one picture
+      const w = legendPicture(m.legend.rows), r = m.legend.rect;
+      let o;
+      if (r && r.w > 0 && r.h > 0) {                                      // in its rectangle, from its top left, as large as fits
+        let hm = r.h, wm = hm * w.ratio;
+        if (wm > r.w) { wm = r.w; hm = wm / w.ratio; }
+        const g = new THREE.PlaneGeometry(wm, hm), X = new THREE.Vector3(...r.x), Y = new THREE.Vector3(...r.y), at = r.o.map((v, i) => v + r.y[i] * r.h);
+        g.translate(wm / 2, -hm / 2, 0);
+        o = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: w.t, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+        o.matrixAutoUpdate = false;
+        o.matrix.makeBasis(X, Y, new THREE.Vector3().crossVectors(X, Y)).setPosition(at[0], at[1], at[2] + LIFT);
+        o.userData.flat = true;
+      } else {
+        o = new THREE.Sprite(new THREE.SpriteMaterial({ map: w.t, transparent: true, depthTest: false, depthWrite: false, sizeAttenuation: false }));
+        o.center.set(1, 0);
+        o.userData.ratio = w.ratio; o.userData.k = w.px / TAG_PX; o.userData.hud = w.px;
+      }
+      o.frustumCulled = false; o.renderOrder = 14;
+      q.tags.push(o); q.group.add(o);
+    }
+  }
+  /* A symbol's picture, twice its size in px: its shape filled and edged (Symbol (Advanced)), or drawn in its one colour (Symbol (Simple)). */
+  function symbolPicture(y) {
+    const css = Math.ceil(Math.max(y.size, y.size2 || 0) + 2 * (y.width || 1) + 4), c = document.createElement("canvas"), k = 2, x = c.getContext("2d");
+    c.width = c.height = css * k;
+    const rgb = (v) => "rgba(" + v[0] + "," + v[1] + "," + v[2] + "," + ((v[3] === undefined ? 255 : v[3]) / 255) + ")", fill = y.fill ? rgb(y.fill) : "#fff", edge = y.edge ? rgb(y.edge) : null;
+    const R = y.size / 2 * k, cx = c.width / 2, st = ["none", "dot", "circle", "square", "diamond", "triangle", "cross", "plus", "star"][y.style] || "dot";
+    x.lineWidth = (y.width || 1) * k * (edge ? 1 : 1.4); x.lineJoin = "round";
+    x.beginPath();
+    const poly = (n, r0, r1, turn) => { for (let i = 0; i < n * (r1 ? 2 : 1); i++) { const r = r1 && i % 2 ? r1 : r0, a = turn + i * Math.PI * 2 / (n * (r1 ? 2 : 1)); x[i ? "lineTo" : "moveTo"](cx + r * Math.sin(a), cx - r * Math.cos(a)); } x.closePath(); };
+    if (st === "dot" || st === "circle") x.arc(cx, cx, R, 0, 2 * Math.PI);
+    else if (st === "square") x.rect(cx - R * 0.85, cx - R * 0.85, 1.7 * R, 1.7 * R);
+    else if (st === "diamond") poly(4, R, 0, 0);
+    else if (st === "triangle") poly(3, R, 0, 0);
+    else if (st === "star") poly(5, R, Math.max(0.2, Math.min(0.9, (y.size2 || y.size / 2) / y.size)) * R, 0);
+    else { const d = st === "cross" ? R * 0.75 : R; if (st === "cross") { x.moveTo(cx - d, cx - d); x.lineTo(cx + d, cx + d); x.moveTo(cx + d, cx - d); x.lineTo(cx - d, cx + d); } else { x.moveTo(cx - d, cx); x.lineTo(cx + d, cx); x.moveTo(cx, cx - d); x.lineTo(cx, cx + d); } }
+    const open = st === "cross" || st === "plus";
+    if (open) { x.strokeStyle = edge || fill; x.stroke(); }
+    else if (st === "dot" || edge) { x.fillStyle = fill; x.fill(); if (edge) { x.strokeStyle = edge; x.stroke(); } }
+    else { x.strokeStyle = fill; x.stroke(); }
+    const t = new THREE.CanvasTexture(c);
+    t.minFilter = THREE.LinearFilter; t.generateMipmaps = false;
+    if (THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace;
+    return { t, px: css };
+  }
+  /* A Legend's picture: a row a colour, its square and its tag, on the view's black; px: its height in css px. */
+  function legendPicture(rows) {
+    const k = 2, RH = 16, PAD = 8, face = getComputedStyle(document.body).fontFamily || "sans-serif", font = "500 " + 11 * k + "px " + face, c = document.createElement("canvas");
+    let x = c.getContext("2d");
+    x.font = font;
+    const tw = Math.max(20, ...rows.map((r) => x.measureText(r.text).width / k));
+    c.width = Math.ceil((PAD * 2 + 12 + 8 + tw) * k); c.height = Math.ceil((PAD * 2 + RH * rows.length - 4) * k);
+    x = c.getContext("2d");
+    x.fillStyle = "rgba(0,0,0,0.72)"; x.fillRect(0, 0, c.width, c.height);
+    x.strokeStyle = "rgba(255,255,255,0.24)"; x.lineWidth = k; x.strokeRect(k / 2, k / 2, c.width - k, c.height - k);
+    x.font = font; x.textBaseline = "middle";
+    rows.forEach((r, i) => {
+      const y = (PAD + RH * i) * k;
+      x.fillStyle = "rgb(" + r.colour.join(",") + ")"; x.fillRect(PAD * k, y, 12 * k, 12 * k);
+      x.fillStyle = "rgba(255,255,255,0.86)"; x.fillText(r.text, (PAD + 20) * k, y + 6.5 * k);
+    });
+    const t = new THREE.CanvasTexture(c);
+    t.minFilter = THREE.LinearFilter; t.generateMipmaps = false;
+    if (THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace;
+    return { t, ratio: c.width / c.height, px: c.height / k };
   }
   function paths(q, d) {
     const b = d.batch, P = b.P, st = b.start, np = b.count, n = b.points, pt = b.point, col = (k) => (pt[k] ? pt[k].values : null);
@@ -163,15 +361,18 @@ void main() { gl_FragColor = vec4(vC, uAlpha * ${WALL}); }`;
     const dist = E.distances(b), len = E.lengths(b, dist), of = new Uint32Array(n);
     let lo = Infinity, hi = -Infinity;
     for (let p = 0; p < np; p++) { if (len[p] < lo) lo = len[p]; if (len[p] > hi) hi = len[p]; for (let i = st[p]; i < st[p + 1]; i++) of[i] = p; }
-    const key = d.colour, c = new Float32Array(6), tint = tintOf(d);
+    const key = d.colour, c = new Float32Array(6), tint = tintOf(d), per = tintsOf(d);
     /* Live's cause mode: who made a guess (the footage, or the hand in Live). Birds: a path whose class is bird, one colour */
     const Cz = col("cause"), cn = Cz && pt.cause.names ? pt.cause.names : [], BY_LIVE = cn.indexOf("live"), BY_FOOTAGE = cn.indexOf("footage");
     const causeOn = !!Cz && BY_LIVE >= 0 && (V.cause || key === "cause");
     const caused = (i) => causeOn && (Cz[i] === BY_LIVE || Cz[i - 1] === BY_LIVE) && Cz[i] !== BY_FOOTAGE && Cz[i - 1] !== BY_FOOTAGE;
     const cls = b.path && b.path.class, bird = cls && cls.names ? cls.names.indexOf("bird") : -1;
+    const OWN = key === "own" ? col("colour") : null;                    // Colour By through a gradient: r, g, b packed in a number a point
     const colour = (i, o) => {                                            // a point's colour, as Live gives it (the speed) or by another datum
       const p = of[i];
-      if (tint) { c[o] = tint[0]; c[o + 1] = tint[1]; c[o + 2] = tint[2]; }
+      if (per) per(p, c, o);
+      else if (tint) { c[o] = tint[0]; c[o + 1] = tint[1]; c[o + 2] = tint[2]; }
+      else if (OWN) { const v = OWN[i]; c[o] = (v & 255) / 255; c[o + 1] = (v >>> 8 & 255) / 255; c[o + 2] = (v >>> 16 & 255) / 255; }
       else if (bird >= 0 && cls.values[p] === bird) { c[o] = BEIGE[0]; c[o + 1] = BEIGE[1]; c[o + 2] = BEIGE[2]; }
       else if (key === "time") ramp(T ? T[i] / (D.duration || 1) : 0, c, o);
       else if (key === "length") ramp((len[p] - lo) / Math.max(hi - lo, 0.1), c, o);
@@ -301,6 +502,13 @@ void main() { gl_FragColor = vec4(vC, uAlpha * ${WALL}); }`;
     return { d: [fx * c, fy * c, -s], up: [fx * s, fy * s, c], r: [fy, -fx, 0], s, c };
   }
   function aim(vw, vh) {                                                // cam.h: half the height seen where it looks; the lens sets how far away that is
+    if (lens) {                                                         // a picture through a View node's camera (capture)
+      const p = lens.position, t = lens.target, dx = t[0] - p[0], dy = t[1] - p[1], dist = Math.hypot(dx, dy, t[2] - p[2]) || 1, half = 12 / lens.lens;
+      const down = Math.hypot(dx, dy) < 1e-6 * dist;                    // straight down or up: north is up in the picture
+      camera.fov = 2 * Math.atan(half) / RAD; camera.aspect = vw / vh; camera.updateProjectionMatrix();
+      camera.position.set(p[0], p[1], p[2]); camera.up.set(0, down ? 1 : 0, down ? 0 : 1); camera.lookAt(t[0], t[1], t[2]);
+      return dist * half / TAN;
+    }
     const b = basis(), far = cam.h / TAN;
     camera.aspect = vw / vh; camera.updateProjectionMatrix();
     camera.position.set(cam.tx - b.d[0] * far, cam.ty - b.d[1] * far, cam.tz - b.d[2] * far);
@@ -325,9 +533,9 @@ void main() { gl_FragColor = vec4(vC, uAlpha * ${WALL}); }`;
   /* the frame that holds what is drawn, seen from a preset */
   function framing(name) {
     const p = PRESET[name], az = p.az * RAD, el = p.el * RAD, c = Math.cos(el), s = Math.sin(el), fx = Math.sin(az), fy = Math.cos(az);
-    const all = [...draws.values()].filter((q) => !q.gone), d = all.find((q) => q.batch), xs = [], ys = [], tops = [];
+    const all = [...draws.values()].filter((q) => !q.gone && !q.out), d = all.find((q) => q.batch), xs = [], ys = [], tops = [];
     const put = (a, per) => { for (let j = 0, n = Math.floor(a.length / per), step = n > 40000 ? 4 : 1; j < n; j += step) { const x = a[j * per], y = a[j * per + 1], z = a[j * per + 2]; if (x === x) { xs.push(fy * x - fx * y); ys.push(fx * s * x + fy * s * y + c * z); } } };
-    for (const q of all) { for (const a of q.points || []) put(a, 3); for (const a of q.planes || []) put(a, 9); for (const m of q.meshes || []) put(m.P, 3); }
+    for (const q of all) { for (const a of q.points || []) put(a, 3); for (const a of q.planes || []) put(a, 9); if (!d) for (const m of q.meshes || []) put(m.P, 3); }      // meshes frame only without paths (a ground mesh would take the frame)
     if (d) {
       const b = d.batch, P = b.P, F = b.point.flags ? b.point.flags.values : null, H = d.walls && b.point.height ? b.point.height.values : null;
       for (let j = 0, n = b.points, step = n > 40000 ? 4 : 2; j < n; j += step) {
@@ -362,6 +570,27 @@ void main() { gl_FragColor = vec4(vC, uAlpha * ${WALL}); }`;
 
   /* ---------- what the definition draws ---------- */
   const same = (a, b) => a === b || (!!a && !!b && a.length === b.length && a.every((x, i) => x === b[i]));      // the same arrays, whatever list holds them
+  function fresh(q, d) {                                                // built again only when what it draws is not the same
+    if (q.batch !== d.batch || q.colour !== d.colour || q.tint !== d.tint || q.tints !== d.tints || q.size !== d.size || q.marks !== d.marks || q.walls !== d.walls || !q.group || q.stale || !same(q.points, d.points) || !same(q.planes, d.planes) || !same(q.meshes, d.meshes) || !same(q.images, d.images)) {
+      q.batch = d.batch; q.colour = d.colour; q.tint = d.tint; q.tints = d.tints; q.size = d.size; q.marks = d.marks; q.walls = d.walls; q.points = d.points; q.planes = d.planes; q.meshes = d.meshes; q.images = d.images; q.stale = false;
+      build(q, d);
+    }
+    q.trim = d.trim; q.op = d.opacity > 0 ? d.opacity : 1;            // a material's transparency (Custom Preview)
+  }
+  /* What an Output node has wired in (graph.js G.sinks): built beside the view's own, drawn in a picture of it only
+     (capture, only), never by the view itself. Kept while the same; the ones not in list go. */
+  function outs(list) {
+    const ids = new Set();
+    for (const d of list) {
+      const id = "out" + d.id;
+      let q = draws.get(id);
+      if (!q) { q = { id, alpha: 1, dim: 1, out: true }; draws.set(id, q); }
+      fresh(q, d); ids.add(id);
+    }
+    for (const q of [...draws.values()]) if (q.out && !ids.has(q.id)) { free(q); draws.delete(q.id); }
+    return ids;
+  }
+  V.release = () => { if (V.ok) outs([]); };
   V.setDraws = (list) => {
     if (!V.ok) return;
     const seen = new Set(), anySel = list.some((d) => d.sel);
@@ -370,15 +599,11 @@ void main() { gl_FragColor = vec4(vC, uAlpha * ${WALL}); }`;
       let q = draws.get(d.id);
       if (!q) { q = { id: d.id, alpha: 0, dim: 1 }; draws.set(d.id, q); M.to(q, "alpha", 1, 240); }
       else if (q.gone) { q.gone = false; M.to(q, "alpha", 1, 240); }
-      if (q.batch !== d.batch || q.colour !== d.colour || q.tint !== d.tint || q.walls !== d.walls || !q.group || q.stale || !same(q.points, d.points) || !same(q.planes, d.planes) || !same(q.meshes, d.meshes)) {
-        q.batch = d.batch; q.colour = d.colour; q.tint = d.tint; q.walls = d.walls; q.points = d.points; q.planes = d.planes; q.meshes = d.meshes; q.stale = false;
-        build(q, d);
-      }
-      q.trim = d.trim;
+      fresh(q, d);
       const dim = anySel && !d.sel ? 0.22 : 1;
       if (dim !== q.dimTo) { q.dimTo = dim; M.to(q, "dim", dim, 240); }
     }
-    for (const q of draws.values()) if (!seen.has(q.id) && !q.gone) {
+    for (const q of draws.values()) if (!seen.has(q.id) && !q.gone && !q.out) {
       q.gone = true;
       M.to(q, "alpha", 0, 200, { done: () => { if (q.gone) { free(q); draws.delete(q.id); } } });
     }
@@ -418,9 +643,12 @@ void main() { gl_FragColor = vec4(vC, uAlpha * ${WALL}); }`;
     renderer.clear();
     renderer.setViewport(Math.round(ox * dpr), cv.height - Math.round(oy * dpr) - vh, vw, vh);      // the pane, on a canvas as large as the stage
     const far = aim(vw, vh), ppm = (vh / 2) / (Math.max(far, 1) * TAN), w = WIDTH * dpr;           // pixels a metre where it looks
+    let hudAt = lens ? 12 : 72;                                           // the Legends in the lower right corner, one over the other (css px from the bottom: over the clock's bar)
+    camera.updateMatrixWorld();
     for (const q of draws.values()) {
       if (!q.group) continue;
-      const al = q.alpha * q.dim, live = q.trim === "clock", t = live ? V.clock : typeof q.trim === "number" ? q.trim : null;
+      q.group.visible = pick ? pick.has(q.id) : !q.out;
+      const al = q.alpha * q.dim * (q.op || 1), live = q.trim === "clock", t = live ? V.clock : typeof q.trim === "number" ? q.trim : null;
       for (const part of q.parts) {
         const m = part.s.material, k = t === null || !part.t ? part.t ? part.t.length : part.s.n : upTo(part.t, t);
         part.s.n = k; part.s.geo.instanceCount = k;
@@ -428,8 +656,19 @@ void main() { gl_FragColor = vec4(vC, uAlpha * ${WALL}); }`;
         if (m.dashed) { m.dashSize = 1.6 * w / ppm; m.gapSize = 3.2 * dpr / ppm + m.dashSize; }      // tracks.js setDashScale: dots about 1.6 px long, 4 px apart
       }
       if (q.walls3) { q.walls3.material.uniforms.uAlpha.value = al; q.walls3.material.uniforms.uTrim.value = t === null ? 1e9 : t; }
-      for (const o of q.faces) o.material.uniforms.uAlpha.value = al;
-      for (const o of q.dots) { o.material.size = HEAD * dpr; o.material.opacity = al; o.visible = al > 0.1; }
+      for (const o of q.faces) if (o.material.uniforms) o.material.uniforms.uAlpha.value = al * (o.userData.alpha || 1); else o.material.opacity = 0.85 * al;      // an image: its own opacity; a fill its own
+      for (const o of q.dots) {                                           // a dot of a size: that many metres across where it is (three scales by the canvas's half height)
+        o.material.size = o.userData.across ? o.userData.across * vh / (cv.height * Math.tan(camera.fov / 2 * RAD)) : HEAD * dpr;
+        o.material.opacity = o.userData.soft ? 0.45 * al : al; o.visible = al > 0.1;
+      }
+      const ty = TAG_PX * dpr * 2 * Math.tan(camera.fov / 2 * RAD) / vh;
+      for (const o of q.tags || []) {
+        o.material.opacity = al;
+        if (o.userData.flat) continue;
+        const k = o.userData.k || 1;                                      // a symbol, a Legend: so many px; a tag: 20
+        o.scale.set(ty * k * o.userData.ratio, ty * k, 1);
+        if (o.userData.hud && q.group.visible) { o.position.set(1 - 2 * 16 * dpr / vw, -1 + 2 * hudAt * dpr / vh, 0.5).unproject(camera); hudAt += o.userData.hud + 8; }
+      }
       if (!q.heads) continue;
       const at = live ? V.clock : null;
       if (at !== q.at) { q.headsAt(at); q.at = at; }
@@ -554,8 +793,25 @@ void main() { gl_FragColor = vec4(vC, uAlpha * ${WALL}); }`;
     w = Math.max(16, Math.round(w || 3840));
     return [w, Math.max(16, Math.round(h || w * ch / cw))];
   };
-  V.capture = (w, h) => {
+  /* o.only: draw entries (graph.js G.sinks) drawn in place of the view's own. o.camera: a View node's { position,
+     target, lens } in place of the view's. o.clear: nothing behind what is drawn (the PNG has alpha), the ground left
+     out: the picture is drawn over black and over white, and what differs between the two is not there. */
+  function cut(black, white) {
+    const x = black.getContext("2d"), A = x.getImageData(0, 0, black.width, black.height), p = A.data;
+    const B = white.getContext("2d").getImageData(0, 0, black.width, black.height).data;
+    for (let i = 0; i < p.length; i += 4) {
+      const a = 255 - Math.max(0, (B[i] - p[i] + B[i + 1] - p[i + 1] + B[i + 2] - p[i + 2]) / 3);
+      if (a <= 0.5) { p[i] = p[i + 1] = p[i + 2] = p[i + 3] = 0; continue; }
+      const k = 255 / a;
+      p[i] *= k; p[i + 1] *= k; p[i + 2] *= k; p[i + 3] = a;
+    }
+    x.putImageData(A, 0, 0);
+    return black;
+  }
+  V.capture = (w, h, o) => {
     if (!V.ok) return null;
+    o = o || {};
+    const hid = [];
     [w, h] = V.captureSize(w, h);
     const keep = { w: cv.width, h: cv.height, cw, ch, ox, oy, dpr, ms: V.ms }, gl = renderer.getContext();
     const max = renderer.capabilities.maxTextureSize || 4096;
@@ -568,12 +824,24 @@ void main() { gl_FragColor = vec4(vC, uAlpha * ${WALL}); }`;
         k *= Math.min(gl.drawingBufferWidth / W, gl.drawingBufferHeight / H) * 0.98;      // cut by the browser: smaller, and again
       }
       dpr = cv.height / keep.ch; cw = cv.width / dpr; ch = keep.ch; ox = 0; oy = 0;
-      render();
-      out = document.createElement("canvas"); out.width = cv.width; out.height = cv.height;
-      const c2 = out.getContext("2d");
-      c2.fillStyle = "#000"; c2.fillRect(0, 0, out.width, out.height);
-      c2.drawImage(cv, 0, 0);                                            // in the same task as the drawing: the buffer is still there
+      if (o.only) pick = outs(o.only);
+      lens = o.camera || null;
+      if (o.clear) for (const g of grounds) if (g.mesh.visible) { g.mesh.visible = false; hid.push(g.mesh); }
+      const shot = (behind) => {
+        renderer.setClearColor(behind, 1);
+        render();
+        const c = document.createElement("canvas"); c.width = cv.width; c.height = cv.height;
+        const c2 = c.getContext("2d", { willReadFrequently: !!o.clear });
+        c2.fillStyle = "#000"; c2.fillRect(0, 0, c.width, c.height);
+        c2.drawImage(cv, 0, 0);                                          // in the same task as the drawing: the buffer is still there
+        return c;
+      };
+      out = shot(0x000000);
+      if (o.clear) out = cut(out, shot(0xffffff));
     } finally {
+      pick = null; lens = null; camera.fov = FOV;
+      for (const m of hid) m.visible = true;
+      renderer.setClearColor(0x000000, 1);
       cw = keep.cw; ch = keep.ch; ox = keep.ox; oy = keep.oy; dpr = keep.dpr;
       renderer.setSize(keep.w, keep.h, false);
       render(); dirty = false; V.ms = keep.ms;

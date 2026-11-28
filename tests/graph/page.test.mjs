@@ -356,3 +356,28 @@ test("without a worker, or when it fails, the page solves on its own thread", as
   const S = page({ thread: "" });
   S.demo(); assert.equal(S.thread, "page"); assert.equal(S.workers.length, 0);
 });
+
+test("previews with a colour an item, Display tags as marks, MD Slider and Control Knob kept in the file", () => {
+  const G = page(), row = (k) => G.ROW.get(k);
+  const pass = G.add(row("motus/Source/Pass"), 0, 0), cols = G.add(row("Params/Input/Panel"), 0, 100), pre = G.add(row("Display/Preview/Custom Preview"), 200, 0);
+  const pad = G.add(row("Params/Input/MD Slider"), 0, 200), knob = G.add(row("Params/Input/Control Knob"), 0, 320), list = G.add(row("Display/Vector/Point List"), 200, 200);
+  cols.text = "255,0,0\n0,255,0";
+  G.connect(pass.id, 0, pre.id, 0); G.connect(cols.id, 0, pre.id, 1); G.connect(pad.id, 0, list.id, 0);
+  G.touch();
+  const d = G.draws.find((x) => x.id === pre.id), m = G.draws.find((x) => x.id === list.id);
+  assert.equal(d.tint, 0xff0000);                                   // the first colour, as before
+  assert.deepEqual(Array.from(d.tints), [255, 0, 0, 255, 0, 255, 0, 255]);      // and one a path: a Panel's lines read as colours
+  assert.deepEqual(m.marks.labels, [{ at: [0.5, 0.5, 0], text: "0", colour: null }]);
+  const same = m.marks, tints = d.tints;
+  G.touch();
+  assert.equal(G.draws.find((x) => x.id === list.id).marks, same);  // nothing came in anew: the same marks, the view keeps what it built
+  assert.equal(G.draws.find((x) => x.id === pre.id).tints, tints);
+  assert.equal(G.hold(pad, "px", 0.75), true);
+  assert.deepEqual(G.draws.find((x) => x.id === list.id).marks.labels[0].at, [0.75, 0.5, 0]);
+  G.hold(knob, "value", 7.5);
+  assert.deepEqual(Array.from(G.value(knob.id, 0).values), [7.5]);
+  const H = page();
+  assert.ok(H.load(G.save()));
+  assert.deepEqual([by(H, "MD Slider").px, by(H, "MD Slider").py, by(H, "Control Knob").value, by(H, "Control Knob").max], [0.75, 0.5, 7.5, 10]);
+  assert.deepEqual([by(H, "MD Slider").kind, by(H, "Control Knob").kind], ["pad", "knob"]);
+});

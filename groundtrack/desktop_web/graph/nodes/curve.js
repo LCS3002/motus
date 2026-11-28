@@ -37,7 +37,7 @@ export function nurbsPts(nc, tol = FINE) {
   const cut = (a, pa, b, pb, depth) => {
     const m = (a + b) / 2, pm = nurbsAt(nc, m), q1 = nurbsAt(nc, (a + m) / 2), q3 = nurbsAt(nc, (m + b) / 2), ab = sub(pb, pa), L = len(ab) || 1;
     const off = (q) => len(cross(sub(q, pa), ab)) / L, turn = len(ab) > 0 ? Math.max(off(pm), off(q1), off(q3)) : len(sub(pm, pa));
-    if (depth < 14 && (turn > tol || depth < 2 || len(sub(pm, pa)) + len(sub(pb, pm)) > 1.002 * len(ab) + 1e-12)) { cut(a, pa, m, pm, depth + 1); cut(m, pm, b, pb, depth + 1); }
+    if (depth < 14 && (turn > tol || depth < 2 || len(sub(q1, pa)) + len(sub(pm, q1)) + len(sub(q3, pm)) + len(sub(pb, q3)) > 1.002 * len(ab) + 1e-12)) { cut(a, pa, m, pm, depth + 1); cut(m, pm, b, pb, depth + 1); }      // the quarters' length too: where it runs back along itself
     else { us.push(b); out.push(pb); }
   };
   for (let k = nc.degree; k < nc.cp.length / 3; k++) { const a = nc.knots[k], b = nc.knots[k + 1]; if (b > a) cut(a, out[out.length - 1], b, nurbsAt(nc, b), nc.degree === 1 ? 99 : 0); }
@@ -248,12 +248,15 @@ gh("Curve/Util/Flip Curve", { form: E, run: ([c, g]) => {      // with a guide: 
   need(c);
   if (g !== undefined) {
     if (closed(c) && g.points === 2) return [c, 0];                    // Grasshopper: "A closed curve cannot be compared to a linear guide"
+    const way = (q) => { const P = pts(q); let s = 0; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; s += a[0] * b[1] - b[0] * a[1]; } return Math.abs(s) > 1e-9 ? Math.sign(s) : 0; };
+    const gw = g.points > 2 ? way(g) : 0;
+    if (gw) return way(c) === -gw || (!way(c) && gw < 0) ? flipOf(c) : [c, 0];      // a guide that bends: flipped unless both go round the same way seen from above (each closed by a line from its end to its start; a straight curve goes anticlockwise), read from Grasshopper's answers
     const mid = (c.points - 1) / 2, t = closest(g, at(c, mid)).t;
     if (dot(tangent(c, mid), tangent(g, Math.max(t - 1e-9, 0))) > 1e-9) return [c, 0];      // nearest at a corner of the guide: the side that arrives there
   }
-  const n = c.points;
-  return [follow(c, Uint32Array.from({ length: n }, (_, i) => n - 1 - i), Uint32Array.of(0, n), [0]), 1];
+  return flipOf(c);
 } });
+function flipOf(c) { const n = c.points; return [follow(c, Uint32Array.from({ length: n }, (_, i) => n - 1 - i), Uint32Array.of(0, n), [0]), 1]; }
 gh("Curve/Util/Curve To Polyline", { form: E, run: ([c, , , emin, emax]) => {      // a polyline already: only its edges longer than E+ are cut, never shorter than E-
   const d = distances(need(c)), ts = [0];
   for (let i = 0; i < c.points - 1; i++) {
@@ -322,6 +325,22 @@ function uncrossed(Q, shut, uv) {
   const seq = [];
   for (let s = 0; s < segs; s++) { seq.push({ ...Q[s], seg: s }); for (const h of hits[s].sort((p, q) => p.at - q.at)) seq.push({ ...h, seg: s }); }
   if (!shut) seq.push({ ...Q[m - 1], seg: -1 });
+  if (!shut) {                                                          // open: of the loops that overlap, those cut out that leave the shortest way from start to end
+    const first = new Map(), spans = [], run = [0];
+    seq.forEach((e, k) => { if (k) run.push(run[k - 1] + Math.hypot(e.u - seq[k - 1].u, e.v - seq[k - 1].v)); if (e.id !== undefined) { if (first.has(e.id)) spans.push([first.get(e.id), k]); else first.set(e.id, k); } });
+    spans.sort((a, b) => a[1] - b[1]);
+    const best = [0], pick = [null];                                    // best[m]: the most cut out by the spans that end at or before the m-th end
+    spans.forEach(([a, b], m) => {
+      let p = m - 1; while (p >= 0 && spans[p][1] > a) p--;
+      const w = run[b] - run[a] + best[p + 1];
+      if (w > best[m] + 1e-12) { best.push(w); pick.push([m, p]); } else { best.push(best[m]); pick.push(pick[m]); }
+    });
+    const cut = [];
+    for (let s = pick[spans.length]; s; s = pick[s[1] + 1]) cut.push(spans[s[0]]);
+    const skip = new Uint8Array(seq.length), ends = new Set();
+    for (const [a, b] of cut) { for (let k = a + 1; k <= b; k++) skip[k] = 1; ends.add(a); }
+    return [seq.filter((e, k) => !skip[k] && (e.id === undefined || ends.has(k)))];       // a crossing left on a straight piece is no corner
+  }
   const path = [], loops = [], seen = new Map();
   for (const e of seq) {
     if (e.id !== undefined && seen.has(e.id)) {                         // back at a crossing: what lies between is a loop
@@ -336,6 +355,18 @@ function uncrossed(Q, shut, uv) {
   const rings = [path, ...loops].filter((r) => r.length > 2 && Math.sign(area(r, (q) => q.u, (q) => q.v)) === way && !r.some((q) => back[q.seg]));
   if (!rings.length) throw new Error("Curve offset failed.");
   return rings;
+}
+/** An open offset with a side that runs backwards (a step shorter than the offset): that side goes and the two
+    beside it meet, the cut corner trimmed against the far side (Grasshopper's). */
+function trimmed(Q, uv) {
+  for (let k = 1, n = 0; k + 2 < Q.length && n < 1000; k++) {
+    const a = Q[k], b = Q[k + 1], i = a.i;
+    if (b.i !== i + 1 || (b.u - a.u) * (uv[i + 1][0] - uv[i][0]) + (b.v - a.v) * (uv[i + 1][1] - uv[i][1]) >= -1e-12) continue;
+    const p = Q[k - 1], q = Q[k + 2], rx = a.u - p.u, ry = a.v - p.v, sx = q.u - b.u, sy = q.v - b.v, den = rx * sy - ry * sx;
+    if (Math.abs(den) < 1e-12) continue;
+    const s = ((b.u - p.u) * sy - (b.v - p.v) * sx) / den;
+    Q.splice(k, 2, { u: p.u + rx * s, v: p.v + ry * s, z: a.z, i: b.i }); k = 0; n++;      // the next side may run backwards now too
+  }
 }
 const FLAT = [0, 0, 0, 1, 0, 0, 0, 1, 0];
 /** A polyline moved sideways by d in a plane (to the right of its direction, seen against the z of the plane):
@@ -372,7 +403,7 @@ export function offset(c, d, p, corner) {
   if (shut && runs.length === 1) { let k = 0; while (k < runs[0].length && runs[0][k].i === 0) k++; if (k > 1 && k < runs[0].length) runs[0].push(...runs[0].splice(0, k - 1)); }      // a cut first corner: it starts after it
   let out = runs;
   if (corner === 0) { if (shut && runs.length > 1) { runs[runs.length - 1].push(...runs[0]); runs.shift(); } else if (shut) runs[0].push({ ...runs[0][0], i: n - 1 }); }
-  else { out = uncrossed(runs[0], shut, uv); if (shut) for (const r of out) r.push({ ...r[0], i: r[0].i === 0 ? n - 1 : r[0].i }); }
+  else { if (!shut && (corner === 1 || corner === 4)) trimmed(runs[0], uv); out = uncrossed(runs[0], shut, uv); if (shut) for (const r of out) r.push({ ...r[0], i: r[0].i === 0 ? n - 1 : r[0].i }); }
   return out.map((r) => follow(c, Uint32Array.from(r, (q) => q.i), Uint32Array.of(0, r.length), [0]).keep(Float32Array.from(r.flatMap((q) => add(add(add(o, mul(x, q.u)), mul(y, q.v)), mul(z, q.z))))));
 }
 gh("Curve/Util/Offset Curve", { form: E, run: ([c, d, p, corner]) => {      // no plane: the ground plan (Grasshopper wants a plane for a curve that is not flat; a path over terrain is not)
@@ -413,18 +444,26 @@ gh("Curve/Util/Join Curves", { form: E, run: ([cs, keep]) => {             // en
   const left = Array.from(cs).map((c, k) => ({ c: need(c), k, turned: false })), near = (p, q) => len(sub(p, q)) < 1e-6, out = [];      // the last piece of a chain in the list keeps its direction (Grasshopper's)
   const turn = (q) => ({ c: flipped(q.c), k: q.k, turned: !q.turned });
   while (left.length) {
-    let chain = [left.shift()], grew = true;
-    while (grew) {
-      grew = false;
+    let chain = [left.shift()];
+    for (;;) {                                                          // of the pieces that fit at an end, the one that carries on straightest (three at a point: Grasshopper's)
+      let best = null;
       for (let i = 0; i < left.length; i++) {
-        const q = left[i], c = q.c, s = at(chain[0].c, 0), last = chain[chain.length - 1].c, e = at(last, last.points - 1), cs0 = at(c, 0), ce = at(c, c.points - 1);
-        if (near(e, cs0)) chain.push(q); else if (near(s, ce)) chain.unshift(q);
-        else if (!keep && near(e, ce)) chain.push(turn(q)); else if (!keep && near(s, cs0)) chain.unshift(turn(q));
-        else continue;
-        left.splice(i, 1); grew = true; break;
+        const q = left[i], c = q.c, first = chain[0].c, last = chain[chain.length - 1].c, s = at(first, 0), e = at(last, last.points - 1), cs0 = at(c, 0), ce = at(c, c.points - 1);
+        const te = tangent(last, last.points - 2), ts = tangent(first, 0), a = tangent(c, 0), b = tangent(c, c.points - 2);
+        for (const [ok, end, flip, d] of [[near(e, cs0), 1, 0, dot(te, a)], [near(s, ce), 0, 0, dot(ts, b)], [!keep && near(e, ce), 1, 1, -dot(te, b)], [!keep && near(s, cs0), 0, 1, -dot(ts, a)]])
+          if (ok && (!best || d > best.d + 1e-9)) best = { i, end, flip, d };
       }
+      if (!best) break;
+      const q = left.splice(best.i, 1)[0], p = best.flip ? turn(q) : q;
+      if (best.end) chain.push(p); else chain.unshift(p);
     }
     if (chain.length > 1 && !keep && chain.reduce((a, b) => (b.k > a.k ? b : a)).turned) chain = chain.reverse().map(turn);
+    const last = chain[chain.length - 1].c;
+    if (chain.length > 2 && near(at(chain[0].c, 0), at(last, last.points - 1))) {      // a ring: it starts where its two pieces latest in the list meet (Grasshopper's)
+      let j = 0, key = -1;
+      chain.forEach((q, k) => { const p = chain[(k - 1 + chain.length) % chain.length], v = Math.min(p.k, q.k) * 1e6 + Math.max(p.k, q.k); if (v > key) { key = v; j = k; } });
+      chain = chain.slice(j).concat(chain.slice(0, j));
+    }
     out.push(chain.map((q) => q.c).reduce((a, b) => joined(a, b)));
   }
   return [out];

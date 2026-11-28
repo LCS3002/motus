@@ -67,3 +67,15 @@ test("fast enough: ten steps on 100 000 points under 8 ms", () => {
   console.log(`TIMES an expression of ten steps on 100 000 points: ${best.toFixed(2)} ms`);
   assert.ok(best < 8, best.toFixed(2) + " ms");
 });
+
+test("as Grasshopper: & joins as text, x.x is a coordinate, % keeps the sign of the first", () => {
+  const run = (text, env) => compile(text).run(env || {}, 1);
+  assert.deepEqual(run("x & y", { x: "a", y: "b" }), { kind: "text", values: ["ab"] });
+  assert.deepEqual(run("x & 1.5 & \"m\"", { x: "h " }).values, ["h 1.5m"]);
+  assert.equal(run("x.x + x.z * 10", { x: [1, 2, 3] }).values[0], 31);
+  assert.equal(run("{4, 5, 6}.y").values[0], 5);
+  assert.throws(() => run("x.x", { x: 2 }), /point or a vector/);
+  assert.throws(() => compile("x.w"), /x, y or z/);
+  assert.deepEqual([run("-7 % 3").values[0], run("7 % 3").values[0], run("mod(-7, 3)").values[0]], [-1, 1, 2]);
+  assert.equal(run("1.5 + .5").values[0], 2);                         // a number's own point is still a number's
+});

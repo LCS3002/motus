@@ -1,0 +1,16 @@
+{
+  "Curve/Analysis/Extremes · by hand 1": "a curve flat in the plane: every point is highest and lowest; Grasshopper gives a point along a segment (3.03, 1.46) by a rule not learnt, here the first corner",
+  "Curve/Analysis/Extremes · by hand 4": "a closed curve flat in the plane: Grasshopper gives the second corner for both, here the first",
+  "Curve/Primitive/Circle Fit · by hand 1": "the circle agrees (centre, radius, deviation); where it starts and which way round comes from Rhino's plane fit, whose axes are not learnt",
+  "Curve/Primitive/Circle Fit · by hand 2": "the circle agrees (centre, radius, deviation); its start and direction come from Rhino's plane fit, not learnt",
+  "Curve/Primitive/Circle Fit · by hand 3": "the circle agrees (centre, radius, deviation); its start and direction come from Rhino's plane fit, not learnt",
+  "Curve/Spline/Interpolate (t) · trees": "through two points with both tangents: Rhino chooses the two handles' lengths by a rule not learnt (here a third of the chord each)",
+  "Curve/Spline/Interpolate (t) · by hand 5": "through two points with both tangents: Rhino's handles are unequal (1.57 and 1.43 on a chord of 3.61), a rule not learnt",
+  "Curve/Spline/Kinky Curve · lists": "degree 2 and 5: Rhino's interpolation of those degrees is not built here (1 and 3 only)",
+  "Curve/Spline/Kinky Curve · trees": "degree 2 and 5: Rhino's interpolation of those degrees is not built here (1 and 3 only)",
+  "Curve/Util/Fillet Distance · lists": "a distance longer than a side: Grasshopper's answer is a short broken piece of the curve's end; here the corners it cannot round are left sharp",
+  "Curve/Util/Fillet Distance · trees": "a distance longer than a side: Grasshopper's answer is a short broken piece of the curve's end; here the corners are left sharp",
+  "Curve/Util/Project Curve · by hand 1": "Grasshopper's Project takes a Brep and refuses a mesh (it gives nothing); here a surface is a mesh, so the curve is projected onto it",
+  "Curve/Util/Project Curve · by hand 2": "Grasshopper's Project refuses a mesh (it gives nothing); here the curve is projected onto the mesh",
+  "Curve/Util/Project Curve · by hand 3": "Grasshopper's Project refuses a mesh (it gives nothing); here the curve is projected onto the mesh"
+}

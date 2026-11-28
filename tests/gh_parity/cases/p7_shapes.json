@@ -1,0 +1,17963 @@
+[
+{
+"name": "Vector/Grid/Populate 2D · by hand 1",
+"component": "e2d958e8-9f08-44f7-bf47-a684882d0b2a",
+"key": "Vector/Grid/Populate 2D",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+]
+},
+{
+"name": "Vector/Grid/Populate 2D · by hand 2",
+"component": "e2d958e8-9f08-44f7-bf47-a684882d0b2a",
+"key": "Vector/Grid/Populate 2D",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+]
+},
+{
+"name": "Vector/Grid/Populate 2D · by hand 3",
+"component": "e2d958e8-9f08-44f7-bf47-a684882d0b2a",
+"key": "Vector/Grid/Populate 2D",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+]
+},
+{
+"name": "Vector/Grid/Populate 2D · by hand 4",
+"component": "e2d958e8-9f08-44f7-bf47-a684882d0b2a",
+"key": "Vector/Grid/Populate 2D",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+10
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+]
+},
+{
+"name": "Vector/Grid/Populate 2D · by hand 5",
+"component": "e2d958e8-9f08-44f7-bf47-a684882d0b2a",
+"key": "Vector/Grid/Populate 2D",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+5
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0
+],
+[
+3,
+2,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Grid/Populate 2D · by hand 6",
+"component": "e2d958e8-9f08-44f7-bf47-a684882d0b2a",
+"key": "Vector/Grid/Populate 2D",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+2,
+3
+],
+[
+1,
+6,
+3
+],
+[
+1,
+6,
+6
+],
+[
+1,
+2,
+6
+],
+[
+1,
+2,
+3
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+20
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+},
+null
+]
+},
+{
+"name": "Vector/Grid/Populate 2D · by hand 7",
+"component": "e2d958e8-9f08-44f7-bf47-a684882d0b2a",
+"key": "Vector/Grid/Populate 2D",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+]
+},
+{
+"name": "Vector/Grid/Populate 2D · by hand 8",
+"component": "e2d958e8-9f08-44f7-bf47-a684882d0b2a",
+"key": "Vector/Grid/Populate 2D",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Grid/Populate 3D · by hand 1",
+"component": "e202025b-dc8e-4c51-ae19-4415b172886f",
+"key": "Vector/Grid/Populate 3D",
+"inputs": [
+{
+"type": "box",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+4,
+0,
+3,
+0,
+2
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+]
+},
+{
+"name": "Vector/Grid/Populate 3D · by hand 2",
+"component": "e202025b-dc8e-4c51-ae19-4415b172886f",
+"key": "Vector/Grid/Populate 3D",
+"inputs": [
+{
+"type": "box",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+4,
+0,
+3,
+0,
+2
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+]
+},
+{
+"name": "Vector/Grid/Populate 3D · by hand 3",
+"component": "e202025b-dc8e-4c51-ae19-4415b172886f",
+"key": "Vector/Grid/Populate 3D",
+"inputs": [
+{
+"type": "box",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+4,
+0,
+3,
+0,
+2
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+10
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+]
+},
+{
+"name": "Vector/Grid/Populate 3D · by hand 4",
+"component": "e202025b-dc8e-4c51-ae19-4415b172886f",
+"key": "Vector/Grid/Populate 3D",
+"inputs": [
+{
+"type": "box",
+"tree": {
+"{0}": [
+[
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1,
+-1,
+1,
+0,
+2,
+0,
+3
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+15
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+4
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Grid/Populate 3D · by hand 5",
+"component": "e202025b-dc8e-4c51-ae19-4415b172886f",
+"key": "Vector/Grid/Populate 3D",
+"inputs": [
+{
+"type": "box",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+4,
+0,
+3,
+0,
+2
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+]
+},
+{
+"name": "Vector/Grid/Populate Geometry · by hand 1",
+"component": "c8cb6a5c-2ffd-4095-ba2a-5c35015e09e4",
+"key": "Vector/Grid/Populate Geometry",
+"inputs": [
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+]
+},
+{
+"name": "Vector/Grid/Populate Geometry · by hand 2",
+"component": "c8cb6a5c-2ffd-4095-ba2a-5c35015e09e4",
+"key": "Vector/Grid/Populate Geometry",
+"inputs": [
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+10
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+]
+},
+{
+"name": "Vector/Grid/Populate Geometry · by hand 3",
+"component": "c8cb6a5c-2ffd-4095-ba2a-5c35015e09e4",
+"key": "Vector/Grid/Populate Geometry",
+"inputs": [
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+]
+],
+"f": [
+[
+0,
+1,
+2
+],
+[
+0,
+2,
+3
+]
+]
+}
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+5
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+]
+},
+{
+"name": "Vector/Grid/Populate Geometry · by hand 4",
+"component": "c8cb6a5c-2ffd-4095-ba2a-5c35015e09e4",
+"key": "Vector/Grid/Populate Geometry",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+]
+},
+{
+"name": "Vector/Grid/Populate Geometry · by hand 5",
+"component": "c8cb6a5c-2ffd-4095-ba2a-5c35015e09e4",
+"key": "Vector/Grid/Populate Geometry",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+8
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+]
+},
+{
+"name": "Vector/Grid/Populate Geometry · by hand 6",
+"component": "c8cb6a5c-2ffd-4095-ba2a-5c35015e09e4",
+"key": "Vector/Grid/Populate Geometry",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-1,
+2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+2,
+5,
+0
+],
+[
+6,
+5,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+5
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+]
+},
+{
+"name": "Vector/Grid/Populate Geometry · by hand 7",
+"component": "c8cb6a5c-2ffd-4095-ba2a-5c35015e09e4",
+"key": "Vector/Grid/Populate Geometry",
+"inputs": [
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+1,
+1,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+4
+],
+[
+1,
+2,
+4
+],
+[
+2,
+3,
+4
+],
+[
+3,
+0,
+4
+]
+]
+}
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+12
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Point/Pull Point · by hand 1",
+"component": "902289da-28dc-454b-98d4-b8f8aa234516",
+"key": "Vector/Point/Pull Point",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+5
+]
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+},
+{
+"name": "Vector/Point/Pull Point · by hand 2",
+"component": "902289da-28dc-454b-98d4-b8f8aa234516",
+"key": "Vector/Point/Pull Point",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+2,
+1,
+1
+]
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+},
+{
+"name": "Vector/Point/Pull Point · by hand 3",
+"component": "902289da-28dc-454b-98d4-b8f8aa234516",
+"key": "Vector/Point/Pull Point",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+10,
+1,
+1
+]
+]
+}
+},
+[
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+10,
+10,
+10
+],
+[
+14,
+10,
+10
+],
+[
+14,
+13,
+10
+],
+[
+10,
+13,
+10
+],
+[
+10,
+10,
+12
+],
+[
+14,
+10,
+12
+],
+[
+14,
+13,
+12
+],
+[
+10,
+13,
+12
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+]
+},
+{
+"name": "Vector/Point/Pull Point · by hand 4",
+"component": "902289da-28dc-454b-98d4-b8f8aa234516",
+"key": "Vector/Point/Pull Point",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+3
+]
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+1,
+1,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+4
+],
+[
+1,
+2,
+4
+],
+[
+2,
+3,
+4
+],
+[
+3,
+0,
+4
+]
+]
+}
+]
+}
+}
+]
+},
+{
+"name": "Vector/Point/Pull Point · by hand 5",
+"component": "902289da-28dc-454b-98d4-b8f8aa234516",
+"key": "Vector/Point/Pull Point",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+12,
+12,
+12
+]
+]
+}
+},
+[
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+10,
+10,
+10
+],
+[
+14,
+10,
+10
+],
+[
+14,
+13,
+10
+],
+[
+10,
+13,
+10
+],
+[
+10,
+10,
+12
+],
+[
+14,
+10,
+12
+],
+[
+14,
+13,
+12
+],
+[
+10,
+13,
+12
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+]
+},
+{
+"name": "Vector/Point/Project Point · by hand 1",
+"component": "5184b8cb-b71e-4def-a590-cd2c9bc58906",
+"key": "Vector/Point/Project Point",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+5
+]
+]
+}
+},
+{
+"type": "vector",
+"tree": {
+"{0}": [
+[
+0,
+0,
+-1
+]
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+},
+{
+"name": "Vector/Point/Project Point · by hand 2",
+"component": "5184b8cb-b71e-4def-a590-cd2c9bc58906",
+"key": "Vector/Point/Project Point",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+5
+]
+]
+}
+},
+{
+"type": "vector",
+"tree": {
+"{0}": [
+[
+0,
+0,
+1
+]
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+},
+{
+"name": "Vector/Point/Project Point · by hand 3",
+"component": "5184b8cb-b71e-4def-a590-cd2c9bc58906",
+"key": "Vector/Point/Project Point",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+-5
+]
+]
+}
+},
+{
+"type": "vector",
+"tree": {
+"{0}": [
+[
+0,
+0,
+1
+]
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+},
+{
+"name": "Vector/Point/Project Point · by hand 4",
+"component": "5184b8cb-b71e-4def-a590-cd2c9bc58906",
+"key": "Vector/Point/Project Point",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+5
+]
+]
+}
+},
+{
+"type": "vector",
+"tree": {
+"{0}": [
+[
+0,
+0,
+-1
+]
+]
+}
+},
+[
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+1,
+1,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+4
+],
+[
+1,
+2,
+4
+],
+[
+2,
+3,
+4
+],
+[
+3,
+0,
+4
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+]
+},
+{
+"name": "Vector/Point/Project Point · by hand 5",
+"component": "5184b8cb-b71e-4def-a590-cd2c9bc58906",
+"key": "Vector/Point/Project Point",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+10,
+10,
+5
+]
+]
+}
+},
+{
+"type": "vector",
+"tree": {
+"{0}": [
+[
+0,
+0,
+-1
+]
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+},
+{
+"name": "Vector/Point/Project Point · by hand 6",
+"component": "5184b8cb-b71e-4def-a590-cd2c9bc58906",
+"key": "Vector/Point/Project Point",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+1
+]
+]
+}
+},
+{
+"type": "vector",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+]
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+},
+{
+"name": "Vector/Point/Project Point · by hand 7",
+"component": "5184b8cb-b71e-4def-a590-cd2c9bc58906",
+"key": "Vector/Point/Project Point",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+5
+]
+]
+}
+},
+{
+"type": "vector",
+"tree": {
+"{0}": [
+[
+0,
+0,
+-2
+]
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+]
+],
+"f": [
+[
+0,
+1,
+2
+],
+[
+0,
+2,
+3
+]
+]
+}
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 1",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+1,
+1,
+1
+],
+[
+0.5,
+-2,
+0.3
+],
+[
+4,
+4,
+4
+],
+[
+0,
+0,
+0
+],
+[
+-1.5,
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 2",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+2,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+-2
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+1,
+1,
+1
+],
+[
+0.5,
+-2,
+0.3
+],
+[
+4,
+4,
+4
+],
+[
+0,
+0,
+0
+],
+[
+-1.5,
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 3",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+3
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+3
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+1,
+1,
+1
+],
+[
+0.5,
+-2,
+0.3
+],
+[
+4,
+4,
+4
+],
+[
+0,
+0,
+0
+],
+[
+-1.5,
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 4",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+{
+"type": "box",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+-1,
+1,
+-1,
+1,
+-1,
+1
+]
+]
+}
+}
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+1,
+1,
+1
+],
+[
+0.5,
+-2,
+0.3
+],
+[
+4,
+4,
+4
+],
+[
+0,
+0,
+0
+],
+[
+-1.5,
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 5",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+1,
+1,
+1
+],
+[
+0.5,
+-2,
+0.3
+],
+[
+4,
+4,
+4
+],
+[
+0,
+0,
+0
+],
+[
+-1.5,
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 6",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+null,
+null,
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+1,
+1,
+1
+],
+[
+0.5,
+-2,
+0.3
+],
+[
+4,
+4,
+4
+],
+[
+0,
+0,
+0
+],
+[
+-1.5,
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 7",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+1
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2.5
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+1,
+1,
+1
+],
+[
+0.5,
+-2,
+0.3
+],
+[
+4,
+4,
+4
+],
+[
+0,
+0,
+0
+],
+[
+-1.5,
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 8",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "8cc9eb88-26a7-4baa-a896-13e5fc12416a",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+1,
+1,
+1
+],
+[
+0.5,
+-2,
+0.3
+],
+[
+4,
+4,
+4
+],
+[
+0,
+0,
+0
+],
+[
+-1.5,
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 9",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "8cc9eb88-26a7-4baa-a896-13e5fc12416a",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+-0.5
+]
+}
+},
+{
+"type": "box",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+-1,
+1,
+-1,
+1,
+-1,
+1
+]
+]
+}
+}
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+1,
+1,
+1
+],
+[
+0.5,
+-2,
+0.3
+],
+[
+4,
+4,
+4
+],
+[
+0,
+0,
+0
+],
+[
+-1.5,
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 10",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "8cc9eb88-26a7-4baa-a896-13e5fc12416a",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+1
+],
+[
+1,
+5,
+4
+]
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+1,
+1,
+1
+],
+[
+0.5,
+-2,
+0.3
+],
+[
+4,
+4,
+4
+],
+[
+0,
+0,
+0
+],
+[
+-1.5,
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 11",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "4b59e893-d4ee-4e31-ae24-a489611d1088",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+1,
+1,
+1
+],
+[
+0.5,
+-2,
+0.3
+],
+[
+4,
+4,
+4
+],
+[
+0,
+0,
+0
+],
+[
+-1.5,
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 12",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "4b59e893-d4ee-4e31-ae24-a489611d1088",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+1,
+2,
+3,
+0,
+1,
+0,
+0,
+0,
+1
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+-2
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+1,
+1,
+1
+],
+[
+0.5,
+-2,
+0.3
+],
+[
+4,
+4,
+4
+],
+[
+0,
+0,
+0
+],
+[
+-1.5,
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 13",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "4b59e893-d4ee-4e31-ae24-a489611d1088",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+3
+]
+}
+},
+{
+"type": "box",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+-1,
+1,
+-1,
+1,
+-1,
+1
+]
+]
+}
+}
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+1,
+1,
+1
+],
+[
+0.5,
+-2,
+0.3
+],
+[
+4,
+4,
+4
+],
+[
+0,
+0,
+0
+],
+[
+-1.5,
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 14",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "4b59e893-d4ee-4e31-ae24-a489611d1088",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+1,
+1,
+1,
+0.6,
+0.8,
+0,
+-0.8,
+0.6,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+3
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+1,
+1,
+1
+],
+[
+0.5,
+-2,
+0.3
+],
+[
+4,
+4,
+4
+],
+[
+0,
+0,
+0
+],
+[
+-1.5,
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 15",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+1,
+2,
+0
+]
+]
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+1,
+1,
+1
+],
+[
+0.5,
+-2,
+0.3
+],
+[
+4,
+4,
+4
+],
+[
+0,
+0,
+0
+],
+[
+-1.5,
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 16",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+1
+],
+[
+1,
+5,
+4
+]
+]
+]
+}
+},
+{
+"type": "box",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+-1,
+1,
+-1,
+1,
+-1,
+1
+]
+]
+}
+}
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+1,
+1,
+1
+],
+[
+0.5,
+-2,
+0.3
+],
+[
+4,
+4,
+4
+],
+[
+0,
+0,
+0
+],
+[
+-1.5,
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 17",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "d9a6fbd2-2e9f-472e-8147-33bf0233a115",
+"inputs": [
+[
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "node",
+"component": "8cc9eb88-26a7-4baa-a896-13e5fc12416a",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+],
+"out": 0
+}
+]
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+1,
+1,
+1
+],
+[
+0.5,
+-2,
+0.3
+],
+[
+4,
+4,
+4
+],
+[
+0,
+0,
+0
+],
+[
+-1.5,
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 18",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "d9a6fbd2-2e9f-472e-8147-33bf0233a115",
+"inputs": [
+[
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "node",
+"component": "4b59e893-d4ee-4e31-ae24-a489611d1088",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+1,
+2,
+0
+]
+]
+]
+}
+},
+null
+],
+"out": 0
+}
+]
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+1,
+1,
+1
+],
+[
+0.5,
+-2,
+0.3
+],
+[
+4,
+4,
+4
+],
+[
+0,
+0,
+0
+],
+[
+-1.5,
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 19",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "d9a6fbd2-2e9f-472e-8147-33bf0233a115",
+"inputs": [
+[
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+3,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+-1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+}
+]
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+1,
+1,
+1
+],
+[
+0.5,
+-2,
+0.3
+],
+[
+4,
+4,
+4
+],
+[
+0,
+0,
+0
+],
+[
+-1.5,
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 20",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "b27d53bc-e713-475d-81fd-71cdd8de2e58",
+"inputs": [
+{
+"type": "node",
+"component": "d9a6fbd2-2e9f-472e-8147-33bf0233a115",
+"inputs": [
+[
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "node",
+"component": "8cc9eb88-26a7-4baa-a896-13e5fc12416a",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+],
+"out": 0
+}
+]
+],
+"out": 0
+}
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 21",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "b27d53bc-e713-475d-81fd-71cdd8de2e58",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+}
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+0,
+3,
+0
+],
+[
+1,
+1,
+1
+],
+[
+0.5,
+-2,
+0.3
+],
+[
+4,
+4,
+4
+],
+[
+0,
+0,
+0
+],
+[
+-1.5,
+0.5,
+2
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Evaluate Field · by hand 22",
+"component": "a7c9f738-f8bd-4f64-8e7f-33341183e493",
+"key": "Vector/Field/Evaluate Field",
+"inputs": [
+{
+"type": "node",
+"component": "b27d53bc-e713-475d-81fd-71cdd8de2e58",
+"inputs": [
+{
+"type": "node",
+"component": "d9a6fbd2-2e9f-472e-8147-33bf0233a115",
+"inputs": [
+[
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "node",
+"component": "4b59e893-d4ee-4e31-ae24-a489611d1088",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+1,
+2,
+0
+]
+]
+]
+}
+},
+null
+],
+"out": 0
+}
+]
+],
+"out": 0
+}
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+1
+],
+[
+2,
+0,
+0
+],
+[
+0.5,
+0.5,
+3
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 1",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+10
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 2",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+10
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 3",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+10
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 4",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+10
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+4
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 5",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "4b59e893-d4ee-4e31-ae24-a489611d1088",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+2,
+0,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+20
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.1
+]
+}
+},
+null
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 6",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "8cc9eb88-26a7-4baa-a896-13e5fc12416a",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+15
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.2
+]
+}
+},
+null
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 7",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "d9a6fbd2-2e9f-472e-8147-33bf0233a115",
+"inputs": [
+[
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+3,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+-1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+}
+]
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.5,
+0.5,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+50
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.1
+]
+}
+},
+null
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 8",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+1,
+2,
+0
+]
+]
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.5
+]
+}
+},
+null
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 9",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+10
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.01
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 10",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+10
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 11",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+10
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.5
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+3
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 12",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "4b59e893-d4ee-4e31-ae24-a489611d1088",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+2,
+0,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+20
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 13",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "4b59e893-d4ee-4e31-ae24-a489611d1088",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+2,
+0,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+20
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+2
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 14",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "4b59e893-d4ee-4e31-ae24-a489611d1088",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+2,
+0,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+20
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+4
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 15",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+10
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 16",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+10
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+5
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 17",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+-1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+30
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+4
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 18",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+-1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+30
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 19",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+4
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 20",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+0
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+4
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Field Line · by hand 21",
+"component": "add6be3e-c57f-4740-96e4-5680abaa9169",
+"key": "Vector/Field/Field Line",
+"inputs": [
+{
+"type": "node",
+"component": "4b59e893-d4ee-4e31-ae24-a489611d1088",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.1
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+4
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Direction Display · by hand 1",
+"component": "5ba20fab-6d71-48ea-a98f-cb034db6bbdc",
+"key": "Vector/Field/Direction Display",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.2,
+0.5
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+-2
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+9
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Direction Display · by hand 2",
+"component": "5ba20fab-6d71-48ea-a98f-cb034db6bbdc",
+"key": "Vector/Field/Direction Display",
+"inputs": [
+{
+"type": "node",
+"component": "4b59e893-d4ee-4e31-ae24-a489611d1088",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+16
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Direction Display · by hand 3",
+"component": "5ba20fab-6d71-48ea-a98f-cb034db6bbdc",
+"key": "Vector/Field/Direction Display",
+"inputs": [
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+1,
+0,
+0
+]
+]
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Direction Display · by hand 4",
+"component": "5ba20fab-6d71-48ea-a98f-cb034db6bbdc",
+"key": "Vector/Field/Direction Display",
+"inputs": [
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Direction Display · by hand 5",
+"component": "5ba20fab-6d71-48ea-a98f-cb034db6bbdc",
+"key": "Vector/Field/Direction Display",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+2,
+3
+],
+[
+1,
+6,
+3
+],
+[
+1,
+6,
+6
+],
+[
+1,
+2,
+6
+],
+[
+1,
+2,
+3
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+4
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Perpendicular Display · by hand 1",
+"component": "bf106e4c-68f4-476f-b05b-9c15fb50e078",
+"key": "Vector/Field/Perpendicular Display",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.2,
+0.5
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+-2
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+9
+]
+}
+},
+null,
+null
+]
+},
+{
+"name": "Vector/Field/Perpendicular Display · by hand 2",
+"component": "bf106e4c-68f4-476f-b05b-9c15fb50e078",
+"key": "Vector/Field/Perpendicular Display",
+"inputs": [
+{
+"type": "node",
+"component": "4b59e893-d4ee-4e31-ae24-a489611d1088",
+"inputs": [
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+5
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+16
+]
+}
+},
+{
+"type": "colour",
+"tree": {
+"{0}": [
+[
+255,
+0,
+0,
+255
+]
+]
+}
+},
+{
+"type": "colour",
+"tree": {
+"{0}": [
+[
+0,
+0,
+255,
+255
+]
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Perpendicular Display · by hand 3",
+"component": "bf106e4c-68f4-476f-b05b-9c15fb50e078",
+"key": "Vector/Field/Perpendicular Display",
+"inputs": [
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+1.0,
+0,
+0
+]
+]
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null,
+null
+]
+},
+{
+"name": "Vector/Field/Perpendicular Display · by hand 4",
+"component": "bf106e4c-68f4-476f-b05b-9c15fb50e078",
+"key": "Vector/Field/Perpendicular Display",
+"inputs": [
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0.8660254037844386,
+0,
+0.5
+]
+]
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null,
+null
+]
+},
+{
+"name": "Vector/Field/Perpendicular Display · by hand 5",
+"component": "bf106e4c-68f4-476f-b05b-9c15fb50e078",
+"key": "Vector/Field/Perpendicular Display",
+"inputs": [
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0.5000000000000001,
+0,
+0.8660254037844386
+]
+]
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null,
+null
+]
+},
+{
+"name": "Vector/Field/Perpendicular Display · by hand 6",
+"component": "bf106e4c-68f4-476f-b05b-9c15fb50e078",
+"key": "Vector/Field/Perpendicular Display",
+"inputs": [
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0.0,
+0,
+1
+]
+]
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null,
+null
+]
+},
+{
+"name": "Vector/Field/Perpendicular Display · by hand 7",
+"component": "bf106e4c-68f4-476f-b05b-9c15fb50e078",
+"key": "Vector/Field/Perpendicular Display",
+"inputs": [
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+1.7320508075688772,
+0,
+1.0
+]
+]
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null,
+null
+]
+},
+{
+"name": "Vector/Field/Perpendicular Display · by hand 8",
+"component": "bf106e4c-68f4-476f-b05b-9c15fb50e078",
+"key": "Vector/Field/Perpendicular Display",
+"inputs": [
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0.8660254037844386,
+0,
+-0.5
+]
+]
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null,
+null
+]
+},
+{
+"name": "Vector/Field/Perpendicular Display · by hand 9",
+"component": "bf106e4c-68f4-476f-b05b-9c15fb50e078",
+"key": "Vector/Field/Perpendicular Display",
+"inputs": [
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0.0,
+0,
+-1
+]
+]
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null,
+null
+]
+},
+{
+"name": "Vector/Field/Scalar Display · by hand 1",
+"component": "55f9ce6a-490c-4f25-a536-a3d47b794752",
+"key": "Vector/Field/Scalar Display",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.2,
+0.5
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+-2
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+9
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Scalar Display · by hand 2",
+"component": "55f9ce6a-490c-4f25-a536-a3d47b794752",
+"key": "Vector/Field/Scalar Display",
+"inputs": [
+{
+"type": "node",
+"component": "8cc9eb88-26a7-4baa-a896-13e5fc12416a",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+25
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Scalar Display · by hand 3",
+"component": "55f9ce6a-490c-4f25-a536-a3d47b794752",
+"key": "Vector/Field/Scalar Display",
+"inputs": [
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0.1,
+0,
+0
+]
+]
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Scalar Display · by hand 4",
+"component": "55f9ce6a-490c-4f25-a536-a3d47b794752",
+"key": "Vector/Field/Scalar Display",
+"inputs": [
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0.5,
+0,
+0
+]
+]
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Scalar Display · by hand 5",
+"component": "55f9ce6a-490c-4f25-a536-a3d47b794752",
+"key": "Vector/Field/Scalar Display",
+"inputs": [
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+1,
+0,
+0
+]
+]
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Scalar Display · by hand 6",
+"component": "55f9ce6a-490c-4f25-a536-a3d47b794752",
+"key": "Vector/Field/Scalar Display",
+"inputs": [
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+]
+]
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Scalar Display · by hand 7",
+"component": "55f9ce6a-490c-4f25-a536-a3d47b794752",
+"key": "Vector/Field/Scalar Display",
+"inputs": [
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+5,
+0,
+0
+]
+]
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Scalar Display · by hand 8",
+"component": "55f9ce6a-490c-4f25-a536-a3d47b794752",
+"key": "Vector/Field/Scalar Display",
+"inputs": [
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+]
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Scalar Display · by hand 9",
+"component": "55f9ce6a-490c-4f25-a536-a3d47b794752",
+"key": "Vector/Field/Scalar Display",
+"inputs": [
+{
+"type": "node",
+"component": "d27cc1ea-9ef7-47bf-8ee2-c6662da0e3d9",
+"inputs": [
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+100,
+0,
+0
+]
+]
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Scalar Display · by hand 10",
+"component": "55f9ce6a-490c-4f25-a536-a3d47b794752",
+"key": "Vector/Field/Scalar Display",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+2
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+4
+]
+}
+}
+]
+},
+{
+"name": "Vector/Field/Tensor Display · by hand 1",
+"component": "08619b6d-f9c4-4cb2-adcd-90959f08dc0d",
+"key": "Vector/Field/Tensor Display",
+"inputs": [
+{
+"type": "node",
+"component": "cffdbaf3-8d33-4b38-9cad-c264af9fc3f4",
+"inputs": [
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0.3,
+0.2,
+0.5
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+-2
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+null
+],
+"out": 0
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+-2,
+0
+],
+[
+2,
+-2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+-2,
+2,
+0
+],
+[
+-2,
+-2,
+0
+]
+]
+]
+}
+},
+{
+"type": "integer",
+"tree": {
+"{0}": [
+9
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Contour · by hand 1",
+"component": "3b112fb6-3eba-42d2-ba75-0f903c18faab",
+"key": "Intersect/Mathematical/Contour",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"box": [
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+4,
+0,
+3,
+0,
+2
+]
+}
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "vector",
+"tree": {
+"{0}": [
+[
+0,
+0,
+1
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.5
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Contour · by hand 2",
+"component": "3b112fb6-3eba-42d2-ba75-0f903c18faab",
+"key": "Intersect/Mathematical/Contour",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+1,
+1,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+4
+],
+[
+1,
+2,
+4
+],
+[
+2,
+3,
+4
+],
+[
+3,
+0,
+4
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0.1
+]
+]
+}
+},
+{
+"type": "vector",
+"tree": {
+"{0}": [
+[
+0,
+0,
+1
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.3
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Contour · by hand 3",
+"component": "3b112fb6-3eba-42d2-ba75-0f903c18faab",
+"key": "Intersect/Mathematical/Contour",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"box": [
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+4,
+0,
+3,
+0,
+2
+]
+}
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+1,
+1,
+1
+]
+]
+}
+},
+{
+"type": "vector",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Contour · by hand 4",
+"component": "3b112fb6-3eba-42d2-ba75-0f903c18faab",
+"key": "Intersect/Mathematical/Contour",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"box": [
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+4,
+0,
+3,
+0,
+2
+]
+}
+]
+}
+},
+null,
+null,
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.75
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Contour · by hand 5",
+"component": "3b112fb6-3eba-42d2-ba75-0f903c18faab",
+"key": "Intersect/Mathematical/Contour",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+3,
+0,
+1
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+1,
+2
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "vector",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Contour · by hand 6",
+"component": "3b112fb6-3eba-42d2-ba75-0f903c18faab",
+"key": "Intersect/Mathematical/Contour",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"box": [
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+4,
+0,
+3,
+0,
+2
+]
+}
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0.25
+]
+]
+}
+},
+{
+"type": "vector",
+"tree": {
+"{0}": [
+[
+0,
+0,
+-1
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.5
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Contour · by hand 7",
+"component": "3b112fb6-3eba-42d2-ba75-0f903c18faab",
+"key": "Intersect/Mathematical/Contour",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"box": [
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+4,
+0,
+3,
+0,
+2
+]
+}
+]
+}
+},
+{
+"type": "point",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0
+]
+]
+}
+},
+{
+"type": "vector",
+"tree": {
+"{0}": [
+[
+0,
+0,
+1
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+5
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Contour (ex) · by hand 1",
+"component": "246cda78-5e88-4087-ba09-ae082bbc4af8",
+"key": "Intersect/Mathematical/Contour (ex)",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"box": [
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+4,
+0,
+3,
+0,
+2
+]
+}
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.5,
+1,
+1.5
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Mathematical/Contour (ex) · by hand 2",
+"component": "246cda78-5e88-4087-ba09-ae082bbc4af8",
+"key": "Intersect/Mathematical/Contour (ex)",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"box": [
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+4,
+0,
+3,
+0,
+2
+]
+}
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+null,
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.5,
+0.5,
+1
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Contour (ex) · by hand 3",
+"component": "246cda78-5e88-4087-ba09-ae082bbc4af8",
+"key": "Intersect/Mathematical/Contour (ex)",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"box": [
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+4,
+0,
+3,
+0,
+2
+]
+}
+]
+}
+},
+null,
+{
+"type": "number",
+"tree": {
+"{0}": [
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.3
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Contour (ex) · by hand 4",
+"component": "246cda78-5e88-4087-ba09-ae082bbc4af8",
+"key": "Intersect/Mathematical/Contour (ex)",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+1,
+1,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+4
+],
+[
+1,
+2,
+4
+],
+[
+2,
+3,
+4
+],
+[
+3,
+0,
+4
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+1,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+-0.5,
+0,
+0.5
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Mathematical/Contour (ex) · by hand 5",
+"component": "246cda78-5e88-4087-ba09-ae082bbc4af8",
+"key": "Intersect/Mathematical/Contour (ex)",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"box": [
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+4,
+0,
+3,
+0,
+2
+]
+}
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+3
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Mathematical/Contour (ex) · by hand 6",
+"component": "246cda78-5e88-4087-ba09-ae082bbc4af8",
+"key": "Intersect/Mathematical/Contour (ex)",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"box": [
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+4,
+0,
+3,
+0,
+2
+]
+}
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.5,
+1
+]
+}
+},
+{
+"type": "number",
+"tree": {
+"{0}": [
+0.25
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Contour (ex) · by hand 7",
+"component": "246cda78-5e88-4087-ba09-ae082bbc4af8",
+"key": "Intersect/Mathematical/Contour (ex)",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"box": [
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+4,
+0,
+3,
+0,
+2
+]
+}
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+},
+null,
+null
+]
+},
+{
+"name": "Intersect/Mathematical/Brep | Line · by hand 1",
+"component": "ed0742f9-6647-4d95-9dfd-9ad17080ae9c",
+"key": "Intersect/Mathematical/Brep | Line",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+-1,
+1,
+1
+],
+[
+5,
+1,
+1
+]
+]
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Intersect/Mathematical/Brep | Line · by hand 2",
+"component": "ed0742f9-6647-4d95-9dfd-9ad17080ae9c",
+"key": "Intersect/Mathematical/Brep | Line",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+1
+],
+[
+2,
+1,
+1
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Brep | Line · by hand 3",
+"component": "ed0742f9-6647-4d95-9dfd-9ad17080ae9c",
+"key": "Intersect/Mathematical/Brep | Line",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+-1,
+0,
+1
+],
+[
+5,
+0,
+1
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Brep | Line · by hand 4",
+"component": "ed0742f9-6647-4d95-9dfd-9ad17080ae9c",
+"key": "Intersect/Mathematical/Brep | Line",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+1,
+1,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+4
+],
+[
+1,
+2,
+4
+],
+[
+2,
+3,
+4
+],
+[
+3,
+0,
+4
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+-1
+],
+[
+1,
+1,
+3
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Brep | Line · by hand 5",
+"component": "ed0742f9-6647-4d95-9dfd-9ad17080ae9c",
+"key": "Intersect/Mathematical/Brep | Line",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+-1,
+-1,
+5
+],
+[
+5,
+5,
+5
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Brep | Line · by hand 6",
+"component": "ed0742f9-6647-4d95-9dfd-9ad17080ae9c",
+"key": "Intersect/Mathematical/Brep | Line",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"box": [
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+4,
+0,
+3,
+0,
+2
+]
+}
+]
+}
+},
+{
+"type": "line",
+"tree": {
+"{0}": [
+[
+[
+-1,
+1,
+1
+],
+[
+5,
+1,
+1
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Brep | Plane · by hand 1",
+"component": "4fe828e8-fa95-4cc5-9a8c-c33856ecc783",
+"key": "Intersect/Mathematical/Brep | Plane",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+1,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+],
+"defaults": true
+},
+{
+"name": "Intersect/Mathematical/Brep | Plane · by hand 2",
+"component": "4fe828e8-fa95-4cc5-9a8c-c33856ecc783",
+"key": "Intersect/Mathematical/Brep | Plane",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+1,
+1,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+4
+],
+[
+1,
+2,
+4
+],
+[
+2,
+3,
+4
+],
+[
+3,
+0,
+4
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+1,
+1,
+0.5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Brep | Plane · by hand 3",
+"component": "4fe828e8-fa95-4cc5-9a8c-c33856ecc783",
+"key": "Intersect/Mathematical/Brep | Plane",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+2,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Brep | Plane · by hand 4",
+"component": "4fe828e8-fa95-4cc5-9a8c-c33856ecc783",
+"key": "Intersect/Mathematical/Brep | Plane",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+5,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Brep | Plane · by hand 5",
+"component": "4fe828e8-fa95-4cc5-9a8c-c33856ecc783",
+"key": "Intersect/Mathematical/Brep | Plane",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"mesh": {
+"v": [
+[
+0,
+0,
+0
+],
+[
+3,
+0,
+1
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+1,
+2
+]
+]
+}
+}
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Mathematical/Brep | Plane · by hand 6",
+"component": "4fe828e8-fa95-4cc5-9a8c-c33856ecc783",
+"key": "Intersect/Mathematical/Brep | Plane",
+"inputs": [
+{
+"type": "brep",
+"tree": {
+"{0}": [
+{
+"box": [
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0,
+0,
+4,
+0,
+3,
+0,
+2
+]
+}
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+1,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Region/Trim with Region · by hand 1",
+"component": "3092caf0-7cf9-4885-bcc0-e635d878832a",
+"key": "Intersect/Region/Trim with Region",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+1,
+0
+],
+[
+6,
+3,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Region/Trim with Region · by hand 2",
+"component": "3092caf0-7cf9-4885-bcc0-e635d878832a",
+"key": "Intersect/Region/Trim with Region",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-1,
+2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+2,
+5,
+0
+],
+[
+6,
+5,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Region/Trim with Region · by hand 3",
+"component": "3092caf0-7cf9-4885-bcc0-e635d878832a",
+"key": "Intersect/Region/Trim with Region",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+3,
+2,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Region/Trim with Region · by hand 4",
+"component": "3092caf0-7cf9-4885-bcc0-e635d878832a",
+"key": "Intersect/Region/Trim with Region",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+5,
+5,
+0
+],
+[
+9,
+9,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Region/Trim with Region · by hand 5",
+"component": "3092caf0-7cf9-4885-bcc0-e635d878832a",
+"key": "Intersect/Region/Trim with Region",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-1,
+2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+2,
+5,
+0
+],
+[
+6,
+5,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+4,
+0
+],
+[
+4,
+4,
+0
+],
+[
+4,
+0,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Region/Trim with Region · by hand 6",
+"component": "3092caf0-7cf9-4885-bcc0-e635d878832a",
+"key": "Intersect/Region/Trim with Region",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+1,
+0
+],
+[
+6,
+3,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+6,
+0,
+0
+],
+[
+3,
+5,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Region/Trim with Region · by hand 7",
+"component": "3092caf0-7cf9-4885-bcc0-e635d878832a",
+"key": "Intersect/Region/Trim with Region",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-1,
+2,
+1
+],
+[
+5,
+2,
+1
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Region/Trim with Region · by hand 8",
+"component": "3092caf0-7cf9-4885-bcc0-e635d878832a",
+"key": "Intersect/Region/Trim with Region",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-1,
+2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+2,
+5,
+0
+],
+[
+6,
+5,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+3,
+0,
+0
+],
+[
+3,
+1,
+0
+],
+[
+1,
+1,
+0
+],
+[
+1,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Region/Trim with Region · by hand 9",
+"component": "3092caf0-7cf9-4885-bcc0-e635d878832a",
+"key": "Intersect/Region/Trim with Region",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+2,
+0
+],
+[
+4,
+2,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Region/Trim with Regions · by hand 1",
+"component": "26949c81-9b50-43b7-ac49-3203deb6eec7",
+"key": "Intersect/Region/Trim with Regions",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+1,
+0
+],
+[
+6,
+3,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+],
+[
+[
+10,
+0,
+0
+],
+[
+12,
+0,
+0
+],
+[
+12,
+2,
+0
+],
+[
+10,
+2,
+0
+],
+[
+10,
+0,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Region/Trim with Regions · by hand 2",
+"component": "26949c81-9b50-43b7-ac49-3203deb6eec7",
+"key": "Intersect/Region/Trim with Regions",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-1,
+2,
+0
+],
+[
+2,
+2,
+0
+],
+[
+2,
+5,
+0
+],
+[
+6,
+5,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+],
+[
+[
+1,
+1,
+0
+],
+[
+2,
+1,
+0
+],
+[
+2,
+2,
+0
+],
+[
+1,
+2,
+0
+],
+[
+1,
+1,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Region/Trim with Regions · by hand 3",
+"component": "26949c81-9b50-43b7-ac49-3203deb6eec7",
+"key": "Intersect/Region/Trim with Regions",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+],
+[
+[
+10,
+0,
+0
+],
+[
+12,
+0,
+0
+],
+[
+12,
+2,
+0
+],
+[
+10,
+2,
+0
+],
+[
+10,
+0,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Region/Trim with Regions · by hand 4",
+"component": "26949c81-9b50-43b7-ac49-3203deb6eec7",
+"key": "Intersect/Region/Trim with Regions",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+1,
+0
+],
+[
+6,
+3,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+],
+[
+[
+2,
+2,
+0
+],
+[
+6,
+2,
+0
+],
+[
+6,
+6,
+0
+],
+[
+2,
+6,
+0
+],
+[
+2,
+2,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Region/Trim with Regions · by hand 5",
+"component": "26949c81-9b50-43b7-ac49-3203deb6eec7",
+"key": "Intersect/Region/Trim with Regions",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+5,
+5,
+0
+],
+[
+9,
+9,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+],
+[
+[
+1,
+1,
+0
+],
+[
+2,
+1,
+0
+],
+[
+2,
+2,
+0
+],
+[
+1,
+2,
+0
+],
+[
+1,
+1,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Union · by hand 1",
+"component": "1222394f-0d33-4f31-9101-7281bde89fe5",
+"key": "Intersect/Shape/Region Union",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+],
+[
+[
+2,
+2,
+0
+],
+[
+6,
+2,
+0
+],
+[
+6,
+6,
+0
+],
+[
+2,
+6,
+0
+],
+[
+2,
+2,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Union · by hand 2",
+"component": "1222394f-0d33-4f31-9101-7281bde89fe5",
+"key": "Intersect/Shape/Region Union",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+],
+[
+[
+1,
+1,
+0
+],
+[
+2,
+1,
+0
+],
+[
+2,
+2,
+0
+],
+[
+1,
+2,
+0
+],
+[
+1,
+1,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Union · by hand 3",
+"component": "1222394f-0d33-4f31-9101-7281bde89fe5",
+"key": "Intersect/Shape/Region Union",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+],
+[
+[
+10,
+0,
+0
+],
+[
+12,
+0,
+0
+],
+[
+12,
+2,
+0
+],
+[
+10,
+2,
+0
+],
+[
+10,
+0,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Union · by hand 4",
+"component": "1222394f-0d33-4f31-9101-7281bde89fe5",
+"key": "Intersect/Shape/Region Union",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+],
+[
+[
+2,
+2,
+0
+],
+[
+6,
+2,
+0
+],
+[
+6,
+6,
+0
+],
+[
+2,
+6,
+0
+],
+[
+2,
+2,
+0
+]
+],
+[
+[
+-1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+2,
+0
+],
+[
+-1,
+2,
+0
+],
+[
+-1,
+1,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Union · by hand 5",
+"component": "1222394f-0d33-4f31-9101-7281bde89fe5",
+"key": "Intersect/Shape/Region Union",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+],
+[
+[
+4,
+0,
+0
+],
+[
+6,
+0,
+0
+],
+[
+6,
+4,
+0
+],
+[
+4,
+4,
+0
+],
+[
+4,
+0,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Union · by hand 6",
+"component": "1222394f-0d33-4f31-9101-7281bde89fe5",
+"key": "Intersect/Shape/Region Union",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+3,
+0,
+0
+],
+[
+3,
+1,
+0
+],
+[
+1,
+1,
+0
+],
+[
+1,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+0
+]
+],
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Union · by hand 7",
+"component": "1222394f-0d33-4f31-9101-7281bde89fe5",
+"key": "Intersect/Shape/Region Union",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+4,
+0
+],
+[
+4,
+4,
+0
+],
+[
+4,
+0,
+0
+],
+[
+0,
+0,
+0
+]
+],
+[
+[
+2,
+2,
+0
+],
+[
+6,
+2,
+0
+],
+[
+6,
+6,
+0
+],
+[
+2,
+6,
+0
+],
+[
+2,
+2,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Union · by hand 8",
+"component": "1222394f-0d33-4f31-9101-7281bde89fe5",
+"key": "Intersect/Shape/Region Union",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Union · by hand 9",
+"component": "1222394f-0d33-4f31-9101-7281bde89fe5",
+"key": "Intersect/Shape/Region Union",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+6,
+0,
+0
+],
+[
+3,
+5,
+0
+],
+[
+0,
+0,
+0
+]
+],
+[
+[
+2,
+2,
+0
+],
+[
+6,
+2,
+0
+],
+[
+6,
+6,
+0
+],
+[
+2,
+6,
+0
+],
+[
+2,
+2,
+0
+]
+]
+]
+}
+},
+{
+"type": "plane",
+"tree": {
+"{0}": [
+[
+0,
+0,
+0,
+1,
+0,
+0,
+0,
+1,
+0
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Shape/Region Difference · by hand 1",
+"component": "f72c480b-7ee6-42ef-9821-c371e9203b44",
+"key": "Intersect/Shape/Region Difference",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+2,
+1,
+0
+],
+[
+2,
+2,
+0
+],
+[
+1,
+2,
+0
+],
+[
+1,
+1,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Difference · by hand 2",
+"component": "f72c480b-7ee6-42ef-9821-c371e9203b44",
+"key": "Intersect/Shape/Region Difference",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+2,
+2,
+0
+],
+[
+6,
+2,
+0
+],
+[
+6,
+6,
+0
+],
+[
+2,
+6,
+0
+],
+[
+2,
+2,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Difference · by hand 3",
+"component": "f72c480b-7ee6-42ef-9821-c371e9203b44",
+"key": "Intersect/Shape/Region Difference",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+10,
+0,
+0
+],
+[
+12,
+0,
+0
+],
+[
+12,
+2,
+0
+],
+[
+10,
+2,
+0
+],
+[
+10,
+0,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Difference · by hand 4",
+"component": "f72c480b-7ee6-42ef-9821-c371e9203b44",
+"key": "Intersect/Shape/Region Difference",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+2,
+1,
+0
+],
+[
+2,
+2,
+0
+],
+[
+1,
+2,
+0
+],
+[
+1,
+1,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Difference · by hand 5",
+"component": "f72c480b-7ee6-42ef-9821-c371e9203b44",
+"key": "Intersect/Shape/Region Difference",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+2,
+0
+],
+[
+-1,
+2,
+0
+],
+[
+-1,
+1,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Difference · by hand 6",
+"component": "f72c480b-7ee6-42ef-9821-c371e9203b44",
+"key": "Intersect/Shape/Region Difference",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+],
+[
+[
+10,
+0,
+0
+],
+[
+12,
+0,
+0
+],
+[
+12,
+2,
+0
+],
+[
+10,
+2,
+0
+],
+[
+10,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+2,
+2,
+0
+],
+[
+6,
+2,
+0
+],
+[
+6,
+6,
+0
+],
+[
+2,
+6,
+0
+],
+[
+2,
+2,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Difference · by hand 7",
+"component": "f72c480b-7ee6-42ef-9821-c371e9203b44",
+"key": "Intersect/Shape/Region Difference",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+2,
+1,
+0
+],
+[
+2,
+2,
+0
+],
+[
+1,
+2,
+0
+],
+[
+1,
+1,
+0
+]
+],
+[
+[
+2,
+2,
+0
+],
+[
+6,
+2,
+0
+],
+[
+6,
+6,
+0
+],
+[
+2,
+6,
+0
+],
+[
+2,
+2,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Difference · by hand 8",
+"component": "f72c480b-7ee6-42ef-9821-c371e9203b44",
+"key": "Intersect/Shape/Region Difference",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+4,
+0
+],
+[
+4,
+4,
+0
+],
+[
+4,
+0,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+2,
+2,
+0
+],
+[
+6,
+2,
+0
+],
+[
+6,
+6,
+0
+],
+[
+2,
+6,
+0
+],
+[
+2,
+2,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Difference · by hand 9",
+"component": "f72c480b-7ee6-42ef-9821-c371e9203b44",
+"key": "Intersect/Shape/Region Difference",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+6,
+0,
+0
+],
+[
+3,
+5,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+2,
+2,
+0
+],
+[
+6,
+2,
+0
+],
+[
+6,
+6,
+0
+],
+[
+2,
+6,
+0
+],
+[
+2,
+2,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Difference · by hand 10",
+"component": "f72c480b-7ee6-42ef-9821-c371e9203b44",
+"key": "Intersect/Shape/Region Difference",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+3,
+0,
+0
+],
+[
+3,
+1,
+0
+],
+[
+1,
+1,
+0
+],
+[
+1,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Intersection · by hand 1",
+"component": "477c2e7b-c5e5-421e-b8b2-ba60cdf5398b",
+"key": "Intersect/Shape/Region Intersection",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+2,
+1,
+0
+],
+[
+2,
+2,
+0
+],
+[
+1,
+2,
+0
+],
+[
+1,
+1,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Intersection · by hand 2",
+"component": "477c2e7b-c5e5-421e-b8b2-ba60cdf5398b",
+"key": "Intersect/Shape/Region Intersection",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+2,
+2,
+0
+],
+[
+6,
+2,
+0
+],
+[
+6,
+6,
+0
+],
+[
+2,
+6,
+0
+],
+[
+2,
+2,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Intersection · by hand 3",
+"component": "477c2e7b-c5e5-421e-b8b2-ba60cdf5398b",
+"key": "Intersect/Shape/Region Intersection",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+10,
+0,
+0
+],
+[
+12,
+0,
+0
+],
+[
+12,
+2,
+0
+],
+[
+10,
+2,
+0
+],
+[
+10,
+0,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Intersection · by hand 4",
+"component": "477c2e7b-c5e5-421e-b8b2-ba60cdf5398b",
+"key": "Intersect/Shape/Region Intersection",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+2,
+0
+],
+[
+-1,
+2,
+0
+],
+[
+-1,
+1,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Intersection · by hand 5",
+"component": "477c2e7b-c5e5-421e-b8b2-ba60cdf5398b",
+"key": "Intersect/Shape/Region Intersection",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+],
+[
+[
+10,
+0,
+0
+],
+[
+12,
+0,
+0
+],
+[
+12,
+2,
+0
+],
+[
+10,
+2,
+0
+],
+[
+10,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+2,
+2,
+0
+],
+[
+6,
+2,
+0
+],
+[
+6,
+6,
+0
+],
+[
+2,
+6,
+0
+],
+[
+2,
+2,
+0
+]
+],
+[
+[
+-1,
+1,
+0
+],
+[
+5,
+1,
+0
+],
+[
+5,
+2,
+0
+],
+[
+-1,
+2,
+0
+],
+[
+-1,
+1,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Intersection · by hand 6",
+"component": "477c2e7b-c5e5-421e-b8b2-ba60cdf5398b",
+"key": "Intersect/Shape/Region Intersection",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+0,
+4,
+0
+],
+[
+4,
+4,
+0
+],
+[
+4,
+0,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+2,
+2,
+0
+],
+[
+6,
+2,
+0
+],
+[
+6,
+6,
+0
+],
+[
+2,
+6,
+0
+],
+[
+2,
+2,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Intersection · by hand 7",
+"component": "477c2e7b-c5e5-421e-b8b2-ba60cdf5398b",
+"key": "Intersect/Shape/Region Intersection",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+6,
+0,
+0
+],
+[
+3,
+5,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+2,
+2,
+0
+],
+[
+6,
+2,
+0
+],
+[
+6,
+6,
+0
+],
+[
+2,
+6,
+0
+],
+[
+2,
+2,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Intersection · by hand 8",
+"component": "477c2e7b-c5e5-421e-b8b2-ba60cdf5398b",
+"key": "Intersect/Shape/Region Intersection",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+3,
+0,
+0
+],
+[
+3,
+1,
+0
+],
+[
+1,
+1,
+0
+],
+[
+1,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Shape/Region Intersection · by hand 9",
+"component": "477c2e7b-c5e5-421e-b8b2-ba60cdf5398b",
+"key": "Intersect/Shape/Region Intersection",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+null
+]
+},
+{
+"name": "Intersect/Physical/Collision Many|Many · by hand 1",
+"component": "2168853c-acd8-4a63-9c9b-ecde9e239eae",
+"key": "Intersect/Physical/Collision Many|Many",
+"inputs": [
+[
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+3,
+2,
+1
+],
+[
+7,
+2,
+1
+],
+[
+7,
+5,
+1
+],
+[
+3,
+5,
+1
+],
+[
+3,
+2,
+3
+],
+[
+7,
+2,
+3
+],
+[
+7,
+5,
+3
+],
+[
+3,
+5,
+3
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+10,
+10,
+10
+],
+[
+14,
+10,
+10
+],
+[
+14,
+13,
+10
+],
+[
+10,
+13,
+10
+],
+[
+10,
+10,
+12
+],
+[
+14,
+10,
+12
+],
+[
+14,
+13,
+12
+],
+[
+10,
+13,
+12
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+],
+"defaults": true
+},
+{
+"name": "Intersect/Physical/Collision Many|Many · by hand 2",
+"component": "2168853c-acd8-4a63-9c9b-ecde9e239eae",
+"key": "Intersect/Physical/Collision Many|Many",
+"inputs": [
+[
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+10,
+10,
+10
+],
+[
+14,
+10,
+10
+],
+[
+14,
+13,
+10
+],
+[
+10,
+13,
+10
+],
+[
+10,
+10,
+12
+],
+[
+14,
+10,
+12
+],
+[
+14,
+13,
+12
+],
+[
+10,
+13,
+12
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+]
+},
+{
+"name": "Intersect/Physical/Collision Many|Many · by hand 3",
+"component": "2168853c-acd8-4a63-9c9b-ecde9e239eae",
+"key": "Intersect/Physical/Collision Many|Many",
+"inputs": [
+[
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+4,
+0,
+0
+],
+[
+8,
+0,
+0
+],
+[
+8,
+3,
+0
+],
+[
+4,
+3,
+0
+],
+[
+4,
+0,
+2
+],
+[
+8,
+0,
+2
+],
+[
+8,
+3,
+2
+],
+[
+4,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+10,
+10,
+10
+],
+[
+14,
+10,
+10
+],
+[
+14,
+13,
+10
+],
+[
+10,
+13,
+10
+],
+[
+10,
+10,
+12
+],
+[
+14,
+10,
+12
+],
+[
+14,
+13,
+12
+],
+[
+10,
+13,
+12
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+3,
+2,
+1
+],
+[
+7,
+2,
+1
+],
+[
+7,
+5,
+1
+],
+[
+3,
+5,
+1
+],
+[
+3,
+2,
+3
+],
+[
+7,
+2,
+3
+],
+[
+7,
+5,
+3
+],
+[
+3,
+5,
+3
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+]
+},
+{
+"name": "Intersect/Physical/Collision Many|Many · by hand 4",
+"component": "2168853c-acd8-4a63-9c9b-ecde9e239eae",
+"key": "Intersect/Physical/Collision Many|Many",
+"inputs": [
+[
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+1,
+1,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+4
+],
+[
+1,
+2,
+4
+],
+[
+2,
+3,
+4
+],
+[
+3,
+0,
+4
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+]
+},
+{
+"name": "Intersect/Physical/Collision Many|Many · by hand 5",
+"component": "2168853c-acd8-4a63-9c9b-ecde9e239eae",
+"key": "Intersect/Physical/Collision Many|Many",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+],
+[
+[
+2,
+2,
+0
+],
+[
+6,
+2,
+0
+],
+[
+6,
+6,
+0
+],
+[
+2,
+6,
+0
+],
+[
+2,
+2,
+0
+]
+],
+[
+[
+10,
+0,
+0
+],
+[
+12,
+0,
+0
+],
+[
+12,
+2,
+0
+],
+[
+10,
+2,
+0
+],
+[
+10,
+0,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Collision Many|Many · by hand 6",
+"component": "2168853c-acd8-4a63-9c9b-ecde9e239eae",
+"key": "Intersect/Physical/Collision Many|Many",
+"inputs": [
+[
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+10,
+10,
+10
+],
+[
+14,
+10,
+10
+],
+[
+14,
+13,
+10
+],
+[
+10,
+13,
+10
+],
+[
+10,
+10,
+12
+],
+[
+14,
+10,
+12
+],
+[
+14,
+13,
+12
+],
+[
+10,
+13,
+12
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+]
+],
+"f": [
+[
+0,
+1,
+2
+],
+[
+0,
+2,
+3
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+]
+},
+{
+"name": "Intersect/Physical/Collision Many|Many · by hand 7",
+"component": "2168853c-acd8-4a63-9c9b-ecde9e239eae",
+"key": "Intersect/Physical/Collision Many|Many",
+"inputs": [
+[
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+1.0,
+1.0,
+0.5
+],
+[
+2.0,
+1.0,
+0.5
+],
+[
+2.0,
+1.75,
+0.5
+],
+[
+1.0,
+1.75,
+0.5
+],
+[
+1.0,
+1.0,
+1.0
+],
+[
+2.0,
+1.0,
+1.0
+],
+[
+2.0,
+1.75,
+1.0
+],
+[
+1.0,
+1.75,
+1.0
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+]
+},
+{
+"name": "Intersect/Physical/Collision Many|Many · by hand 8",
+"component": "2168853c-acd8-4a63-9c9b-ecde9e239eae",
+"key": "Intersect/Physical/Collision Many|Many",
+"inputs": [
+[
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+2,
+1,
+0
+],
+[
+2,
+2,
+0
+],
+[
+1,
+2,
+0
+],
+[
+1,
+1,
+0
+]
+]
+]
+}
+}
+]
+]
+},
+{
+"name": "Intersect/Physical/Collision Many|Many · by hand 9",
+"component": "2168853c-acd8-4a63-9c9b-ecde9e239eae",
+"key": "Intersect/Physical/Collision Many|Many",
+"inputs": [
+[
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+10,
+0,
+0
+]
+]
+]
+}
+}
+]
+]
+},
+{
+"name": "Intersect/Physical/Collision Many|Many · by hand 10",
+"component": "2168853c-acd8-4a63-9c9b-ecde9e239eae",
+"key": "Intersect/Physical/Collision Many|Many",
+"inputs": [
+[
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+1
+],
+[
+2,
+1,
+1
+]
+]
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+]
+},
+{
+"name": "Intersect/Physical/Collision One|Many · by hand 1",
+"component": "bb6c6501-0500-4678-859b-b838348981d1",
+"key": "Intersect/Physical/Collision One|Many",
+"inputs": [
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+[
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+10,
+10,
+10
+],
+[
+14,
+10,
+10
+],
+[
+14,
+13,
+10
+],
+[
+10,
+13,
+10
+],
+[
+10,
+10,
+12
+],
+[
+14,
+10,
+12
+],
+[
+14,
+13,
+12
+],
+[
+10,
+13,
+12
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+3,
+2,
+1
+],
+[
+7,
+2,
+1
+],
+[
+7,
+5,
+1
+],
+[
+3,
+5,
+1
+],
+[
+3,
+2,
+3
+],
+[
+7,
+2,
+3
+],
+[
+7,
+5,
+3
+],
+[
+3,
+5,
+3
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+],
+"defaults": true
+},
+{
+"name": "Intersect/Physical/Collision One|Many · by hand 2",
+"component": "bb6c6501-0500-4678-859b-b838348981d1",
+"key": "Intersect/Physical/Collision One|Many",
+"inputs": [
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+10,
+10,
+10
+],
+[
+14,
+10,
+10
+],
+[
+14,
+13,
+10
+],
+[
+10,
+13,
+10
+],
+[
+10,
+10,
+12
+],
+[
+14,
+10,
+12
+],
+[
+14,
+13,
+12
+],
+[
+10,
+13,
+12
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Collision One|Many · by hand 3",
+"component": "bb6c6501-0500-4678-859b-b838348981d1",
+"key": "Intersect/Physical/Collision One|Many",
+"inputs": [
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+3,
+2,
+1
+],
+[
+7,
+2,
+1
+],
+[
+7,
+5,
+1
+],
+[
+3,
+5,
+1
+],
+[
+3,
+2,
+3
+],
+[
+7,
+2,
+3
+],
+[
+7,
+5,
+3
+],
+[
+3,
+5,
+3
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+[
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+10,
+10,
+10
+],
+[
+14,
+10,
+10
+],
+[
+14,
+13,
+10
+],
+[
+10,
+13,
+10
+],
+[
+10,
+10,
+12
+],
+[
+14,
+10,
+12
+],
+[
+14,
+13,
+12
+],
+[
+10,
+13,
+12
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+4,
+0,
+0
+],
+[
+8,
+0,
+0
+],
+[
+8,
+3,
+0
+],
+[
+4,
+3,
+0
+],
+[
+4,
+0,
+2
+],
+[
+8,
+0,
+2
+],
+[
+8,
+3,
+2
+],
+[
+4,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+]
+},
+{
+"name": "Intersect/Physical/Collision One|Many · by hand 4",
+"component": "bb6c6501-0500-4678-859b-b838348981d1",
+"key": "Intersect/Physical/Collision One|Many",
+"inputs": [
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+2,
+0,
+0
+],
+[
+2,
+2,
+0
+],
+[
+0,
+2,
+0
+],
+[
+1,
+1,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+0,
+1,
+4
+],
+[
+1,
+2,
+4
+],
+[
+2,
+3,
+4
+],
+[
+3,
+0,
+4
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Collision One|Many · by hand 5",
+"component": "bb6c6501-0500-4678-859b-b838348981d1",
+"key": "Intersect/Physical/Collision One|Many",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+10,
+0,
+0
+],
+[
+12,
+0,
+0
+],
+[
+12,
+2,
+0
+],
+[
+10,
+2,
+0
+],
+[
+10,
+0,
+0
+]
+],
+[
+[
+2,
+2,
+0
+],
+[
+6,
+2,
+0
+],
+[
+6,
+6,
+0
+],
+[
+2,
+6,
+0
+],
+[
+2,
+2,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Collision One|Many · by hand 6",
+"component": "bb6c6501-0500-4678-859b-b838348981d1",
+"key": "Intersect/Physical/Collision One|Many",
+"inputs": [
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+1.0,
+1.0,
+0.5
+],
+[
+2.0,
+1.0,
+0.5
+],
+[
+2.0,
+1.75,
+0.5
+],
+[
+1.0,
+1.75,
+0.5
+],
+[
+1.0,
+1.0,
+1.0
+],
+[
+2.0,
+1.0,
+1.0
+],
+[
+2.0,
+1.75,
+1.0
+],
+[
+1.0,
+1.75,
+1.0
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Collision One|Many · by hand 7",
+"component": "bb6c6501-0500-4678-859b-b838348981d1",
+"key": "Intersect/Physical/Collision One|Many",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+1,
+1,
+0
+],
+[
+2,
+1,
+0
+],
+[
+2,
+2,
+0
+],
+[
+1,
+2,
+0
+],
+[
+1,
+1,
+0
+]
+]
+]
+}
+},
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+],
+[
+0,
+0,
+0
+]
+]
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Collision One|Many · by hand 8",
+"component": "bb6c6501-0500-4678-859b-b838348981d1",
+"key": "Intersect/Physical/Collision One|Many",
+"inputs": [
+{
+"type": "polyline",
+"tree": {
+"{0}": [
+[
+[
+-2,
+1,
+0
+],
+[
+6,
+3,
+0
+]
+]
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+4,
+0
+],
+[
+0,
+4,
+0
+]
+],
+"f": [
+[
+0,
+1,
+2
+],
+[
+0,
+2,
+3
+]
+]
+}
+]
+}
+}
+]
+},
+{
+"name": "Intersect/Physical/Collision One|Many · by hand 9",
+"component": "bb6c6501-0500-4678-859b-b838348981d1",
+"key": "Intersect/Physical/Collision One|Many",
+"inputs": [
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+0,
+0,
+0
+],
+[
+4,
+0,
+0
+],
+[
+4,
+3,
+0
+],
+[
+0,
+3,
+0
+],
+[
+0,
+0,
+2
+],
+[
+4,
+0,
+2
+],
+[
+4,
+3,
+2
+],
+[
+0,
+3,
+2
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+[
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+10,
+10,
+10
+],
+[
+14,
+10,
+10
+],
+[
+14,
+13,
+10
+],
+[
+10,
+13,
+10
+],
+[
+10,
+10,
+12
+],
+[
+14,
+10,
+12
+],
+[
+14,
+13,
+12
+],
+[
+10,
+13,
+12
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+1.0,
+1.0,
+0.5
+],
+[
+2.0,
+1.0,
+0.5
+],
+[
+2.0,
+1.75,
+0.5
+],
+[
+1.0,
+1.75,
+0.5
+],
+[
+1.0,
+1.0,
+1.0
+],
+[
+2.0,
+1.0,
+1.0
+],
+[
+2.0,
+1.75,
+1.0
+],
+[
+1.0,
+1.75,
+1.0
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+},
+{
+"type": "mesh",
+"tree": {
+"{0}": [
+{
+"v": [
+[
+3,
+2,
+1
+],
+[
+7,
+2,
+1
+],
+[
+7,
+5,
+1
+],
+[
+3,
+5,
+1
+],
+[
+3,
+2,
+3
+],
+[
+7,
+2,
+3
+],
+[
+7,
+5,
+3
+],
+[
+3,
+5,
+3
+]
+],
+"f": [
+[
+0,
+3,
+2,
+1
+],
+[
+4,
+5,
+6,
+7
+],
+[
+0,
+1,
+5,
+4
+],
+[
+1,
+2,
+6,
+5
+],
+[
+2,
+3,
+7,
+6
+],
+[
+3,
+0,
+4,
+7
+]
+]
+}
+]
+}
+}
+]
+]
+}
+]

@@ -30,6 +30,11 @@ export function toTree(value, type) {
   let items = Array.isArray(value) && (s === 1 || Array.isArray(value[0])) ? value : [value];
   if (!T.column) return new Tree(items.slice(), Shape.list(items.length));
   if (type === "integer") items = items.map(round);
+  if (s > 1) items = items.map((v) => {                               // a typed number or text into a domain, point, colour...: as that type (5: the domain 0 to 5)
+    if (Array.isArray(v) && v.length === s) return v;
+    const r = typeof v === "number" || typeof v === "string" ? convert(v, typeof v === "number" ? "number" : "text", type) : undefined;
+    return Array.isArray(r) && r.length === s ? r : new Array(s).fill(NaN);
+  });
   return new Tree(T.column.from(s === 1 ? items : items.flat()), Shape.list(items.length), s);
 }
 
@@ -238,23 +243,25 @@ export class Solver {
      gives a list of lists: a branch each, under the run's path. */
   _each(s, inputs, plan) {
     const def = s.def, vals = def.outputs.map(() => []), counts = def.outputs.map(() => []), subs = def.outputs.map(() => []);
-    const itemOf = (t, at) => {
+    /* A boolean into a port that takes anything is true or false, not 1 or 0 (a port of a type gets its type's numbers). */
+    const truth = inputs.map((q, k) => !!q && !!q.tree && !def.inputs[k].type && q.tree.stride === 1 && q.tree.values instanceof Uint8Array);
+    const itemOf = (t, at, k) => {
       const v = t.values, st = t.stride;
       if (isPaths(v)) return gather(v, [at]);
-      return st === 1 ? v[at] : v.subarray ? v.subarray(at * st, at * st + st) : v.slice(at * st, at * st + st);
+      return st === 1 ? (truth[k] ? !!v[at] : v[at]) : v.subarray ? v.subarray(at * st, at * st + st) : v.slice(at * st, at * st + st);
     };
-    const listOf = (t, b) => {
+    const listOf = (t, b, at) => {
       const a = t.shape.offsets[b], e = t.shape.offsets[b + 1];
-      if (t.stride === 1 && !isPaths(t.values)) return t.values.slice(a, e);
+      if (t.stride === 1 && !isPaths(t.values)) return truth[at] ? Array.from(t.values.subarray(a, e), Boolean) : t.values.slice(a, e);
       const out = new Array(e - a);
-      for (let k = a; k < e; k++) out[k - a] = itemOf(t, k);
+      for (let k = a; k < e; k++) out[k - a] = itemOf(t, k, at);
       return out;
     };
     for (let i = 0; i < plan.n; i++) for (let r = 0; r < plan.runs[i]; r++) {
       const args = inputs.map((q, k) => {
         const b = plan.pick[k][i];
         if (b < 0) return undefined;
-        return q.access === "list" ? listOf(q.tree, b) : itemOf(q.tree, itemAt(plan, inputs, k, i, r));
+        return q.access === "list" ? listOf(q.tree, b, k) : itemOf(q.tree, itemAt(plan, inputs, k, i, r), k);
       });
       let out;
       try { out = def.run(args, s); } catch (e) { out = []; s.status = "error"; s.message = String(e && e.message ? e.message : e); }
@@ -270,7 +277,10 @@ export class Solver {
       if (p.tree) {                                                   // a run's lists: branches {run's path; k}
         const runs = listShape(plan, subs[o]), paths = [], off = [0];
         let c = 0, at = 0;
-        for (let b = 0; b < runs.paths.length; b++) for (let k = 0, m = runs.size(b); k < m; k++) { at += counts[o][c++]; paths.push(runs.paths[b].concat(k)); off.push(at); }
+        for (let b = 0; b < runs.paths.length; b++) for (let k = 0, m = runs.size(b); k < m; k++) {
+          const q = runs.paths[b];                                    // p.last: the run's index takes the place of its path's last number ({0} -> {i;k}, as Grasshopper's contours)
+          at += counts[o][c++]; paths.push((p.last && plan.anyItem && q.length > 1 ? q.slice(0, -2).concat(q[q.length - 1]) : q).concat(k)); off.push(at);
+        }
         shape = new Shape(paths, Uint32Array.from(off));
       }
       const T = TYPES[p.type] || TYPES.data, all = vals[o], first = all.find((v) => v !== null && v !== undefined);
@@ -286,6 +296,7 @@ export class Solver {
       }
       if (T.column && T.stride > 1) return new Tree(new T.column(all.length * T.stride).fill(T.column === Uint8Array ? 0 : NaN), shape, T.stride);   // nothing at all
       if (T.column) return new Tree(T.column.from(all, (v) => (v === null || v === undefined ? NaN : v)), shape, T.stride);
+      if (all.length && all.every((v) => typeof v === "boolean")) return new Tree(Uint8Array.from(all, Number), shape, 1);      // booleans: a column of them
       return new Tree(all.length && all.every((v) => typeof v === "number") ? Float64Array.from(all) : all, shape, 1);
     });
   }

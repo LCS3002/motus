@@ -133,6 +133,7 @@ gh("Maths/Script/Expression", { form: E, run: ([x, y], node) => {     // the tex
   if (c.tree.id && Object.hasOwn(env, c.tree.id)) return [env[c.tree.id] ?? null];      // a name alone: its value, whatever it is
   const r = c.run((id) => (Object.hasOwn(env, id) ? (typeof env[id] === "boolean" ? Number(env[id]) : ArrayBuffer.isView(env[id]) ? Array.from(env[id]) : env[id]) : id === "pi" ? Math.PI : id === "e" ? Math.E : undefined), 1);
   if (r.kind === "vector") return [Array.from(r.values)];
+  if (r.kind === "text") return [r.values[0]];
   const v = r.values[0];
   if (v === Infinity || v === -Infinity) throw new Error("Division by zero");
   return [COMPARES.has(c.tree.op) || c.tree.not ? v !== 0 : v];

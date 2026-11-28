@@ -1,3 +1,4 @@
+import { Paths, gather, concat } from "./paths.js";
 /* motus · Nodes: data trees, as Grasshopper's. A tree is one column of values and a shape: the branches'
    paths ({a;b;c}) in order and where each branch begins in the column. Branches are slices, never copies,
    and two trees made from the same paths share one Shape object, so "the same layout" is one comparison
@@ -150,6 +151,28 @@ export function trim(t, depth = 1) {
   if (depth <= 0) return t;
   return regroup(t, (p) => (p.length > depth ? p.slice(0, p.length - depth) : null));
 }
+/** Merge for trees of curves (a column that is a batch of paths): branch by branch, in the order the trees came. */
+function mergeCurves(live) {
+  const asPaths = live.map((t) => (t.values instanceof Paths ? t.values : null));
+  if (asPaths.some((b) => !b)) {                                      // curves and other things in one input: a plain column, a curve an item
+    const plain = live.map((t) => (t.values instanceof Paths ? new Tree(Array.from({ length: t.count }, (_, i) => gather(t.values, [i])), t.shape, 1) : t));
+    return merge(plain);
+  }
+  const all = concat(asPaths), base = [], rows = new Map();
+  let at = 0;
+  for (const b of asPaths) { base.push(at); at += b.count; }
+  live.forEach((t, i) => {
+    for (let k = 0; k < t.branches; k++) {
+      const key = t.path(k).join(";");
+      if (!rows.has(key)) rows.set(key, [t.path(k), []]);
+      for (let j = t.shape.offsets[k]; j < t.shape.offsets[k + 1]; j++) rows.get(key)[1].push(base[i] + j);
+    }
+  });
+  const sorted = [...rows.values()].sort((a, b) => comparePaths(a[0], b[0])), ids = [], offsets = new Uint32Array(sorted.length + 1);
+  sorted.forEach((r, i) => { for (const j of r[1]) ids.push(j); offsets[i + 1] = ids.length; });
+  return new Tree(all && all.count ? gather(all, ids) : asPaths[0], new Shape(sorted.map((r) => r[0].slice()), offsets));
+}
+
 /** Shift Paths: offset > 0 takes that many indices from the front of every path, < 0 from the back. */
 export function shiftPaths(t, offset) {
   if (!offset) return t;
@@ -160,6 +183,7 @@ export function shiftPaths(t, offset) {
 export function merge(trees) {
   const live = trees.filter((t) => t && t.branches);
   if (!live.length) return Tree.empty();
+  if (live.some((t) => t.values instanceof Paths)) return mergeCurves(live);
   const rows = new Map();
   for (const t of live) for (let b = 0; b < t.branches; b++) {
     const k = t.path(b).join(";");

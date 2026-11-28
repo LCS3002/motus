@@ -1,0 +1,7 @@
+{
+  "Surface/Freeform/Loft · p9 8": "A closed smooth loft through curved sections: Rhino makes two faces and its box of the periodic surface runs far past it (z to 37 for a loft 9 high); ours is one face, its area agrees (117.41 for 117.39). On straight sections (p9b 9-12) the surfaces agree at every point.",
+  "Surface/Analysis/Is Planar · p9 2": "A surface that is not flat: the axes agree, the origin does not (0.03 off): Rhino's lies off the surface (by 2e-5 to 1e-4, from its render mesh), not at its centroid's nearest point or any rule found; ours is the surface's point nearest its area centroid.",
+  "Surface/Analysis/Is Planar · p9 3": "As Is Planar p9 2 (origin 0.03 off, axes the same).",
+  "Curve/Spline/Curve On Surface · p9 1": "Rhino fits its own curve on the surface (unit tangents in uv at its ends, double knots, the 3D curve refitted); ours is a cubic spline through the uv points with the same chord parameters, mapped onto the surface: through the same points, between them up to a few hundredths apart.",
+  "Curve/Spline/Curve On Surface · p9 2": "As Curve On Surface p9 1 (closed)."
+}

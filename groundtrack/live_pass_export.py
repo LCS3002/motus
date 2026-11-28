@@ -142,6 +142,9 @@ def _drawn(name: str, scene: dict, rec: np.ndarray, index: dict, d: dict, next_i
         "frame": r["frame"].astype(int), "time_s": r["t"].astype(float).round(4),
         "x": (d["X"][drawn, 0] + E0).round(3), "y": (d["X"][drawn, 1] + N0).round(3),
         "z": (d["X"][drawn, 2] + Z0).round(2),
+        # where the run's tracker put the point, before Live's virtual camera moved it (pass_points(true=True))
+        "x_true": (r["x"].astype(float) + E0).round(3), "y_true": (r["y"].astype(float) + N0).round(3),
+        "z_true": (r["z"].astype(float) + Z0).round(2), "speed_true": r["speed"].astype(float).round(3),
         "class": [classes.get(int(k), "person") for k in r["class"]],
         "kind": [KIND_NAMES[k] for k in d["kind"][drawn]],
         "cause": [CAUSES[k] if k < len(CAUSES) else str(k) for k in d["cause"][drawn]],
@@ -165,9 +168,13 @@ def _points(frames: list, cols: list) -> pd.DataFrame:
     return pts[cols]
 
 
-def pass_points(run: Path, pass_id: str, root: Path | None = None) -> tuple[pd.DataFrame, list[dict]]:
+TRUE_COLUMNS = ["x_true", "y_true", "z_true", "speed_true"]
+
+
+def pass_points(run: Path, pass_id: str, root: Path | None = None, true: bool = False) -> tuple[pd.DataFrame, list[dict]]:
     """The pass's drawn points in BNG metres (the run columns + camera, source_track, part, kind,
-    cause), and per camera {name, run, origin, scene, points drawn}."""
+    cause; with true, also TRUE_COLUMNS: each point where the run's tracker put it), and per camera
+    {name, run, origin, scene, points drawn}."""
     run = Path(run)
     m = read_pass(run, pass_id)
     root = Path(root) if root else _project_root(run)
@@ -186,7 +193,7 @@ def pass_points(run: Path, pass_id: str, root: Path | None = None) -> tuple[pd.D
                      "drawn": 0 if df is None else len(df), "points": n})
         if df is not None:
             frames.append(df)
-    return _points(frames, POINT_COLUMNS), cams
+    return _points(frames, POINT_COLUMNS + TRUE_COLUMNS if true else POINT_COLUMNS), cams
 
 
 def track_metrics(points: pd.DataFrame) -> pd.DataFrame:

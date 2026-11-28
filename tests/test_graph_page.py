@@ -38,6 +38,64 @@ def test_a_saved_pass_as_the_page_reads_it(saved):  # noqa: F811
     assert np.isfinite(P).all() and np.isfinite(arr(d["V"], "<f4")).all()
     assert d["aerial"] is None                                 # the synthetic package has no aerial: the lines alone
     assert [g["name"] for g in d["grounds"]] == d["cameras"] and all(len(g["offset"]) == 3 for g in d["grounds"])      # a ground a camera, as Live makes it
+    assert all(g["terrain"] is None for g in d["grounds"])     # the synthetic packages have no terrain
+
+
+def test_a_pass_carries_its_true_points_terrain_recording_and_tracks(saved):  # noqa: F811
+    """The Source nodes' data (nodes/source.js): cam 1 drawn 1 m east of where the tracker put its points, cam 1's
+    package with a 4 x 3 terrain rising east, the fixture's recording (3 rows of cam 1) and the packages' tracks."""
+    import json
+
+    from groundtrack import live_passes as lp
+    from groundtrack.live_pass_export import _origin
+
+    root, run, pid, (a1, a2), _ = saved
+    f = lp._folder(run, pid) / "1.bin"
+    b = bytearray(f.read_bytes())
+    X = np.frombuffer(bytes(b[:12 * len(a1)]), "<f4").reshape(-1, 3).copy()
+    X[:, 0] += 1
+    b[:12 * len(a1)] = X.astype("<f4").tobytes()
+    f.write_bytes(bytes(b))
+    live = run / "live"
+    sc = json.loads((live / "scene.json").read_text(encoding="utf-8"))
+    sc["terrain"] = {"file": "terrain.f32", "nx": 4, "ny": 3, "x0": -2.0, "y1": 1.5, "cell": 1.0}
+    (live / "scene.json").write_text(json.dumps(sc), encoding="utf-8")
+    np.tile(np.arange(4, dtype="<f4"), 3).tofile(live / "terrain.f32")
+
+    d = graph.pass_data(run, pid, root)
+    n, cam = d["points"], arr(d["cam"], np.uint8)
+    P, Pt, start = arr(d["P"], "<f4").reshape(-1, 3), arr(d["Pt"], "<f4").reshape(-1, 3), arr(d["start"], "<u4")
+    assert Pt.shape == P.shape and len(arr(d["Vt"], "<f4")) == n
+    one = np.repeat(cam, np.diff(start)) == d["cameras"].index("cam 1")
+    assert one.any() and (~one).any()
+    assert np.allclose(P[one, 0] - Pt[one, 0], 1, atol=1e-3) and np.allclose(P[one, 1:], Pt[one, 1:], atol=1e-3)
+    assert np.allclose(P[~one], Pt[~one], atol=1e-3)            # cam 2 drawn where it was tracked
+    assert np.allclose(arr(d["Vt"], "<f4"), 1.0)                # the package's own speed
+
+    t = {g["name"]: g["terrain"] for g in d["grounds"]}
+    assert t["cam 2"] is None and t["cam 1"]["nx"] == 4 and t["cam 1"]["ny"] == 3 and t["cam 1"]["step"] == 1.0
+    off = next(g["offset"] for g in d["grounds"] if g["name"] == "cam 1")
+    assert t["cam 1"]["x"] == round(-1.5 + off[0], 3) and t["cam 1"]["y"] == round(1.0 + off[1], 3)
+    assert np.allclose(arr(t["cam 1"]["z"], "<f4").reshape(3, 4)[0], np.arange(4) + off[2])
+
+    r = d["recording"]
+    (c,) = r["cameras"]
+    assert c["name"] == "cam 1" and c["rows"] == 3
+    assert np.allclose(arr(c["t"], "<f4"), [0, 5 / 30, 9 / 30])
+    assert np.allclose(arr(c["tilt"], "<f4"), -90) and np.allclose(arr(c["roll"], "<f4"), 0)     # R_wc = I: it looks straight up
+    assert list(arr(c["phone"], np.uint8)) == [1, 1, 1] and list(arr(c["held"], np.uint8)) == [0, 0, 0]
+    assert r["events"] == []
+
+    k = d["tracks"]
+    assert k["cameras"] == d["cameras"] and k["points"] == len(a1) + len(a2) and k["paths"] == 8
+    S = arr(k["start"], "<u4")
+    assert len(S) == 9 and S[-1] == k["points"] and list(np.diff(S)) == [20] * 8
+    assert list(arr(k["cam"], np.uint8)) == [0] * 4 + [1] * 4
+    assert sorted(k["classes"]) == ["car", "person"]
+    o1 = np.array(_origin(sc)) - np.array(d["centre"])
+    Q = arr(k["P"], "<f4").reshape(-1, 3)
+    assert np.allclose(Q[0], [0.0 + o1[0], 10.0 + o1[1], 0.5 + o1[2]], atol=0.02)         # track 1 at frame 0, in the page's frame
+    assert [c["clip"] for c in k["clips"]] == ["demo/v1", "demo2/v1"]
 
 
 def test_pass_ids_read_as_dates():

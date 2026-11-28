@@ -87,10 +87,14 @@ export function transformed(m, M) {
     P[j] = (M[0] * x + M[1] * y + M[2] * z + M[3]) / w; P[j + 1] = (M[4] * x + M[5] * y + M[6] * z + M[7]) / w; P[j + 2] = (M[8] * x + M[9] * y + M[10] * z + M[11]) / w;
   }
   const det = M[0] * (M[5] * M[10] - M[6] * M[9]) - M[1] * (M[4] * M[10] - M[6] * M[8]) + M[2] * (M[4] * M[9] - M[5] * M[8]);
-  return det < 0 ? flipped(mesh(P, m.tri, m.colour, m.quad)) : mesh(P, m.tri, m.colour, m.quad);
+  const out = det < 0 ? flipped(mesh(P, m.tri, m.colour, m.quad)) : mesh(P, m.tri, m.colour, m.quad);
+  if (m.grid) out.grid = m.grid;                                       // a surface stays one (its U and V, nodes/surface2.js)
+  if (m.srf && !proj) { const c = m.srf.cp, cp = new Float64Array(c.length); for (let j = 0; j < c.length; j += 3) { const x = c[j], y = c[j + 1], z = c[j + 2]; cp[j] = M[0] * x + M[1] * y + M[2] * z + M[3]; cp[j + 1] = M[4] * x + M[5] * y + M[6] * z + M[7]; cp[j + 2] = M[8] * x + M[9] * y + M[10] * z + M[11]; } out.srf = { ...m.srf, cp }; }
+  if (m.part) out.part = m.part;
+  return out;
 }
-/** The same mesh with moved vertices. */
-export const moved = (m, P) => mesh(P, m.tri, m.colour, m.quad);
+/** The same mesh with moved vertices (a surface keeps its U and V, read from the moved grid). */
+export const moved = (m, P) => { const out = mesh(P, m.tri, m.colour, m.quad); if (m.grid) out.grid = m.grid; if (m.part) out.part = m.part; return out; };
 /** Every face turned round (a b c d becomes a d c b). */
 export function flipped(m) {
   const t = m.tri, q = m.quad, o = new Uint32Array(t.length);

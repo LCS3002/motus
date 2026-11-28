@@ -16,6 +16,8 @@ import { TYPES } from "../../groundtrack/desktop_web/graph/core/types.js";
 import { Paths } from "../../groundtrack/desktop_web/graph/core/paths.js";
 import "../../groundtrack/desktop_web/graph/nodes/index.js";
 import { arcPts, nurbsPts, clampedKnots } from "../../groundtrack/desktop_web/graph/nodes/curve.js";
+import { fromFaces } from "../../groundtrack/desktop_web/graph/core/mesh.js";
+import { fromGH, toGH } from "../../groundtrack/desktop_web/graph/nodes/maths2.js";      // complex, time, matrix, group, box: as a fixture writes them and back
 
 const DIR = new URL("../gh_parity/fixtures/", import.meta.url), KNOWN_FILE = new URL("../gh_parity/known.json", import.meta.url);
 const KNOWN = existsSync(KNOWN_FILE) ? JSON.parse(readFileSync(KNOWN_FILE, "utf8")) : {};
@@ -30,7 +32,7 @@ const SAMPLED = {
   circle: (v) => arcPts(v[0], v[1], 0, 2 * Math.PI),
   nurbs: (v) => nurbsPts({ degree: v[0], cp: v[1].flat(), weights: null, knots: clampedKnots(v[1].length, v[0]) }).pts,
 };
-for (const type of ["number", "integer", "boolean", "text", "point", "vector", "plane", "domain", "colour", "curve", "path", "transform"])
+for (const type of ["number", "integer", "boolean", "text", "point", "vector", "plane", "domain", "colour", "curve", "path", "transform", "mesh", "domain2", "box", "complex", "time", "matrix", "group"])
   define({ id: "test.src." + type, name: "src " + type, nick: "src", tab: "Test", panel: "Test", form: "tree", inputs: [], outputs: [{ nick: "D", name: "Data", type }], run: (_, node) => [node.params.tree] });
 
 function polylines(rows) {                                          // [[path, [polyline, ...]]] -> a tree of paths
@@ -42,6 +44,8 @@ function given(spec) {
   const type = SRC[spec.type] || spec.type, rows = Object.entries(spec.tree).map(([p, v]) => [parsePath(p), v]);
   if (type === "curve") return { type, tree: polylines(SAMPLED[spec.type] ? rows.map(([p, v]) => [p, v.map(SAMPLED[spec.type])]) : rows) };
   if (type === "path") return { type, tree: Tree.from(rows.map(([p, v]) => [p, v.map(parsePath)])) };
+  if (type === "mesh") return { type, tree: Tree.from(rows.map(([p, v]) => [p, v.map((m) => fromFaces(Float32Array.from(m.v.flat()), m.f))])) };      // { v, f } as a case writes it
+  if (fromGH(type, null) !== undefined) return { type, tree: Tree.from(rows.map(([p, v]) => [p, v.map((x) => fromGH(type, x))])) };
   const T = TYPES[type];
   return { type, tree: Tree.from(rows.map(([p, v]) => [p, type === "boolean" ? v.map(Number) : T.stride > 1 ? v.flat() : v]), T.stride, T.column || undefined) };
 }
@@ -56,6 +60,7 @@ function items(t, type) {
     const a = s === 1 ? v[i] : Array.from(ArrayBuffer.isView(v) ? v.subarray(i * s, i * s + s) : v.slice(i * s, i * s + s));
     if (a === null || a === undefined) out.push(null);
     else if (type === "boolean" || (v instanceof Uint8Array && s === 1)) out.push(!!a);
+    else if (s === 1 && toGH(a) !== undefined) out.push(toGH(a));
     else if (s === 1) out.push(typeof a === "number" ? r9(a) : Array.isArray(a) ? pathText(a) : a);
     else if (s === 2) out.push({ type: "domain", t: a.map(r9) });
     else if (s === 3) out.push(a.map(r9));
@@ -106,7 +111,7 @@ function close(a, b) {
 }
 /** What differs between the engine's answer and Grasshopper's, as text; "" when nothing does. */
 function differs(c, def) {
-  const nodes = [{ id: "n", type: def.id, inputs: {}, params: c.set && c.set.Expression !== undefined ? { expression: c.set.Expression } : {} }], wires = [];      // Expression: its text is the component's own
+  const nodes = [{ id: "n", type: def.id, inputs: {}, params: c.set && c.set.Expression !== undefined ? { expression: c.set.Expression } : c.lexers ? { text: c.lexers.map((l) => l.join(" -> ")).join("\n") } : {} }], wires = [];      // Expression: its text is the component's own
   c.inputs.forEach((spec, k) => {
     if (!spec || !def.inputs[k]) return;
     const g = given(spec);

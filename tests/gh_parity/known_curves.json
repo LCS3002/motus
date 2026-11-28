@@ -12,19 +12,10 @@
   "Curve/Spline/Interpolate · by hand 10": "degree 5: a curve through points is made here with degree 1 or 3 only (the node says so)",
   "Curve/Util/Fit Curve · lists": "a tolerance of 4 on a curve 7 long: Rhino's fit leaves a corner out; here a polyline stays as it is",
   "Curve/Util/Fit Curve · trees": "a tolerance of 4 on a curve 7 long: Rhino's fit leaves a corner out; here a polyline stays as it is",
-  "Curve/Util/Simplify Curve · lists": "an angle of 4 radians (more than a half turn): Grasshopper takes no corner out, here every corner turns less than that and goes",
-  "Curve/Util/Simplify Curve · trees": "an angle of 4 radians (more than a half turn): Grasshopper takes no corner out, here every corner turns less than that and goes",
   "Curve/Analysis/Deconstruct Arc · by hand 2": "an arc is a polyline here: the plane it was made in is not kept, so the plane's x points at the arc's start and the angles start at 0 (the same arc)",
   "Curve/Analysis/Deconstruct Arc · by hand 6": "an arc is a polyline here: the plane it was made in is not kept, so the plane's x points at the arc's start and the angles start at 0 (the same arc)",
   "Curve/Analysis/Deconstruct Rectangle · by hand 3": "not a rectangle: Grasshopper fits one to it, here the node gives nothing and says so",
   "Curve/Analysis/Deconstruct Rectangle · by hand 5": "not a rectangle: Grasshopper fits one to it, here the node gives nothing and says so",
-  "Curve/Util/Flip Curve · by hand 13": "a guide that crosses the curve and turns back along it: Grasshopper answers the other way round than for every other guide; not understood",
-  "Curve/Util/Flip Curve · by hand 14": "a guide that crosses the curve and turns back along it: Grasshopper answers the other way round than for every other guide; not understood",
-  "Curve/Util/Join Curves · by hand 15": "four pieces that close a ring: the same ring, but where Grasshopper starts it and which way it runs is not understood",
-  "Curve/Util/Join Curves · by hand 17": "four pieces that close a ring: the same ring, Grasshopper starts it at the last piece, here at the first",
-  "Curve/Util/Join Curves · by hand 22": "three pieces at one point: Grasshopper joins the first with the third, here the first with the second",
   "Curve/Util/Offset Curve · by hand 21": "an offset wider than the gap of a U: Grasshopper's own answer has a corner off the offset; here the plain offset",
-  "Curve/Util/Offset Curve · by hand 35": "an offset wider than the gap of a U: Grasshopper's own answer has a corner off the offset; here the plain offset",
-  "Curve/Util/Offset Curve · by hand 27": "a step shorter than the offset: Grasshopper trims the cut corner against the far side, here the pieces overlap",
-  "Curve/Util/Offset Curve · by hand 42": "an open curve whose offset crosses itself three times in one loop: the loop is cut out, but two of its crossings stay as corners"
+  "Curve/Util/Offset Curve · by hand 35": "an offset wider than the gap of a U: Grasshopper's own answer has a corner off the offset; here the plain offset"
 }

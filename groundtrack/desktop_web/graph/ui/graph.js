@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   const CAT = window.NE_CATALOGUE || [];
-  const TABS = ["motus", "Params", "Maths", "Sets", "Vector", "Curve", "Surface", "Mesh", "Intersect", "Transform", "Display"];
+  const TABS = ["motus", "Params", "Maths", "Sets", "Vector", "Curve", "Surface", "Mesh", "Intersect", "Transform", "Display", "Kangaroo2"];
   const STATUS = {
     motus: "motus's own", w1: "wave 1", w2: "wave 2", later: "later",
     "no:nurbs": "not carried: NURBS", "no:subd": "not carried: SubD", "no:rhino": "not carried: Rhino's own document",
@@ -41,8 +41,9 @@
     const f32 = (s) => new Float32Array(bytes(s).buffer), u32 = (s) => new Uint32Array(bytes(s).buffer);
     D = { site: P0.site, id: P0.id, run: P0.run, cams: P0.cameras, duration: P0.duration, n: P0.points, np: P0.paths,
           P: f32(P0.P), S: bytes(P0.S), F: bytes(P0.F), T: f32(P0.T), start: u32(P0.start), len: f32(P0.len), cam: bytes(P0.cam),
-          ramp: bytes(P0.ramp), aerial: P0.aerial, grounds: P0.grounds || [],
-          cls: P0.cls ? bytes(P0.cls) : new Uint8Array(P0.paths), classes: P0.classes || ["person"] };
+          ramp: bytes(P0.ramp), aerial: P0.aerial, grounds: P0.grounds || [], centre: P0.centre || [0, 0, 0],
+          cls: P0.cls ? bytes(P0.cls) : new Uint8Array(P0.paths), classes: P0.classes || ["person"],
+          Pt: P0.Pt ? f32(P0.Pt) : null, Vt: P0.Vt ? f32(P0.Vt) : null, recording: P0.recording || null, tracks: P0.tracks || null };      // True paths, Recording, Run (nodes/source.js)
     D.V = new Float32Array(D.n);          // the speed itself, m/s, a point
     if (P0.V) D.V.set(f32(P0.V)); else for (let i = 0; i < D.n; i++) D.V[i] = Math.exp(D.S[i] / 255 * Math.log(40));     // a pass.js from before: off the ramp's byte
     D.d = new Float32Array(D.n);          // metres along its path, a point
@@ -67,7 +68,7 @@
   const subs = {};
   G.on = (ev, fn) => { (subs[ev] = subs[ev] || []).push(fn); };
   const emit = (ev, a) => { (subs[ev] || []).forEach((f) => f(a)); };
-  G.carried = (r) => !String(r.s).startsWith("no");
+  G.carried = (r) => !String(r.s).startsWith("no") || G.isLive(r);       // one Grasshopper's catalogue says is not carried, but the engine has (Make2D, Calendar): carried
   G.panels = (tab) => {
     const m = new Map();
     for (const r of CAT) if (r.t === tab) { if (!m.has(r.p)) m.set(r.p, []); m.get(r.p).push(r); }
@@ -122,6 +123,7 @@
     DEFS.set(key, d);
     return d;
   }
+  const NAMES = ["speed", "time", "heading", "kind", "cause", "camera", "class", "length", "along", "distance", "index", "points"];      // the data a pass's paths carry, and the ones worked out (nodes/data.js)
   const SETUP = {
     "motus/Pass": (n) => {                                            // which pass: said on the node; a click lists the others
       n.preview = true;
@@ -135,28 +137,70 @@
     "Transform/Rotate": (n) => { n.ins[1].deg = false; n.ins[1].canDeg = true; n.ins[2].value = "XY"; n.ins[2].fixed = true; n.preview = true; },
     "motus/Time Trim": (n) => { n.preview = true; },
     "Params/Gradient": (n) => { n.ramp = "speed"; },
-    "motus/Colour By": (n) => { n.ins[1].value = "speed"; n.ins[1].picks = ["speed", "time", "length", "along", "cause"]; n.ins[2].value = "ramp"; n.ins[2].fixed = true; n.preview = true; },
+    "motus/Colour By": (n) => { n.ins[1].value = "speed"; n.ins[1].picks = ["speed", "time", "length", "along", "cause", "heading", "kind", "camera"]; n.preview = true; },
+    "motus/Attribute": (n) => { n.ins[1].value = "speed"; n.ins[1].picks = NAMES; },
+    "motus/Evaluate Data": (n) => { n.ins[1].value = "speed"; n.ins[1].picks = NAMES; n.ins[2].value = 0.5; },
+    "motus/Split By": (n) => { n.ins[1].value = "camera"; n.ins[1].picks = ["camera", "class", "kind", "cause"]; n.preview = true; },
+    "motus/Sort By": (n) => { n.ins[1].value = "length"; n.ins[1].picks = ["length", "points", "speed", "time", "camera", "class"]; },
+    "motus/Promote": (n) => { n.ins[1].value = "speed"; n.ins[1].picks = NAMES; n.ins[2].value = "mean"; n.ins[2].picks = ["mean", "min", "max", "first", "last", "sum"]; },
+    "motus/Resample": (n) => { n.ins[1].value = 10; n.preview = true; },
+    "motus/Deconstruct Paths": (n) => { n.preview = false; },                 // its points are the paths' own: a lamp, off
+    "motus/Terrain": (n) => { n.preview = false; },                          // the ground Live draws already: a lamp, off (on, its surface)
+    "Display/Legend": (n) => { n.legend = true; },                           // its rows under the node too (ui/canvas.js)
   };
   G.isLive = (r) => !!defOf(keyOf(r));
   /* The widgets of Params > Input beside the slider and the panel: the node's kind (ui/canvas.js draws it), what it
      gives, and what it holds when placed. A Gradient stays a node with ports and holds its ramp's name (SETUP). */
-  const WD = (E && E.widgets) || { gradients: ["speed"], graphs: ["linear"], listItems: () => [], shown: {} };
+  const WD = (E && E.widgets) || { gradients: ["speed"], graphs: ["linear"], listItems: () => [], shown: {}, marks: {} };
   const WIDGET = { "Params/Boolean Toggle": ["toggle", "Boolean", { value: false }], "Params/Button": ["button", "Boolean", { value: false }],
     "Params/Value List": ["list", "Any", { text: "One = 1\nTwo = 2\nThree = 3", index: 0 }], "Params/Digit Scroller": ["field", "Number", { value: 1 }],
     "Params/Colour Swatch": ["swatch", "Colour", { colour: "#ffffff" }], "Params/Colour Picker": ["swatch", "Colour", { colour: "#ffffff" }],
-    "Params/Graph Mapper": ["mapper", "Number", { graph: "linear" }] };
+    "Params/Graph Mapper": ["mapper", "Number", { graph: "linear" }],
+    "Params/MD Slider": ["pad", "Point", { px: 0.5, py: 0.5 }], "Params/Control Knob": ["knob", "Number", { value: 0, min: 0, max: 10 }],
+    /* by their whole key: [kind, what it gives (none: ""), what it holds when placed, what it takes (none: absent)] */
+    "Params/Input/Calendar": ["calendar", "Text", { date: "" }], "Params/Input/Clock": ["clock", "Text", { time: "" }],
+    "Params/Input/Colour Wheel": ["wheel", "Colour", { hue: 0.6, sat: 0.6, scheme: "triad" }],          // blue, rose, green: not the orange and violet the app keeps for itself
+    "Params/Util/Cherry Picker": ["picker", "Any", { branch: 0, index: 0 }, "Any"], "Params/Util/Jump": ["jump", "", {}], "Params/Util/Scribble": ["scribble", "", { text: "A note" }],
+    "Params/Util/Data Recorder": ["recorder", "Any", { on: true, limit: 100, clear: 0 }, "Any"], "Params/Util/Trigger": ["trigger", "Number", { on: false, interval: 500, count: 0 }],
+    "Display/Graphs/Bar Graph": ["chart", "Number", { chart: "bar" }, "Number"], "Display/Graphs/Pie Chart": ["chart", "Text", { chart: "pie" }, "Text"],
+    "Display/Graphs/Quick Graph": ["chart", "Number", { chart: "quick", mode: "line" }, "Number"], "Display/Graphs/Value Tracker": ["chart", "Number", { chart: "tracker" }, "Number"] };
+  const MODES = ["line", "dots"];                                    // a Quick Graph's
+  const two = (x) => String(x).padStart(2, "0");
+  const dayOf = (d) => d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()), hms = (d) => two(d.getHours()) + ":" + two(d.getMinutes()) + ":" + two(d.getSeconds());
   /** What a widget holds, as it is saved and as the engine gets it (node.params). */
+  /** Nodes with a text of their own (the engine's params key, its first text): Path Mapper's mappings, Expression's expression. */
+  const TYPED = { "Sets/Path Mapper": ["text", ""], "Maths/Expression": ["expression", "x + y"] };
   function held(n) {
+    if (n.textKey) return { [n.textKey]: n[n.textKey] || "" };
     const k = n.kind;
-    return k === "toggle" || k === "field" ? { value: n.value } : k === "list" ? { text: n.text, index: n.index } : k === "swatch" ? { colour: n.colour } : k === "mapper" ? { graph: n.graph } : n.ramp ? { ramp: n.ramp } : null;
+    return k === "toggle" || k === "field" ? { value: n.value } : k === "list" ? { text: n.text, index: n.index } : k === "swatch" ? { colour: n.colour } : k === "mapper" ? { graph: n.graph } : k === "pad" ? { px: n.px, py: n.py } : k === "knob" ? { value: n.value, min: n.min, max: n.max } :
+      k === "calendar" ? { date: n.date } : k === "wheel" ? { hue: n.hue, sat: n.sat, scheme: n.scheme } : k === "picker" ? { branch: n.branch, index: n.index } : k === "scribble" ? { text: n.text } :
+      k === "recorder" ? { on: n.on, limit: n.limit } : k === "trigger" ? { on: n.on, interval: n.interval } : k === "chart" ? (n.chart === "quick" ? { mode: n.mode } : {}) : k === "clock" || k === "jump" ? {} : n.ramp ? { ramp: n.ramp } : null;
   }
   G.items = (n) => WD.listItems(n.text);
-  /** A click on a widget: a toggle turns, a list and a graph and a gradient take their next. False: nothing changed. */
-  G.press = (n) => {
+  /** The month a Calendar shows ("2026-11"): the one it was turned to, else its date's. */
+  G.month = (n) => n.shown || String(n.date || dayOf(new Date())).slice(0, 7);
+  /** A click on a widget (part: which part of it, ui/canvas.js): a toggle turns, a list and a graph and a gradient take
+      their next; a Calendar turns its month or takes a day; a Cherry Picker its next branch or item; a Recorder or a
+      Trigger goes on or off, a Recorder forgets; a Quick Graph draws the other way, a Value Tracker starts again. False: nothing changed. */
+  G.press = (n, part) => {
     const after = (list, v) => list[(list.indexOf(v) + 1) % list.length];
     if (n.kind === "toggle") n.value = !n.value;
     else if (n.kind === "list") { const m = G.items(n).length; if (m < 2) return false; n.index = (n.index + 1) % m; }
     else if (n.kind === "mapper") n.graph = after(WD.graphs, n.graph);
+    else if (n.kind === "calendar") {
+      if (part === "prev" || part === "next") { const [y, m] = G.month(n).split("-").map(Number), d = new Date(y, m - 1 + (part === "next" ? 1 : -1), 1); n.shown = d.getFullYear() + "-" + two(d.getMonth() + 1); }
+      else if (part > 0) { const day = G.month(n) + "-" + two(part); if (day === n.date) return false; n.date = day; }
+      else return false;
+    } else if (n.kind === "wheel" && part === "scheme") n.scheme = after(WD.schemes || ["one"], n.scheme);
+    else if (n.kind === "picker" && (part === "branch" || part === "index")) {
+      const t = n.args && n.args[0], nb = t ? t.branches : 0;
+      if (!t || !t.count) return false;
+      if (part === "branch") { if (nb < 2) return false; n.branch = (n.branch + 1) % nb; n.index = 0; } else { const m = t.shape.size(Math.min(n.branch, nb - 1)); if (m < 2) return false; n.index = (n.index + 1) % m; }
+    } else if ((n.kind === "recorder" || n.kind === "trigger") && part === "on") { n.on = !n.on; n.due = 0; }
+    else if (n.kind === "recorder" && part === "clear") n.clear = (n.clear | 0) + 1;
+    else if (n.kind === "chart" && n.chart === "quick") n.mode = after(MODES, n.mode);
+    else if (n.kind === "chart" && n.chart === "tracker") { if (!n.history || !n.history.length) return false; n.history = []; emit("solved"); return true; }
     else if (n.ramp) n.ramp = after(WD.gradients, n.ramp);
     else return false;
     changed();
@@ -175,11 +219,19 @@
     if (k === "Params/Number Slider") { n.kind = "slider"; n.min = 0; n.max = 10; n.dec = 1; n.value = 5; n.ins = []; n.outs = [{ k: "", n: "Number", ty: "Number" }]; }
     else if (k === "Params/Panel") { n.kind = "panel"; n.text = ""; n.ins = any(); n.outs = any(); }
     else if (k === "Params/Param Viewer") { n.kind = "viewer"; n.ins = any(); n.outs = any(); }
-    else if (WIDGET[k]) { n.kind = WIDGET[k][0]; n.ins = []; n.outs = [{ k: "", n: WIDGET[k][1], ty: WIDGET[k][1] }]; Object.assign(n, WIDGET[k][2]); if (n.kind === "mapper") n.ins = [{ k: "", n: "Number", ty: "Number" }]; }
+    else if (WIDGET[k] || WIDGET[row.key]) {
+      const wd = WIDGET[k] || WIDGET[row.key];
+      n.kind = wd[0]; n.ins = wd[3] ? [{ k: "", n: wd[3] === "Any" ? "Data" : wd[3], ty: wd[3] }] : []; n.outs = wd[1] ? [{ k: "", n: wd[1] === "Any" ? "Data" : wd[1], ty: wd[1] }] : []; Object.assign(n, wd[2]);
+      if (n.kind === "mapper") n.ins = [{ k: "", n: "Number", ty: "Number" }];
+      if (n.kind === "calendar") n.date = dayOf(new Date());
+      if (n.kind === "clock") n.time = hms(new Date());
+    }
     else if (!n.ins.length && !n.outs.length) { n.kind = "param"; n.ins = any(); n.outs = any(); }
     if (SETUP[k]) SETUP[k](n);
+    if (k === "Kangaroo2/StepSolver") { n.stepper = true; n.tick = 0; }      // steps on the page's beat while its Animate is on (keepBeat)
+    if (TYPED[k]) { n.textKey = TYPED[k][0]; if (typeof n[n.textKey] !== "string") n[n.textKey] = TYPED[k][1]; }      // a node with a text of its own: typed on a double-click
     if (n.kind === "comp" && n.live && n.preview === undefined) {      // a node that gives geometry has a lamp, on: drawn in the view as Grasshopper would
-      const d = defOf(keyOf(row)), GEO = { curve: 1, point: 1, plane: 1, mesh: 1 };
+      const d = defOf(keyOf(row)), GEO = { curve: 1, point: 1, plane: 1, mesh: 1, image: 1 };
       if (d && d.outputs.some((p) => GEO[p.type] || (!p.type && (d.tab === "Transform" || d.tab === "Surface" || d.tab === "Mesh")))) n.preview = true;
     }
     if (o) Object.assign(n, o);
@@ -219,7 +271,11 @@
   /* ---------- solving: the engine ---------- */
   const solver = E ? new E.Solver() : null, memoParams = new Map();
   function paramsOf(n) {                                            // a node's own values, the same object while they are the same
-    const o = n.kind === "slider" ? { value: n.value } : n.kind === "panel" ? { text: n.text || "" } : n.kind === "button" ? { value: !!n.value } : held(n) || {};
+    const o = n.kind === "slider" ? { value: n.value } : n.kind === "panel" ? { text: n.text || "" } : n.kind === "button" ? { value: !!n.value } : n.kind === "clock" ? { time: n.time } :
+      n.kind === "trigger" ? { on: !!n.on, interval: n.interval, count: n.count | 0 } : n.kind === "recorder" ? { on: !!n.on, limit: n.limit, clear: n.clear | 0 } : { ...(held(n) || {}) };
+    if (n.stepper) o.tick = n.tick | 0;                                // a StepSolver's beat: a new step (not kept with the definition)
+    if (n.files) o.files = n.files;                                   // what the page has read for Read File and Import Image (reads, below): not kept with the definition
+    if (n.pictures) o.pictures = n.pictures;
     const k = JSON.stringify(o), was = memoParams.get(n.id);
     if (was && was.k === k) return was.o;
     memoParams.set(n.id, { k, o });
@@ -232,7 +288,7 @@
       const p = n.ins[i];
       if (!p || p.fixed) return;
       const cfg = {};
-      if (typeof p.value === "number" || (typeof p.value === "string" && p.picks)) cfg.value = p.value;
+      if (typeof p.value === "number" || (typeof p.value === "string" && (p.picks || q.type === "text"))) cfg.value = p.value;      // a text input's own text (a file's path, a dimension's text) too
       if (p.expr) { cfg.expr = p.expr; cfg.per_point = true; }
       else if (p.deg) cfg.expr = "rad(x)";
       out[q.nick] = cfg;
@@ -252,11 +308,88 @@
     return { nodes: G.nodes.filter((n) => defs.has(n.id)).map((n) => ({ id: String(n.id), type: defs.get(n.id).id, inputs: inputsOf(n, defs.get(n.id)), params: paramsOf(n) })), wires };
   }
   let engineMs = 0;
+  const SINKS = { "motus.still": "still", "motus.video": "video", "motus.bake": "bake" };      // motus > Output (nodes/motus.js): run from the page (app.js Out)
+
+  /* ---------- what the page keeps of what came in: a Value Tracker's history, the files Read File and Import Image read ---------- */
+  const HISTORY = 120;
+  function track(n) {                                               // a Value Tracker: the first numbers that came in, each time they are new
+    const a = n.args[0];
+    if (a === n.trackOf) return;
+    n.trackOf = a;
+    if (!a || !a.count || a.stride !== 1 || !ArrayBuffer.isView(a.values)) return;
+    (n.history = n.history || []).push({ t: Date.now(), v: Array.from(a.values.subarray(0, 8), Number) });
+    if (n.history.length > HISTORY) n.history.splice(0, n.history.length - HISTORY);
+  }
+  /** What a graph on the canvas draws (ui/canvas.js): numbers (the first 512), or a Pie Chart's slices (a text and how often it came, the largest first). */
+  G.chart = (n) => {
+    const v = n.args ? n.args[0] : null;
+    if (n.chartOf === v && n.chartData) return n.chartData;
+    n.chartOf = v;
+    const out = { values: [], count: v && !isPaths(v) ? v.count : 0, slices: [] };
+    if (out.count && n.chart === "pie") {
+      const m = new Map();
+      for (let i = 0; i < v.count; i++) { const k = v.stride === 1 ? String(typeof v.values[i] === "number" ? nf(v.values[i]) : v.values[i]) : item(v, i); m.set(k, (m.get(k) || 0) + 1); }
+      out.slices = [...m].map(([text, k]) => ({ text, f: k / v.count })).sort((a, b) => b.f - a.f);
+    } else if (out.count && v.stride === 1) for (let i = 0; i < Math.min(512, v.count); i++) { const x = Number(v.values[i]); if (x === x) out.values.push(x); }
+    return (n.chartData = out);
+  };
+  /** A Legend's rows and rectangle (nodes/display2.js legendOf), as the canvas and the view draw them. */
+  G.legend = (n) => { if (!n.args || !WD.legendOf) return { rows: [], rect: null }; if (n.legendOf !== n.args) { n.legendOf = n.args; try { n.legendData = WD.legendOf(n.args); } catch (e) { n.legendData = { rows: [], rect: null }; } } return n.legendData; };
+  /* Read File and Import Image: the file is read through the app (its text: /api/app/text; a picture: /file, made
+     smaller), once a path, and handed to the node (paramsOf). In the page only: in node there is no app to ask. */
+  const READ = new Map();
+  const b64 = (u) => { let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
+  const readText = (p) => fetch("/api/app/text?path=" + encodeURIComponent(p)).then((r) => r.json().then((j) => (r.ok ? { text: String(j.text) } : { error: j.error || "the app answered " + r.status })))
+    .catch((e) => ({ error: String(e.message || e) }));
+  const readPicture = (p) => new Promise((ok) => {
+    const im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 160 / Math.max(im.width, im.height, 1)), w = Math.max(1, Math.round(im.width * k)), h = Math.max(1, Math.round(im.height * k)), c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      const x = c.getContext("2d");
+      x.drawImage(im, 0, 0, w, h);
+      ok({ w, h, data: b64(new Uint8Array(x.getImageData(0, 0, w, h).data.buffer)) });
+    };
+    im.onerror = () => ok({ error: "No picture could be read at " + p });
+    im.src = "/file?path=" + encodeURIComponent(p) + "&w=320";
+  });
+  function reads(n, def) {
+    const kind = !def ? null : def.id === "params.read_file" ? "files" : def.id === "params.import_image" ? "pictures" : null, f = kind ? n.args[0] : null;
+    if (!f || typeof document === "undefined" || !Array.isArray(f.values)) return;
+    for (const p of new Set(f.values.filter((x) => typeof x === "string" && x))) {
+      if ((n[kind] || {})[p]) continue;
+      const key = kind + "|" + p;
+      if (!READ.has(key)) READ.set(key, kind === "files" ? readText(p) : readPicture(p));
+      READ.get(key).then((r) => { if (G.byId.get(n.id) !== n || (n[kind] || {})[p]) return; n[kind] = { ...(n[kind] || {}), [p]: r }; G.solve(); });
+    }
+  }
+
+  /* ---------- what ticks: a Clock's time, a Trigger's beat ---------- */
+  /** The clocks and the triggers at this moment (ms since 1970; now when left out). True: one moved, and it was solved again. */
+  G.beat = (now) => {
+    now = now === undefined ? Date.now() : now;
+    let moved = false;
+    for (const n of G.nodes) {
+      if (n.kind === "clock") { const t = hms(new Date(now)); if (t !== n.time) { n.time = t; moved = true; } }
+      else if (n.kind === "trigger" && n.on) { if (!n.due) n.due = now + Math.max(20, n.interval); else if (now >= n.due) { n.count = (n.count | 0) + 1; n.due = now + Math.max(20, n.interval); moved = true; } }
+    }
+    for (const n of G.nodes) if (n.stepper && animating(n)) { n.tick = (n.tick | 0) + 1; moved = true; }
+    if (moved) G.solve();
+    return moved;
+  };
+  /** A StepSolver whose Animate (its sixth input, as it was solved) is on, and that solved. */
+  const animating = (n) => n.state === "ok" && !!(n.args && n.args[5] && n.args[5].count && n.args[5].values[0]);
+  let beating = 0;
+  function keepBeat() {                                             // a page with a Clock, or a Trigger that is on, beats ten times a second
+    const any = G.nodes.some((n) => n.kind === "clock" || (n.kind === "trigger" && n.on) || (n.stepper && animating(n)));
+    if (any && !beating && typeof document !== "undefined") beating = setInterval(() => G.beat(), 100);
+    else if (!any && beating) { clearInterval(beating); beating = 0; }
+  }
   /* A solve. got: the worker's answer ({ nodes: id -> { status, message, ms, outputs, args }, ms }) when it solved;
      without one the engine solves here, on the page's thread. Either way a wire's value is the engine's own tree. */
   function solve(got) {
     const t0 = performance.now(), out = new Map();
-    G.draws = [];
+    G.draws = []; G.sinks = new Map();
     if (!solver || !D) { for (const n of G.nodes) { n.state = "proto"; n.args = []; } G.out = out; G.ms = 0; return; }
     const defs = defsNow();
     if (!got) { solver.load(engineDoc(defs)); solver.solve(); engineMs = performance.now() - t0; }
@@ -274,7 +407,9 @@
       out.set(n.id, res);
       n.args = n.ins.map((_, i) => st.args[i] || null);
       n.ms = st.ms;
+      if (n.kind === "chart" && n.chart === "tracker") track(n);
       if (st.status === "error" || st.status === "warning") n.note = st.message;
+      reads(n, def);
       n.state = st.status === "error" || (n.kind === "comp" && n.ins.length && n.outs.length && res[0] == null) ? "empty" : "ok";
     }
     G.out = out;
@@ -282,9 +417,36 @@
        of any output (view.js what) unless its lamp is off: a node without a lamp shows them, as Grasshopper would. */
     const what = window.View && window.View.what;
     for (const n of G.nodes) if (n.live && n.preview !== false) {
-      const res = out.get(n.id), def = defs.get(n.id), show = def ? WD.shown[def.id] : null, v = show ? n.args[show[0]] : n.preview ? res[0] : null;
-      const d = { id: n.id, batch: null, colour: "speed", trim: null, walls: false, n: 0, pts: 0, sel: G.sel.has(n.id) };
-      if (show) { const c = n.args[show[1]]; d.tint = c && c.stride === 4 && c.count ? (c.values[0] << 16) | (c.values[1] << 8) | c.values[2] : 0xffffff; }       // a preview: what came in, in one colour (the first; white without one)
+      const res = out.get(n.id), def = defs.get(n.id), sink = def ? SINKS[def.id] : null, show = sink ? [0] : def ? WD.shown[def.id] : null, v = show ? n.args[show[0]] : n.preview ? res[0] : null;
+      const d = { id: n.id, batch: null, colour: "speed", trim: null, walls: false, n: 0, pts: 0, sel: !sink && G.sel.has(n.id) };
+      if (show && !sink) {                                            // a preview: what came in, in its colours: one for all, or one an item (a path, a point, a mesh; the last again); white without one
+        let c = n.args[show[1]];
+        if (c && c.stride === 1 && WD.settle) {                         // a Panel's lines read as colours, a material (Create Material) as its diffuse and transparency: once
+          if (!n.tinted || n.tinted.src !== c) {
+            let to = null, op = 1;
+            try {
+              const ms = Array.isArray(c.values) && c.values.some((x) => x && x.kind === "material") ? c.values.map((x) => WD.materialOf(x)) : null;
+              if (ms) { to = new E.Tree(Uint8Array.from(ms.flatMap((m) => (m ? m.diffuse : [255, 255, 255, 255]))), c.shape, 4); op = ms[0] ? 1 - ms[0].transparency : 1; }
+              else to = WD.settle(c, "colour");
+            } catch (e) { to = null; }
+            n.tinted = { src: c, to, op };
+          }
+          if (n.tinted.op < 1) d.opacity = Math.max(0.05, n.tinted.op);
+          c = n.tinted.to;
+        }
+        const wired = G.wires.some((w) => w.b === n.id && w.i === show[1]), s = show[2] ? n.args[show[2]] : null;
+        d.tint = wired && c && c.stride === 4 && c.count ? (c.values[0] << 16) | (c.values[1] << 8) | c.values[2] : 0xffffff;
+        if (wired && c && c.stride === 4 && c.count > 1) d.tints = c.values;
+        if (show[2]) { d.size = s && s.count && s.values[0] > 0 ? +s.values[0] : 1; d.soft = show[3] === "soft"; }      // Dot Display, Cloud Display: dots that wide, in metres
+      }
+      const mk = !sink && def && WD.marks ? WD.marks[def.id] : null;   // Display's tags and arrows (nodes/display.js): made again only when what came in is not the same
+      if (mk) {
+        const was = n.marked;
+        if (!was || was.args.length !== n.args.length || was.args.some((a, i) => a !== n.args[i])) { let m = null; try { m = mk(n.args); } catch (e) { m = null; } n.marked = { args: n.args, marks: m }; }
+        const m = n.marked.marks;
+        if (m && (m.labels.length || m.arrows.length || (m.lines && m.lines.length) || (m.fills && m.fills.length) || (m.symbols && m.symbols.length) || m.legend)) d.marks = m;
+        if (m && m.cut && !n.note) n.note = "Only the first 400 are drawn";
+      }
       if (isPaths(v) && v.count) {
         const b = v.values, look = b.look || {};
         Object.assign(d, { batch: b, colour: look.colour || "speed", trim: look.trim === undefined ? null : look.trim, walls: !!look.walls, n: b.count, pts: b.points });
@@ -295,8 +457,11 @@
         if (w.points) { (d.points = d.points || []).push(w.points); if (!d.batch) d.pts += w.points.length / 3; }
         if (w.planes) (d.planes = d.planes || []).push(w.planes);
         if (w.meshes) d.meshes = (d.meshes || []).concat(w.meshes);
+        if (w.images) d.images = (d.images || []).concat(w.images);
       });
-      if (d.batch || d.points || d.planes || d.meshes) G.draws.push(d);
+      const any = !!(d.batch || d.points || d.planes || d.meshes || d.images || d.marks);
+      if (sink) G.sinks.set(n.id, { kind: sink, node: n, draw: any ? d : null });      // an Output node: what is wired into it, not drawn by the view
+      else if (any) G.draws.push(d);
     }
     G.draws.sort((a, b) => !a.batch - !b.batch);                       // paths first: the status line counts the first
     const clocks = new Set(G.nodes.filter((n) => is(n, "motus/Clock")).map((n) => n.id));
@@ -304,6 +469,7 @@
     G.clockLive = G.wires.some((w) => clocks.has(w.a) && w.o === 0 && G.byId.get(w.b) && !is(G.byId.get(w.b), "motus/Time Trim")) ||
                   G.wires.some((w) => clocks.has(w.a) && w.o === 2);
     G.ms = got ? got.ms : performance.now() - t0;
+    keepBeat();
   }
 
   /* ---------- where it solves ---------- */
@@ -350,7 +516,8 @@
       W = { worker: w, recv: new E.Receiver(), busy: false, again: false, seq: 0, last: { nodes, ms: G.ms } };
       w.onmessage = (e) => heard(e.data);
       w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); if (W && W.worker === w) toPage((e && e.message) || "the solver's worker stopped"); };
-      w.postMessage({ type: "pass", info: passInfo, pass: { P: D.P, start: D.start, V: D.V, T: D.T, H: D.H, K: D.K, C: D.C, F: D.F, S: D.S, cam: D.cam, cams: D.cams, cls: D.cls, classes: D.classes, kinds: D.kinds, causes: D.causes, np: D.np, duration: D.duration } });
+      w.postMessage({ type: "pass", info: passInfo, pass: { P: D.P, start: D.start, V: D.V, T: D.T, H: D.H, K: D.K, C: D.C, F: D.F, S: D.S, cam: D.cam, cams: D.cams, cls: D.cls, classes: D.classes, kinds: D.kinds, causes: D.causes, grounds: D.grounds, np: D.np, duration: D.duration,
+        Pt: D.Pt, Vt: D.Vt, aerial: D.aerial, recording: D.recording, tracks: D.tracks } });
     } catch (e) { W = null; noWorker = true; G.workerError = String(e && e.message ? e.message : e); return; }
     G.thread = "worker";
     ask();

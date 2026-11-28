@@ -9,8 +9,8 @@
 import { Tree, Shape } from "./tree.js";
 import { Paths, column } from "./paths.js";
 
-/* a plain array (text, mixed data) as something a message can hold */
-const plain = (a) => a.map((x) => (x === null || x === undefined || typeof x !== "object" ? x : Array.isArray(x) ? plain(x) : ArrayBuffer.isView(x) ? Array.from(x) : String(x)));
+/* a plain array (text, mixed data) as something a message can hold; a value with a kind (a mesh, an image, a view) as it is: the message copies it */
+const plain = (a) => a.map((x) => (x === null || x === undefined || typeof x !== "object" ? x : Array.isArray(x) ? plain(x) : ArrayBuffer.isView(x) ? Array.from(x) : typeof x.kind === "string" ? x : String(x)));
 
 export class Sender {
   constructor() { this.ids = new WeakMap(); this.next = 1; this.held = new Set(); }
