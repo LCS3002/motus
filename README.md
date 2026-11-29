@@ -226,8 +226,10 @@ motus app                               # motus live from the start menu; phones
   - Colour: speed stays the variable, remapped by range (m/s), log or linear, gamma, invert and gradient (motus,
     Viridis, Magma, Inferno, Plasma, Grey, or custom stops).
   - Render PNG: up to 32768 px a side (300 Mpx), rendered in tiles and put together by the app. Black or
-    transparent background. Saved in `runs/_photos/<day>/` with a `.json` of every setting. Leaving puts Live back
-    as it was.
+    transparent background. Saved in `runs/_photos/<day>/` with a `.json` of every setting. While the tiles render
+    the preview is held still with a bar and the time; the PNG is then written in the background (the panel is free
+    meanwhile, and says when it is saved). The settings are kept in `runs/_photos/photo_mode.json` (they last across
+    restarts). Leaving puts Live back as it was.
 * **Threshold:** how fast a drawn movement may be and still count as real (Drawing > Threshold, T).
   1× is the footage's own limits (people 6 m/s). Painting at a high gain, raise it (up to 20×) and
   the lines stay whole instead of being cut into white dots. The drawing is judged again at once,

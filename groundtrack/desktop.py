@@ -1234,9 +1234,35 @@ def serve(root: Path, port: int = 0, window: bool = True, debug: bool = False,
             st = bridge.frame()
             win.evaluate_js(f"window.gtFrame && window.gtFrame({json.dumps(st)})")
 
+        unwatched = {"done": not on_windows}
+
+        def unwatch_requests():
+            """pywebview watches every request the page makes (a WebResourceRequested filter on '*', for its
+            request_sent event, which motus does not use): each one passes this process's window thread, its body
+            held by the browser meanwhile. 29 Nov, the user: motus got stuck while rendering. A 222 Mpx photo's
+            49 MB tiles stopped the page's requests altogether after the 17th, the server idle and answering. Off
+            once (it lasts across pages), the page's requests go straight to the server."""
+            if unwatched["done"]:
+                return
+            unwatched["done"] = True
+            try:
+                from Microsoft.Web.WebView2.Core import CoreWebView2WebResourceContext
+                from System import Func, Type
+
+                form = win.native
+
+                def off():
+                    form.webview.CoreWebView2.RemoveWebResourceRequestedFilter(
+                        "*", CoreWebView2WebResourceContext.All)
+
+                form.Invoke(Func[Type](off))
+            except Exception as e:  # noqa: BLE001 (the window works as before, watched)
+                print(f"motus: the window's request watch stays on ({type(e).__name__}: {e})", file=sys.stderr)
+
         def loaded():
             from . import desktop_frame
 
+            unwatch_requests()
             if not shown["done"]:
                 desktop_frame.fit_to_screen(win, 1500, 960)
             if custom_frame and not bridge._custom:

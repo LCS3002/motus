@@ -3,7 +3,8 @@ photo mode with plan, axo, perspective modes to render properly", "must enable u
 
 The page renders the frame tile by tile (the camera's view offset) and posts each tile's pixels as they came off the
 canvas (RGBA, rows bottom-up). begin -> an id and the image held in memory; tile -> its pixels placed; end -> the PNG
-written with a .json beside it (every setting the page used, so a render can be made again).
+written on a thread of its own with a .json beside it (every setting the page used, so a render can be made again);
+status -> whether it is there yet.
 Saved under runs/_photos/<yyyymmdd>/<name>.png (a name taken is numbered on).
 Background black: RGB. Transparent: alpha from brightness, so the PNG over black is the black render exactly.
 """
@@ -31,6 +32,7 @@ class Photos:
     def __init__(self, root: Path):
         self.root = Path(root)
         self.jobs: dict[str, dict] = {}
+        self.saves: dict[str, dict] = {}         # PNGs being written (and written, for an hour): status
         self.lock = threading.Lock()
 
     def begin(self, body: dict) -> dict:
@@ -64,40 +66,78 @@ class Photos:
         return {"ok": True, "done": j["done"]}
 
     def end(self, body: dict) -> dict:
-        from PIL import Image
-
+        """The tiles are in: the PNG is written on a thread of its own (29 Nov, the user: motus "got stuck while
+        rendering": a 222 Mpx PNG took 15 to 25 s to write, and the page waited for it). The answer comes at once with
+        the file it will be; status says when it is there. wait: written before the answer (the tests)."""
         pid = str(body.get("id"))
         with self.lock:
             j = self.jobs.pop(pid, None)
-        if j is None:
+            if j is None:
+                raise ValueError("no such render")
+            day = time.strftime("%Y%m%d")
+            folder = self.root / "runs" / "_photos" / day
+            folder.mkdir(parents=True, exist_ok=True)
+            taken = {s["path"] for s in self.saves.values() if not s["done"]}
+            path = folder / f"{j['name']}.png"
+            k = 2
+            while path.exists() or str(path) in taken:            # a name taken (or being written) is numbered on
+                path = folder / f"{j['name']}_{k}.png"
+                k += 1
+            for old in [q for q, s in self.saves.items() if s["done"] and time.time() - s["t"] > 3600]:
+                del self.saves[old]
+            save = self.saves[pid] = {"path": str(path), "done": False, "error": None, "t": time.time()}
+        th = threading.Thread(target=self._write, args=(j, path, save), daemon=True, name=f"photo-{pid}")
+        th.start()
+        if body.get("wait"):
+            th.join()
+            if save["error"]:
+                raise OSError(save["error"])
+        return {"id": pid, "path": str(path), "json": str(path.with_suffix(".json")), "w": j["w"], "h": j["h"],
+                "saving": not save["done"]}
+
+    def _write(self, j: dict, path: Path, save: dict) -> None:
+        from PIL import Image
+
+        t0 = time.time()
+        part = path.with_name(path.name + ".part")                     # never a half-written PNG under its name
+        try:
+            img = j.pop("img")
+            if j["bg"] == "transparent":
+                for y in range(0, img.shape[0], 512):                  # in bands: a 300 Mpx render stays in memory once
+                    band = img[y:y + 512]
+                    rgb = band[..., :3].astype(np.float32)
+                    a = rgb.max(axis=2)
+                    with np.errstate(divide="ignore", invalid="ignore"):
+                        straight = np.where(a[..., None] > 0, rgb * 255.0 / np.maximum(a[..., None], 1), 0)
+                    band[..., :3] = np.clip(straight + 0.5, 0, 255).astype(np.uint8)
+                    band[..., 3] = a.astype(np.uint8)
+                im = Image.fromarray(img, "RGBA")
+            else:
+                im = Image.fromarray(np.ascontiguousarray(img[..., :3]), "RGB")
+            del img
+            dpi = (j["settings"].get("output") or {}).get("dpi")
+            im.save(part, format="PNG", compress_level=1, **({"dpi": (dpi, dpi)} if dpi else {}))   # 1: fast, a little larger
+            del im
+            os.replace(part, path)
+            meta = {"format": "motus-live-photo", "version": 1, "file": path.name, "w": j["w"], "h": j["h"], "bg": j["bg"],
+                    "made": time.strftime("%Y-%m-%dT%H:%M:%S"), "write_s": round(time.time() - t0, 1), "settings": j["settings"]}
+            path.with_suffix(".json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
+        except Exception as e:  # noqa: BLE001 (told to the page through status)
+            save["error"] = f"{type(e).__name__}: {e}"
+            try:
+                part.unlink(missing_ok=True)
+            except OSError:
+                pass
+        finally:
+            save["s"] = round(time.time() - t0, 1)
+            save["done"] = True
+            save["t"] = time.time()
+
+    def status(self, body: dict) -> dict:
+        s = self.saves.get(str(body.get("id")))
+        if s is None:
             raise ValueError("no such render")
-        img = j.pop("img")
-        if j["bg"] == "transparent":
-            for y in range(0, img.shape[0], 512):                      # in bands: a 300 Mpx render stays in memory once
-                band = img[y:y + 512]
-                rgb = band[..., :3].astype(np.float32)
-                a = rgb.max(axis=2)
-                with np.errstate(divide="ignore", invalid="ignore"):
-                    straight = np.where(a[..., None] > 0, rgb * 255.0 / np.maximum(a[..., None], 1), 0)
-                band[..., :3] = np.clip(straight + 0.5, 0, 255).astype(np.uint8)
-                band[..., 3] = a.astype(np.uint8)
-            im = Image.fromarray(img, "RGBA")
-        else:
-            im = Image.fromarray(np.ascontiguousarray(img[..., :3]), "RGB")
-        day = time.strftime("%Y%m%d")
-        folder = self.root / "runs" / "_photos" / day
-        folder.mkdir(parents=True, exist_ok=True)
-        path = folder / f"{j['name']}.png"
-        k = 2
-        while path.exists():
-            path = folder / f"{j['name']}_{k}.png"
-            k += 1
-        dpi = (j["settings"].get("output") or {}).get("dpi")
-        im.save(path, compress_level=3, **({"dpi": (dpi, dpi)} if dpi else {}))
-        meta = {"format": "motus-live-photo", "version": 1, "file": path.name, "w": j["w"], "h": j["h"], "bg": j["bg"],
-                "made": time.strftime("%Y-%m-%dT%H:%M:%S"), "settings": j["settings"]}
-        path.with_suffix(".json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
-        return {"path": str(path), "json": str(path.with_suffix(".json")), "w": j["w"], "h": j["h"]}
+        return {"done": s["done"], "error": s["error"], "path": s["path"], "s": s.get("s")}
 
     def cancel(self, body: dict) -> dict:
         with self.lock:
@@ -120,8 +160,29 @@ class Photos:
             subprocess.Popen(["open" if sys.platform == "darwin" else "xdg-open", str(path.parent if body.get("folder") else path)])
         return {"ok": True}
 
+    def prefs(self, body: dict) -> dict:
+        """The photo mode's settings, kept by the app (runs/_photos/photo_mode.json): the page's own storage goes with
+        the app's port, which is new at every start (29 Nov: a restart lost the user's look). set: write them."""
+        f = self.root / "runs" / "_photos" / "photo_mode.json"
+        if "set" in body:
+            v = body["set"]
+            text = json.dumps(v, ensure_ascii=False, indent=1)
+            if not isinstance(v, dict) or len(text) > 200_000:
+                raise ValueError("set: the settings, an object")
+            f.parent.mkdir(parents=True, exist_ok=True)
+            part = f.with_name(f.name + ".part")
+            part.write_text(text, encoding="utf-8")
+            os.replace(part, f)
+            return {"ok": True}
+        try:
+            return {"prefs": json.loads(f.read_text(encoding="utf-8"))}
+        except (OSError, ValueError):
+            return {"prefs": None}
+
     def post(self, body: dict) -> dict:
         act = body.get("action")
+        if act == "prefs":
+            return self.prefs(body)
         if act == "begin":
             return self.begin(body)
         if act == "end":
@@ -130,4 +191,6 @@ class Photos:
             return self.cancel(body)
         if act == "open":
             return self.open(body)
-        raise ValueError("action: begin, end, cancel or open")
+        if act == "status":
+            return self.status(body)
+        raise ValueError("action: begin, end, status, cancel or open")

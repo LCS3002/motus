@@ -356,3 +356,8 @@ select option { background: var(--bg); color: var(--fg); }
   linear-gradient(180deg, transparent calc(33.333% - 0.5px), rgb(255 255 255 / 0.18) calc(33.333% - 0.5px) calc(33.333% + 0.5px), transparent calc(33.333% + 0.5px) calc(66.667% - 0.5px), rgb(255 255 255 / 0.18) calc(66.667% - 0.5px) calc(66.667% + 0.5px), transparent calc(66.667% + 0.5px)),
   radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.3) 0 1.5px, transparent 2px); }
 .bar-btn[aria-pressed="true"] { color: var(--fg); }
+.photo-hold { position: fixed; inset: 0; z-index: 2; background: #0c0c0e; }
+.photo-hold canvas { position: fixed; }
+.photo-hold .ph-bar { position: fixed; height: 2px; background: var(--line); }
+.photo-hold .ph-bar i { display: block; height: 100%; width: 0; background: var(--fg); transition: width 0.3s; }
+.photo-hold .ph-bar span { position: absolute; left: 0; top: 8px; white-space: nowrap; font: var(--t-mono); color: var(--fg-2); }

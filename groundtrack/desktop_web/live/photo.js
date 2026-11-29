@@ -55,11 +55,24 @@ export function makePhoto(api) {
   const panel = $("#photo-panel"), frameEl = $("#photo-frame");
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } }
+  /* Kept by the app too (runs/_photos/photo_mode.json): the page's storage goes with the app's port, new at every
+     start (29 Nov: a restart lost the user's look). The app's copy wins when the page opens. */
+  let prefsTimer = 0, prefsIn = false;
   function save() {
     const L = api.L();
-    if (L) st.cam = { site: L.site, target: V.target.toArray(), az: V.az, el: V.el, dist: V.dist, worldH: V.worldH, plan: V.plan };
+    if (L && active) st.cam = { site: L.site, target: V.target.toArray(), az: V.az, el: V.el, dist: V.dist, worldH: V.worldH, plan: V.plan };
     try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {}
+    if (!prefsIn) return;                               // not before the app's copy is in (it would be overwritten)
+    clearTimeout(prefsTimer);
+    prefsTimer = setTimeout(() => api.postJson("/api/live/photo", { action: "prefs", set: st }).catch(() => {}), 600);
   }
+  api.postJson("/api/live/photo", { action: "prefs" }).then((r) => {
+    if (r.prefs && !active) {
+      Object.assign(st, DEF, r.prefs);
+      st.stops = Array.isArray(st.stops) && st.stops.length >= 2 ? st.stops : DEF.stops.slice();
+      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {}
+    }
+  }).catch(() => {}).finally(() => { prefsIn = true; });
 
   // ------------------------------------------------------------------------------------------------ the camera
   const ortho = () => st.view !== "persp";
@@ -298,6 +311,7 @@ export function makePhoto(api) {
     busy = true;
     const btn = $("#ph-render");
     btn.disabled = true;
+    hold(true);                                         // the preview held still while the tiles go through the canvas
     const gl = renderer.getContext();
     const maxT = Math.min(4096, gl.getParameter(gl.MAX_RENDERBUFFER_SIZE), ...gl.getParameter(gl.MAX_VIEWPORT_DIMS)) - 2 * SEAM;
     const nx = Math.ceil(W / maxT), ny = Math.ceil(H / maxT), tw = Math.ceil(W / nx), th = Math.ceil(H / ny);
@@ -317,10 +331,11 @@ export function makePhoto(api) {
       renderer.setClearColor(0x000000, 1);
       const one = nx * ny === 1, M = one ? 0 : SEAM;
       let n = 0;
+      const t0 = performance.now(), N = nx * ny;
       api.viewHide(true);
       for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
         const x = i * tw, y = j * th, w = Math.min(tw, W - x), h = Math.min(th, H - y);
-        say(`Rendering ${++n} / ${nx * ny} · ${W} × ${H}`);
+        progress(n / N, `Rendering ${++n} / ${N} · ${W} × ${H} · ${Math.round((performance.now() - t0) / 1000)} s`);
         if (one) c.clearViewOffset(); else c.setViewOffset(W, H, x - M, y - M, w + 2 * M, h + 2 * M);   // past its edges
         renderer.setSize(w + 2 * M, h + 2 * M, false);
         renderer.setViewport(0, 0, w + 2 * M, h + 2 * M);
@@ -330,10 +345,10 @@ export function makePhoto(api) {
         await sendTile(id, x, y, w, h, buf);
       }
       api.viewHide(false);
-      say(`Saving the PNG (${W} × ${H})…`);
-      const r = await api.postJson("/api/live/photo", { action: "end", id });
+      progress(1, `Rendered in ${Math.round((performance.now() - t0) / 1000)} s · the PNG is written…`);
+      const r = await api.postJson("/api/live/photo", { action: "end", id });   // answers at once: the app writes it
       id = null;
-      say(`Saved ${r.path.split(/[\\/]/).slice(-3).join("/")} · ${r.w} × ${r.h}`, false, r.path);
+      saving(r, performance.now());
     } catch (e) {
       say(`Render: ${e.message}`, true);
       if (id) api.postJson("/api/live/photo", { action: "cancel", id }).catch(() => {});
@@ -343,14 +358,78 @@ export function makePhoto(api) {
       renderer.setPixelRatio(pr);
       api.resize();
       busy = false;
-      btn.disabled = false;
+      hold(false);
+      info();
     }
   }
 
+  /** The PNG being written by the app (live_photo: its own thread): asked every second, the panel free meanwhile. */
+  let saveSeq = 0;
+  function saving(r, t0) {
+    const short = r.path.split(/[\\/]/).slice(-3).join("/"), seq = ++saveSeq;
+    const tick = async () => {
+      if (seq !== saveSeq) return;                      // a newer render speaks now (this one is still written)
+      if (busy) { setTimeout(tick, 500); return; }      // (asked first while the render is still finishing)
+      let s;
+      try { s = await api.postJson("/api/live/photo", { action: "status", id: r.id }); }
+      catch (e) { say(`Saving ${short}: ${e.message}`, true); return; }
+      if (s.error) { say(`Saving ${short}: ${s.error}`, true); return; }
+      if (s.done) { say(`Saved ${short} · ${r.w} × ${r.h}`, false, r.path); return; }
+      say(`Writing ${short} · ${Math.round((performance.now() - t0) / 1000)} s (you can go on)`);
+      setTimeout(tick, 1000);
+    };
+    tick();
+  }
+
+  /* While the tiles render, the canvas is resized to each tile and nothing else is drawn: the frame shows the preview
+     held still (a copy taken just before), a bar and the time under it, the panel and keys locked (a change mid-way
+     would differ between tiles). */
+  let holdEl = null;
+  function hold(on) {
+    if (!on) { if (holdEl) { holdEl.remove(); holdEl = null; } panel.inert = false; return; }
+    api.viewHide(true); render(); api.viewHide(false);  // the preview drawn now, copied in the same task
+    const el = renderer.domElement, pr = el.width / Math.max(1, el.clientWidth);
+    const snap = document.createElement("canvas");
+    snap.width = Math.max(1, Math.round(rect.w * pr)); snap.height = Math.max(1, Math.round(rect.h * pr));
+    snap.getContext("2d").drawImage(el, rect.x * pr, rect.y * pr, snap.width, snap.height, 0, 0, snap.width, snap.height);
+    holdEl = document.createElement("div");
+    holdEl.className = "photo-hold";
+    Object.assign(snap.style, { left: rect.x + "px", top: rect.y + "px", width: rect.w + "px", height: rect.h + "px" });
+    const bar = document.createElement("div");
+    bar.className = "ph-bar";
+    Object.assign(bar.style, { left: rect.x + "px", top: rect.y + rect.h + 26 + "px", width: rect.w + "px" });
+    bar.innerHTML = "<i></i><span></span>";
+    holdEl.append(snap, bar);
+    document.body.append(holdEl);
+    panel.inert = true;
+  }
+
+  function progress(f, text) {
+    if (holdEl) {
+      holdEl.querySelector(".ph-bar i").style.width = `${Math.round(100 * f)}%`;
+      holdEl.querySelector(".ph-bar span").textContent = text;
+    }
+    say(text);
+  }
+
+  /* A tile goes in bands of at most 8 MB (29 Nov: whole 49 MB tiles once stopped the window's requests), each
+     given 60 s: a request that does not come back ends the render with a message, never a page waiting for ever.
+     buf's rows are bottom-up (readPixels): band r0..r1 is the image's rows y + h - r1 .. y + h - r0. */
+  const BAND = 8 * 1024 * 1024;
   async function sendTile(id, x, y, w, h, buf) {
-    const r = await fetch(`/api/live/photo/tile?id=${id}&x=${x}&y=${y}&w=${w}&h=${h}`,
-                          { method: "POST", headers: { "X-Groundtrack": "1", "Content-Type": "application/octet-stream" }, body: buf });
-    if (!r.ok) { let m = `${r.status}`; try { m = (await r.json()).error || m; } catch {} throw new Error(m); }
+    const rows = Math.max(1, Math.floor(BAND / (4 * w)));
+    for (let r0 = 0; r0 < h; r0 += rows) {
+      const r1 = Math.min(h, r0 + rows), body = buf.subarray(4 * w * r0, 4 * w * r1);
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 60000);
+      let r;
+      try {
+        r = await fetch(`/api/live/photo/tile?id=${id}&x=${x}&y=${y + h - r1}&w=${w}&h=${r1 - r0}`,
+                        { method: "POST", headers: { "X-Groundtrack": "1", "Content-Type": "application/octet-stream" }, body, signal: ctl.signal });
+      } catch (e) {
+        throw new Error(ctl.signal.aborted ? "the app did not take a tile in 60 s (restart motus and render again)" : e.message);
+      } finally { clearTimeout(timer); }
+      if (!r.ok) { let m = `${r.status}`; try { m = (await r.json()).error || m; } catch {} throw new Error(m); }
+    }
   }
 
   /** Every setting of this render (the .json beside the PNG): enough to make it again. */
@@ -424,6 +503,7 @@ export function makePhoto(api) {
   /** Live's keys while the mode is on (live.js hands them here). */
   function key(e) {
     const t = e.target, typing = t && (/^(SELECT|TEXTAREA)$/.test(t.tagName) || (t.tagName === "INPUT" && !["range", "checkbox", "button"].includes(t.type)));
+    if (busy) { e.preventDefault(); return; }         // rendering: nothing changes mid-way
     if (e.key === "Escape") { if (typing) t.blur(); else leave(); e.preventDefault(); return; }
     if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
     const views = { 1: "plan", 2: "axo", 3: "elev", 4: "persp" };

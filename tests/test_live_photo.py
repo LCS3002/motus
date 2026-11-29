@@ -34,7 +34,7 @@ def test_tiles_make_the_whole_image_and_its_settings(tmp_path):
     pid = P.post({"action": "begin", "w": 101, "h": 70, "bg": "black", "name": "trafalgar plan/1", "settings": settings})["id"]
     for x, y, w, h, b in tiles_of(img, 40, 32):                       # uneven tiles at the right and the bottom
         P.tile({"id": pid, "x": x, "y": y, "w": w, "h": h}, b)
-    r = P.post({"action": "end", "id": pid})
+    r = P.post({"action": "end", "id": pid, "wait": True})
     out = Path(r["path"])
     assert out.parent.parent == tmp_path / "runs" / "_photos" and out.name == "trafalgar_plan_1.png"
     got = np.asarray(Image.open(out))
@@ -44,7 +44,7 @@ def test_tiles_make_the_whole_image_and_its_settings(tmp_path):
     assert meta["format"] == "motus-live-photo" and meta["settings"] == settings and (meta["w"], meta["h"]) == (101, 70)
     # the same name again: numbered on, nothing overwritten
     pid = P.post({"action": "begin", "w": 16, "h": 16, "name": "trafalgar plan/1"})["id"]
-    assert Path(P.post({"action": "end", "id": pid})["path"]).name == "trafalgar_plan_1_2.png"
+    assert Path(P.post({"action": "end", "id": pid, "wait": True})["path"]).name == "trafalgar_plan_1_2.png"
 
 
 def test_transparent_is_the_black_render_over_black(tmp_path):
@@ -56,7 +56,7 @@ def test_transparent_is_the_black_render_over_black(tmp_path):
     pid = P.post({"action": "begin", "w": 24, "h": 20, "bg": "transparent"})["id"]
     for x, y, w, h, b in tiles_of(img, 24, 20):
         P.tile({"id": pid, "x": x, "y": y, "w": w, "h": h}, b)
-    got = np.asarray(Image.open(P.post({"action": "end", "id": pid})["path"])).astype(float)
+    got = np.asarray(Image.open(P.post({"action": "end", "id": pid, "wait": True})["path"])).astype(float)
     assert got.shape == (20, 24, 4)
     a = got[..., 3:] / 255
     assert (got[:5, :, 3] == 0).all()
@@ -148,7 +148,7 @@ def test_open_shows_a_render_or_its_folder_only(tmp_path, monkeypatch):
     monkeypatch.setattr(lpm.subprocess, "Popen", lambda a, **k: calls.append(("popen", a)))
     P = Photos(tmp_path)
     pid = P.post({"action": "begin", "w": 16, "h": 16, "name": "x"})["id"]
-    png = Path(P.post({"action": "end", "id": pid})["path"])
+    png = Path(P.post({"action": "end", "id": pid, "wait": True})["path"])
     P.post({"action": "open", "path": str(png)})
     P.post({"action": "open", "path": str(png), "folder": True})
     assert calls == [("start", str(png.resolve())), ("popen", ["explorer", f"/select,{png.resolve()}"])]
@@ -158,3 +158,55 @@ def test_open_shows_a_render_or_its_folder_only(tmp_path, monkeypatch):
         with pytest.raises(PermissionError):
             P.post({"action": "open", "path": bad})
     assert len(calls) == 2
+
+
+def test_the_png_is_written_on_its_own_thread(tmp_path, monkeypatch):
+    """29 Nov, the user: motus "got stuck while rendering". end answers before the PNG is there; status says when it
+    is, the file appearing whole (written as .part, then renamed); a second render of the same name while the first
+    is written takes the next name; an error is told, not raised into the void."""
+    import threading
+    gate = threading.Event()
+    from PIL import Image as PILImage
+    orig = PILImage.Image.save
+    def slow(self, fp, *a, **k):
+        gate.wait(5)
+        return orig(self, fp, *a, **k)
+    monkeypatch.setattr(PILImage.Image, "save", slow)
+    P = Photos(tmp_path)
+    a = P.post({"action": "begin", "w": 32, "h": 32, "name": "same"})["id"]
+    ra = P.post({"action": "end", "id": a})
+    assert ra["saving"] and not Path(ra["path"]).exists()
+    assert P.post({"action": "status", "id": a})["done"] is False
+    b = P.post({"action": "begin", "w": 32, "h": 32, "name": "same"})["id"]
+    rb = P.post({"action": "end", "id": b})
+    assert Path(rb["path"]).name == "same_2.png"                      # the first's name is being written
+    gate.set()
+    for pid in (a, b):
+        for _ in range(200):
+            st = P.post({"action": "status", "id": pid})
+            if st["done"]:
+                break
+            threading.Event().wait(0.02)
+        assert st["done"] and st["error"] is None
+    assert Path(ra["path"]).is_file() and Path(rb["path"]).is_file()
+    assert not list(Path(ra["path"]).parent.glob("*.part"))
+    assert json.loads(Path(ra["path"]).with_suffix(".json").read_text(encoding="utf-8"))["file"] == "same.png"
+    # a failed write: told by status, no file left
+    monkeypatch.setattr(PILImage.Image, "save", lambda self, fp, *a, **k: (_ for _ in ()).throw(OSError("disk full")))
+    c = P.post({"action": "begin", "w": 32, "h": 32, "name": "bad"})["id"]
+    with pytest.raises(OSError):
+        P.post({"action": "end", "id": c, "wait": True})
+    st = P.post({"action": "status", "id": c})
+    assert st["done"] and "disk full" in st["error"] and not list(Path(st["path"]).parent.glob("bad*"))
+
+
+def test_the_window_does_not_watch_the_pages_requests():
+    """29 Nov: pywebview's WebResourceRequested filter on '*' held each request past the window thread; a 222 Mpx
+    photo's tiles stopped the page's requests after ~840 MB. The app takes the filter off once the page has loaded;
+    a tile goes in bands of at most 8 MB, each given 60 s."""
+    src = (ROOT / "groundtrack" / "desktop.py").read_text(encoding="utf-8")
+    assert 'RemoveWebResourceRequestedFilter(\n                        "*", CoreWebView2WebResourceContext.All)' in src
+    assert "form.Invoke(Func[Type](off))" in src
+    assert "def loaded():\n            from . import desktop_frame\n\n            unwatch_requests()" in src
+    js = (ROOT / "groundtrack" / "desktop_web" / "live" / "photo.js").read_text(encoding="utf-8")
+    assert "const BAND = 8 * 1024 * 1024;" in js and "ctl.abort(), 60000" in js and "y=${y + h - r1}" in js
