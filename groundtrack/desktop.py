@@ -1126,13 +1126,17 @@ def _is_webview_busy(exc: BaseException) -> bool:
 
 
 def serve(root: Path, port: int = 0, window: bool = True, debug: bool = False,
-          custom_frame: bool = True) -> None:
+          custom_frame: bool = True, site: str | None = None, step: int | None = None) -> None:
     app = DesktopApp(root)
     srv = ThreadingHTTPServer(("127.0.0.1", port), BaseHTTPRequestHandler)
     port = srv.server_address[1]
     srv.RequestHandlerClass = make_desktop_handler(app, port)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{port}/"
+    if site:                      # `motus app --site <name> [--step n]`: straight to that site's step
+        from urllib.parse import quote
+
+        url += f"?site={quote(site)}" + (f"&step={int(step)}" if step else "") + "#workspace"
     app.check_device()
     print(f"motus app on {url}  (project {app.root})")
     try:

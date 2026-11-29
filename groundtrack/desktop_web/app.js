@@ -1025,6 +1025,9 @@ window.addEventListener("pywebviewready", () => { const api = winApi(); if (api 
   let cfg = null;
   try { cfg = localStorage.getItem("gt.config"); } catch {}
   if (!A.sites.some((s) => s.config === cfg)) cfg = (A.sites[0] || {}).config || null;
-  if (cfg) await selectSite(cfg); else { renderHero(); renderWork(); }
+  const ask = new URLSearchParams(location.search);          // motus app --site <name> [--step n]
+  const asked = A.sites.find((s) => s.name === ask.get("site"));
+  if (asked) await selectSite(asked.config, +ask.get("step") || undefined);
+  else if (cfg) await selectSite(cfg); else { renderHero(); renderWork(); }
   setInterval(() => { loadOverview().catch(() => {}); pollLog(); }, 2000);
 })();

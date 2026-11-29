@@ -408,7 +408,7 @@ def cmd_app(args):
             print(f"shortcut: {p}")
         return
     serve(root, port=args.port, window=not args.no_window, debug=args.debug,
-          custom_frame=not args.native_frame)
+          custom_frame=not args.native_frame, site=args.site, step=args.step)
 
 
 def cmd_houdini_build(args):
@@ -748,6 +748,9 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--debug", action="store_true", help="window with developer tools")
     s.add_argument("--native-frame", action="store_true",
                    help="keep the Windows title bar instead of the app's own")
+    s.add_argument("--site", help="open the workspace on this site (its name, e.g. trafalgar6840)")
+    s.add_argument("--step", type=int,
+                   help="with --site: the step to open (2 camera, 3 calibrate, 4 area, 5 track)")
     s.set_defaults(func=cmd_app)
 
     s = sub.add_parser("houdini-build", help="build the scene of an existing Houdini kit")
