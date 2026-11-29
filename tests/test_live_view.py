@@ -253,6 +253,65 @@ def test_pass_routes_save_list_load_delete(server, project, tmp_path):
     (run / "live" / "passes").rmdir()
 
 
+def test_the_final_piece_route_kept_and_in_the_start_menu(server, project):
+    """28 Nov, the user: "lock this exactly as is, this is the final piece (for now)" and "make sure this is saved and
+    can be found on the main menu with final as a button". runs/_final/final.json names a saved pass and how the scene
+    stood; /api/live/final gives it with the run's absolute path and the pass's cameras (none saved: 404); the pass it
+    names is kept (delete refused), any other pass deletes as before; the start menu's Final (02) opens /live?final=1,
+    where Live loads the pass with Stack on and puts the cameras in play and their locks back."""
+    import base64
+
+    root, runs = project
+    run = runs / "r1"
+    n = len(tracks_bin())
+    cam = {"name": "demo", "id": "demo", "clip": "demo", "run_name": "r1", "run": str(run), "points": n,
+           "file": "demo.bin", "origin": {"E": 1000.0, "N": 2000.0, "datum_z": 5.0}, "offset": [0, 0, 0],
+           "fps": 30.0, "frames": 8, "performed_to": 7, "tint": "#9b82d9", "players": [1]}
+    manifest = {"site": "demo", "start_spot": "demo", "started": "2026-11-28T22:02:24", "ended": "2026-11-28T22:04:38",
+                "complete": True, "clock_s": 0.267, "duration_s": 0.267, "origin": cam["origin"], "cameras": [cam]}
+    hdr = {"X-Groundtrack": "1", "Content-Type": "application/json"}
+
+    def post(body):
+        st, _, b = http(f"{server}/api/live/pass", hdr, json.dumps(body).encode(), "POST")
+        return st, json.loads(b) if b[:1] == b"{" else b
+
+    save = {"action": "save", "run": str(run), "manifest": manifest, "data": {"demo.bin": base64.b64encode(bytes(16 * n)).decode()}}
+    pid = post(save)[1]["id"]
+    assert http(f"{server}/api/live/final")[0] == 404                         # no final piece yet
+    final = root / "runs" / "_final" / "final.json"
+    final.parent.mkdir(parents=True)
+    scene = {"stack": True, "threshold": 10, "in_play": ["demo"], "locked_here": [], "auto_locked": []}
+    final.write_text(json.dumps({"title": "The final piece", "site": "demo", "run": f"runs/{runs.name}/r1", "id": pid,
+                                 "made": "2026-11-28T22:04:38", "scene": scene}), encoding="utf-8")
+    st, _, b = http(f"{server}/api/live/final")
+    d = json.loads(b)
+    assert st == 200 and d["id"] == pid and d["run_path"] == str(run.resolve()) and d["cameras"] == ["demo"]
+    assert d["layers"] == 1 and d["scene"] == scene and d["site"] == "demo"
+    st, r = post({"action": "delete", "run": str(run), "id": pid})
+    assert st == 403 and "final piece" in r["error"] and (run / "live" / "passes" / pid / "pass.json").is_file()
+    other = post({**save, "manifest": {**manifest, "ended": "2026-11-28T22:05:00"}})[1]["id"]
+    assert post({"action": "delete", "run": str(run), "id": other}) == (200, {"ok": True})   # any other: as before
+    final.unlink()
+    assert post({"action": "delete", "run": str(run), "id": pid}) == (200, {"ok": True})
+    final.parent.rmdir()
+    (run / "live" / "passes").rmdir()
+    # the start menu: Final second, off until the server names a final piece
+    web = LIVE.parent
+    menu = (web / "index.html").read_text(encoding="utf-8").split('id="intro"')[1].split("<script")[0]
+    gos = [m for m in ("live", "final", "realtime", "recordings", "nodes", "workspace", "quit") if f'data-go="{m}"' in menu]
+    assert gos == ["live", "final", "realtime", "recordings", "nodes", "workspace", "quit"]
+    assert menu.index('data-go="final"') < menu.index('data-go="realtime"') and 'data-go="final" disabled' in menu
+    assert '<span class="i">02</span><span class="t">Final</span>' in menu and 'id="intro-final"' in menu
+    intro = (web / "intro.js").read_text(encoding="utf-8")
+    assert 'leave("/live?final=1")' in intro and 'fetch("/api/live/final")' in intro and "/^[1-7]$/" in intro
+    js = (LIVE / "live.js").read_text(encoding="utf-8")
+    assert 'params.get("final") === "1"' in js and "final = await fetchOk(\"/api/live/final\", \"json\"); run = final.run_path;" in js
+    assert "if (L && final) await openFinal(final);" in js
+    body = js.split("async function openFinal(f) {")[1].split("\n}\n")[0]
+    assert "setStack(sc.stack !== false);" in body and "await loadPass(q);" in body and "setLock(n, false)" in body
+    assert "L.autoLocked.delete(n)" in body and "L.autoLocked.add(n)" in body
+
+
 def envelope(head, files):
     """live.js postFiles: [u32 header length][JSON header][files]."""
     h = json.dumps({**head, "files": [{"file": k, "bytes": len(v)} for k, v in files.items()]}).encode()
@@ -886,7 +945,8 @@ def test_passes_menu_one_camera_alone_and_the_collage():
     assert 'id="pass-menu-close"' in menu and page.split('id="pass-menu"')[0].endswith('class="pmenu" ')
     js = (LIVE / "live.js").read_text(encoding="utf-8")
     assert 'k === "l" || k === "L"' in js and 'k === "o" || k === "O"' in js
-    assert "viewHide(true);\n  renderer.render(scene3, camera);\n  viewHide(false);" in js   # the main view only
+    assert ("viewHide(true);\n  if (photo.active) photo.render();                // its own camera, in its frame\n"
+            "  else renderer.render(scene3, camera);\n  viewHide(false);") in js   # the main view only (or the photo mode's)
     assert "function syncScene()" in js and "if (L.keep && !isLocked(L.keep)) w.add(L.keep);" in js   # the mouse's camera
     assert "L.spots.length > 1 && L.spots.includes(s)" not in js                      # alone: one camera in play too
     assert 'k === "x" || k === "X"' in js and "function clearCamera(name)" in js and "function park(s)" in js

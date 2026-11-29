@@ -200,6 +200,34 @@ motus app                               # motus live from the start menu; phones
 * **Passes:** one play-through of the clock is a pass. It is saved by itself under
   `<run>/live/passes/<id>/` with the moves, the presses and the machine's counts. Replay it exactly,
   stack or undo passes, or render one to an MP4.
+* **The final piece:** Final (02 in the start menu) opens Live with the piece locked as final
+  (`runs/_final/final.json`): the saved pass it names, loaded with Stack on, and the scene as it
+  stood (the cameras in play, the padlocks, the threshold). Live cannot delete that pass. Now: the
+  Trafalgar collage of 28 Nov, 22:04 (pass `20261128-233645` in `runs/trafalgar6847/v1`, 28 layers
+  on 7 cameras). `runs/_final/layers.json` lists where each layer came from. To lock another piece,
+  point `final.json` at its saved pass.
+* **Context (Ground > D):** the site's real context as thin 3D lines, in place of the contours.
+  OpenStreetMap gives the buildings and their parts, kerbs, walls, steps, fountains, memorials and trees. The
+  Environment Agency's 1 m LiDAR gives the ground under every line and how high each thing stands; OSM's mapped
+  height is used where the LiDAR misses something thin (Nelson's Column). The lines are drawn like the contours: see-through
+  greys that fade past the cameras, cut by the section. Context flat keeps only the outlines on the ground. Off: no ground.
+  `motus live-context runs/<site>/<run> ...` makes them once for the area around all the runs given (downloads kept in
+  `maps/context/`). Credit: © OpenStreetMap contributors (ODbL); Environment Agency LiDAR (OGL v3).
+* **Photo mode (Photo in the bar, R):** a mode of its own for stills of the scene as it stands (the clock paused).
+  Its panel replaces Live's, and a frame shows exactly what will be rendered.
+  - Views: Plan, Axo (Iso, 30°, 45°, 60°) and Elevations from N / E / S / W are true orthographic, with the scale
+    1:n at the output's dpi (type a scale to set it). Perspective has an FOV and shows its lens. The mouse turns,
+    pans and zooms the photo camera only. Keys: 1–4 the views, F fits the drawing, Esc leaves.
+  - Frame: 16:9, 2.39, 3:2, 4:3, 1:1, 4:5, 9:16, A landscape / portrait, or custom. Size: 4K to 24K pixels, or
+    A4–A0 at a dpi.
+  - Looks: width and opacity of the drawn and the guessed lines, the guesses' colour, the moving dots, the cameras,
+    the video, the ground's and the context's brightness and width. Widths are pixels of the preview; a render
+    keeps the look at any size.
+  - Colour: speed stays the variable, remapped by range (m/s), log or linear, gamma, invert and gradient (motus,
+    Viridis, Magma, Inferno, Plasma, Grey, or custom stops).
+  - Render PNG: up to 32768 px a side (300 Mpx), rendered in tiles and put together by the app. Black or
+    transparent background. Saved in `runs/_photos/<day>/` with a `.json` of every setting. Leaving puts Live back
+    as it was.
 * **Threshold:** how fast a drawn movement may be and still count as real (Drawing > Threshold, T).
   1× is the footage's own limits (people 6 m/s). Painting at a high gain, raise it (up to 20×) and
   the lines stay whole instead of being cut into white dots. The drawing is judged again at once,

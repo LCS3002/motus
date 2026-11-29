@@ -618,12 +618,63 @@ const RAMP_HEX =
 export const RAMP = new Float32Array(768);
 for (let i = 0; i < 768; i++) RAMP[i] = parseInt(RAMP_HEX.substr(2 * i, 2), 16) / 255;
 
-/** Speed (m/s) -> RGB (0..1) into out[o..o+2]: the speed ramp, log from lo to hi. */
-export function rampColor(v, out = new Float32Array(3), o = 0, lo = 1, hi = 40) {
-  let x = Math.log(Math.max(v, 1e-6) / lo) / Math.log(hi / lo);
+/* The ramp's mapping (29 Nov, the user: the colour "should stay but should be changeable and adaptable", the photo mode):
+   the speed range (lo..hi m/s), log or linear, a gamma, inverted, and the gradient (a 256-colour table). As it was by
+   default: log 1 to 40 m/s, motus's own gradient. A caller that names lo and hi (the start menu) keeps its range. */
+export const RAMP_MAP = { lo: 1, hi: 40, log: true, gamma: 1, invert: false, lut: RAMP };
+export const RAMP_DEFAULT = Object.freeze({ lo: 1, hi: 40, log: true, gamma: 1, invert: false });
+
+/** Gradients for the photo mode: motus's own, or colour stops (hex) spread evenly. */
+export const GRADIENTS = {
+  motus: null,
+  viridis: ["#440154", "#482878", "#3e4989", "#31688e", "#26828e", "#1f9e89", "#35b779", "#6ece58", "#b5de2b", "#fde725"],
+  magma: ["#1c1044", "#4f127b", "#812581", "#b5367a", "#e55964", "#fb8761", "#fec287", "#fcfdbf"],
+  inferno: ["#1b0c41", "#4a0c6b", "#781c6d", "#a52c60", "#cf4446", "#ed6925", "#fb9b06", "#f7d13d", "#fcffa4"],
+  plasma: ["#0d0887", "#46039f", "#7201a8", "#9c179e", "#bd3786", "#d8576b", "#ed7953", "#fb9f3a", "#fdca26", "#f0f921"],
+  grey: ["#3a3a3a", "#ffffff"],
+};
+
+/** A 256-colour table (768 floats) from hex stops, or motus's own (stops null). */
+export function rampLut(stops) {
+  if (!stops || !stops.length) return RAMP;
+  const c = stops.map((h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16) / 255));
+  if (c.length === 1) c.push(c[0]);
+  const lut = new Float32Array(768);
+  for (let i = 0; i < 256; i++) {
+    const x = i / 255 * (c.length - 1), j = Math.min(c.length - 2, Math.floor(x)), f = x - j;
+    for (let k = 0; k < 3; k++) lut[3 * i + k] = c[j][k] + (c[j + 1][k] - c[j][k]) * f;
+  }
+  return lut;
+}
+
+/** Set the mapping (any of lo, hi, log, gamma, invert, stops); returns whether anything changed. */
+export function setRampMap(m) {
+  const before = JSON.stringify([RAMP_MAP.lo, RAMP_MAP.hi, RAMP_MAP.log, RAMP_MAP.gamma, RAMP_MAP.invert, RAMP_MAP.stops || null]);
+  for (const k of ["lo", "hi", "gamma"]) if (Number.isFinite(+m[k])) RAMP_MAP[k] = +m[k];
+  for (const k of ["log", "invert"]) if (k in m) RAMP_MAP[k] = !!m[k];
+  if ("stops" in m) { RAMP_MAP.stops = m.stops || null; RAMP_MAP.lut = rampLut(m.stops); }
+  if (RAMP_MAP.log && RAMP_MAP.lo <= 0) RAMP_MAP.lo = 0.01;
+  if (RAMP_MAP.hi <= RAMP_MAP.lo) RAMP_MAP.hi = RAMP_MAP.lo * 1.01 + 0.01;
+  RAMP_MAP.gamma = Math.max(0.05, Math.min(20, RAMP_MAP.gamma));
+  return before !== JSON.stringify([RAMP_MAP.lo, RAMP_MAP.hi, RAMP_MAP.log, RAMP_MAP.gamma, RAMP_MAP.invert, RAMP_MAP.stops || null]);
+}
+
+/** Where a speed falls on the ramp (0..1), under the mapping. */
+export function rampAt(v, lo = RAMP_MAP.lo, hi = RAMP_MAP.hi) {
+  const M = RAMP_MAP;
+  let x = M.log ? Math.log(Math.max(v, 1e-6) / lo) / Math.log(hi / lo) : (v - lo) / (hi - lo);
   x = x > 0 ? (x < 1 ? x : 1) : 0;
+  if (M.gamma !== 1) x = Math.pow(x, M.gamma);
+  return M.invert ? 1 - x : x;
+}
+
+/** Speed (m/s) -> RGB (0..1) into out[o..o+2]: the speed ramp, log from lo to hi (as RAMP_MAP maps it). */
+export function rampColor(v, out = new Float32Array(3), o = 0, lo, hi) {
+  const own = lo !== undefined;                  // a caller's own range: motus's gradient, log, as before
+  const x = own ? Math.min(1, Math.max(0, Math.log(Math.max(v, 1e-6) / lo) / Math.log(hi / lo))) : rampAt(v);
+  const lut = own ? RAMP : RAMP_MAP.lut;
   const i = 3 * Math.min(255, Math.floor(x * 256));
-  out[o] = RAMP[i]; out[o + 1] = RAMP[i + 1]; out[o + 2] = RAMP[i + 2];
+  out[o] = lut[i]; out[o + 1] = lut[i + 1]; out[o + 2] = lut[i + 2];
   return out;
 }
 

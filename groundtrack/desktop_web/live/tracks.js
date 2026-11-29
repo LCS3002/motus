@@ -36,6 +36,8 @@ const MAX_GAP = 2;           // frames: rows further apart are not joined (rp_dr
 const MARGIN = 12;           // frames rewritten before the first changed one (the speed's smoothing)
 const DIM = 0.3;             // cause mode: the solid lines' opacity
 const VIOLET_RGB = [0x9b / 255, 0x82 / 255, 0xd9 / 255];      // scene.js VIOLET: the interference
+/** The guessed lines' colour (white; the photo mode can change it). */
+export const GUESS_RGB = [1, 1, 1];
 export const BIRD = 14;                                          // tracks.bin's class code (COCO)
 export const BEIGE = [226 / 255, 206 / 255, 168 / 255];          // colors.py BEIGE: birds in one colour
 export const UNDER = ["same", "dim", "veil"];                    // the crowd below the ground
@@ -420,7 +422,7 @@ export class TrackView {
         if (guessed(kind, src, a) || guessed(kind, src, b)) {
           // cause mode: violet when Live caused it (an original guess stays white)
           const live = causeOn && (cause[a] === LIVE || cause[b] === LIVE) && cause[a] !== FOOTAGE && cause[b] !== FOOTAGE;
-          const r = live ? vr : 1, g = live ? vg : 1, bb = live ? vb : 1;
+          const r = live ? vr : GUESS_RGB[0], g = live ? vg : GUESS_RGB[1], bb = live ? vb : GUESS_RGB[2];
           gs.set(gi, ax, ay, az, bx, by, bz, r * ka, g * ka, bb * ka, r * kb, g * kb, bb * kb);
           gs.setDist(gi, arc[a], arc[b]);
           gi++;
@@ -600,7 +602,7 @@ export class Past {
         if (guessed(kind, src, a) || guessed(kind, src, b)) {
           if (guess) {
             const live = causeOn && (cause[a] === LIVE || cause[b] === LIVE) && cause[a] !== FOOTAGE && cause[b] !== FOOTAGE;
-            const r = live ? vr : 1, g = live ? vg : 1, bb = live ? vb : 1;
+            const r = live ? vr : GUESS_RGB[0], g = live ? vg : GUESS_RGB[1], bb = live ? vb : GUESS_RGB[2];
             guess.set(gi, ax, ay, az, bx, by, bz, r, g, bb);
             guess.setDist(gi, arc[a], arc[b]);
           }
@@ -612,6 +614,11 @@ export class Past {
       }
     }
     return [si, gi];
+  }
+
+  /** The drawings again in the current colours (the ramp's mapping or the guesses' colour changed: the photo mode). */
+  recolour() {
+    for (const it of this.items) this._build(it);
   }
 
   /** Cause mode (as TrackView.setCause): the drawings again in its colours. */

@@ -217,9 +217,10 @@ export class MouseController {
     this.drag = null;
     this.keys = new Set();
     this.lastEmit = -1e9;
+    this.enabled = true;              // off: the photo mode's own mouse (photo.js)
     const down = (e) => {
       const roll = e.button === 0 && e.altKey, look = e.button === 2;
-      if (!roll && !look) return;
+      if (!this.enabled || (!roll && !look)) return;
       e.preventDefault(); e.stopPropagation();
       this.drag = { kind: roll ? "roll" : "look", x: e.clientX, y: e.clientY, id: e.pointerId };
       try { dom.setPointerCapture(e.pointerId); } catch {}

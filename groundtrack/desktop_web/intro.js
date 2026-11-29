@@ -5,7 +5,7 @@
    camera's package of the site Live opens (the one used last), its points in the speed ramp as
    Live draws them, the machine's guesses faint white; at the end it holds, fades and starts
    again. Nothing invented: no site with a package, no lines (a faint grid only).
-   Live: /live?site=<the site>; Realtime: /live?realtime=1; Recordings: /live/realtime;
+   Live: /live?site=<the site>; Final: /live?final=1 (the final piece); Realtime: /live?realtime=1; Recordings: /live/realtime;
    Workspace: the app under it (the address keeps #workspace, so a reload stays there). */
 
 import { rampColor } from "/static/live/projection.js";
@@ -255,6 +255,23 @@ async function setSite(i) {
   readout();
 }
 
+/* Final (28 Nov, the user: "this is the final piece (for now)", "on the main menu with final as a button"): Live
+   opens the final piece as it was locked (runs/_final/final.json, its saved pass and how the scene stood). */
+async function finalLine() {
+  const b = $('[data-go="final"]'), s = $("#intro-final");
+  try {
+    const r = await fetch("/api/live/final");
+    if (!r.ok) throw new Error();
+    const f = await r.json(), e = sites.find((x) => x.site === f.site);
+    const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(f.made || "");
+    s.textContent = [e ? e.title : f.site, `${f.cameras.length} cameras`, m ? `${m[3]}.${m[2]}.${m[1]} ${m[4]}:${m[5]}` : null].filter(Boolean).join(" · ");
+    b.disabled = false;
+  } catch {
+    s.textContent = "No final piece saved yet";
+    b.disabled = true;
+  }
+}
+
 /** Away to another page: the letterbox shuts first. */
 function leave(url) {
   try { sessionStorage.removeItem("gt.run"); } catch {}
@@ -264,6 +281,7 @@ function leave(url) {
 
 function go(what) {
   if (what === "live") { const e = sites[si]; if (e) leave(`/live?site=${enc(e.site)}`); }
+  else if (what === "final") leave("/live?final=1");
   else if (what === "realtime") leave("/live?realtime=1");
   else if (what === "recordings") leave("/live/realtime");
   else if (what === "nodes") { const e = sites[si]; leave(e ? `/nodes?site=${enc(e.site)}` : "/nodes"); }
@@ -280,7 +298,7 @@ function onKey(e) {
   else if (k === "ArrowRight") setSite(si + 1);
   else if (k === "Enter" || k === " ") { const b = rows()[selI].querySelector(".intro-item"); if (!b.disabled) go(b.dataset.go); }
   else if (k === "Escape") go("workspace");
-  else if (/^[1-5]$/.test(k)) { const r = rows()[+k - 1]; if (r) { select(+k - 1); const b = r.querySelector(".intro-item"); if (!b.disabled) go(b.dataset.go); } }
+  else if (/^[1-7]$/.test(k)) { const r = rows()[+k - 1]; if (r) { select(+k - 1); const b = r.querySelector(".intro-item"); if (!b.disabled) go(b.dataset.go); } }
   else return;
   e.preventDefault();
   e.stopImmediatePropagation();                    // not the workspace's keys too
@@ -332,6 +350,7 @@ function bind() {
   bind();
   if (root.classList.contains("intro-on")) show();
   try { sites = (await (await fetch("/api/live/sites")).json()).sites || []; } catch { sites = []; }
+  finalLine();
   let saved = null;
   try { saved = localStorage.getItem("motus-live-site"); } catch {}
   // the site Live opened last; else the one with the most cameras

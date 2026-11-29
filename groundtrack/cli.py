@@ -362,6 +362,19 @@ def cmd_live_cloud(args):
     make_site_cloud(Path(args.run), frames=args.frames, voxel=args.voxel)
 
 
+def cmd_live_context(args):
+    """<run>/live/context.bin / .json: the site's built context as 3D lines (OpenStreetMap + EA LiDAR), one area for
+    all the runs given (live_context.py)."""
+    from .live_context import make_context, remove_context
+
+    if args.remove:
+        for r in args.runs:
+            remove_context(Path(r))
+            print(f"context removed: {Path(r) / 'live'}")
+        return
+    make_context([Path(r) for r in args.runs], radius=args.radius)
+
+
 def cmd_package(args):
     from .geo import load_geotiff
     from .package import build_package
@@ -714,6 +727,15 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--voxel", type=float, default=0.10, help="the merged cloud's voxel, m (default 0.10)")
     s.add_argument("--remove", action="store_true", help="delete the run's cloud files instead")
     s.set_defaults(func=cmd_live_cloud)
+
+    s = sub.add_parser("live-context", help="the site's built context as 3D lines for Live's ground (D Context): "
+                                            "OpenStreetMap's buildings, kerbs, walls, steps, fountains, memorials and "
+                                            "trees at the Environment Agency LiDAR's heights; one area around all the runs "
+                                            "given, written into each one's live package (context.bin / .json)")
+    s.add_argument("runs", nargs="+", help="the runs whose live packages get the lines (runs/<site>/<run>)")
+    s.add_argument("--radius", type=float, default=250.0, help="how far past the cameras, m (default 250)")
+    s.add_argument("--remove", action="store_true", help="delete the runs' context files instead")
+    s.set_defaults(func=cmd_live_context)
 
     s = common(sub.add_parser("package", help="frameless images + labels/metrics for a run"))
     s.add_argument("--run", default="latest", help="run folder, run name, or 'latest'")

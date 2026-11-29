@@ -287,7 +287,7 @@ class DesktopApp(App):
     _hub_lock = threading.Lock()
     hub_options = {"port": 8766, "view_port": 8767, "host": "0.0.0.0"}
     live_files = {"scene.json", "terrain.f32", "aerial.jpg", "tracks.bin", "tracks_birds.bin", "tracks_index.json",
-                  "video.mp4", "cloud.json", "cloud.bin"}   # what the view may fetch (no check.png, no log)
+                  "video.mp4", "cloud.json", "cloud.bin", "context.json", "context.bin"}   # what the view may fetch (no check.png, no log)
 
     def live_dir(self, run: str) -> Path:
         """The run's scene package (<run>/live/), through the usual checks (inside the
@@ -510,6 +510,41 @@ class DesktopApp(App):
                 c["path"] = str((self.root / c["run"]).resolve())
         return m
 
+    # the final piece (28 Nov, the user: "lock this exactly as is, this is the final piece (for now)", Final in the
+    # start menu): runs/_final/final.json names a saved pass and how the scene stood
+    def photos(self):
+        """Live's photo mode: renders put together from tiles (live_photo.py)."""
+        if self.__dict__.get("_photos") is None:
+            from .live_photo import Photos
+
+            self._photos = Photos(self.root)
+        return self._photos
+
+    def live_photo(self, body: dict) -> dict:
+        return self.photos().post(body)
+
+    FINAL = Path("runs") / "_final" / "final.json"
+
+    def live_final(self) -> dict:
+        """The final piece: {title, site, run, id (its saved pass), made, scene: {stack, threshold, in_play (the
+        cameras in play), locked_here (locked with their padlock), auto_locked (locked by a Load or an Undo)}}, with
+        run_path (the run, absolute) and its pass's cameras. Live opens it so (/live?final=1)."""
+        f = self.root / self.FINAL
+        if not f.is_file():
+            raise FileNotFoundError("no final piece (runs/_final/final.json)")
+        d = json.loads(f.read_text(encoding="utf-8"))
+        run = (self.root / d["run"]).resolve()
+        m = self.live_pass(str(run), d["id"])
+        return {**d, "run_path": str(run), "site": d.get("site") or m.get("site"), "layers": len(m.get("cameras") or []),
+                "cameras": sorted({c["name"] for c in m.get("cameras") or []})}
+
+    def _is_final(self, run: Path, pass_id: str) -> bool:
+        try:
+            d = json.loads((self.root / self.FINAL).read_text(encoding="utf-8"))
+            return d.get("id") == pass_id and (self.root / d["run"]).resolve() == Path(run).resolve()
+        except (OSError, ValueError, KeyError, TypeError):
+            return False
+
     def live_pass_file(self, run: str, pass_id: str, name: str) -> Path:
         from .live_passes import pass_file
 
@@ -526,6 +561,8 @@ class DesktopApp(App):
             return save_pass(run, body.get("manifest") or {}, body.get("data") or {}, body.get("id") or None,
                              root=self.root)
         if action == "delete":
+            if self._is_final(run, str(body.get("id", ""))):
+                raise PermissionError("the final piece: it is kept (runs/_final/final.json names it)")
             delete_pass(run, str(body.get("id", "")))
             return {"ok": True}
         raise ValueError("action: save or delete")
@@ -787,6 +824,7 @@ def make_desktop_handler(app: DesktopApp, port: int):
         "/api/live/realtime": app.live_realtime,
         "/api/live/render": app.live_render, "/api/live/export": app.live_export,
         "/api/live/cloud": app.live_cloud,
+        "/api/live/photo": app.live_photo, "/api/live/photo/tile": None,   # the photo mode: begin / end, tiles (binary)
         "/api/graph/definition/save": app.graph_definition_save,       # Nodes: a definition, runs/_graphs/ only
         "/api/graph/definition/rename": app.graph_definition_rename,
         "/api/graph/out/video/begin": app.graph_video_begin, "/api/graph/out/video/end": app.graph_video_end,
@@ -882,6 +920,8 @@ def make_desktop_handler(app: DesktopApp, port: int):
                     self._json(app.live_passes(q["run"]))
                 elif u.path == "/api/live/pass":
                     self._json(app.live_pass(q["run"], q["id"]))
+                elif u.path == "/api/live/final":
+                    self._json(app.live_final())
                 elif u.path == "/live/passdata":
                     self._file(app.live_pass_file(q["run"], q["id"], q["file"]), 0, False)
                 elif u.path == "/api/live/rules":
@@ -928,6 +968,10 @@ def make_desktop_handler(app: DesktopApp, port: int):
                     q = {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()}
                     fn = app.graph_out_image if route.endswith("image") else app.graph_out_frame
                     self._json(fn(q, self.rfile.read(n)))
+                    return
+                if route == "/api/live/photo/tile":
+                    q = {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()}
+                    self._json(app.photos().tile(q, self.rfile.read(n)))
                     return
                 if route == "/api/live/render/frame":
                     q = {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()}

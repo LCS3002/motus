@@ -37,6 +37,7 @@
     <button data-view="3" title="From the start camera (3)">3 Start</button>
     <button data-view="4" title="From the virtual camera (4)">4 Virtual</button>
   </div>
+  <button class="bar-btn" id="photo-btn" aria-pressed="false" title="Photo mode: plan, axonometric, elevations and perspective, the looks and the colours set exactly, renders up to 32768 px (R)">Photo <span class="key">R</span></button>
   <button class="bar-btn" id="whole-scene" title="The view flies back out to frame every camera of the collage, in the plan or the perspective (W; Solo off)">Whole scene <span class="key">W</span></button>
   <button class="icon-btn" id="fs-btn" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>
   <button class="icon-btn" id="panel-btn" title="Panel (P)" aria-label="Panel" aria-pressed="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><rect x="2.5" y="2.5" width="11" height="11"/><path d="M10 2.5v11"/></svg></button>
@@ -195,7 +196,10 @@
       <button data-v="A" title="The grey aerial at ~30 %">A Aerial</button>
       <button data-v="B" title="Dark contours every 1 m">B Contours</button>
       <button data-v="C" title="A faint grid">C Grid</button>
+      <button data-v="D" id="ground-context" title="The site's context as lines in 3D: buildings at their measured heights, kerbs, walls, steps, fountains, memorials, trees (OpenStreetMap, Environment Agency LiDAR; motus live-context). Only where the site has them">D Context</button>
+      <button data-v="none" title="No ground: the drawing on black">Off</button>
     </div>
+    <label class="check" id="ctx-flat-row" hidden title="The context flat, as the contours lie: only its outlines on the ground (footprints, kerbs, walls, steps, rims), nothing standing up"><input type="checkbox" id="ctx-flat"> Context flat</label>
   </section>
   <section>
     <h3 class="label">Below the ground <span class="key">U</span></h3>
@@ -254,6 +258,9 @@
 </section>
 
 <footer class="timeline" id="timeline"></footer>
+<!-- the photo mode (photo.js): its panel and the frame of what is rendered -->
+<aside class="panel photo-panel" id="photo-panel" hidden aria-label="Photo mode"></aside>
+<div class="photo-frame" id="photo-frame" hidden></div>
 <!-- the phones (31 Oct; was the panel's Players): a button bottom left, its popup the QR code -->
 <button class="phones-btn" id="phones-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="phone"
         title="Phones: the QR code a phone scans to join, who holds which camera, a new code"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><rect x="4.5" y="1.5" width="7" height="13" rx="1"/><path d="M7 12.5h2"/></svg><span class="label">Phones</span><span class="num" id="phones-n">0</span></button>

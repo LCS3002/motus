@@ -32,18 +32,19 @@ const GROUND_FS = /* glsl */`
   #include <common>
   #include <clipping_planes_pars_fragment>
   uniform sampler2D map;
-  uniform int mode;            // 0 A: the grey aerial, 1 B: contours, 2 C: a grid
+  uniform int mode;            // 0 A: the grey aerial, 1 B: contours, 2 C: a grid, 3 none (D Context, Off)
   uniform float aerialGain;    // A: brightness of the aerial (0.3 = 30 %)
   uniform vec3 lineCol;        // B, C: colour of the lines
   uniform vec3 majorCol;       // B: every 5th contour; C: every 5th grid line
   uniform float contourStep;   // B: metres between contours
   uniform float gridStep;      // C: metres between grid lines
+  uniform float lineScale;     // B, C: the lines' width (1: about a pixel)
   uniform vec2 centre;         // the camera (xy): the ground fades out past fade.x .. fade.y
   uniform vec2 fade;
   varying vec3 vW;
   varying vec2 vUv;
   float lineAt(float v) {      // 1 on a whole value of v, ~1 px wide, antialiased
-    float w = fwidth(v);
+    float w = fwidth(v) * lineScale;
     float d = abs(fract(v - 0.5) - 0.5);
     return 1.0 - smoothstep(0.3 * w, 0.9 * w, d);
   }
@@ -56,19 +57,20 @@ const GROUND_FS = /* glsl */`
       float z = vW.z / contourStep;
       float major = lineAt(z / 5.0);
       col = max(lineCol * lineAt(z), majorCol * major);
-    } else {
+    } else if (mode == 2) {
       vec2 g = vW.xy / gridStep;
       float a = max(lineAt(g.x), lineAt(g.y));
       vec2 g5 = g / 5.0;
       float b = max(lineAt(g5.x), lineAt(g5.y));
       col = max(lineCol * a, majorCol * b);
-    }
+    }                            // 3: nothing of the ground drawn (D: the context lines instead, or Off)
     float d = length(vW.xy - centre);
     col *= 1.0 - smoothstep(fade.x, fade.y, d);
     gl_FragColor = vec4(col, 1.0);
   }`;
 
-/* The ground options (the user picks a default): A aerial ~30 %, B dark 1 m contours, C faint grid.
+/* The ground options (the user picks a default): A aerial ~30 %, B dark 1 m contours, C faint grid; D the site's context
+   lines instead (context.js), none: Off (29 Nov, the user: "so i can choose the random heightfields, this or nothing").
    Each has a laptop and a projector look (the projector lifts the ground). */
 export const GROUND_LOOK = {
   laptop: { aerial: 0.3, B: [0.17, 0.26], C: [0.1, 0.17] },
@@ -104,7 +106,7 @@ export function makeGround(sc, heights, aerialTex) {
     uniforms: {
       map: { value: aerialTex }, mode: { value: 0 }, aerialGain: { value: 0.3 },
       lineCol: { value: new THREE.Color(0.16, 0.16, 0.16) }, majorCol: { value: new THREE.Color(0.3, 0.3, 0.3) },
-      contourStep: { value: 1.0 }, gridStep: { value: 5.0 },
+      contourStep: { value: 1.0 }, gridStep: { value: 5.0 }, lineScale: { value: 1.0 },
       centre: { value: new THREE.Vector2(sc.C[0], sc.C[1]) },
       fade: { value: new THREE.Vector2(Math.min(sc.R_max, half - 8), half - 1) },
     },
@@ -119,7 +121,7 @@ export function makeGround(sc, heights, aerialTex) {
   let mode = "B", look = "laptop";
   const apply = () => {
     const L = GROUND_LOOK[look], u = m.uniforms;
-    u.mode.value = { A: 0, B: 1, C: 2 }[mode];
+    u.mode.value = { A: 0, B: 1, C: 2 }[mode] ?? 3;
     u.aerialGain.value = L.aerial;
     const [lo, hi] = mode === "B" ? L.B : L.C;
     u.lineCol.value.setRGB(lo, lo, lo);

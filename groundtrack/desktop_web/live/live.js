@@ -71,7 +71,8 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { prepareScene, spaceMatrix } from "./projection.js";
 import { createProjectionPool, defaultWorkers } from "./projection_worker.js";
-import { makeGround, makeCameras, makeDragGrid } from "./scene.js";
+import { makeGround, makeCameras, makeDragGrid, GROUND_LOOK } from "./scene.js";
+import { makePhoto } from "./photo.js";
 import { parseTracks, appendTracks, TrackView, Past, BIRD } from "./tracks.js";
 import { Timeline, fmtTime } from "./timeline.js";
 import { Section } from "./section.js";
@@ -139,7 +140,8 @@ const video = $("#video");                      // the start camera's video
 
 const S = {                                     // the view's settings
   trails: params.get("trails") === "whole" ? "whole" : "performed",
-  ground: ["A", "B", "C"].includes(params.get("ground")) ? params.get("ground") : REALTIME ? "C" : "B",   // B: dark contours (the user's pick); a recording has no aerial: C
+  ground: ["A", "B", "C", "D", "none"].includes(params.get("ground")) ? params.get("ground") : REALTIME ? "C" : "B",   // B: dark contours (the user's pick); a recording has no aerial: C
+  contextFlat: params.get("ctxflat") === "1",     // D Context lying flat (29 Nov: optional, not the standard)
   look: params.get("look") === "projector" ? "projector" : "laptop",
   layers: { ref: params.get("ref") === "1" || params.get("truth") === "1", drag: params.get("drag") === "1",
             video: !["0", "off"].includes(params.get("video")), cameras: true, cause: params.get("cause") === "1",
@@ -175,6 +177,52 @@ const panels = new Panels({ renderer, scene: scene3, host: $("#players"), view: 
 const timeline = new Timeline($("#timeline"), (what) => onClock(what), () => newPass());
 const past = new Past();                        // the drawings of the passes before the current one
 scene3.add(past.group);
+/* The photo mode (photo.js; 29 Nov): its own camera, frame, looks and renders over the open scene. */
+const photo = makePhoto({
+  renderer, scene3, camera, orbit, past, postJson,
+  get S() { return S; },
+  L: () => L,
+  mouse: () => mouse,
+  locked: () => !!(L && L.locked),
+  look: () => LOOKS[S.look],
+  groundLook: () => GROUND_LOOK[S.look] || GROUND_LOOK.laptop,
+  contextView: () => (L && L.context && L.context.view) || null,
+  pause: () => { if (timeline.playing) timeline.pause(); },
+  viewHide: (on) => viewHide(on),
+  scenePoints: () => scenePoints(),
+  recolour: () => { past.recolour(); if (L) for (const s of L.spots) s.rebuild = true; },
+  setGround: (v) => { S.ground = v; applyLook(); syncPanel(); publishState(); },
+  setContextFlat: (on) => { S.contextFlat = !!on; syncContext(); },
+  restore: () => { applyLook(); resize(); },
+  resize: () => resize(),
+});
+
+/** What the photo mode's Fit frames: the drawn layers in the view (their boxes' corners), the cameras; with
+    nothing drawn, the ground the cameras reach too (as the sheet's view). */
+function scenePoints() {
+  if (!L) return [];
+  const out = (name) => (L.solo && name !== L.solo.name) || L.hiddenCams.has(name);
+  const pts = [], box = new THREE.Box3();
+  const corners = (b) => { for (let i = 0; i < 8; i++) pts.push([i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z]); };
+  for (const it of past.items) {
+    if (out(it.cam) || !it.obj.visible || !it.solid) continue;
+    box.setFromObject(it.solid.obj);
+    if (!box.isEmpty()) corners(box);
+  }
+  const drawn = pts.length > 0;
+  for (const s of [...L.spots, ...L.parked]) {
+    if (out(s.name)) continue;
+    const C = toScene(s, s.sc.C);
+    pts.push(C);
+    if (drawn) continue;
+    const half = Math.atan(s.sc.W / 2 / s.sc.K[0]), r = s.sc.R_max, z = s.offset[2];
+    for (let i = 0; i <= 12; i++) {
+      const a = s.sc.yaw - half + 2 * half * i / 12;
+      pts.push([C[0] + r * Math.sin(a), C[1] + r * Math.cos(a), z]);
+    }
+  }
+  return pts;
+}
 
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
@@ -630,6 +678,7 @@ function endSite(reason = "site") {
   panels.clear();
   for (const s of L.spots) { timeline.remove(s); disposeSpot(s); }
   for (const s of L.parked) disposeSpot(s);
+  if (L.context && L.context.view) { scene3.remove(L.context.view.lines); L.context.view.dispose(); }
   if (L.section) { scene3.remove(L.section.pivot, L.section.helper); L.section.dispose(); }
   past.clear();
   P.steps = [];
@@ -1569,6 +1618,45 @@ async function loadPass(q, poses = null) {
   } catch (e) { note(`Pass ${q.id}: ${e.message}`); }
 }
 
+/* The final piece (28 Nov, the user: "lock this exactly as is, this is the final piece (for now)"; the start menu's
+   Final, /live?final=1): its saved pass loaded with Stack on (every layer of a camera kept), then the scene as it
+   stood (runs/_final/final.json "scene"): Threshold, the cameras in play, the ones locked with their padlock and the
+   ones a Load or an Undo had locked. The cameras stand where the pass's recording has them. */
+async function openFinal(f) {
+  const sc = f.scene || {}, site = L, inPlay = sc.in_play || [];
+  const until = async (ok, ms = 30000) => {
+    const t0 = performance.now();
+    while (!ok() && performance.now() - t0 < ms) await new Promise((r) => setTimeout(r, 100));
+  };
+  loading("The final piece: its layers…");
+  setStack(sc.stack !== false);
+  if (sc.threshold) setThreshold(sc.threshold);
+  await refreshPasses();
+  if (L !== site) return;
+  const q = P.saved.find((p) => p.id === f.id);
+  if (!q) { loading(null); note(`The final piece: pass ${f.id} is not among this site's passes`); return; }
+  await loadPass(q);
+  await until(() => L !== site || !L.ghosts.size);
+  for (const n of inPlay) {
+    if (L !== site) return;
+    if (!spotOf(n) && parkedOf(n)) { setLock(n, false); await until(() => L !== site || !!spotOf(n)); }
+  }
+  for (const s of L.spots.slice()) {
+    if (L !== site) return;
+    if (inPlay.length && !inPlay.includes(s.name)) { setLock(s.name, true); await until(() => L !== site || !spotOf(s.name)); }
+  }
+  if (L !== site) return;
+  for (const n of sc.locked_here || []) if (isLocked(n)) L.autoLocked.delete(n);
+  for (const n of sc.auto_locked || []) if (isLocked(n)) L.autoLocked.add(n);
+  if (sc.ground) { S.ground = sc.ground; S.contextFlat = !!sc.context_flat; applyLook(); syncPanel(); }   // the final piece's ground (29 Nov: D, its context)
+  loading(null);
+  syncGhosts();
+  syncSpots();
+  syncPasses();
+  publishState(true);
+  flash(`The final piece · pass ${f.id}: ${past.items.length} layers on ${new Set(past.items.map((it) => it.cam)).size} cameras`);
+}
+
 /** A saved pass deleted (its files); in the view it stays, no longer saved. */
 async function deletePass(q) {
   try {
@@ -2118,6 +2206,52 @@ function applyLook(k = 1) {
   past.setWidth(LOOKS[S.look].line * k);
   past.setUnder(S.under === "veil" ? "veil" : "same");
   if (L.section) L.section.outline.material.linewidth = LOOKS[S.look].frame;
+  syncContext();
+}
+
+/* Ground › D Context (context.js, groundtrack/live_context.py; 29 Nov, the user: Trafalgar Square's real context in the 3D,
+   optional: "the random heightfields, this or nothing"). The site's lines are fetched once D is chosen, from the first
+   camera whose package has them (every camera of a site has the same lines, each in its own frame), and drawn once for
+   the site; off, they are hidden. A site without them: the ground draws nothing and the flash says so. */
+function syncContext() {
+  if (!L) return;
+  const c = L.context;
+  $("#ctx-flat-row").hidden = S.ground !== "D";
+  $("#ctx-flat").checked = !!S.contextFlat;
+  if (S.ground !== "D") { if (c && c.view) c.view.lines.visible = false; return; }
+  if (c) {
+    if (c.view) { c.view.lines.visible = true; c.view.setLook(S.look); c.view.setFlat(S.contextFlat); contextCams(); }
+    return;
+  }
+  const site = L, mine = L.context = { state: "loading" };
+  (async () => {
+    for (const s of [...L.spots, ...L.parked]) {
+      const r = await fetch(pkg(s.run, "context.json"));
+      if (!r.ok) continue;
+      const head = await r.json();
+      const { ContextView, parseContext } = await import("./context.js");   // loaded only once D is chosen
+      const parsed = parseContext(await fetchOk(pkg(s.run, "context.bin")), head.segments);
+      if (L !== site || L.context !== mine) return;
+      const view = new ContextView(parsed);
+      view.lines.position.set(...s.offset);
+      scene3.add(view.lines);
+      L.section.register(view.material);
+      L.context = { state: "on", view, head };
+      syncContext();
+      return;
+    }
+    if (L === site && L.context === mine) { L.context = { state: "none" }; flash("Context: this site has no context lines (motus live-context)"); }
+  })().catch((e) => {
+    if (L === site && L.context === mine) L.context = { state: "none", error: e.message };
+    note(`Context: ${e.message}`);
+  });
+}
+
+/** The context lines fade out past the site's cameras (as each camera's ground fades past its reach). */
+function contextCams() {
+  const v = L && L.context && L.context.view;
+  if (!v) return;
+  v.setCameras([...L.spots, ...L.parked].map((s) => toScene(s, s.sc.C)));
 }
 
 function layersSpot(s) {
@@ -2534,6 +2668,7 @@ const EYE_SVG = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stro
 const LOCK_SVG = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><rect x="3.5" y="7.5" width="9" height="6"/><path class="shut" d="M5.5 7.5V5.2a2.5 2.5 0 0 1 5 0v2.3"/><path class="open" d="M5.5 7.5V5.2a2.5 2.5 0 0 1 5 0"/></svg>`;
 
 function syncSpots() {
+  contextCams();
   const el = $("#spot-list");
   if (!L) { el.innerHTML = ""; delete el.dataset.key; $("#cam-sel").hidden = true; syncCloudPanel(); return; }
   const loads = new Set([...L.loading.keys(), ...L.ghosts].filter((n) => !spotOf(n) && !parkedOf(n)));
@@ -3014,6 +3149,7 @@ function bindPanel() {
   $("#cm-solo").onclick = () => { const s = selSpot(); if (s) toggleSolo(s); };
   $("#cm-video").onclick = () => { const s = selSpot(); if (s) toggleBox(s); };
   $("#whole-scene").onclick = () => wholeScene();
+  $("#photo-btn").onclick = () => photo.toggle();
   $("#cm-clear").onclick = () => { const s = selSpot(); if (s) clearCamera(s.name); };
   $("#cm-smooth").onchange = (e) => { const s = selSpot(); if (s) setSmooth(e.target.checked, s); else syncCamSel(); };
   for (const k of Object.keys(POPS)) $(POPS[k][1]).onclick = () => togglePop(k);
@@ -3033,6 +3169,7 @@ function bindPanel() {
     removeCamera(s.name);
   };
   $("#sec-on").onchange = (e) => { L.section.setEnabled(e.target.checked); publishState(); };
+  $("#ctx-flat").onchange = (e) => { S.contextFlat = e.target.checked; syncContext(); };
   $("#sec-slab").onchange = (e) => { L.section.setSlab(e.target.checked); syncPanel(); };
   $("#sec-h").oninput = (e) => { L.section.setHeight(+e.target.value); syncPanel(); };
   $("#sec-t").oninput = (e) => { L.section.setThickness(+e.target.value); syncPanel(); };
@@ -3167,6 +3304,7 @@ window.addEventListener("pointermove", (e) => { $("#bar").classList.toggle("peek
 
 // ---------------------------------------------------------------------------- keys
 window.addEventListener("keydown", (e) => {
+  if (photo.active) { photo.key(e); return; }      // the photo mode's keys only (1 to 4, F, R, Esc)
   const t = e.target;
   if (t && (t.tagName === "INPUT" && t.type !== "range" && t.type !== "checkbox" || t.tagName === "SELECT" || t.tagName === "TEXTAREA")) return;
   if (e.ctrlKey || e.metaKey) return;
@@ -3203,6 +3341,7 @@ window.addEventListener("keydown", (e) => {
   else if (k === "Escape" && !$("#pass-menu").hidden) togglePassMenu(false);
   else if (k === "o" || k === "O") toggleFocus(L.focus);
   else if (k === "w" || k === "W") wholeScene();
+  else if (k === "r" || k === "R") photo.enter();
   else if (k === "i" || k === "I") setSolo(L.solo ? null : L.focus);
   else if (k === "b" || k === "B") toggleBoxes();
   else if (k === "x" || k === "X") clearCamera((L.solo || L.focus).name);
@@ -3399,6 +3538,7 @@ function frame(now) {
   if (!L || !L.focus) return;
   if (R && R.mode === "render") return;            // renderPass draws the frames
   if (SHEET && SHEET.busy) return;                 // sheetView draws its one frame
+  if (photo.busy) return;                          // the photo mode renders its tiles
   const w0 = performance.now();
   if (mouse) mouse.tick(dt);
   if (bench.on) bench.drive(now);
@@ -3418,9 +3558,10 @@ function frame(now) {
   } else if (!L.locked && orbit.enabled) orbit.update();
   dashes(fs);
   viewHide(true);
-  renderer.render(scene3, camera);
+  if (photo.active) photo.render();                // its own camera, in its frame
+  else renderer.render(scene3, camera);
   viewHide(false);
-  if (panels.entries.length) {
+  if (panels.entries.length && !photo.active) {
     const W = renderer.domElement.clientWidth, H = renderer.domElement.clientHeight;
     const open = !$("#panel").classList.contains("closed");
     panels.layout(W, H, { top: (fsOn ? 0 : 40) + 12, bottom: 56, right: open ? 248 : 0 });
@@ -3778,7 +3919,11 @@ async function devPlayers(words) {
   if (!SHEET && !REALTIME) postJson("/api/live/realtime", { action: "stop" }).catch(() => {});   // a site: realtime off
   try { sites = (await fetchOk("/api/live/sites", "json")).sites || []; } catch { sites = []; }
   if (!SHEET) refreshRecordings();
-  let run = params.get("run");
+  let run = params.get("run"), final = null;
+  if (!SHEET && !REALTIME && params.get("final") === "1") {      // the start menu's Final: the final piece's run
+    try { final = await fetchOk("/api/live/final", "json"); run = final.run_path; }
+    catch (e) { loading(`The final piece: ${e.message}`, true); return; }
+  }
   if (!run && params.has("site")) {
     const e = sites.find((x) => x.site === params.get("site"));
     if (e) run = e.start_run;
@@ -3808,6 +3953,7 @@ async function devPlayers(words) {
   if (L) loading(null);
   publishState();
   startHub();
+  if (L && final) await openFinal(final);
   window.live = { get L() { return L; }, S, P, past, timeline, input, mouse, setView, setTrails, setGain, setScale, setSmooth, zero, bench,
                   get link() { return link; }, spacePress, spaceRelease, spaceLevel, toggleCause, cycleUnder, onControl, onPose,
                   setFocus, setPlayers, panels, camera, orbit, undoPass, clearPasses, clearCamera, collageLayers, setSolo, setFramed, toggleBox, toggleBoxes, markCamera, removeCamera, selectCamera, addCamera, setLock, toggleHidden, cameraAt, loadPass, deletePass, switchSite, setStack, setThreshold,
