@@ -48,7 +48,7 @@ SOURCE = {"number": "3e8ca6be-fda8-4aaf-b5c0-3c54c8bb7312", "integer": "2e3ab970
           "boolean": "cb95db89-6165-43b6-9c41-5702bc5bf137"}
 # the other parameters, found by their names in the catalogue (Params > Primitive / Geometry)
 MORE = {"vector": "Vector", "plane": "Plane", "domain": "Domain", "colour": "Colour", "path": "Data Path", "mesh": "Mesh", "box": "Box", "face": "Mesh Face", "transform": "Transform", "srf": "Surface", "brep": "Brep", "domain2": "Domain²",
-        "complex": "Complex", "time": "Time", "matrix": "Matrix", "group": "Data"}      # a group: held by a Data parameter (Group's own holds none)
+        "complex": "Complex", "time": "Time", "matrix": "Matrix", "group": "Data", "cloud": "Point Cloud"}      # a group: held by a Data parameter (Group's own holds none)
 
 
 def impl(o):
@@ -147,6 +147,13 @@ def goo(kind, v):
         for k, x in v:
             g.Objects.Add(goo(k, x))
         return g
+    if kind == "cloud":                                  # {"P": [points], "n": [normals], "c": [[r, g, b, a]]}: n and c may be left out
+        c, n, k = RG.PointCloud(), v.get("n"), v.get("c")
+        for i, p in enumerate(v["P"]):
+            col = k and System.Drawing.Color.FromArgb(int(k[i][3]), int(k[i][0]), int(k[i][1]), int(k[i][2]))
+            nv = n and RG.Vector3d(float(n[i][0]), float(n[i][1]), float(n[i][2]))
+            c.Add(pt(p), nv, col) if n and k else c.Add(pt(p), nv) if n else c.Add(pt(p), col) if k else c.Add(pt(p))
+        return GT.GH_PointCloud(c)
     raise ValueError(kind)
 
 
@@ -216,6 +223,18 @@ def value(g):
                 "knots": [r9(k) for k in n.Knots], "length": r9(v.GetLength())}
     if name == "GH_StructurePath":
         return str(v)
+    if name == "GH_PointCloud":                          # its points; their normals, colours, values and hidden flags where it has them
+        q = [v[i] for i in range(v.Count)]
+        out = {"type": "cloud", "P": [[r9(a.Location.X), r9(a.Location.Y), r9(a.Location.Z)] for a in q]}
+        if v.ContainsNormals:
+            out["n"] = [[r9(a.Normal.X), r9(a.Normal.Y), r9(a.Normal.Z)] for a in q]
+        if v.ContainsColors:
+            out["c"] = [[int(a.Color.R), int(a.Color.G), int(a.Color.B), int(a.Color.A)] for a in q]
+        if getattr(v, "ContainsPointValues", False):
+            out["x"] = [r9(a.PointValue) for a in q]
+        if getattr(v, "ContainsHiddenFlags", False):
+            out["h"] = [bool(a.Hidden) for a in q]
+        return out
     if name == "GH_MeshFace":
         return {"type": "face", "i": [int(v.A), int(v.B), int(v.C)] + ([int(v.D)] if v.IsQuad else [])}
     if name == "GH_Box":

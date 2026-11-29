@@ -72,25 +72,25 @@ function morphed(g, f) {
   return [o[0], o[1], o[2]];
 }
 const box3 = (g) => { const P = g instanceof Paths || MS.isMesh(g) ? g.P : g, b = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity]; for (let k = 0; k < P.length; k += 3) for (let c = 0; c < 3; c++) { b[c] = Math.min(b[c], P[k + c]); b[3 + c] = Math.max(b[3 + c], P[k + c]); } return b; };
-/** Rigid: the geometry moved whole, as the morph moves its bounding box's centre, turned as the morph turns the space there
-    (the nearest turn to the morph's local stretch). Rhino's turn is not this one exactly (known_p8.json). */
+/** Rigid: the geometry moved whole, as the morph moves its bounding box's centre, turned as the morph turns the world
+    plane there, the way openNURBS morphs a plane (ON_Plane::Morph): one step s = sqrt(max |centre| * sqrt(eps) + 2^-32)
+    along x, y and z, each axis where its step lands (as a unit), see turnOf. */
 function rigid(g, f) {
   if (g === undefined || g === null) return null;
   const b = box3(g), c = [(b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2], at = (p) => { const o = Float64Array.from(p); f(o, 0); return [o[0], o[1], o[2]]; };
-  const c2 = at(c), h = 1e-5 * Math.max(1, ...b.map(Math.abs)), J = [0, 1, 2].map((k) => { const e = [0, 0, 0]; e[k] = h; return mul(sub(at(add(c, e)), at(sub(c, e))), 1 / (2 * h)); });
-  const R = polar(J), m = (p) => { const d = sub(p, c); return add(c2, add(add(mul(R[0], d[0]), mul(R[1], d[1])), mul(R[2], d[2]))); };
+  const c2 = at(c), s = Math.sqrt(Math.max(...c.map(Math.abs)) * 1.4901161193847656e-8 + 2.3283064365386963e-10);
+  const R = turnOf([0, 1, 2].map((k) => { const e = [0, 0, 0]; e[k] = s; return unit(sub(at(add(c, e)), c2)); }));
+  const m = (p) => { const d = sub(p, c); return add(c2, add(add(mul(R[0], d[0]), mul(R[1], d[1])), mul(R[2], d[2]))); };
   return morphed(g, (o, k) => { const q = m([o[k], o[k + 1], o[k + 2]]); o[k] = q[0]; o[k + 1] = q[1]; o[k + 2] = q[2]; });
 }
-/** The turn nearest to a 3 by 3 (its columns): a few steps of R = (R + R^-T) / 2. */
-function polar(J) {
-  let R = J.map((v) => v.slice());
-  for (let it = 0; it < 30; it++) {
-    const [a, b, c] = R, det = dot(a, cross(b, c));
-    if (Math.abs(det) < 1e-15) break;
-    const inv = [cross(b, c), cross(c, a), cross(a, b)].map((v) => mul(v, 1 / det));     // the columns of R^-T
-    R = R.map((v, k) => mul(add(v, inv[k]), 0.5));
-  }
-  return R;
+/** Three unit axes as a turn (its columns), as openNURBS squares a morphed plane: an axis that is nothing is the cross of
+    the other two; each axis is added to the cross of the other two, then x kept, y made square to it and z = x × y. */
+export function turnOf([a, b, z]) {
+  if (!len(a)) a = unit(cross(b, z));
+  if (!len(b)) b = unit(cross(z, a));
+  if (!len(z)) z = unit(cross(a, b));
+  const x = unit(add(a, unit(cross(b, z)))), y0 = add(b, unit(cross(z, a))), y = unit(sub(y0, mul(x, dot(y0, x))));
+  return [x, y, cross(x, y)];
 }
 const node = (key, f, inputs) => gh(key, { form: E, out: { G: ANY }, run: (args) => { const [g, ...rest] = args, m = f(...rest); return [m.rigid ? (m.translate ? rigidShift(g, m.f) : rigid(g, m.f)) : morphed(g, m.f)]; } });
 /** Rigid along an axis (Stretch): the whole moved as its bounding box's centre is. */

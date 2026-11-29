@@ -112,26 +112,30 @@
    scripts in their order. A pass whose cameras were exported again since cannot be read: the next is tried. */
 (async function () {
   var q = new URLSearchParams(location.search), why = "";
+  var engine = import("/static/graph/ui/engine.js");          // the engine's modules load while the pass is fetched
+  engine.catch(function () { /* said below */ });
   var get = async function (url) { var r = await fetch(url), j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); return j; };
   try {
     var list = await get("/api/graph/passes?site=" + encodeURIComponent(q.get("site") || ""));
     window.MOTUS_PASSES = list.passes;
     var want = list.passes.filter(function (p) { return p.id === q.get("pass"); }), order = want.concat(list.passes.filter(function (p) { return p.id !== q.get("pass"); }));
     for (var i = 0; i < order.length && !window.MOTUS_PASS; i++) {
-      try { window.MOTUS_PASS = await get("/api/graph/pass?run=" + encodeURIComponent(order[i].run) + "&id=" + encodeURIComponent(order[i].id)); }
+      try { window.MOTUS_PASS = await get("/api/graph/pass?run=" + encodeURIComponent(order[i].run) + "&id=" + encodeURIComponent(order[i].id)); window.MOTUS_PASS.from = order[i].run; }
       catch (e) { why = "Pass " + order[i].when + " cannot be read: " + e.message; if (want.length && i === 0) break; }
     }
   } catch (e) { why = String(e.message || e); }
   if (!window.MOTUS_PASS && why) document.getElementById("nodataWhy").textContent = why;
-  try { await import("/static/graph/ui/engine.js"); }
+  try { await engine; }
   catch (e) { document.documentElement.dataset.err = (document.documentElement.dataset.err || "") + " | engine: " + (e.message || e); }
   if (window.MotusEngine) document.getElementById("stCount").textContent = window.MotusEngine.registry.all().length + " node types compute";
   var files = ["catalogue", "motion", "graph", "view", "canvas", "app"];
-  for (var k = 0; k < files.length; k++) await new Promise(function (ok, bad) {
-    var s = document.createElement("script");
-    s.src = "/static/graph/ui/" + files[k] + ".js"; s.onload = ok; s.onerror = function () { bad(new Error(files[k] + ".js did not load")); };
-    document.body.appendChild(s);
-  });
+  await Promise.all(files.map(function (f) {                  // fetched side by side, run in their order
+    return new Promise(function (ok, bad) {
+      var s = document.createElement("script");
+      s.async = false; s.src = "/static/graph/ui/" + f + ".js"; s.onload = ok; s.onerror = function () { bad(new Error(f + ".js did not load")); };
+      document.body.appendChild(s);
+    });
+  }));
 })();
 </script>
 </body>

@@ -560,6 +560,8 @@ for (const [name, type] of [["Bar Graph", NUMBER], ["Quick Graph", NUMBER], ["Pi
   const id = "display." + name.toLowerCase().replace(/ /g, "_");
   node("Display/Graphs/" + name, id, { inputs: [io(type === TEXT ? "T" : "N", type === TEXT ? "Text" : "Numbers", type, { access: "tree" })], outputs: [{ nick: type === TEXT ? "T" : "N", name: type === TEXT ? "Text" : "Numbers", type }], run: through(type) });
 }
+/* Image Gallery: the page draws the pictures on the node (ui/graph.js gallery): what comes in, as it came */
+node("Display/Graphs/Image Gallery", "display.image_gallery", { inputs: [io("F", "Files", undefined, { access: "tree" })], outputs: [] });
 node("Display/Graphs/Legend", "display.legend", { inputs: [io("C", "Colour", "colour", { access: "list", value: [[211, 211, 211, 255], [105, 105, 105, 255], [128, 0, 0, 255], [0, 0, 128, 255]] }),
   io("T", "Tags", TEXT, { access: "list", value: ["One Fish", "Two Fish", "Red Fish", "Blue Fish"] }), io("R", "Rectangle", CURVE)] });
 /** A legend's rows (a colour and its tag; the longest list, the last colour again) and its rectangle, from Legend's inputs. */
@@ -668,10 +670,19 @@ function flatItems(t) {
   return out;
 }
 /* A Data Recorder: what comes in is kept, item by item, each time it is new, up to `limit` (the oldest go); a change of
-   `clear` forgets it all; `on` false keeps what it has. Kept on the solver's node: a page that opens again starts empty. */
+   `clear` forgets it all; `on` false keeps what it has. Kept on the solver's node; a solver of its own (the worker's, a
+   page opened again) starts from the page's seed ({ kind, items }: what it gave out before, ui/graph.js keepLog), and
+   what comes in at that first solve is taken as recorded already. */
+const SEEDED = /^(plain|Float64Array|Float32Array|Int32Array|Uint8Array|Uint32Array):\d+$/;
+function seeded(p, t) {
+  const sd = p.seed;
+  if (!sd || !SEEDED.test(String(sd.kind)) || !Array.isArray(sd.items) || !sd.items.length) return null;
+  const most = Math.max(1, p.limit | 0 || 100);
+  return { log: sd.items.slice(-most), last: t, clear: p.clear || 0, kind: sd.kind };
+}
 node("Params/Util/Data Recorder", "params.data_recorder", { inputs: ANY("D", "Data"), outputs: OUT("D", "Data"),
   run: ([t], s) => {
-    const p = s.params || {}, st = s.rec || (s.rec = { log: [], last: null, clear: p.clear || 0, kind: null });
+    const p = s.params || {}, st = s.rec || (s.rec = seeded(p, t) || { log: [], last: null, clear: p.clear || 0, kind: null });
     if ((p.clear || 0) !== st.clear) { st.clear = p.clear || 0; st.log = []; st.kind = null; }
     else if (p.on !== false && t && t !== st.last && t.count) {
       const kind = (t.values instanceof Paths ? "paths" : ArrayBuffer.isView(t.values) ? t.values.constructor.name : "plain") + ":" + t.stride;

@@ -14,9 +14,11 @@ import * as MS from "../../groundtrack/desktop_web/graph/core/mesh.js";
 import "../../groundtrack/desktop_web/graph/nodes/index.js";
 import { meshOf, meshDiffers } from "./wave2_parity.mjs";
 import { System, goal } from "../../groundtrack/desktop_web/graph/nodes/kangaroo_core.js";
+import { nurbsPts } from "../../groundtrack/desktop_web/graph/nodes/curve.js";
 
-const FIX = new URL("../gh_parity/fixtures/k2/k2.json", import.meta.url), KNOWN_FILE = new URL("../gh_parity/known_k2.json", import.meta.url);
-const KNOWN = existsSync(KNOWN_FILE) ? JSON.parse(readFileSync(KNOWN_FILE, "utf8")) : {}, ONLY = process.env.MOTUS_NODES || "", ALL = !!process.env.MOTUS_NODES_ALL;
+const FIXES = ["k2/k2.json", "k2b/k2b.json"].map((f) => new URL("../gh_parity/fixtures/" + f, import.meta.url)).filter(existsSync), KNOWN = {};   // k2b: the 6-dof goals and the tools built last (extra_cases_k2b.py)
+for (const f of ["known_k2.json", "known_k2b.json"]) { const u = new URL("../gh_parity/" + f, import.meta.url); if (existsSync(u)) Object.assign(KNOWN, JSON.parse(readFileSync(u, "utf8"))); }
+const ONLY = process.env.MOTUS_NODES || "", ALL = !!process.env.MOTUS_NODES_ALL;
 
 for (const type of ["number", "integer", "boolean", "text", "point", "vector", "plane", "domain", "colour", "curve", "mesh", "transform"])
   define({ id: "test.k2." + type, name: "src " + type, nick: "src", tab: "Test", panel: "Test", form: "tree", inputs: [], outputs: [{ nick: "D", name: "Data", type }], run: (_, node) => [node.params.tree] });
@@ -30,7 +32,7 @@ function given(spec) {
   const shape = () => { const off = [0]; for (const r of rows) off.push(off[off.length - 1] + r[1].length); return new Shape(rows.map((r) => r[0]), Uint32Array.from(off)); };
   if (type === "curve") {
     const P = [], start = [0];
-    for (const [, items] of rows) for (const pl of items) { for (const p of spec.type === "circle" ? circlePts(pl) : pl) P.push(p[0], p[1], p[2]); start.push(P.length / 3); }
+    for (const [, items] of rows) for (const pl of items) { for (const p of spec.type === "circle" ? circlePts(pl.flat()) : pl) P.push(p[0], p[1], p[2]); start.push(P.length / 3); }
     return { type, tree: new Tree(new Paths(Float32Array.from(P), Uint32Array.from(start)), shape()) };
   }
   if (type === "mesh") return { type, tree: new Tree(rows.flatMap((r) => r[1].map(meshOf)), shape(), 1) };
@@ -85,11 +87,25 @@ function sameMesh(m, want, tol) {
   const F = MS.faces(m).map(turned).sort().join(" "), G = want.f.map(turned).sort().join(" ");
   return F === G || !meshDiffers(m, want, false, false);
 }
-const near = (a, b, tol) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b));
+const near = (a, b, tol) => b === "nan" ? Number.isNaN(a) : Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b));
+/* a circle or free curve Kangaroo gave as NURBS, against the polyline the engine gives: the same ends and length, its points on the curve */
+function onCurve(pts, nb) {
+  const nc = { degree: nb.degree, cp: nb.points.flatMap((p) => p.slice(0, 3)), weights: nb.points.map((p) => p[3]), knots: [nb.knots[0], ...nb.knots, nb.knots[nb.knots.length - 1]] };
+  const f = nurbsPts(nc, 1e-6).pts, d = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), tol = 2e-4 * Math.max(1, ...f.flat().map(Math.abs));
+  if (!pts.length || d(pts[0], f[0]) > tol || d(pts[pts.length - 1], f[f.length - 1]) > tol) return false;
+  let L = 0;
+  for (let i = 1; i < pts.length; i++) L += d(pts[i], pts[i - 1]);
+  if (Math.abs(L - nb.length) > 0.01 * Math.max(nb.length, 1e-9)) return false;
+  return pts.every((p) => { for (let i = 0; i + 1 < f.length; i++) { const a = f[i], ab = [0, 1, 2].map((k) => f[i + 1][k] - a[k]), l2 = ab[0] ** 2 + ab[1] ** 2 + ab[2] ** 2, t = l2 > 0 ? Math.min(1, Math.max(0, ((p[0] - a[0]) * ab[0] + (p[1] - a[1]) * ab[1] + (p[2] - a[2]) * ab[2]) / l2)) : 0; if (d(p, [a[0] + ab[0] * t, a[1] + ab[1] * t, a[2] + ab[2] * t]) <= tol) return true; } return false; });
+}
 function close(a, b, tol) {
+  if (a && b && a.type === "polyline" && b.type === "nurbs") return onCurve(a.points, b);
+  if (b === "nan") return a === null || (typeof a === "number" && Number.isNaN(a));
   if (MS.isMesh(a)) return b && b.type === "mesh" ? sameMesh(a, b, tol) : false;
   if (b === null || b === undefined) return a === null || a === undefined;
   if (a && a.kind === "goal") return b.type === "GH_ObjectWrapper" || b.type === "goal";
+  if (b.type === "GH_ObjectWrapper") return a !== null && a !== undefined;    // an object Grasshopper cannot show (a list, points): only that there is one
+  if (b.type === "plane" && Array.isArray(a) && a.length === 9) return close([a.slice(0, 3), a.slice(3, 6), a.slice(6, 9)], [b.o, b.x, b.y], tol);
   if (typeof a === "number" && typeof b === "number") return near(a, b, tol);
   if (typeof a === "boolean" || typeof b === "boolean") return !!a === !!b;
   if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((x, i) => close(x, b[i], tol));
@@ -121,9 +137,9 @@ export function differs(c, full) {
 }
 
 test("Kangaroo2 as Rhino's Kangaroo answered", () => {
-  const book = JSON.parse(readFileSync(FIX, "utf8")), bad = [], stale = [], nodes = new Set(), built = new Set();
+  const bad = [], stale = [], nodes = new Set(), built = new Set();
   let pass = 0, known = 0;
-  for (const c of book.cases) {
+  for (const c of FIXES.flatMap((f) => JSON.parse(readFileSync(f, "utf8")).cases)) {
     if (c.defaults || c.error || (ONLY && !c.name.includes(ONLY))) continue;
     nodes.add(c.key);
     let d;
@@ -140,7 +156,7 @@ test("Kangaroo2 as Rhino's Kangaroo answered", () => {
 });
 
 test("every known difference names a case and says why", () => {
-  const names = new Set(JSON.parse(readFileSync(FIX, "utf8")).cases.map((c) => c.name));
+  const names = new Set(FIXES.flatMap((f) => JSON.parse(readFileSync(f, "utf8")).cases.map((c) => c.name)));
   for (const [k, why] of Object.entries(KNOWN)) { assert.ok(names.has(k.split(" :: ")[0]), "no such case: " + k); assert.ok(typeof why === "string" && why.length > 20, k); }
 });
 

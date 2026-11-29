@@ -261,7 +261,7 @@ function square(T) {
 // const before = (c, t) => { const k = Math.round(t); return Math.abs(t - k) < 1e-9 && k > 0 ? tangent(c, k - 0.5) : tangent(c, t); };      // on a corner: the segment that arrives
 gh("Curve/Analysis/Curve Frame", { form: E, run: ([c, t]) => [frame(need(c), t)] });
 gh("Curve/Analysis/Horizontal Frame", { form: E, run: ([c, t]) => [level(need(c), t)] });
-// Curve/Analysis/Perp Frame is not made: past a corner of a curve that is not flat, Grasshopper turns its frame by a rule that is not understood yet.
+// Curve/Analysis/Perp Frame is in curves4.js (its rule past a corner was learnt from targeted cases there).
 /** The parameters Divide Curve gives. */
 function shares(c, n) {
   if (n < 1) throw new Error("The number of segments must be one or more");

@@ -135,12 +135,14 @@
     if (n.legend) { n.lg = G.legend(n).rows.slice(0, 12); n.h += n.lg.length ? n.lg.length * 14 + 8 : 0; }      // a Legend: its rows under it
   }
   /* The page's own widgets (ui/graph.js WIDGET): a size each, and where a click does what (n.hits, in the node's own px). */
-  const BOARD = { chart: 1, calendar: 1, clock: 1, wheel: 1, picker: 1, jump: 1, scribble: 1, recorder: 1, trigger: 1 }, WHEEL = { cx: 66, cy: 64, r: 52 };
+  const BOARD = { chart: 1, calendar: 1, clock: 1, wheel: 1, picker: 1, jump: 1, scribble: 1, recorder: 1, trigger: 1, gallery: 1 }, WHEEL = { cx: 66, cy: 64, r: 52 };
+  const GAL = { x: 8, y: 8, w: 224, h: 150 };                        // an Image Gallery's picture, in the node's px
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   function boardLayout(n) {
     const k = n.kind, H = (x, y, w, h, part) => ({ x, y, w, h, part });
     n.hits = [];
     if (k === "chart") { n.w = 212; n.h = 128; n.iy = [64]; n.oy = [64]; n.hits = [H(8, 8, 196, 112, "body")]; return; }
+    if (k === "gallery") { n.w = GAL.w + 16; n.h = GAL.h + 38; n.iy = [GAL.y + GAL.h / 2]; n.oy = []; n.hits = [H(4, GAL.y + GAL.h + 4, 36, 26, "before"), H(n.w - 40, GAL.y + GAL.h + 4, 36, 26, "after")]; return; }
     if (k === "calendar") {
       const [y, m] = G.month(n).split("-").map(Number), first = (new Date(y, m - 1, 1).getDay() + 6) % 7, days = new Date(y, m, 0).getDate();
       n.cal = { y, m, first, days };
@@ -364,18 +366,21 @@
     if (a < 0.01) return;
     const size = F.val[1] * s, rule = (y) => { ctx.fillStyle = wa(0.12 * a); ctx.fillRect(x0 + 1, y0 + px(y), W - 2, lw); };
     const cap = (str, y, x, al) => txt(str.toUpperCase(), x === undefined ? left : x, y0 + px(y), F.mark, wa(0.42 * a), al || "left", F.mark[1] * s * 1.12);
+    const wide = (strs, f, least) => { ctx.font = fd(f); let w = 0; for (const x of strs) w = Math.max(w, ctx.measureText(x).width); return Math.max(least, Math.ceil(w)); };
+    const pathW = wide(t.rows.slice(0, 64).map((r) => r.p), F.val, px(20)) + px(6);           // a branch's path ({0;9}), then its name
+    const nameW = d ? wide(d.point.concat(d.path).map((o) => o.name).concat(["camera"]), F.port, px(50)) + px(8) : px(58);      // a datum's word (true_speed), then its range
     const branch = (r, y, named) => {
       const b0 = left + px(named ? 150 : 32), b1 = right - px(34);
       txt(r.p, left, y, F.val, wa(0.5 * a), "left");
-      if (named) txt(fit(r.name || "", F.val, size, px(118)), left + px(26), y, F.val, wa(0.86 * a), "left");
+      if (named) txt(fit(r.name || "", F.val, size, Math.max(px(40), px(144) - pathW)), left + pathW, y, F.val, wa(0.86 * a), "left");
       txt(G.fmt(r.n), right, y, F.val, wa(a), "right");
       ctx.fillStyle = wa(0.13 * a); ctx.fillRect(b0, y - px(4), b1 - b0, lw);
       ctx.fillStyle = wa(0.8 * a); ctx.fillRect(b0, y - px(4), Math.round((b1 - b0) * r.f), lw);
     };
     const datum = (o, yy, per) => {            // a row: the word, what has it, its range or its shares, its spread
-      const y = y0 + px(yy), x = left + px(per ? 100 : 58);
+      const y = y0 + px(yy), x = left + nameW + (per ? px(42) : 0);
       txt(o.name, left, y, F.port, wa(0.92 * a), "left");
-      if (per) txt(per, left + px(58), y, F.val, wa(0.42 * a), "left");
+      if (per) txt(per, left + nameW, y, F.val, wa(0.42 * a), "left");
       if (o.cats) { txt(fit(vcats(o), F.val, size, right - x), x, y, F.val, wa(0.7 * a), "left"); return; }
       const hx = st === "c" ? right : spread(o, right, y - px(1), a);
       txt(fit(vrange(o), F.val, size, hx - x - px(6)), x, y, F.val, wa(0.7 * a), "left");
@@ -393,7 +398,7 @@
     }
     if (st === "c") {                          // one table: the datum, who has it, from - to
       let y = 34;
-      cap("carries", y - 2); cap("a", y - 2, left + px(58)); cap("from – to", y - 2, left + px(100));
+      cap("carries", y - 2); cap("a", y - 2, left + nameW); cap("from – to", y - 2, left + nameW + px(42));
       rule(y + 4); y += 18;
       for (const o of d.point) { datum(o, y, "point"); y += 16; }
       for (const o of d.path) { datum(o, y, "path"); y += 16; }
@@ -527,6 +532,19 @@
   function board(n, x0, y0, W, H) {
     const k = n.kind, a = T.text, lw = Math.max(1, Math.round(dpr)), on = (part) => (hover.type === "widget" && hover.node === n && hover.part === part ? 1 : 0), L = (x) => x0 + px(x), U = (y) => y0 + px(y);
     if (k === "chart") return chart(n, x0, y0, W, H);
+    if (k === "gallery") {                     // one picture, whole in its frame; which of how many under it, with a caret each way
+      const ss = n.shots || [], m = ss.length, i = m ? ((n.at | 0) % m + m) % m : 0, sh = m ? ss[i] : null, fx = L(GAL.x), fy = U(GAL.y), fw = px(GAL.w), fh = px(GAL.h);
+      ctx.fillStyle = "#050505"; ctx.fillRect(fx, fy, fw, fh);
+      if (sh && sh.img) {
+        const k2 = Math.min(fw / sh.w, fh / sh.h), dw = Math.max(1, Math.round(sh.w * k2)), dh = Math.max(1, Math.round(sh.h * k2));
+        ctx.drawImage(sh.img, fx + ((fw - dw) >> 1), fy + ((fh - dh) >> 1), dw, dh);
+      } else if (a > 0.01) txt(sh ? (sh.error || "reading …") : n.galleryNote || "no pictures", fx + (fw >> 1), fy + (fh >> 1) + px(4), F.small, wa(0.45 * a), "center");
+      ctx.lineWidth = 1; ctx.strokeStyle = wa(0.16); ctx.strokeRect(fx + 0.5, fy + 0.5, fw - 1, fh - 1);
+      const yb = U(GAL.y + GAL.h + 17);
+      if (m > 1) { caret(L(20), yb - px(4), px(3.5), 0.45 + 0.55 * on("before"), true); caret(L(GAL.w - 4), yb - px(4), px(3.5), 0.45 + 0.55 * on("after"), false); }
+      if (a > 0.01 && m) txt(fit((i + 1) + " / " + m + "  " + sh.name, F.small, F.small[1] * s, W - px(84)), x0 + Math.round(W / 2), yb, F.small, wa(0.7 * a), "center");
+      return;
+    }
     if (k === "scribble") { if (a > 0.01) String(n.text || "").split("\n").forEach((l, i) => txt(l, L(8), U(22 + 22 * i), F.big, wa(0.88 * a), "left")); return; }
     if (k === "calendar") {
       const c = n.cal;
@@ -816,12 +834,14 @@
                "<br>x: <i>" + (G.number(v) !== null ? G.nf(G.number(v)) : "no number") + (from ? ", from " + esc(from.name) : ", typed in the readout") + "</i>" +
                "<br><i>Click: " + after(p.exprs, p.expr) + "</i>";
       }
+      if (p.menu && p.multi) return "<b>" + esc(p.n) + "</b> " + esc(p.value) + "<br><i>Click: which saved passes are its layers (" + p.picks.length + " of this site)</i>";
       if (p.menu) return "<b>" + esc(p.n) + "</b> " + esc(p.value) + "<br><i>Click: another saved pass (" + p.picks.length + ")</i>";
       if (p.picks) return "<b>" + esc(p.n) + "</b> " + esc(p.value) + (G.DATA[p.value] ? "<br><i>" + G.DATA[p.value] + "</i>" : "") + "<br><i>Click: " + after(p.picks, p.value) + "</i>";
       return "<b>" + esc(p.n) + "</b> in " + (p.deg ? "degrees" : "radians, as Grasshopper") + "<br><i>Click: " + (p.deg ? "radians" : "degrees") + "</i>";
     }
     const BT = { prev: "Click: the month before", next: "Click: the month after", disc: "Drag: the hue round the wheel, the saturation out from the middle", scheme: "Click: the next scheme (" + ((WG && WG.schemes) || []).join(", ") + ")",
       branch: "Click: the next branch", index: "Click: the next item", go: "Click: to the next Jump on the canvas", clear: "Click: forget what was kept",
+      before: "Click: the picture before", after: "Click: the next picture",
       on: n.kind === "trigger" ? "Click: run or stop · double-click: the interval in ms" : "Click: record or pause · double-click: how many it keeps",
       body: n.chart === "quick" ? "Click: lines or dots" : n.chart === "tracker" ? "Click: start again" : "What comes in, drawn on the node" };
     if (h.type === "widget" && h.part !== undefined) return "<b>" + esc(n.name) + "</b><br><i>" + (typeof h.part === "number" ? "Click: this day · double-click: type a date" : BT[h.part] || "") + "</i>";

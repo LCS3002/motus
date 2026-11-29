@@ -240,7 +240,7 @@
     $("#stSolve").innerHTML = (G.solving ? "Solving <b>" : "Solved <b>") + (G.ms < 0.05 ? "&lt;0.1" : G.ms.toFixed(1)) + " ms</b>" + (G.thread === "worker" ? " beside the page" : "");
     $("#stGraph").innerHTML = "<b>" + fmt(G.nodes.length) + "</b> nodes · <b>" + fmt(G.wires.length) + "</b> wires";
     const d = G.draws[0];
-    $("#stData").innerHTML = !D ? "" : d ? "<b>" + fmt(d.n) + "</b> of " + fmt(D.np) + " paths drawn · <b>" + fmt(d.pts) + "</b> points" : "Nothing drawn: no node's preview is on";
+    $("#stData").innerHTML = !D ? "" : d ? "<b>" + fmt(d.n) + "</b>" + (d.n <= D.np ? " of " + fmt(D.np) : "") + " paths drawn · <b>" + fmt(d.pts) + "</b> points" : "Nothing drawn: no node's preview is on";      // more than the pass has: a Run's or a Collage's
     tl.classList.toggle("idle", !G.clockUsed);
     document.documentElement.dataset.thread = G.thread + (G.solving ? " solving" : "") + (G.workerError ? " · " + G.workerError : "");       // where it solves, for whoever looks
   }
@@ -268,26 +268,35 @@
   }
   $("#stViewer").addEventListener("click", () => setViewer({ a: "b", b: "c", c: "a" }[C.viewer]));
 
-  /* ---------- the Pass node's list: the saved passes, one click opens another ---------- */
+  /* ---------- the Pass node's list: the saved passes, one click opens another. A Collage's: a click takes a pass
+     into its layers or out of them, and the list stays open ---------- */
   const menu = document.createElement("div");
   menu.className = "search menu"; menu.hidden = true; menu.style.width = "420px";
   $("#nodePane").appendChild(menu);
-  let mx = 0, my = 0;
+  let mx = 0, my = 0, layering = null;                              // layering: the Collage the list picks for
   window.addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; }, true);
   window.addEventListener("pointerdown", (e) => { mx = e.clientX; my = e.clientY; if (!menu.hidden && !menu.contains(e.target)) menu.hidden = true; }, true);
-  function openMenu(x, y) {
+  function menuRows() {
+    const list = G.PASSES, picked = layering ? new Set(layering.passes || []) : null;
+    menu.innerHTML = '<div class="none" style="padding-bottom:5px">' + (layering ? "Layers of the Collage: click a pass to take it in or out" : "Saved passes of " + esc(D.site)) + "</div>" + list.map((p) => {
+      const on = picked ? picked.has(p.id) : p.id === D.id;
+      return '<div class="hit' + (on ? " on" : "") + '" data-id="' + esc(p.id) + '"><span>' + esc(p.when) + "</span><small>" + p.cameras.length + (p.cameras.length === 1 ? " camera · " : " cameras · ") +
+        fmt(p.points) + " points · " + p.duration.toFixed(1) + " s</small><em>" + (picked ? (on ? "layer " + ([...picked].indexOf(p.id) + 1) : "") : p.id === D.id ? "open" : "") + "</em></div>";
+    }).join("");
+  }
+  function openMenu(x, y, node) {
     const r = $("#nodePane").getBoundingClientRect(), list = G.PASSES;
-    menu.innerHTML = '<div class="none" style="padding-bottom:5px">Saved passes of ' + esc(D.site) + "</div>" + list.map((p) =>
-      '<div class="hit' + (p.id === D.id ? " on" : "") + '" data-id="' + esc(p.id) + '"><span>' + esc(p.when) + "</span><small>" + p.cameras.length + (p.cameras.length === 1 ? " camera · " : " cameras · ") +
-      fmt(p.points) + " points · " + p.duration.toFixed(1) + " s</small><em>" + (p.id === D.id ? "open" : "") + "</em></div>").join("");
+    layering = node && node.ins.some((p) => p.multi) ? node : null;
+    menuRows();
     menu.hidden = false;
     menu.style.left = Math.round(M.clamp(x - r.left + 6, 8, Math.max(8, r.width - 430))) + "px";
     menu.style.top = Math.round(M.clamp(y - r.top + 10, 8, Math.max(8, r.height - 40 - 25 * list.length))) + "px";
   }
-  G.on("menu", () => { if (G.PASSES.length) openMenu(mx, my); });
+  G.on("menu", (m) => { if (G.PASSES.length) openMenu(mx, my, m && m.node); });
   menu.addEventListener("click", (e) => {
     const el = e.target.closest(".hit");
     if (!el) return;
+    if (layering) { G.checkpoint(); if (G.pickPass(layering, el.dataset.id)) menuRows(); else G.drop(); return; }
     menu.hidden = true;
     if (el.dataset.id === D.id) return;
     const q = new URLSearchParams(location.search);          // the page opens again on that pass (the prototype holds one at a time)

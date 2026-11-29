@@ -569,18 +569,26 @@ gh("Surface/Analysis/Evaluate Surface", { form: E, in: { S: ANY }, run: ([s, uv]
   const d = at(uvOf(s), uv[0], uv[1]), n = normalAt(d), f = frameAt(d);
   return [d[0], n, unit(d[1]), unit(d[2]), f];
 } });
-/** The closest point on a surface: the nearest grid point, then Newton steps on the surface itself. -> { s, t, p, d } */
+/** The closest point on a surface: the nearest grid point, then Newton steps on the surface itself. Held on an edge
+    (the way out of the surface is closer): steps along that edge only, so a point past an edge finds its nearest point
+    on the edge, not where a step cut off at the edge lands. -> { s, t, p, d } */
 function closestUV(m, q) {
   const { nu, nv, u, v } = m.grid;
   let best = Infinity, bi = 0, bj = 0;
   for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const k = 3 * (i * nv + j), d = (m.P[k] - q[0]) ** 2 + (m.P[k + 1] - q[1]) ** 2 + (m.P[k + 2] - q[2]) ** 2; if (d < best) { best = d; bi = i; bj = j; } }
   let s = u[bi], t = v[bj];
-  for (let it = 0; it < 40; it++) {
+  for (let it = 0; it < 100; it++) {
     const [P, Su, Sv, Suu, Suv, Svv] = at(m, s, t), r = sub(P, q), f = dot(r, Su), g = dot(r, Sv);
     const a = dot(Su, Su) + dot(r, Suu), b = dot(Su, Sv) + dot(r, Suv), c = dot(Sv, Sv) + dot(r, Svv), det = a * c - b * b;
+    const fs = (s <= 0 && f > 0) || (s >= 1 && f < 0), ft = (t <= 0 && g > 0) || (t >= 1 && g < 0);
+    if (fs && ft) break;                                                // a corner
     let ds = 0, dt = 0;
-    if (Math.abs(det) > 1e-18) { ds = -(c * f - b * g) / det; dt = -(a * g - b * f) / det; } else { ds = -f / (a || 1); dt = -g / (c || 1); }
-    const ns = Math.min(1, Math.max(0, s + ds)), nt = Math.min(1, Math.max(0, t + dt));
+    if (fs) dt = -g / (c > 0 ? c : dot(Sv, Sv) || 1);
+    else if (ft) ds = -f / (a > 0 ? a : dot(Su, Su) || 1);
+    else if (det > 1e-18 && a > 0) { ds = -(c * f - b * g) / det; dt = -(a * g - b * f) / det; }
+    else { ds = -f / (dot(Su, Su) || 1); dt = -g / (dot(Sv, Sv) || 1); }
+    const k = Math.min(1, 0.5 / Math.max(Math.abs(ds), Math.abs(dt), 1e-300));      // no step longer than half the surface
+    const ns = Math.min(1, Math.max(0, s + ds * k)), nt = Math.min(1, Math.max(0, t + dt * k));
     if (Math.abs(ns - s) < 1e-13 && Math.abs(nt - t) < 1e-13) break;
     s = ns; t = nt;
   }

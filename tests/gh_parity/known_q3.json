@@ -1,0 +1,5 @@
+{
+ "Curve/Analysis/Perp Frame · q3 11": "an arc is a polyline here: its frame starts from the first straight piece (x a world axis square to it); Grasshopper starts an arc's frame towards its centre",
+ "Curve/Spline/Blend Curve Pt · q3 15": "the point can be reached (a bulge of 1.95 passes through it, as here); Grasshopper's own search misses it, warns it could not fit the point and gives a bulge of 2",
+ "q3 shapes · Params/Geometry/Point Cloud · q3 2": "the Point Cloud container is display2.js's, which lets points through as they are; Grasshopper makes each point a cloud of one (the cloud nodes here take a point as a cloud of one)"
+}

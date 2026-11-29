@@ -100,7 +100,7 @@ export function settle(t, to) {
   return new Tree(T.column.from(out), t.shape, T.stride);
 }
 const CONTAINERS = { "Geometry/Point": "point", "Geometry/Vector": "vector", "Geometry/Plane": "plane", "Geometry/Curve": "curve", "Geometry/Line": "curve",
-  "Geometry/Circle": "curve", "Geometry/Circular Arc": "curve", "Geometry/Rectangle": "curve", "Geometry/Mesh": "mesh", "Geometry/Surface": "", "Geometry/Box": "",
+  "Geometry/Circle": "curve", "Geometry/Circular Arc": "curve", "Geometry/Rectangle": "curve", "Geometry/Mesh": "mesh", "Geometry/Surface": "", "Geometry/Box": "", "Geometry/Twisted Box": "",
   "Geometry/Geometry": "", "Geometry/Transform": "transform", "Primitive/Boolean": "boolean", "Primitive/Integer": "integer", "Primitive/Number": "number",
   "Primitive/Text": "text", "Primitive/Colour": "colour", "Primitive/Domain": "domain", "Primitive/Domain²": "domain2", "Primitive/Data": "", "Primitive/Data Path": "path",
   "Util/Relay": "" };

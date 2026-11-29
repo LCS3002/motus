@@ -1,7 +1,10 @@
 /* motus · Nodes: the Source nodes that read what the page has of the pass beside its paths (graph.py pass_data;
-   the page hands it over with the pass: nodes/motus.js setPass). No DOM, no three.js.
+   the page hands it over with the pass: nodes/motus.js setPass), or of what the page loads when such a node is
+   placed (nodes/motus.js want: Run, Recording, Cloud, Collage). No DOM, no three.js.
    - Run: every track of the pass's packages, the whole clip, as the run's tracker put them; a branch a camera.
    - Recording: the performance as numbers at each recorded row, a branch a camera; the events.
+   - Cloud: each camera's point cloud (its Live package's cloud.bin) as points and their colours, a branch a camera.
+   - Collage: saved passes as layers in the open pass's frame, a branch a layer.
    - Terrain: each camera's ground as a mesh, and its contours every S metres (marching squares on its height grid).
    - Aerial: the aerial as an image the view lays on the ground. Image Sampler: its brightness at points, by x and y.
    - Field: measured movement on a grid, per cell the mean velocity of the points of the paths in it. */
@@ -9,7 +12,7 @@ import { define } from "../core/registry.js";
 import { Tree, Shape } from "../core/tree.js";
 import { Paths, column } from "../core/paths.js";
 import { mesh, gridFaces } from "../core/mesh.js";
-import { passNow, toneOf } from "./motus.js";
+import { passNow, toneOf, headings, want, waiting } from "./motus.js";
 
 const isPaths = (t) => t && t.values instanceof Paths;
 const one = (t, fallback) => (t && t.count ? t.values[0] : fallback);
@@ -24,8 +27,10 @@ define({ id: "motus.run", name: "Run", nick: "Run", tab: "motus", panel: "Source
   tip: "Every track of the pass's clips, the whole clip and not only what was drawn, where the run's tracker put each point: a branch a camera. Camera: the cameras' names. Info: each clip, its frame rate, frames, tracks.",
   inputs: [],
   outputs: [{ nick: "C", name: "Paths", type: "curve" }, { nick: "Cam", name: "Camera", type: "text" }, { nick: "I", name: "Info", type: "text" }],
-  run: () => {
-    const r = passNow().tracks;
+  run: (_, node) => {
+    const [r] = want(node, ["tracks"]);
+    if (r === undefined) return waiting(node, "the clips' tracks", 3);
+    if (r && r.error) throw new Error(r.error);
     if (!r) return [null, null, null];
     return once(r, (r) => {
       const P = f32(r.P), V = f32(r.V), start = u32(r.start), cam = bytes(r.cam), m = r.cameras.length, offsets = new Uint32Array(m + 1);
@@ -45,8 +50,10 @@ define({ id: "motus.recording", name: "Recording", nick: "Record", tab: "motus",
   inputs: [],
   outputs: [{ nick: "t", name: "Time", type: "number" }, { nick: "T", name: "Clip time", type: "number" }, { nick: "pan", name: "Pan", type: "number" }, { nick: "tilt", name: "Tilt", type: "number" },
     { nick: "roll", name: "Roll", type: "number" }, { nick: "gain", name: "Gain", type: "number" }, { nick: "phone", name: "Phone", type: "number" }, { nick: "held", name: "Held", type: "boolean" }, { nick: "E", name: "Events", type: "text" }],
-  run: () => {
-    const r = passNow().recording;
+  run: (_, node) => {
+    const [r] = want(node, ["recording"]);
+    if (r === undefined) return waiting(node, "the recording", 9);
+    if (r && r.error) throw new Error(r.error);
     if (!r || !r.cameras || !r.cameras.length) throw new Error("This pass has no recording (saved before recordings were kept)");
     return once(r, (r) => {
       const out = REC.map((k) => {
@@ -56,6 +63,80 @@ define({ id: "motus.recording", name: "Recording", nick: "Record", tab: "motus",
       const ev = r.events.map((e) => e[0].toFixed(2) + " s · " + e[1] + (e[2] ? " · " + e[2] : ""));
       return out.concat([Tree.list(ev)]);
     });
+  } });
+
+/* ---------- Cloud ---------- */
+const CLOUD_RECORD = 16;                                             // live_cloud.py CLOUD_DTYPE: x y z f32 (the package's frame), r g b n u8
+/** A camera's cloud.bin (an ArrayBuffer of records) as points in the page's frame (its package's frame moved by
+    offset, as graph.py places its terrain) and their colours, r g b 255. */
+export function cloudRecords(buf, offset = [0, 0, 0]) {
+  if (buf.byteLength % CLOUD_RECORD) throw new Error("cloud.bin: " + buf.byteLength + " bytes is not whole records");
+  const n = buf.byteLength / CLOUD_RECORD, dv = new DataView(buf), P = new Float32Array(3 * n), C = new Uint8Array(4 * n);
+  for (let i = 0, o = 0; i < n; i++, o += CLOUD_RECORD) {
+    P[3 * i] = dv.getFloat32(o, true) + offset[0]; P[3 * i + 1] = dv.getFloat32(o + 4, true) + offset[1]; P[3 * i + 2] = dv.getFloat32(o + 8, true) + offset[2];
+    C[4 * i] = dv.getUint8(o + 12); C[4 * i + 1] = dv.getUint8(o + 13); C[4 * i + 2] = dv.getUint8(o + 14); C[4 * i + 3] = 255;
+  }
+  return { n, P, C };
+}
+define({ id: "motus.cloud", name: "Cloud", nick: "Cloud", tab: "motus", panel: "Source", form: "tree",
+  tip: "Each camera's point cloud (what Live made of its surroundings: Point cloud, Make), as points in the pass's frame, a branch a camera, and their colours (the blurred video's). The view draws them small and faint, as Live does; their points go into any node that takes points.",
+  inputs: [], outputs: [{ nick: "C", name: "Point cloud", type: "point" }, { nick: "Col", name: "Colours", type: "colour" }],
+  tinted: [0, 1],                                                    // the view colours the points (output 0) by the colours (output 1)
+  run: (_, node) => {
+    const [c] = want(node, ["cloud"]);
+    if (c === undefined) return waiting(node, "the point clouds", 2);
+    if (c && c.error) throw new Error(c.error);
+    if (!c || !c.cameras || !c.cameras.length) throw new Error("No camera of this pass has a point cloud: Live makes one (Point cloud, Make)");
+    return once(c, (c) => {
+      const names = passNow().cameras ? passNow().cameras.values : [], m = c.cameras.length, offsets = new Uint32Array(m + 1);
+      c.cameras.forEach((k, i) => { offsets[i + 1] = offsets[i] + k.n; });
+      const n = offsets[m], P = new Float32Array(3 * n), C = new Uint8Array(4 * n);
+      c.cameras.forEach((k, i) => { P.set(k.P.subarray(0, 3 * k.n), 3 * offsets[i]); C.set(k.C.subarray(0, 4 * k.n), 4 * offsets[i]); });
+      const shape = new Shape(c.cameras.map((k, i) => [names.indexOf(k.name) >= 0 ? names.indexOf(k.name) : i]), offsets);      // a branch a camera, by its place in the pass
+      return [new Tree(P, shape, 3), new Tree(C, shape, 4)];
+    });
+  } });
+
+/* ---------- Collage ---------- */
+/** A pass as a layer (graph.py pass_more "layer"), its arrays as they are read. */
+const layerOf = (l) => once(l, (l) => ({ P: f32(l.P), start: u32(l.start), V: f32(l.V), T: f32(l.T), K: bytes(l.K), F: bytes(l.F), cam: bytes(l.cam), cls: bytes(l.cls) }));
+/** Layers (pass_more's, each in its own frame about its centre) as one batch in the frame about centre: a branch a layer. */
+export function collageOf(layers, centre) {
+  const parts = layers.map(layerOf), n = parts.reduce((s, q) => s + q.V.length, 0), m = parts.reduce((s, q) => s + q.start.length - 1, 0);
+  const P = new Float32Array(3 * n), start = new Uint32Array(m + 1), V = new Float32Array(n), T = new Float32Array(n), K = new Uint8Array(n), F = new Uint8Array(n);
+  const cam = new Uint8Array(m), cls = new Uint8Array(m), lay = new Uint16Array(m), cams = [], classes = [], offsets = new Uint32Array(layers.length + 1);
+  const at = (list, name) => { let i = list.indexOf(name); if (i < 0) { i = list.length; list.push(name); } return i; };
+  let i0 = 0, p0 = 0;
+  layers.forEach((l, k) => {
+    const q = parts[k], d = [0, 1, 2].map((c) => (+l.centre[c] || 0) - (+centre[c] || 0)), np = q.start.length - 1, nq = q.V.length;
+    for (let i = 0; i < nq; i++) for (let c = 0; c < 3; c++) P[3 * (i0 + i) + c] = q.P[3 * i + c] + d[c];
+    V.set(q.V, i0); T.set(q.T, i0); K.set(q.K, i0); F.set(q.F, i0);
+    for (let p = 0; p < np; p++) {
+      start[p0 + p + 1] = i0 + q.start[p + 1];
+      cam[p0 + p] = at(cams, l.cameras[q.cam[p]] || "?"); cls[p0 + p] = at(classes, (l.classes || [])[q.cls[p]] || "person"); lay[p0 + p] = k;
+    }
+    i0 += nq; p0 += np; offsets[k + 1] = p0;
+  });
+  const names = layers.map((l) => l.when || l.id);
+  const b = new Paths(P, start, Object.freeze({ speed: column("number", V), time: column("number", T), heading: column("angle", headings(P, start)),
+    kind: column("name", K, (layers[0] && layers[0].kinds) || ["solid"]), flags: column("number", F), tone: column("number", toneOf(V)) }),
+  Object.freeze({ camera: column("name", cam, cams), class: column("name", cls, classes), layer: column("name", lay, names) }));
+  return { batch: b, shape: new Shape(branches(layers.length), offsets), names };
+}
+define({ id: "motus.collage", name: "Collage", nick: "Collage", tab: "motus", panel: "Source", form: "tree",
+  tip: "Saved passes of the site as layers, a branch each, in the open pass's frame: what each drew, its paths with their speed, time and kind, and each path's camera, class and layer. Which passes: picked on the node (a click on Passes lists the site's), or wired in by their ids or times. Layer names: each pass's time. Info: its cameras, points and length.",
+  inputs: [{ nick: "P", name: "Passes", type: "text", access: "tree", optional: true }],
+  outputs: [{ nick: "C", name: "Paths", type: "curve" }, { nick: "L", name: "Layer names", type: "text" }, { nick: "I", name: "Info", type: "text" }],
+  run: ([p], node) => {
+    const picked = p && p.count ? Array.from(p.values, String) : ((node && node.params && node.params.passes) || []).map(String);
+    const ids = [...new Set(picked.map((s) => s.trim()).filter(Boolean))];
+    if (!ids.length) throw new Error("No passes: pick them on the node (Passes), or wire in their ids");
+    const got = want(node, ids.map((id) => "layer:" + id)), bad = got.find((g) => g && g.error), left = got.filter((g) => g === undefined).length;
+    if (bad) throw new Error(bad.error);
+    if (left) return waiting(node, left === 1 ? "a pass" : left + " passes", 3);
+    const c = collageOf(got, passNow().centre || [0, 0, 0]);
+    const info = got.map((l) => (l.when || l.id) + " · " + l.cameras.length + (l.cameras.length === 1 ? " camera · " : " cameras · ") + l.points + " points · " + (+l.duration || 0).toFixed(1) + " s");
+    return [new Tree(c.batch, c.shape), Tree.list(c.names), Tree.list(info)];
   } });
 
 /* ---------- Terrain ---------- */

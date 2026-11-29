@@ -42,7 +42,7 @@ test("Pass: a branch a camera, every point's data with it", () => {
   assert.deepEqual(t.shape.paths, [[0], [1]]);
   assert.deepEqual([t.shape.size(0), t.shape.size(1)], [1, 2]);            // North has the 10 m path, South the other two
   assert.deepEqual(Array.from(lengths(t.values)), [10, 2, 4]);
-  assert.deepEqual(Object.keys(t.values.point).sort(), ["cause", "flags", "heading", "kind", "speed", "time", "tone"]);
+  assert.deepEqual(Object.keys(t.values.point).sort(), ["cause", "flags", "heading", "kind", "speed", "time", "tone", "true_speed"]);
   assert.deepEqual(solve([pass], []).output("p", "Cam").values, ["North", "South"]);
 });
 

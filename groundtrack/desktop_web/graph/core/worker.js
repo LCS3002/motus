@@ -6,14 +6,16 @@
                    { type: "show", ids }                       the nodes whose outputs are drawn
                    { type: "read", id, nick, from, count, tag } rows of an output, for a panel or the inspector
                    { type: "pass", pass, info }                the saved pass the page has open (its arrays: nodes/motus.js passFromPage)
+                   { type: "more", key, value }                what a node asked for and the page loaded (nodes/motus.js setMore)
                    { type: "solve", seq, doc }                 the page's own way (ui/graph.js): a whole definition, and every
                                                                node's trees back
    To the page:    { type: "state", seq, nodes: { id: { status, message, ms, counts } }, ms }
                    { type: "display", seq, draft, lines, points, box }       (buffers transferred)
                    { type: "rows", tag, total, branches, rows: [[path, [items]]] }
-                   { type: "solved", seq, ms, nodes: [[id, { status, message, ms, outs, args }]], refs, made, gone }
+                   { type: "solved", seq, ms, nodes: [[id, { status, message, ms, outs, args, need }]], refs, made, gone }
                                                                the trees of every node's outputs, then of its inputs, in the
-                                                               nodes' order, as core/carry.js sends them (a thing once)
+                                                               nodes' order, as core/carry.js sends them (a thing once); need:
+                                                               the keys a node asked for that are not here yet
                    { type: "error", message }
    The newest value wins: values that arrive while a solve waits replace each other, and only the last is solved. */
 import { Solver } from "./solver.js";
@@ -23,7 +25,7 @@ import { numberText } from "./types.js";
 import { Paths } from "./paths.js";
 import { Sender } from "./carry.js";
 import "../nodes/index.js";
-import { setPass, passFromPage } from "../nodes/motus.js";
+import { setPass, passFromPage, setMore } from "../nodes/motus.js";
 
 const SLICE = 8;            // ms of solving before the messages that wait are let in
 const now = () => performance.now();
@@ -42,6 +44,7 @@ export class Session {
       else if (m.type === "show") { this.shown = m.ids.slice(); this.dirtyShow = true; this._soon(); }
       else if (m.type === "read") this._rows(m);
       else if (m.type === "pass") { const pass = passFromPage(m.pass); pass.info = m.info || null; setPass(pass); }
+      else if (m.type === "more") setMore(m.key, m.value);
       else if (m.type === "solve") { this.want = m; this._soon(); }
     } catch (e) { this.post({ type: "error", message: String(e && e.message ? e.message : e) }); }
   }
@@ -64,7 +67,7 @@ export class Session {
       const nodes = [], trees = [];
       for (const [id, s] of this.solver.nodes) {
         const outs = s.def ? s.def.outputs.map((_, o) => (s.outputs && s.outputs[o]) || null) : [], args = s.def ? s.def.inputs.map((_, k) => (s.memo[k] ? s.memo[k].tree : null)) : [];
-        nodes.push([id, { status: s.status, message: s.message, ms: s.ms, outs: outs.length, args: args.length }]);
+        nodes.push([id, { status: s.status, message: s.message, ms: s.ms, outs: outs.length, args: args.length, ...(s.need && s.need.length ? { need: s.need.slice() } : {}) }]);
         for (const t of outs) trees.push(t);
         for (const t of args) trees.push(t);
       }

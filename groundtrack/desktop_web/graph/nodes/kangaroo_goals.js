@@ -501,7 +501,7 @@ k2(T + "Goals-Mesh/Volume", { form: E, run: ([m, V, k]) => {
 } });
 /* Hinge: the fold between triangles 0 1 2 and 1 0 3 about edge 0-1 turned toward the rest angle (Kangaroo's, after
    Tachi's bending); PlasticHinge moves its rest angle where it is folded past the limit. */
-function hinge(g, X, I, o, M, W, rest) {
+export function hinge(g, X, I, o, M, W, rest) {
   const p = [0, 1, 2, 3].map((j) => 3 * I[o + j]), sub = (a, b) => [X[a] - X[b], X[a + 1] - X[b + 1], X[a + 2] - X[b + 2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const V01 = sub(p[1], p[0]), V02 = sub(p[2], p[0]), V03 = sub(p[3], p[0]), V21 = sub(p[1], p[2]), V31 = sub(p[1], p[3]), L2 = dot(V01, V01);

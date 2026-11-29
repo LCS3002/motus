@@ -1,10 +1,14 @@
 """Nodes (plans/node_editor/): what the page asks of the app. A saved pass as the page reads it
 (groundtrack/graph.py), on the synthetic pass of test_live_pass_export; the page's files and routes."""
 import base64
+import json
 import re
 import threading
+import urllib.error
+import urllib.parse
 import urllib.request
 from http.server import ThreadingHTTPServer
+from pathlib import Path
 
 import numpy as np
 
@@ -78,7 +82,8 @@ def test_a_pass_carries_its_true_points_terrain_recording_and_tracks(saved):  # 
     assert t["cam 1"]["x"] == round(-1.5 + off[0], 3) and t["cam 1"]["y"] == round(1.0 + off[1], 3)
     assert np.allclose(arr(t["cam 1"]["z"], "<f4").reshape(3, 4)[0], np.arange(4) + off[2])
 
-    r = d["recording"]
+    assert "recording" not in d and "tracks" not in d and d["has"] == {"tracks": True, "recording": True}      # loaded when a node asks
+    r = graph.pass_more(run, pid, "recording", root)
     (c,) = r["cameras"]
     assert c["name"] == "cam 1" and c["rows"] == 3
     assert np.allclose(arr(c["t"], "<f4"), [0, 5 / 30, 9 / 30])
@@ -86,7 +91,7 @@ def test_a_pass_carries_its_true_points_terrain_recording_and_tracks(saved):  # 
     assert list(arr(c["phone"], np.uint8)) == [1, 1, 1] and list(arr(c["held"], np.uint8)) == [0, 0, 0]
     assert r["events"] == []
 
-    k = d["tracks"]
+    k = graph.pass_more(run, pid, "tracks", root)
     assert k["cameras"] == d["cameras"] and k["points"] == len(a1) + len(a2) and k["paths"] == 8
     S = arr(k["start"], "<u4")
     assert len(S) == 9 and S[-1] == k["points"] and list(np.diff(S)) == [20] * 8
@@ -96,6 +101,130 @@ def test_a_pass_carries_its_true_points_terrain_recording_and_tracks(saved):  # 
     Q = arr(k["P"], "<f4").reshape(-1, 3)
     assert np.allclose(Q[0], [0.0 + o1[0], 10.0 + o1[1], 0.5 + o1[2]], atol=0.02)         # track 1 at frame 0, in the page's frame
     assert [c["clip"] for c in k["clips"]] == ["demo/v1", "demo2/v1"]
+
+
+def test_a_stacked_pass_names_its_layers_and_takes_each_ones_recording_from_the_pass_it_was_drawn_in(saved):  # noqa: F811
+    """A pass whose camera entries were drawn in another pass ("from": <pass>:<camera>:<how>, as Stack and the final
+    piece's rebuild write it): every path says its layer and that pass; the Recording gives a branch a layer, each one's
+    rows from that pass, up to where its camera left it. Its own recording is not used then."""
+    import json
+    import shutil
+
+    from groundtrack import live_passes as lp
+
+    root, run, pid, _, _ = saved
+    new = "20991231-235959"
+    dst = lp._folder(run, pid).parent / new
+    shutil.copytree(lp._folder(run, pid), dst)
+    m = json.loads((dst / "pass.json").read_text(encoding="utf-8"))
+    m["id"] = new
+    m["cameras"][0]["from"] = f"{pid}:{m['cameras'][0].get('id')}:left@5"
+    m["cameras"][1]["from"] = f"{pid}:{m['cameras'][1].get('id')}:end"
+    (dst / "pass.json").write_text(json.dumps(m), encoding="utf-8")
+
+    L = graph.pass_layers(m, new)
+    assert [x["pass"] for x in L] == [pid, pid] and [x["left"] for x in L] == [5, None]
+    assert L[0]["name"] == f"{graph.when(pid)} · cam 1" and len({x["name"] for x in L}) == 2
+    d = graph.pass_data(run, new, root)
+    assert d["layers"] == [x["name"] for x in L] and d["passes"] == [graph.when(pid)]
+    lay, cam = arr(d["lay"], "<u2"), arr(d["cam"], np.uint8)
+    assert len(lay) == d["paths"] and set(lay) == {0, 1} and set(arr(d["lpass"], "<u2")) == {0}
+    assert all(d["layers"][k].endswith(d["cameras"][c]) for k, c in zip(lay, cam))      # a path's layer is its camera's
+
+    r = graph.pass_more(run, new, "recording", root)
+    assert [c["name"] for c in r["cameras"]] == d["layers"]
+    one, two = r["cameras"]
+    assert one["rows"] == 2 and np.allclose(arr(one["t"], "<f4"), [0, 5 / 30])          # cam 1 left at clock row 5
+    assert two["rows"] == 0                                                               # cam 2 recorded nothing there
+
+    plain = graph.pass_data(run, pid, root)                                              # a pass of its own: a layer a camera
+    assert plain["layers"] == ["cam 1", "cam 2"] and plain["passes"] == [graph.when(pid)]
+    assert [c["name"] for c in graph.pass_more(run, pid, "recording", root)["cameras"]] == ["cam 1"]
+
+
+def test_what_a_node_loads_later_comes_by_its_own_route(saved):  # noqa: F811
+    """pass_more: a pass as a Collage's layer is its drawn paths in its own frame, and where that frame is; the
+    route serves tracks, recording and layer (the open pass's kept with it), and nothing else."""
+    import json
+
+    root, run, pid, _, _ = saved
+    d = graph.pass_data(run, pid, root)
+    ly = graph.pass_more(run, pid, "layer", root)
+    assert ly["id"] == pid and ly["when"] == d["when"] and ly["centre"] == d["centre"] and ly["cameras"] == d["cameras"]
+    assert ly["P"] == d["P"] and ly["start"] == d["start"] and ly["points"] == d["points"] and ly["paths"] == d["paths"]
+    assert "aerial" not in ly and "Pt" not in ly and "grounds" not in ly           # the paths alone
+    for bad in ("frames", "../pass.json"):
+        try:
+            graph.pass_more(run, pid, bad, root)
+            raise AssertionError(bad)
+        except ValueError:
+            pass
+    app = DesktopApp(root, links.Settings(root / "desktop.json"))
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), None)
+    port = srv.server_address[1]
+    srv.RequestHandlerClass = make_desktop_handler(app, port)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        get = lambda p: json.loads(urllib.request.urlopen(f"http://127.0.0.1:{port}{p}", timeout=30).read())  # noqa: E731
+        q = f"run={urllib.parse.quote(str(run))}&id={pid}"
+        page = get("/api/graph/pass?" + q)
+        assert "tracks" not in page and page["has"]["tracks"] is True
+        assert get("/api/graph/pass/more?" + q + "&what=tracks")["points"] > 0
+        assert get("/api/graph/pass/more?" + q + "&what=recording")["cameras"][0]["rows"] == 3
+        assert get("/api/graph/pass/more?" + q + "&what=layer")["P"] == page["P"]
+        try:
+            get("/api/graph/pass/more?" + q + "&what=video")
+            raise AssertionError("served")
+        except urllib.error.HTTPError as e:
+            assert e.code == 400
+    finally:
+        srv.shutdown()
+
+
+def test_the_passes_list_is_kept_until_a_pass_changes(saved, monkeypatch):  # noqa: F811
+    """Reading the sites' files is most of a passes list's cost: it is kept; a pass saved since is in the next one."""
+    from groundtrack import live_passes as lp
+    from groundtrack import live_site
+
+    root, run, pid, _, _ = saved
+    (root / "sites" / "demo.yaml").write_text("site: demo\noutput_dir: ../runs\n", encoding="utf-8")       # its runs where the fixture made them
+    sc = run / "live" / "scene.json"
+    sc.write_text(json.dumps({**json.loads(sc.read_text(encoding="utf-8")), "camera": {"C": [0.0, 0.0, 1.6]}}), encoding="utf-8")      # a camera of the site
+    app = DesktopApp(root, links.Settings(root / "desktop.json"))
+    first = app.graph_passes("demo")
+    assert [p["id"] for p in first["passes"]] == [pid]
+    calls = []
+    real = live_site.site_list
+    monkeypatch.setattr(live_site, "site_list", lambda c: calls.append(1) or real(c))
+    assert app.graph_passes("demo") == first and not calls                       # the sites are not read again
+    m = lp.read_pass(run, pid)
+    folder = lp._folder(run, pid)
+    other = folder.with_name("20991231-235959")
+    other.mkdir()
+    (other / "pass.json").write_text(json.dumps({**m, "id": other.name}), encoding="utf-8")
+    again = app.graph_passes("demo")
+    assert other.name in [p["id"] for p in again["passes"]] and not calls
+
+
+def test_a_folders_pictures_but_not_a_runs(tmp_path):
+    from PIL import Image
+
+    pics = tmp_path / "refs"
+    pics.mkdir()
+    for name in ("b.png", "a.jpg", "c.txt"):
+        (Image.new("RGB", (4, 4)).save(pics / name) if name.endswith(("png", "jpg")) else (pics / name).write_text("x"))
+    got = graph.picture_list(tmp_path, pics)
+    assert [Path(p).name for p in got["pictures"]] == ["a.jpg", "b.png"] and got["more"] == 0
+    run = tmp_path / "runs" / "demo" / "v1"
+    (run / "live").mkdir(parents=True)
+    (run / "live" / "scene.json").write_text("{}")
+    (run / "overlay").mkdir()
+    for folder in (run, run / "overlay", run / "live"):
+        try:
+            graph.picture_list(tmp_path, folder)
+            raise AssertionError(folder)
+        except PermissionError:
+            pass
 
 
 def test_pass_ids_read_as_dates():

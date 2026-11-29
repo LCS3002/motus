@@ -260,23 +260,31 @@ motus app                               # Nodes, from the start menu; it opens o
   for the view alone, `Space` for the clock. A node's lamp says whether the view draws it.
 * **motus's own nodes.** Source: Pass (drawn and true paths), Run (every track of the clips), Camera,
   Terrain (the ground as a mesh, contours), Aerial, Recording (the phone's pan, tilt, roll, gain),
-  Field, Clock. Data: Filter (an expression at every point: `speed > 2`), Time Trim, Resample, Split By,
+  Cloud (the cameras' point clouds), Collage (other passes as layers), Field, Clock. A Run, Recording,
+  Cloud or Collage node fetches its data once when it is placed, so a pass opens quickly. A path carries its
+  camera, class, layer and the pass it was drawn in (a stacked pass, as the final piece: a layer a drawing, named by
+  when it was drawn; the Recording then gives each layer's performance from that pass); a point its speed as drawn
+  (as Live colours it, the hand's moves in it), `true_speed` (the person's own), time, heading, kind and cause. Data: Filter (an expression at every point: `speed > 2`), Time Trim, Resample, Split By,
   Sort By, Promote, Attribute, Set Attribute, Evaluate Data, Deconstruct / Construct Paths, Shift,
   Colour By (a datum through a gradient). Shape: Extrude By (walls whose height follows a datum), Walls,
   Pipe By, Ribbon, Scatter Along, Blend Paths. Output: View, Still, Video, Bake.
-* **Grasshopper's nodes.** About 800 node types compute: Params (the widgets: toggle, button, value
-  list, sliders, knob, colour swatch and wheel, gradient, graph mapper, calendar, clock, trigger, data
-  recorder; and the typed containers), Maths (incl. Expression, matrices, time, complex), Sets (lists,
-  sequences, text, trees, Path Mapper), Vector (grids, fields), Curve, Surface, Mesh (incl. booleans,
-  Voronoi 3D, MetaBalls), Intersect (incl. region booleans), Transform (incl. morphs) and Display
-  (colours, Custom Preview, dimensions, Make2D, graphs, Legend), and Kangaroo2 (the solvers, the goals
-  and its mesh tools). Expression's formula and Path Mapper's mappings are typed with a double-click on
-  the node. They take
+* **Grasshopper's nodes.** 876 of the 1050 node types compute: Params (the widgets: toggle, button,
+  value list, sliders, knob, colour swatch and wheel, gradient, graph mapper, calendar, clock, trigger,
+  data recorder; and the typed containers), Maths (incl. Expression, matrices, time, complex), Sets
+  (lists, sequences, text, trees, Path Mapper), Vector (grids, fields, point clouds), Curve (incl.
+  Geodesic, Offset on Srf), Surface (incl. Network Surface, Patch, Fit Loft, Fillet Edge, trims), Mesh
+  (incl. booleans, Voronoi 3D, MetaBalls), Intersect (incl. region booleans, surface and brep splits),
+  Transform (incl. morphs and surface morphs) and Display (colours, Custom Preview, dimensions, Make2D,
+  graphs, Legend, Image Gallery), and Kangaroo2 (the solvers, the goals incl. rigid bodies, its mesh
+  tools). Expression's formula and Path Mapper's mappings are typed with a double-click on the node.
+  With a Grab node selected, a particle is dragged in the view. They take
   Grasshopper's ports and its data matching (lists, trees, graft, flatten), and each is checked against
   Rhino 8's own answers on recorded cases (`tests/gh_parity`, `tests/graph/nodes.test.mjs`); the
   cases that knowingly differ are listed with their reason in `tests/gh_parity/known*.json`.
 * **What differs from Grasshopper.** A curve is a polyline: arcs, circles and free curves are sampled
-  to within a millimetre. A surface is a mesh. A node that makes a curve from a path keeps the path's
+  to within a millimetre. A surface is a mesh with a uv grid; a trimmed one carries its whole surface
+  and its outline. Network Surface, Patch and Fit Loft come close to Rhino's own fit (its shape, area
+  and bounds) without being the same surface. A node that makes a curve from a path keeps the path's
   data. Offset Curve without a plane works in the ground plan and keeps the heights, since a path over
   terrain is never flat. Solver and BouncySolver run until settled in one solve; a StepSolver with
   Animate on steps ten times a second.
@@ -295,10 +303,10 @@ motus app                               # Nodes, from the start menu; it opens o
   geometry only, never footage.
 
 A node that does not compute can be placed and wired, and is shown dimmed. Those are the ones that
-need Rhino itself (the Rhino tab, scripts in C#, Python or VB, clusters, Galapagos, the Get prompts,
-imports of 3DM, SHP or PDB), a true NURBS or SubD kernel (trims, SubD, Network Surface, Patch, Fit
-Loft, Geodesic), surface uv morphs, point clouds, Kangaroo2's rigid-body goals, and a few whose rule
-was not learnt from Grasshopper's answers (Perp Frame, Facet Dome).
+need Rhino itself (the Rhino tab, Rhino's annotation, block, light and view objects, scripts in C#,
+Python or VB, clusters, Galapagos, the Get prompts, imports of 3DM, SHP or PDB), a SubD kernel (the
+SubD nodes), Grasshopper's font outlines (Text On Surface), and three Kangaroo2 goals whose rule was
+not learnt from Kangaroo's answers (CurveCollide, ImageCircles, Isothermic).
 
 ---
 

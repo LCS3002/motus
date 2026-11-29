@@ -39,11 +39,15 @@
   let D = null;
   if (P0) {
     const f32 = (s) => new Float32Array(bytes(s).buffer), u32 = (s) => new Uint32Array(bytes(s).buffer);
-    D = { site: P0.site, id: P0.id, run: P0.run, cams: P0.cameras, duration: P0.duration, n: P0.points, np: P0.paths,
+    /* Recording and the clips' tracks are loaded when a node asks (More, below): none when the pass says it has none (has) */
+    const later = (k) => (P0[k] !== undefined ? P0[k] : P0.has && P0.has[k] === false ? null : undefined);
+    D = { site: P0.site, id: P0.id, run: P0.run, from: P0.from || "", cams: P0.cameras, duration: P0.duration, n: P0.points, np: P0.paths,
           P: f32(P0.P), S: bytes(P0.S), F: bytes(P0.F), T: f32(P0.T), start: u32(P0.start), len: f32(P0.len), cam: bytes(P0.cam),
           ramp: bytes(P0.ramp), aerial: P0.aerial, grounds: P0.grounds || [], centre: P0.centre || [0, 0, 0],
           cls: P0.cls ? bytes(P0.cls) : new Uint8Array(P0.paths), classes: P0.classes || ["person"],
-          Pt: P0.Pt ? f32(P0.Pt) : null, Vt: P0.Vt ? f32(P0.Vt) : null, recording: P0.recording || null, tracks: P0.tracks || null };      // True paths, Recording, Run (nodes/source.js)
+          Pt: P0.Pt ? f32(P0.Pt) : null, Vt: P0.Vt ? f32(P0.Vt) : null, recording: later("recording"), tracks: later("tracks"),      // True paths (nodes/motus.js)
+          lay: P0.lay ? new Uint16Array(bytes(P0.lay).buffer) : null, layers: P0.layers || null,      // a path's layer and the pass it was drawn in (graph.py)
+          lpass: P0.lpass ? new Uint16Array(bytes(P0.lpass).buffer) : null, passes: P0.passes || null };
     D.V = new Float32Array(D.n);          // the speed itself, m/s, a point
     if (P0.V) D.V.set(f32(P0.V)); else for (let i = 0; i < D.n; i++) D.V[i] = Math.exp(D.S[i] / 255 * Math.log(40));     // a pass.js from before: off the ramp's byte
     D.d = new Float32Array(D.n);          // metres along its path, a point
@@ -60,6 +64,7 @@
     D.C = P0.C ? bytes(P0.C) : new Uint8Array(D.n);                      // cause of a guess
     D.kinds = P0.kinds || ["solid", "guess"]; D.causes = P0.causes || ["none"];
     D.when = P0.when || P0.id;
+    for (const k of ["P", "S", "F", "T", "V", "H", "K", "C", "start", "len", "cam", "cls", "ramp", "Pt", "Vt", "lay", "lpass"]) delete P0[k];      // read: their text goes (twice their size again)
   }
   const PASSES = window.MOTUS_PASSES || [];                              // the saved passes a Pass node can read (passes.js)
 
@@ -123,11 +128,16 @@
     DEFS.set(key, d);
     return d;
   }
-  const NAMES = ["speed", "time", "heading", "kind", "cause", "camera", "class", "length", "along", "distance", "index", "points"];      // the data a pass's paths carry, and the ones worked out (nodes/data.js)
+  const NAMES = ["speed", "true_speed", "time", "heading", "kind", "cause", "camera", "class", "layer", "pass", "length", "along", "distance", "index", "points"];      // the data a pass's paths carry, and the ones worked out (nodes/data.js)
   const SETUP = {
     "motus/Pass": (n) => {                                            // which pass: said on the node; a click lists the others
       n.preview = true;
       if (n.ins[0] && D) { n.ins[0].value = D.when; n.ins[0].picks = PASSES.map((p) => p.when); n.ins[0].menu = true; }
+    },
+    "motus/Collage": (n) => {                                         // which passes: picked on the node from the site's (app.js's list), the open one and the one before it to start
+      n.preview = true;
+      if (!n.passes) n.passes = D ? [D.id].concat(PASSES.filter((p) => p.id !== D.id).slice(0, 1).map((p) => p.id)) : [];
+      if (n.ins[0]) { n.ins[0].menu = true; n.ins[0].multi = true; n.ins[0].picks = PASSES.map((p) => p.when); n.ins[0].value = G.picked(n); }
     },
     "motus/Filter": (n) => { n.ins[1].expr = "length > x"; n.ins[1].exprs = Object.keys(EXPR); n.ins[1].value = 0; n.preview = true; },
     "motus/Extrude By": (n) => {
@@ -137,11 +147,11 @@
     "Transform/Rotate": (n) => { n.ins[1].deg = false; n.ins[1].canDeg = true; n.ins[2].value = "XY"; n.ins[2].fixed = true; n.preview = true; },
     "motus/Time Trim": (n) => { n.preview = true; },
     "Params/Gradient": (n) => { n.ramp = "speed"; },
-    "motus/Colour By": (n) => { n.ins[1].value = "speed"; n.ins[1].picks = ["speed", "time", "length", "along", "cause", "heading", "kind", "camera"]; n.preview = true; },
+    "motus/Colour By": (n) => { n.ins[1].value = "speed"; n.ins[1].picks = ["speed", "true_speed", "time", "length", "along", "cause", "heading", "kind", "camera", "layer", "pass"]; n.preview = true; },
     "motus/Attribute": (n) => { n.ins[1].value = "speed"; n.ins[1].picks = NAMES; },
     "motus/Evaluate Data": (n) => { n.ins[1].value = "speed"; n.ins[1].picks = NAMES; n.ins[2].value = 0.5; },
-    "motus/Split By": (n) => { n.ins[1].value = "camera"; n.ins[1].picks = ["camera", "class", "kind", "cause"]; n.preview = true; },
-    "motus/Sort By": (n) => { n.ins[1].value = "length"; n.ins[1].picks = ["length", "points", "speed", "time", "camera", "class"]; },
+    "motus/Split By": (n) => { n.ins[1].value = "camera"; n.ins[1].picks = ["camera", "layer", "pass", "class", "kind", "cause"]; n.preview = true; },
+    "motus/Sort By": (n) => { n.ins[1].value = "length"; n.ins[1].picks = ["length", "points", "speed", "true_speed", "time", "camera", "layer", "pass", "class"]; },
     "motus/Promote": (n) => { n.ins[1].value = "speed"; n.ins[1].picks = NAMES; n.ins[2].value = "mean"; n.ins[2].picks = ["mean", "min", "max", "first", "last", "sum"]; },
     "motus/Resample": (n) => { n.ins[1].value = 10; n.preview = true; },
     "motus/Deconstruct Paths": (n) => { n.preview = false; },                 // its points are the paths' own: a lamp, off
@@ -149,6 +159,17 @@
     "Display/Legend": (n) => { n.legend = true; },                           // its rows under the node too (ui/canvas.js)
   };
   G.isLive = (r) => !!defOf(keyOf(r));
+  /** A Collage's Passes as it reads on the node: how many are picked. */
+  G.picked = (n) => { const k = (n.passes || []).length; return k ? k + (k === 1 ? " pass" : " passes") : "none"; };
+  /** A pass into a Collage, or out of it (app.js's list): its layers in the site's order, the newest first. */
+  G.pickPass = (n, id) => {
+    const s = (n.passes || []).slice(), i = s.indexOf(id), at = (x) => { const k = PASSES.findIndex((p) => p.id === x); return k < 0 ? 1e9 : k; };
+    if (i >= 0) s.splice(i, 1); else if (s.length < 64) s.push(id); else return false;
+    n.passes = s.sort((a, b) => at(a) - at(b));
+    if (n.ins[0]) n.ins[0].value = G.picked(n);
+    changed();
+    return true;
+  };
   /* The widgets of Params > Input beside the slider and the panel: the node's kind (ui/canvas.js draws it), what it
      gives, and what it holds when placed. A Gradient stays a node with ports and holds its ramp's name (SETUP). */
   const WD = (E && E.widgets) || { gradients: ["speed"], graphs: ["linear"], listItems: () => [], shown: {}, marks: {} };
@@ -163,7 +184,8 @@
     "Params/Util/Cherry Picker": ["picker", "Any", { branch: 0, index: 0 }, "Any"], "Params/Util/Jump": ["jump", "", {}], "Params/Util/Scribble": ["scribble", "", { text: "A note" }],
     "Params/Util/Data Recorder": ["recorder", "Any", { on: true, limit: 100, clear: 0 }, "Any"], "Params/Util/Trigger": ["trigger", "Number", { on: false, interval: 500, count: 0 }],
     "Display/Graphs/Bar Graph": ["chart", "Number", { chart: "bar" }, "Number"], "Display/Graphs/Pie Chart": ["chart", "Text", { chart: "pie" }, "Text"],
-    "Display/Graphs/Quick Graph": ["chart", "Number", { chart: "quick", mode: "line" }, "Number"], "Display/Graphs/Value Tracker": ["chart", "Number", { chart: "tracker" }, "Number"] };
+    "Display/Graphs/Quick Graph": ["chart", "Number", { chart: "quick", mode: "line" }, "Number"], "Display/Graphs/Value Tracker": ["chart", "Number", { chart: "tracker" }, "Number"],
+    "Display/Graphs/Image Gallery": ["gallery", "", { at: 0 }, "Text"] };
   const MODES = ["line", "dots"];                                    // a Quick Graph's
   const two = (x) => String(x).padStart(2, "0");
   const dayOf = (d) => d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()), hms = (d) => two(d.getHours()) + ":" + two(d.getMinutes()) + ":" + two(d.getSeconds());
@@ -175,7 +197,8 @@
     const k = n.kind;
     return k === "toggle" || k === "field" ? { value: n.value } : k === "list" ? { text: n.text, index: n.index } : k === "swatch" ? { colour: n.colour } : k === "mapper" ? { graph: n.graph } : k === "pad" ? { px: n.px, py: n.py } : k === "knob" ? { value: n.value, min: n.min, max: n.max } :
       k === "calendar" ? { date: n.date } : k === "wheel" ? { hue: n.hue, sat: n.sat, scheme: n.scheme } : k === "picker" ? { branch: n.branch, index: n.index } : k === "scribble" ? { text: n.text } :
-      k === "recorder" ? { on: n.on, limit: n.limit } : k === "trigger" ? { on: n.on, interval: n.interval } : k === "chart" ? (n.chart === "quick" ? { mode: n.mode } : {}) : k === "clock" || k === "jump" ? {} : n.ramp ? { ramp: n.ramp } : null;
+      k === "recorder" ? { on: n.on, limit: n.limit } : k === "trigger" ? { on: n.on, interval: n.interval } : k === "chart" ? (n.chart === "quick" ? { mode: n.mode } : {}) : k === "clock" || k === "jump" ? {} :
+      k === "gallery" ? { at: n.at | 0 } : n.passes ? { passes: n.passes.slice() } : n.ramp ? { ramp: n.ramp } : null;
   }
   G.items = (n) => WD.listItems(n.text);
   /** The month a Calendar shows ("2026-11"): the one it was turned to, else its date's. */
@@ -201,6 +224,7 @@
     else if (n.kind === "recorder" && part === "clear") n.clear = (n.clear | 0) + 1;
     else if (n.kind === "chart" && n.chart === "quick") n.mode = after(MODES, n.mode);
     else if (n.kind === "chart" && n.chart === "tracker") { if (!n.history || !n.history.length) return false; n.history = []; emit("solved"); return true; }
+    else if (n.kind === "gallery" && (part === "before" || part === "after")) { const m = (n.shots || []).length; if (m < 2) return false; n.at = ((n.at | 0) % m + (part === "after" ? 1 : m - 1)) % m; }
     else if (n.ramp) n.ramp = after(WD.gradients, n.ramp);
     else return false;
     changed();
@@ -223,6 +247,7 @@
       const wd = WIDGET[k] || WIDGET[row.key];
       n.kind = wd[0]; n.ins = wd[3] ? [{ k: "", n: wd[3] === "Any" ? "Data" : wd[3], ty: wd[3] }] : []; n.outs = wd[1] ? [{ k: "", n: wd[1] === "Any" ? "Data" : wd[1], ty: wd[1] }] : []; Object.assign(n, wd[2]);
       if (n.kind === "mapper") n.ins = [{ k: "", n: "Number", ty: "Number" }];
+      if (n.kind === "gallery") n.ins = [{ k: "F", n: "Files", ty: "Text" }];
       if (n.kind === "calendar") n.date = dayOf(new Date());
       if (n.kind === "clock") n.time = hms(new Date());
     }
@@ -276,6 +301,9 @@
     if (n.stepper) o.tick = n.tick | 0;                                // a StepSolver's beat: a new step (not kept with the definition)
     if (n.files) o.files = n.files;                                   // what the page has read for Read File and Import Image (reads, below): not kept with the definition
     if (n.pictures) o.pictures = n.pictures;
+    if (n.got) o.got = n.got;                                         // how much of what it asked for has come (More, below): it solves again
+    if (n.grab) o.grab = n.grab;                                      // a Grab node's particle, dragged in the view (G.grab)
+    if (n.seed && n.kind === "recorder") o.seed = n.seed;             // a Data Recorder's items, from before a reopen or a move to the worker (keepLog)
     const k = JSON.stringify(o), was = memoParams.get(n.id);
     if (was && was.k === k) return was.o;
     memoParams.set(n.id, { k, o });
@@ -286,7 +314,7 @@
     const out = {};
     def.inputs.forEach((q, i) => {
       const p = n.ins[i];
-      if (!p || p.fixed) return;
+      if (!p || p.fixed || p.multi) return;                         // a Collage's Passes says what is picked (its params): not a value
       const cfg = {};
       if (typeof p.value === "number" || (typeof p.value === "string" && (p.picks || q.type === "text"))) cfg.value = p.value;      // a text input's own text (a file's path, a dimension's text) too
       if (p.expr) { cfg.expr = p.expr; cfg.per_point = true; }
@@ -296,7 +324,7 @@
     return out;
   }
   const WAIT = {};                                                  // a node the worker was not asked about yet
-  const pageState = (id) => { const s = solver.nodes.get(String(id)); return s ? { status: s.status, message: s.message, ms: s.ms, outputs: s.outputs || [], args: s.memo.map((m) => (m ? m.tree : null)) } : null; };
+  const pageState = (id) => { const s = solver.nodes.get(String(id)); return s ? { status: s.status, message: s.message, ms: s.ms, outputs: s.outputs || [], args: s.memo.map((m) => (m ? m.tree : null)), need: s.need && s.need.length ? s.need : null } : null; };
   function defsNow() { const defs = new Map(); for (const n of G.nodes) { const d = defOf(n.key); if (d) defs.set(n.id, d); } return defs; }
   /* The definition as the engine solves it: the nodes it has, their values, the wires between them. */
   function engineDoc(defs) {
@@ -309,6 +337,7 @@
   }
   let engineMs = 0;
   const SINKS = { "motus.still": "still", "motus.video": "video", "motus.bake": "bake" };      // motus > Output (nodes/motus.js): run from the page (app.js Out)
+  const CLOUD_DOT = 0.09;                                           // m: a cloud's point, as Live's (live/cloud.js LOOK.laptop)
 
   /* ---------- what the page keeps of what came in: a Value Tracker's history, the files Read File and Import Image read ---------- */
   const HISTORY = 120;
@@ -364,6 +393,124 @@
     }
   }
 
+  /* ---------- what a node loads when it is placed (nodes/motus.js want) ---------- */
+  /* A Run, a Recording, a Cloud or a Collage asks for what the pass the page opened with does not carry (its state's
+     need, after a solve here or in the worker). Each key is fetched from the app once, handed to the engine here and
+     to the worker (setMore), and the nodes that asked solve again: their params carry how much has come (got), which
+     the solver takes as a new value. What could not be had comes as { error }, and the node says why. */
+  const MORE = new Map();                                           // key -> { done, value }
+  const ask_ = window.fetch ? window.fetch.bind(window) : typeof fetch === "function" ? fetch : null;
+  const getJSON = async (url) => { const r = await ask_(url), j = await r.json(); if (!r.ok) throw new Error((j && j.error) || "the app answered " + r.status); return j; };
+  const moreURL = (run, id, what) => "/api/graph/pass/more?run=" + encodeURIComponent(run) + "&id=" + encodeURIComponent(id) + "&what=" + what;
+  const LOADERS = {
+    tracks: () => getJSON(moreURL(D.from, D.id, "tracks")),
+    recording: () => getJSON(moreURL(D.from, D.id, "recording")),
+    cloud: async () => {                                            // each camera's cloud.bin, as Live fetches it, in the page's frame
+      const one = async (g) => {
+        const q = "?run=" + encodeURIComponent(g.run), head = await ask_("/live/pkg/cloud.json" + q);
+        if (!head.ok) return null;                                  // this camera has none
+        const r = await ask_("/live/pkg/cloud.bin" + q);
+        if (!r.ok) throw new Error(g.name + "'s point cloud could not be read (" + r.status + ")");
+        return { name: g.name, ...E.cloudRecords(await r.arrayBuffer(), g.offset || [0, 0, 0]) };
+      };
+      const cams = (await Promise.all((D.grounds || []).filter((g) => g && g.run).map(one))).filter(Boolean);
+      return cams.length ? { cameras: cams } : null;
+    },
+    layer: (x) => {                                                 // a saved pass of the site, by its id or its time
+      const p = PASSES.find((q) => q.id === x || q.when === x);
+      if (!p) throw new Error("This site has no saved pass " + x);
+      return getJSON(moreURL(p.run, p.id, "layer"));
+    },
+  };
+  function arrived(key, value) {
+    const s = MORE.get(key);
+    s.done = true; s.value = value === undefined ? null : value;
+    E.setMore(key, s.value);
+    if (W) W.worker.postMessage({ type: "more", key, value: s.value });
+    let any = false;
+    for (const n of G.nodes) if (n.need && n.need.includes(key)) { (n.fed = n.fed || new Set()).add(key); n.got = (n.got | 0) + 1; any = true; }
+    if (any) G.solve();
+  }
+  function load(key) {
+    const i = key.indexOf(":"), f = LOADERS[i < 0 ? key : key.slice(0, i)];
+    MORE.set(key, { done: false, value: undefined });
+    Promise.resolve().then(() => { if (!f) throw new Error("Nothing is loaded as " + key); if (!ask_) throw new Error("There is no app to ask"); return f(i < 0 ? "" : key.slice(i + 1)); })
+      .then((v) => v, (e) => ({ error: String(e && e.message ? e.message : e) }))
+      .then((v) => arrived(key, v));
+  }
+  /** After a solve: what the node asked for and is not here, fetched; what came already but not to the solve that
+      asked (an answer older than it), handed over again, once. */
+  function needs(n, st) {
+    n.need = st && st.need && st.need.length ? st.need : null;
+    if (!n.need || !D) return;
+    let again = false;
+    for (const k of n.need) {
+      const s = MORE.get(k);
+      if (!s) load(k);
+      else if (s.done && !(n.fed = n.fed || new Set()).has(k)) {
+        n.fed.add(k); n.got = (n.got | 0) + 1; again = true;
+        if (W) W.worker.postMessage({ type: "more", key: k, value: s.value });
+      }
+    }
+    if (again) Promise.resolve().then(() => G.solve());
+  }
+  G.more = (key) => { const s = MORE.get(key); return s && s.done ? s.value : undefined; };
+
+  /* ---------- Image Gallery: pictures drawn on the node ---------- */
+  /* What comes in: pictures by their paths, or folders of them (the app lists a folder's: /api/graph/pictures, not a
+     run's own), or what an Import Image wired in reads. Each read once through the app (/file, made smaller). */
+  const SHOTS = new Map(), FOLDERS = new Map(), PICTURE = /\.(png|jpe?g|bmp|gif|webp)$/i, SHOTS_MAX = 48;
+  function shotOf(p) {
+    if (!SHOTS.has(p)) {
+      const s = { path: p, name: p.split(/[\\/]/).pop(), img: null, w: 0, h: 0, error: "" };
+      SHOTS.set(p, s);
+      const im = new Image();
+      im.onload = () => { s.img = im; s.w = im.naturalWidth || 1; s.h = im.naturalHeight || 1; emit("solved"); };
+      im.onerror = () => { s.error = "cannot be read"; emit("solved"); };
+      im.src = "/file?path=" + encodeURIComponent(p) + "&w=480";
+    }
+    return SHOTS.get(p);
+  }
+  function gallery(n) {
+    if (typeof document === "undefined") return;
+    const w = G.source(n.id, 0), up = w ? G.byId.get(w.a) : null, upDef = up ? defOf(up.key) : null;
+    const t = upDef && upDef.id === "params.import_image" ? up.args && up.args[0] : n.args && n.args[0];       // an Import Image: the files it reads
+    const paths = t && Array.isArray(t.values) ? [...new Set(t.values.filter((x) => typeof x === "string" && x.trim()).map((x) => x.trim()))] : [];
+    const list = [];
+    n.galleryNote = paths.length ? "" : "no pictures";
+    for (const p of paths) {
+      if (PICTURE.test(p)) { list.push(p); continue; }
+      const f = FOLDERS.get(p);
+      if (!f) {
+        const s = {};
+        FOLDERS.set(p, s);
+        getJSON("/api/graph/pictures?path=" + encodeURIComponent(p)).then((r) => { s.list = r.pictures; }, (e) => { s.error = String(e.message || e); }).then(() => G.solve());
+        n.galleryNote = "reading the folder …";
+      } else if (f.list) list.push(...f.list);
+      else if (f.error) n.galleryNote = f.error;
+    }
+    n.shots = list.slice(0, SHOTS_MAX).map(shotOf);
+  }
+
+  /* ---------- a Data Recorder's items: kept across a move to the worker, and a reopen ---------- */
+  /* What it holds is its node's in the solver (display2.js): a solver of its own (the worker's, the next page's) starts
+     empty, so the page keeps the items it gives out (plain ones, LOG_CARRIED at most) and hands them over as its seed.
+     A definition (the file, this laptop's copy) keeps them when they are few numbers or texts (LOG_KEPT): no points or
+     paths go into a file. */
+  const LOG_CARRIED = 2000, LOG_KEPT = 64;
+  function keepLog(n, t) {
+    if (t === n.logOf) return;
+    n.logOf = t;
+    n.log = null;
+    if (!t || !t.count || isPaths(t) || t.count > LOG_CARRIED) return;
+    const v = t.values, st = t.stride, plain = Array.isArray(v);
+    if (plain && v.some((x) => typeof x !== "string" && typeof x !== "number" && typeof x !== "boolean")) return;
+    const items = [];
+    for (let i = 0; i < t.count; i++) items.push(st === 1 ? (plain ? v[i] : Number(v[i])) : Array.from(v.slice(i * st, i * st + st), Number));
+    n.log = { kind: (plain ? "plain" : v.constructor.name) + ":" + st, items };
+  }
+  const logKept = (n) => (n.log && n.log.items.length <= LOG_KEPT && /:1$/.test(n.log.kind) ? n.log : null);
+
   /* ---------- what ticks: a Clock's time, a Trigger's beat ---------- */
   /** The clocks and the triggers at this moment (ms since 1970; now when left out). True: one moved, and it was solved again. */
   G.beat = (now) => {
@@ -410,6 +557,9 @@
       if (n.kind === "chart" && n.chart === "tracker") track(n);
       if (st.status === "error" || st.status === "warning") n.note = st.message;
       reads(n, def);
+      needs(n, st);
+      if (n.kind === "recorder") keepLog(n, res[0]);
+      else if (n.kind === "gallery") gallery(n);
       n.state = st.status === "error" || (n.kind === "comp" && n.ins.length && n.outs.length && res[0] == null) ? "empty" : "ok";
     }
     G.out = out;
@@ -438,6 +588,11 @@
         d.tint = wired && c && c.stride === 4 && c.count ? (c.values[0] << 16) | (c.values[1] << 8) | c.values[2] : 0xffffff;
         if (wired && c && c.stride === 4 && c.count > 1) d.tints = c.values;
         if (show[2]) { d.size = s && s.count && s.values[0] > 0 ? +s.values[0] : 1; d.soft = show[3] === "soft"; }      // Dot Display, Cloud Display: dots that wide, in metres
+      }
+      if (def && def.tinted && !show && !sink) {                      // points in the colours the node gives with them (Cloud): small and faint, as Live draws a cloud
+        const c = res[def.tinted[1]];
+        if (c && c.stride === 4 && c.count > 1) d.tints = c.values;
+        d.size = CLOUD_DOT; d.soft = true;
       }
       const mk = !sink && def && WD.marks ? WD.marks[def.id] : null;   // Display's tags and arrows (nodes/display.js): made again only when what came in is not the same
       if (mk) {
@@ -500,7 +655,7 @@
     try {
       const trees = W.recv.take(m);
       let at = 0;
-      for (const [id, s] of m.nodes) { nodes.set(id, { status: s.status, message: s.message, ms: s.ms, outputs: trees.slice(at, at + s.outs), args: trees.slice(at + s.outs, at + s.outs + s.args) }); at += s.outs + s.args; }
+      for (const [id, s] of m.nodes) { nodes.set(id, { status: s.status, message: s.message, ms: s.ms, outputs: trees.slice(at, at + s.outs), args: trees.slice(at + s.outs, at + s.outs + s.args), need: s.need || null }); at += s.outs + s.args; }
     } catch (e) { toPage(e.message); return; }
     W.last = { nodes, ms: m.ms };
     G.solving = W.again; G.answers = (G.answers || 0) + 1;
@@ -517,7 +672,9 @@
       w.onmessage = (e) => heard(e.data);
       w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); if (W && W.worker === w) toPage((e && e.message) || "the solver's worker stopped"); };
       w.postMessage({ type: "pass", info: passInfo, pass: { P: D.P, start: D.start, V: D.V, T: D.T, H: D.H, K: D.K, C: D.C, F: D.F, S: D.S, cam: D.cam, cams: D.cams, cls: D.cls, classes: D.classes, kinds: D.kinds, causes: D.causes, grounds: D.grounds, np: D.np, duration: D.duration,
-        Pt: D.Pt, Vt: D.Vt, aerial: D.aerial, recording: D.recording, tracks: D.tracks } });
+        Pt: D.Pt, Vt: D.Vt, lay: D.lay, layers: D.layers, lpass: D.lpass, passes: D.passes, aerial: D.aerial, centre: D.centre, recording: D.recording, tracks: D.tracks } });
+      for (const [key, s] of MORE) if (s.done) w.postMessage({ type: "more", key, value: s.value });      // what the nodes loaded so far
+      for (const n of G.nodes) if (n.kind === "recorder") n.seed = n.log || null;                        // a Recorder's items: the worker's solver starts with them
     } catch (e) { W = null; noWorker = true; G.workerError = String(e && e.message ? e.message : e); return; }
     G.thread = "worker";
     ask();
@@ -540,6 +697,30 @@
   G.source = (id, i) => G.wires.find((w) => w.b === id && w.i === i) || null;
   G.arg = (n, i) => (n.args ? n.args[i] || null : null);            // what came into an input at the last solve
   G.nf = nf;
+  /* ---------- Kangaroo2's Grab, dragged in the view (ui/view.js) ---------- */
+  /* While a Grab node is selected, its particles are those of the solvers it feeds: their V, every particle's place in
+     the order the solver numbers them. A press near one in the view takes it; while the button is held the Grab
+     node's params carry { index, to } (that particle, where the pointer has it), and the solver pulls it there. */
+  const GRAB = "k2.main.grab";
+  /** The selected Grab node, the solver it feeds and that solver's particles ({ node, solver, P, count }), or null. */
+  G.grabbable = () => {
+    for (const id of G.sel) {
+      const n = G.byId.get(id), d = n && defOf(n.key);
+      if (!d || d.id !== GRAB) continue;
+      for (const s of G.down(n.id)) {
+        const m = G.byId.get(s), e = m && defOf(m.key), o = e && e.id.startsWith("k2.") ? e.outputs.findIndex((p) => p.nick === "V") : -1, v = o >= 0 ? G.value(m.id, o) : null;
+        if (v && v.stride === 3 && v.count) return { node: n, solver: m, P: v.values, count: v.count };
+      }
+    }
+    return null;
+  };
+  /** A particle held where the pointer has it (index null: let go); the Grab node solves again with it. */
+  G.grab = (n, index, to) => {
+    const g = index === null || index === undefined ? null : { index: index | 0, to: to.map((x) => Math.round(x * 1e4) / 1e4) };
+    if (JSON.stringify(g) === JSON.stringify(n.grab || null)) return;
+    n.grab = g;
+    G.solve();
+  };
   /* an input's expression as it reads: x replaced by the number it has now */
   G.exprText = (n, i) => {
     const p = n.ins[i], v = G.arg(n, i);
@@ -616,7 +797,7 @@
     const br = v.branches, sizes = Array.from({ length: br }, (_, i) => v.shape.size(i)), max = Math.max(1, ...sizes);
     const rows = sizes.slice(0, 24).map((c, i) => ({ p: E.pathText(v.path(i)), n: c, f: c / max }));
     if (isPaths(v)) {
-      const b = v.values, cam = b.path.camera;
+      const b = v.values, cam = b.path.layer || b.path.camera;          // a branch's name: its first path's layer (a stacked pass's: when, and the camera), else camera
       if (n.treeOf !== v) { n.treeOf = v; n.treeData = carried(b); }
       rows.forEach((r, i) => { if (cam && sizes[i]) r.name = cam.names[cam.values[v.shape.offsets[i]]]; });
       return { head: br + (br === 1 ? " branch · " : " branches · ") + fmt(v.count) + " paths · " + fmt(b.points) + " points", data: n.treeData,
@@ -648,7 +829,7 @@
     return ports.map((p, i) => { const k = p.k || "#" + i; seen[k] = (seen[k] || 0) + 1; return seen[k] > 1 ? k + seen[k] : k; });
   }
   const portAt = (ports, nick) => { const at = nicks(ports).indexOf(nick); return at >= 0 ? at : /^#\d+$/.test(nick) && +nick.slice(1) < ports.length ? +nick.slice(1) : -1; };
-  function record(n) {
+  function record(n, full) {                                        // full: as a file keeps it (a Recorder's few items too); else as undo steps through it
     const o = { id: nid(n.id), type: n.key, pos: [n.x, n.y] }, nk = nicks(n.ins);
     if (n.name !== n.row.n) o.name = n.name;
     if (n.preview !== undefined) o.preview = !!n.preview;
@@ -662,6 +843,8 @@
       if (Object.keys(c).length) o.inputs[nk[i]] = c;
     });
     o.params = n.kind === "slider" ? { value: n.value, min: n.min, max: n.max, dec: n.dec } : n.kind === "panel" && n.text ? { text: n.text } : held(n) || {};
+    const kept = full && n.kind === "recorder" ? logKept(n) : null;
+    if (kept) o.params = { ...o.params, log: kept.items.slice(), logKind: kept.kind };
     return o;
   }
   function rowOf(type) {
@@ -678,6 +861,9 @@
     if (n.kind === "panel" && typeof P.text === "string") n.text = P.text;
     const mine = held(n);                                            // a widget: what it held, where the file has it in its own kind
     if (mine) for (const k in mine) if (typeof P[k] === typeof mine[k] && (k !== "ramp" || WD.gradients.includes(P[k])) && (k !== "graph" || WD.graphs.includes(P[k]))) n[k] = P[k];
+    if (n.kind === "recorder" && Array.isArray(P.log) && /^\w+:1$/.test(String(P.logKind || "")) && P.log.length <= LOG_KEPT && P.log.every((x) => typeof x === "number" || typeof x === "string" || typeof x === "boolean"))
+      n.seed = { kind: P.logKind, items: P.log.slice() };              // what it had recorded: its solver starts with it
+    if (Array.isArray(P.passes) && mine && mine.passes) { n.passes = P.passes.filter((x) => typeof x === "string").slice(0, 64); if (n.ins[0] && n.ins[0].multi) n.ins[0].value = G.picked(n); }      // a Collage's passes
     n.ins.forEach((p, i) => {
       const c = (r.inputs || {})[nk[i]];
       if (!c || p.fixed || p.menu) return;
@@ -689,20 +875,20 @@
     return n;
   }
   /* the nodes, wires and groups alone: what undo steps through */
-  function content() {
+  function content(full) {
     const memo = new Map(), nk = (n, side) => { const k = side + n.id; if (!memo.has(k)) memo.set(k, nicks(side === "o" ? n.outs : n.ins)); return memo.get(k); };
     const wires = [];
     for (const w of G.wires) {
       const a = G.byId.get(w.a), b = G.byId.get(w.b);
       if (a && b) wires.push({ from: [nid(w.a), nk(a, "o")[w.o] || "#" + w.o], to: [nid(w.b), nk(b, "i")[w.i] || "#" + w.i], id: w.id });
     }
-    return { format: "motus-graph", version: 1, name: "", site: "", nodes: G.nodes.map(record), wires,
+    return { format: "motus-graph", version: 1, name: "", site: "", nodes: G.nodes.map((n) => record(n, full)), wires,
              groups: G.groups.map((g) => ({ id: g.id, name: g.name, nodes: g.ids.map(nid) })), canvas: { pan: [0, 0], zoom: 1 }, view: {} };
   }
   G.name = "";                                                      // the definition's name, when it is a file (runs/_graphs/<name>/)
   G.layout = null;                                                  // the page says where the canvas stands: () -> { pan, zoom, auto }
   /** The whole definition, as it is written: with its name, the site, the pass it was made on and the canvas's place. */
-  G.definition = () => ({ ...content(), name: G.name, site: D ? D.site : "", pass: D ? { id: D.id, when: D.when, run: D.run } : null,
+  G.definition = () => ({ ...content(true), name: G.name, site: D ? D.site : "", pass: D ? { id: D.id, when: D.when, run: D.run } : null,
                           canvas: G.layout ? G.layout() : { pan: [0, 0], zoom: 1 } });
   /** What undo steps through, as text: two definitions with the same text are the same nodes, wires and values. */
   G.content = () => JSON.stringify(content());

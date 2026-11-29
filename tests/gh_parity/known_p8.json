@@ -2,13 +2,6 @@
   "Transform/Morph/Flow · by hand 1": "Grasshopper turns its frames round a polyline's corners a little differently (points off by about 1e-3); the frames here are carried along without twist",
   "Transform/Morph/Flow · by hand 2": "Grasshopper turns its frames round a polyline's corners a little differently (points off by about 1e-3); the frames here are carried along without twist",
   "Transform/Morph/Flow · by hand 3": "Grasshopper turns its frames round a polyline's corners a little differently (points off by about 1e-3); the frames here are carried along without twist",
-  "Transform/Morph/Maelstrom · lists": "a rigid object (Rigid on): Grasshopper moves it by the morph of its box's centre, as here, but turns it by a rule not learnt (not the rotation of the morph's local stretch there)",
-  "Transform/Morph/Maelstrom · trees": "a rigid object (Rigid on): Grasshopper moves it by the morph of its box's centre, as here, but turns it by a rule not learnt (not the rotation of the morph's local stretch there)",
-  "Transform/Morph/Maelstrom · by hand 4": "a rigid object (Rigid on): Grasshopper moves it by the morph of its box's centre, as here, but turns it by a rule not learnt (not the rotation of the morph's local stretch there)",
-  "Transform/Morph/Taper · by hand 5": "a rigid object (Rigid on): Grasshopper moves it by the morph of its box's centre, as here, but turns it by a rule not learnt (not the rotation of the morph's local stretch there)",
-  "Transform/Morph/Twist · lists": "a rigid object (Rigid on): Grasshopper moves it by the morph of its box's centre, as here, but turns it by a rule not learnt (off by about 4e-4)",
-  "Transform/Morph/Twist · trees": "a rigid object (Rigid on): Grasshopper moves it by the morph of its box's centre, as here, but turns it by a rule not learnt (off by about 4e-4)",
-  "Transform/Morph/Twist · by hand 3": "a rigid object (Rigid on): Grasshopper moves it by the morph of its box's centre, as here, but turns it by a rule not learnt (off by about 4e-4)",
   "Intersect/Shape/Mesh Difference · by hand 3": "Rhino's mesh difference keeps a stray unit of area (29 for 28, not closed); the same two solids through Solid Difference give 28 and volume 5.25, as here",
   "Intersect/Shape/Solid Intersection · by hand 2": "the box and the icosahedron meet in a polytope of area 2.608092 and volume 0.268546 (worked out from their planes), as here; Rhino's brep answer is 1e-4 larger",
   "Mesh/Primitive/Mesh Sphere Ex · by hand 2": "Rhino leaves this sphere (on a tilted plane) open at its patches' seams; here the six patches meet and it is closed (same vertices, faces and area)",
@@ -18,5 +11,7 @@
   "Mesh/Triangulation/Quad Remesh · by hand 2": "Rhino's quad remesher (its own solver) rebuilds and smooths the shape; here the faces are only cut into quads until there are about as many as asked, so the shape stays as it was",
   "Mesh/Triangulation/TriRemesh · by hand 1": "Rhino's TriRemesh relaxes towards near-equilateral triangles and rounds the corners; here the triangles are only cut until their edges are short enough, so the shape stays as it was",
   "Mesh/Triangulation/ShrinkWrap · by hand 1": "Rhino's ShrinkWrap wraps a voxel field and smooths it; here the wrap is the convex hull, cut until its edges are short enough",
-  "Mesh/Util/Mesh Split Plane · by hand 4": "the plane misses the box: Rhino gives the box back but calls it open; here it is the same box, closed"
+  "Mesh/Util/Mesh Split Plane · by hand 4": "the plane misses the box: Rhino gives the box back but calls it open; here it is the same box, closed",
+  "Mesh/Triangulation/Facet Dome · by hand 1": "the same facets as Grasshopper's, but each polygon starts at another corner: Grasshopper's rule for the first corner was not learnt (36 of 46 starts matched)",
+  "Mesh/Triangulation/Facet Dome · by hand 2": "the same facets as Grasshopper's, but each polygon starts at another corner: Grasshopper's rule for the first corner was not learnt (36 of 46 starts matched)"
 }

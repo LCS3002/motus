@@ -743,8 +743,31 @@ void main() { gl_FragColor = vec4(vC, uAlpha); }`;
 
     const at = (e) => { const r = cv.parentElement.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     const halt = () => { glide = null; for (const k of ["az", "el", "h", "tx", "ty", "tz"]) M.stop(cam, k); };
+    /* Kangaroo2's Grab (ui/graph.js G.grabbable): while a Grab node is selected, a press within GRAB_PX of one of its
+       solver's particles takes it, and the particle goes where the pointer has it, at the depth it was taken from,
+       until the button is let go. Anywhere else the view turns as always. */
+    const GRAB_PX = 8, v3 = THREE ? new THREE.Vector3() : null;
+    let grabbing = null;
+    const grabAt = (p) => {
+      const g = G.grabbable && G.grabbable();
+      if (!g || !v3) return null;
+      camera.updateMatrixWorld();
+      let best = -1, bd = GRAB_PX * GRAB_PX, bz = 0;
+      for (let i = 0; i < g.count; i++) {
+        v3.set(g.P[3 * i], g.P[3 * i + 1], g.P[3 * i + 2] + LIFT).project(camera);
+        if (v3.z < -1 || v3.z > 1) continue;                               // behind the lens, or past what it sees
+        const dx = (v3.x + 1) / 2 * cw - p[0], dy = (1 - v3.y) / 2 * ch - p[1], d = dx * dx + dy * dy;
+        if (d < bd) { bd = d; best = i; bz = v3.z; }
+      }
+      return best < 0 ? null : { node: g.node, index: best, z: bz };
+    };
+    const grabTo = (p) => {
+      v3.set(2 * p[0] / cw - 1, 1 - 2 * p[1] / ch, grabbing.z).unproject(camera);
+      G.grab(grabbing.node, grabbing.index, [v3.x, v3.y, v3.z - LIFT]);
+    };
     cv.addEventListener("pointerdown", (e) => {
       try { cv.setPointerCapture(e.pointerId); } catch (err) { /* a pointer that is already gone */ }
+      if (e.button === 0 && !e.shiftKey && (grabbing = grabAt(at(e)))) { halt(); cv.style.cursor = "grabbing"; grabTo(at(e)); return; }
       halt(); zoomGoal = null; V.auto = false;
       cam.az = wrap(cam.az); cam.el = wrap(cam.el);
       const p = at(e);
@@ -754,6 +777,7 @@ void main() { gl_FragColor = vec4(vC, uAlpha); }`;
       cv.style.cursor = "grabbing";
     });
     cv.addEventListener("pointermove", (e) => {
+      if (grabbing) { grabTo(at(e)); return; }
       if (!drag) return;
       const p = at(e), dx = p[0] - drag.x, dy = p[1] - drag.y, dt = Math.max(1, e.timeStamp - drag.t);
       if (drag.pan) slide(-dx * 2 * cam.h / ch, dy * 2 * cam.h / ch);          // the picture goes with the hand
@@ -766,6 +790,7 @@ void main() { gl_FragColor = vec4(vC, uAlpha); }`;
       dirty = true; M.wake();
     });
     const up = (e) => {
+      if (grabbing) { const g = grabbing; grabbing = null; cv.style.cursor = ""; G.grab(g.node, null); return; }      // let go: the solver has it again
       if (!drag) return;
       if (!drag.pan && e.timeStamp - drag.t < 60 && Math.hypot(drag.vaz, drag.vel) > 0.03 && !M.still) glide = { az: clamp(drag.vaz, -0.6, 0.6), el: clamp(drag.vel, -0.6, 0.6) };
       drag = null; cv.style.cursor = "";

@@ -365,22 +365,50 @@ class DesktopApp(App):
         return {"passes": list_passes(runs)}
 
     # Nodes (plans/node_editor/): the node editor's page reads a site's saved passes
-    def graph_passes(self, site: str = "") -> dict:
-        """The saved passes of a site (the one named, else the first that has any), newest first."""
-        from .graph import pass_index
+    GRAPH_SITES_S = 60.0          # the sites' cameras are read again after a minute, or when a site's file changes
+
+    def _graph_sites(self) -> dict:
+        """The sites with Live packages (live_site.site_list) and, asked for, the runs a site's passes are kept under
+        (as live_passes). Kept while no site file changes, a minute at most: reading the sites' YAML is most of what a
+        list of passes costs (a quarter of a second, on every open of the page)."""
         from .live_site import site_list
 
-        sites = site_list(self.config_files())
-        named = [s for s in sites if s["site"] == site]
-        for s in named or sites:
-            passes = pass_index(self.live_passes(s["start_run"])["passes"])
+        sig = tuple((f.name, f.stat().st_mtime_ns) for d in ("sites", "examples") for f in sorted((self.root / d).glob("*.yaml")))
+        kept = self.__dict__.get("_graph_sites_kept")
+        if not kept or kept["sig"] != sig or time.monotonic() - kept["at"] > self.GRAPH_SITES_S:
+            configs = self.config_files()
+            kept = self._graph_sites_kept = {"sig": sig, "at": time.monotonic(), "configs": configs, "sites": site_list(configs), "runs": {}}
+        return kept
+
+    def graph_passes(self, site: str = "") -> dict:
+        """The saved passes of a site (the one named, else the first that has any), newest first. Read again when a
+        pass folder of the site changes (one saved, written again or deleted)."""
+        from .graph import pass_index
+        from .live_passes import list_passes, passes_dir
+        from .live_site import site_cameras
+
+        kept = self._graph_sites()
+        named = [s for s in kept["sites"] if s["site"] == site]
+        for s in named or kept["sites"]:
+            if s["site"] not in kept["runs"]:
+                live = self.live_dir(s["start_run"])
+                kept["runs"][s["site"]] = [live.parent] + [Path(c["run"]) for c in site_cameras(live.parent, kept["configs"])["cameras"]]
+            runs, sig = kept["runs"][s["site"]], []
+            for d in dict.fromkeys(passes_dir(r).resolve() for r in runs):
+                if d.is_dir():
+                    sig += [(str(d), d.stat().st_mtime_ns)] + sorted((e.name, e.stat().st_mtime_ns) for e in os.scandir(d) if e.is_dir())
+            lists = self.__dict__.setdefault("_graph_lists", {})
+            if lists.get(s["site"], (None,))[0] != sig:
+                lists[s["site"]] = (sig, pass_index(list_passes(runs)))
+            passes = lists[s["site"]][1]
             if passes or named:
                 return {"site": s["site"], "passes": passes}
         return {"site": site, "passes": []}
 
-    def graph_pass(self, run: str, pass_id: str) -> dict:
-        """One saved pass as the page draws it (graph.pass_data); kept until the pass's file changes."""
-        from .graph import pass_data
+    def _graph_open(self, run: str, pass_id: str) -> tuple[Path, dict]:
+        """The pass the page has open: its run, and what is kept of it until its file changes (one pass at a time:
+        they are tens of MB): the page's data (graph.pass_data), its frame, and what its nodes loaded later."""
+        from .graph import pass_data, pass_frame
         from .live_passes import passes_dir
 
         r = self.live_dir(run).parent
@@ -388,9 +416,43 @@ class DesktopApp(App):
         key = (str(r), pass_id, f.stat().st_mtime_ns if f.is_file() else 0)
         cache = self.__dict__.setdefault("_graph_pass", {})
         if key not in cache:
-            cache.clear()                                  # one pass at a time: they are tens of MB
-            cache[key] = pass_data(r, pass_id, self.root)
-        return cache[key]
+            cache.clear()
+            fr = pass_frame(r, pass_id, self.root)
+            cache[key] = {"data": pass_data(r, pass_id, self.root, fr), "frame": {k: fr[k] for k in ("cams", "cx", "cy", "z0")}, "more": {}}
+        return r, cache[key]
+
+    def graph_pass(self, run: str, pass_id: str) -> dict:
+        """One saved pass as the page draws it (graph.pass_data); kept until the pass's file changes."""
+        return self._graph_open(run, pass_id)[1]["data"]
+
+    GRAPH_LAYERS = 6              # passes kept as a Collage's layers
+
+    def graph_pass_more(self, run: str, pass_id: str, what: str) -> dict | None:
+        """What a node loads when it is placed (graph.pass_more): the open pass's clips' full tracks or its recording
+        (kept with it), or a pass as a Collage's layer (the last few kept, the open one apart)."""
+        from .graph import pass_more
+        from .live_passes import passes_dir
+
+        if what != "layer":
+            r, kept = self._graph_open(run, pass_id)
+            if what not in kept["more"]:
+                kept["more"][what] = pass_more(r, pass_id, what, self.root, kept["frame"])
+            return kept["more"][what]
+        r = self.live_dir(run).parent
+        f = passes_dir(r) / pass_id / "pass.json"
+        key = (str(r), pass_id, f.stat().st_mtime_ns if f.is_file() else 0)
+        layers = self.__dict__.setdefault("_graph_layers", {})
+        if key not in layers:
+            layers[key] = pass_more(r, pass_id, "layer", self.root)
+            for k in list(layers)[:-self.GRAPH_LAYERS]:
+                del layers[k]
+        return layers[key]
+
+    def graph_pictures(self, path: str) -> dict:
+        """The pictures of a folder, for Image Gallery (graph.picture_list: not a run's own folder)."""
+        from .graph import picture_list
+
+        return picture_list(self.root, self.check_file(path))
 
     # Nodes: definitions as files, runs/_graphs/<name>/definition.json (graph.py; no tracks, no people data)
     def graph_definitions(self) -> dict:
@@ -784,6 +846,10 @@ def make_desktop_handler(app: DesktopApp, port: int):
                     self._json(app.graph_passes(q.get("site", "")))
                 elif u.path == "/api/graph/pass":
                     self._json(app.graph_pass(q["run"], q["id"]))
+                elif u.path == "/api/graph/pass/more":             # what a node loads when it is placed: tracks, recording, layer
+                    self._json(app.graph_pass_more(q["run"], q["id"], q["what"]))
+                elif u.path == "/api/graph/pictures":              # a folder's pictures, for Image Gallery
+                    self._json(app.graph_pictures(q["path"]))
                 elif u.path == "/api/graph/definitions":
                     self._json(app.graph_definitions())
                 elif u.path == "/api/graph/definition":

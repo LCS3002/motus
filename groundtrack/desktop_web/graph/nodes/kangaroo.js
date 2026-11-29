@@ -3,3 +3,6 @@
 import "./kangaroo_core.js";
 import "./kangaroo_goals.js";
 import "./kangaroo_mesh.js";
+import "./kangaroo_tools.js";
+import "./kangaroo_6dof.js";
+import "./kangaroo_goals2.js";

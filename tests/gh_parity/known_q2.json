@@ -1,0 +1,11 @@
+{
+  "Surface/Freeform/Patch · q2 3": "A square with a point 1 above its middle: Rhino's plate does not go through the point (it rises to 0.66, its edge up to 0.005 off the square, area 16.91); ours is a thin plate through the curve and the point (to 0.99, area 17.60).",
+  "Surface/Freeform/Patch · q2 5": "Untrimmed: Rhino's plate is its fitted 13 by 13 net, a little wavy and 4-14 % past the curve each way (area 45.72); ours is the flat rectangle 10 % past the curve each way (area 43.2).",
+  "Surface/Freeform/Patch · q2 7": "As Patch q2 3, the 24-gon with a point 1.5 above its middle: Rhino's rises to 0.82, ours through the point to 1.5.",
+  "Surface/Util/Untrim · q2 3": "The 24-gon's region: Rhino takes the plane's x along the longest edge, and its edges are equal but for the 16th digit; ours (points held in single precision) takes another of them. The surface is the same square, turned by a multiple of 15 degrees (its area agrees, 16.36).",
+  "Curve/Spline/Geodesic · q2 2": "Rhino fits the shortest path with a few cubic spans (its knots run along the path's length, 6.806069, the length of ours) that stray up to 0.008 from it; ours is the path itself, on the surface.",
+  "Curve/Spline/Geodesic · q2 4": "As Geodesic q2 2: Rhino's fitted spans stray up to 0.005 from the path (its knots end at 6.217490, the length of ours).",
+  "Curve/Util/Offset on Srf · q2 4": "Rhino fits the offset of an iso curve as one cubic span, up to 0.006 from ours; the ends agree within 0.0007 and the lengths within 0.02 %.",
+  "Curve/Util/Offset on Srf · q2 5": "As Offset on Srf q2 4: one cubic span, up to 0.003 from ours; the ends within 0.0002.",
+  "Intersect/Region/Split with Brep · q2 5": "A line through a box's corners: Rhino gives each point once per face it meets there (the corner at 2, 2, 2 three times, the one at 4, 4, 4 six times); ours gives each point once. The pieces agree."
+}

@@ -15,7 +15,8 @@
        v = 0 where m is nothing.
      momentum (BouncySolver, StepSolver with momentum): y = x + damping v; m = sum w move / (sum w + 1) (the particle's
        own weight, 1, holds it where it was going); x = y + m; v = x - x before.
-   (A particle nothing pulls stops where it is.) Converged: the mean square of v under Threshold, asked every 10 iterations (so I is a multiple of 10). */
+   (A particle nothing pulls stops where it is.) Goals marked six (Goals-6dof) give a system orientations as well, turned
+   the same way (kangaroo_6dof.js); a system without them has none. Converged: the mean square of v under Threshold, asked every 10 iterations (so I is a multiple of 10). */
 import { define } from "../core/registry.js";
 import { Tree, Shape } from "../core/tree.js";
 import { Paths } from "../core/paths.js";
@@ -41,6 +42,9 @@ export function k2(key, spec) {
 
 /* ---------- goals ---------- */
 export const GOALS = {};
+/** Turning particles (kangaroo_6dof.js fills it): predict(sys, d) their orientations at y, turn(sys, momentum) them by
+    their goals' turns (their energy back). A system without such goals never asks. */
+export const SIX = {};
 /** A goal value of `type` acting on the points P (x y z each, any array). */
 export const goal = (type, P, more) => ({ ...more, kind: "goal", type, P: P instanceof Float64Array ? P : Float64Array.from(P) });
 export const isGoal = (g) => !!g && g.kind === "goal" && typeof g.type === "string";
@@ -76,13 +80,16 @@ export class System {
     this.M = new Float64Array(3 * T); this.W = new Float64Array(T);
     this.X0 = Float64Array.from(X); this.X = Float64Array.from(X); this.V = new Float64Array(3 * N); this.Y = new Float64Array(3 * N);
     this.MS = new Float64Array(3 * N); this.WS = new Float64Array(N);
-    this.st = goals.map((g, k) => (this.kern[k].init ? this.kern[k].init(g, this) : null));
+    this.six = this.kern.some((k) => k.six);                     // goals on particles that turn (kangaroo_6dof.js): each particle an orientation too
+    if (this.six) { const R = this.R = new Float64Array(9 * N); for (let i = 0; i < N; i++) R[9 * i] = R[9 * i + 4] = R[9 * i + 8] = 1; this.RY = Float64Array.from(R); this.RV = new Float64Array(3 * N); this.TS = new Float64Array(3 * N); this.TWS = new Float64Array(N); this.R0 = new Uint8Array(N); }
+    this.st = goals.map((g, k) => (this.kern[k].init ? this.kern[k].init(g, this, off[k]) : null));
     this.iterations = 0; this.energy = Infinity;
   }
   /** One iteration. momentum: false (plain) or the damping (0 to 1). */
   step(momentum = false, mask = null, scale = null) {
     const { X, V, Y, MS, WS, N } = this, d = momentum === false ? 1 : momentum;
     for (let j = 0; j < 3 * N; j++) Y[j] = X[j] + d * V[j];
+    if (this.six) SIX.predict(this, d);
     this._moves(Y, mask, scale);
     let e = 0;
     if (momentum === false) {
@@ -106,6 +113,7 @@ export class System {
         e += V[a] * V[a] + V[a + 1] * V[a + 1] + V[a + 2] * V[a + 2];
       }
     }
+    if (this.six) e += SIX.turn(this, momentum);
     this.iterations++;
     this.energy = N ? e / N : 0;
   }
@@ -113,6 +121,7 @@ export class System {
   _moves(Y, mask, scale) {
     const { M, W, I, MS, WS, off, goals, kern, st } = this;
     M.fill(0); W.fill(0); MS.fill(0); WS.fill(0);
+    if (this.six) { this.TS.fill(0); this.TWS.fill(0); }
     for (let k = 0; k < goals.length; k++) {
       if (mask && !mask[k]) continue;
       kern[k].calc(goals[k], Y, I, off[k], M, W, st[k], this);
@@ -202,11 +211,12 @@ k2(P + "BouncySolver", { form: "tree", run: ([G, reset, thr, tol, damp, its, on]
   return answer(sys, G, at, false);
 } });
 /* StepSolver: SubIterations a solve from where the last solve left it (kept on the node), while Animate is true; Animate
-   false starts again. The goals changing starts again too. */
+   false starts again. The goals changing starts again too, but for a Grab's held particle (it goes on). */
 k2(P + "StepSolver", { form: "tree", run: ([G, tol, mom, damp, sub, animate], node) => {
   if (!animate || !animate.count) { if (node) { node.status = "warning"; node.message = "Input parameter Animate failed to collect data"; } return [null, null, null]; }
   const key = [G, first(tol, 1e-4), first(mom, 0), first(damp, 0.99)], kept = node && node.k2step;
   let run = kept && kept.key.every((v, i) => v === key[i]) ? kept : null;
+  if (!run && kept && kept.key.every((v, i) => i === 0 || v === key[i])) { const g = goalsOf(G); if (sameButGrab(kept.sys, g.goals)) { run = kept; run.key = key; run.at = g.at; } }   // a particle dragged (Grab) goes on from where it was
   if (!first(animate, 0)) run = null;
   if (!run) { const p = prepare(G, key[1], node); run = { key, ...p }; }
   if (run.sys && first(animate, 0)) { const n = Math.max(0, first(sub, 10)), m = key[2] ? Math.min(1, Math.max(0, key[3])) : false; for (let k = 0; k < n; k++) run.sys.step(m); }
@@ -247,6 +257,25 @@ export function showOf(v) {
   return null;
 }
 k2(P + "Show", { form: "each", run: ([g]) => [g === undefined || g === null ? null : showOf(g)] });
-/* Grab drags particles with the mouse in Rhino's viewport; the view here does not drag them: a goal that does nothing. */
-GOALS.Grab = { calc() {} };
-k2(P + "Grab", { form: "each", run: () => [goal("Grab", [], {})] });
+/* Grab: Kangaroo drags particles with the mouse in Rhino's viewport; here the page does (ui/graph.js G.grab): while a
+   particle is held the Grab node's params carry grab: { index (its number in the solver's V), to: [x, y, z] }, and the
+   goal pulls that particle there with Strength (10000 when none is given), straight into the particle's sums (it has
+   no points of its own, so the solver's particles stay as they are). Let go (no grab), or On false: it does nothing. */
+GOALS.Grab = { calc(g, X, I, o, M, W, st, sys) {
+  const h = g.grab;
+  if (!h || !(h.index >= 0) || h.index >= sys.N) return;
+  const a = 3 * h.index, k = g.k;
+  for (let c = 0; c < 3; c++) sys.MS[a + c] += (h.to[c] - X[a + c]) * k;
+  sys.WS[h.index] += k;
+} };
+k2(P + "Grab", { form: "each", in: { On: { value: true }, Strength: { optional: true }, Range: { optional: true } }, run: ([on, k], node) => {
+  const h = node && node.params && node.params.grab, held = on !== false && on !== 0 && h && Array.isArray(h.to) && h.to.length === 3 ? { index: h.index | 0, to: h.to.map(Number) } : null;
+  return [goal("Grab", [], { grab: held, k: typeof k === "number" && k > 0 ? k : 1e4 })];
+} });
+/** goals the same as a StepSolver's, but for what its Grab goals hold: those taken in, true; otherwise false. */
+function sameButGrab(sys, goals) {
+  if (!sys || sys.goals.length !== goals.length) return false;
+  for (let k = 0; k < goals.length; k++) if (sys.goals[k] !== goals[k] && !(sys.goals[k].type === "Grab" && goals[k].type === "Grab")) return false;
+  for (let k = 0; k < goals.length; k++) sys.goals[k] = goals[k];
+  return true;
+}

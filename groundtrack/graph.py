@@ -2,9 +2,10 @@
 
 A saved pass (live_passes) as the page reads it: every drawn point of every camera in one local frame
 (metres from the drawing's own centre, float32), with its speed, time, heading, kind and cause, the
-paths' starts, lengths and cameras, the speed ramp and one camera's aerial. The pass is read only, and
-the tracks leave this computer no more than Live's do (the app's own local server).
-plans/node_editor/04_view_and_sources.md.
+paths' starts, lengths and cameras, the speed ramp and one camera's aerial. What only some nodes need is loaded
+when such a node is placed (pass_more): the clips' full tracks (Run), the recording (Recording), another pass as a
+Collage's layer. The pass is read only, and the tracks leave this computer no more than Live's do (the app's own
+local server). plans/node_editor/04_view_and_sources.md.
 
 Definitions as files: runs/_graphs/<name>/definition.json (list, load, save, rename) and nowhere else. A
 definition holds nodes, wires, values, the layout and the name and time of the pass it was made on: no
@@ -47,6 +48,30 @@ def when(pass_id: str) -> str:
         return pass_id
 
 
+def _source(entry: dict, pass_id: str) -> tuple[str, int | None]:
+    """A camera entry's source: the pass it was drawn in (its "from", <pass>:<camera>:<how>, as Live's Stack and the
+    final piece's rebuild write it; else this pass), and the clock row its camera left that pass at (how "left@k";
+    None: it drew to the end)."""
+    parts = str(entry.get("from") or "").split(":", 2)
+    src = parts[0] if re.fullmatch(r"\d{8}-\d{6}", parts[0]) else pass_id
+    left = re.match(r"left@(\d+)", parts[2]) if len(parts) > 2 else None
+    return src, int(left.group(1)) if left else None
+
+
+def pass_layers(meta: dict, pass_id: str) -> list[dict]:
+    """A pass's layers, one a camera entry in its order (a stacked camera's earlier drawings are more entries): its name
+    (the camera; the time of the pass it was drawn in first, when that is another pass, so a cut name still says it), that pass, the camera and the
+    clock row it left that pass at (None: at its end). Names are unique."""
+    out, seen = [], {}
+    for c in meta.get("cameras") or []:
+        src, left = _source(c, pass_id)
+        cam = str(c.get("name") or c.get("id") or "")
+        name = cam if src == pass_id else f"{when(src)[-5:] if src[:8] == pass_id[:8] else when(src)} · {cam}"
+        seen[name] = seen.get(name, 0) + 1
+        out.append({"name": name if seen[name] == 1 else f"{name} ({seen[name]})", "pass": src, "camera": cam, "left": left})
+    return out
+
+
 def pass_index(passes: list[dict]) -> list[dict]:
     """live_passes.list_passes' rows as the Pass node lists them."""
     return [{"id": p["id"], "run": p["run"], "when": when(str(p["id"])), "cameras": p.get("cameras") or [],
@@ -86,32 +111,59 @@ def _terrain(cam: dict, off) -> dict | None:
             "x": round(float(t["x0"]) + 0.5 * cell + off[0], 3), "y": round(float(t["y1"]) - 0.5 * cell + off[1], 3)}
 
 
+def _rows(name: str, rows, clock) -> dict:
+    """One camera's recorded rows as the Recording node reads them (see _recording)."""
+    from .live_passes import HELD
+
+    k = np.minimum(rows["k"].astype(int), max(len(clock) - 1, 0))
+    f, r = rows["R_wc"][:, :, 2], rows["R_wc"][:, :, 0]
+    t = clock["t"][k] if len(clock) else np.zeros(len(rows))
+    T = clock["T"][k] if len(clock) else np.zeros(len(rows))
+    deg = lambda a: _b64(np.degrees(a).astype("<f4"))           # noqa: E731
+    return {"name": str(name), "rows": int(len(rows)), "t": _b64(t.astype("<f4")), "T": _b64(T.astype("<f4")),
+            "pan": _b64(((np.degrees(np.arctan2(f[:, 0], f[:, 1])) + 360) % 360).astype("<f4")),
+            "tilt": deg(np.arcsin(np.clip(-f[:, 2], -1, 1))), "roll": deg(np.arcsin(np.clip(-r[:, 2], -1, 1))),
+            "gain": _b64(np.nan_to_num(rows["gain"], nan=1.0).astype("<f4")), "phone": _b64(rows["player"].astype(np.uint8)),
+            "held": _b64(((rows["flags"] & HELD) > 0).astype(np.uint8))}
+
+
 def _recording(run: Path, pass_id: str) -> dict | None:
     """The pass's recording for the Recording node, a camera at a time: the pass's time and the clip's at each row, the
     virtual camera's pan (clockwise from north), tilt (down positive) and roll (its right side down positive), degrees,
-    its gain, the phone holding it (0: the mouse), held; and the events. None: a pass without one."""
-    from .live_passes import HELD, read_recording
+    its gain, the phone holding it (0: the mouse), held; and the events. None: a pass without one.
+    A pass whose layers were drawn in other passes (Stack, the final piece's rebuild): a layer at a time, in the pass's
+    order (as the paths' layer), each from the pass it was drawn in, up to where its camera left that pass; that pass's
+    time. The pass's own recording then holds only how the cameras stood when it was saved."""
+    from .live_passes import read_pass, read_recording
 
-    try:
-        rec = read_recording(run, pass_id)
-    except (OSError, ValueError, KeyError):
-        return None
+    def read(p):
+        try:
+            return read_recording(run, p)
+        except (OSError, ValueError, KeyError):
+            return None
+
+    rec = read(pass_id)
     if rec is None:
         return None
-    clock, out = rec["clock"], []
-    for name, rows in rec["cameras"].items():
-        if not len(rows):
-            continue
-        k = np.minimum(rows["k"].astype(int), max(len(clock) - 1, 0))
-        f, r = rows["R_wc"][:, :, 2], rows["R_wc"][:, :, 0]
-        t = clock["t"][k] if len(clock) else np.zeros(len(rows))
-        T = clock["T"][k] if len(clock) else np.zeros(len(rows))
-        deg = lambda a: _b64(np.degrees(a).astype("<f4"))           # noqa: E731
-        out.append({"name": str(name), "rows": int(len(rows)), "t": _b64(t.astype("<f4")), "T": _b64(T.astype("<f4")),
-                    "pan": _b64(((np.degrees(np.arctan2(f[:, 0], f[:, 1])) + 360) % 360).astype("<f4")),
-                    "tilt": deg(np.arcsin(np.clip(-f[:, 2], -1, 1))), "roll": deg(np.arcsin(np.clip(-r[:, 2], -1, 1))),
-                    "gain": _b64(np.nan_to_num(rows["gain"], nan=1.0).astype("<f4")), "phone": _b64(rows["player"].astype(np.uint8)),
-                    "held": _b64(((rows["flags"] & HELD) > 0).astype(np.uint8))})
+    try:
+        layers = pass_layers(read_pass(run, pass_id), pass_id)
+    except (OSError, ValueError, KeyError):
+        layers = []
+    out = []
+    if any(l["pass"] != pass_id for l in layers):
+        kept = {pass_id: rec}
+        none = next(iter(rec["cameras"].values()))[:0] if rec["cameras"] else None      # a layer whose pass is gone: no rows
+        for l in layers:
+            src = kept[l["pass"]] if l["pass"] in kept else kept.setdefault(l["pass"], read(l["pass"]))
+            rows = src["cameras"].get(l["camera"]) if src else None
+            rows = none if rows is None else rows
+            if rows is None:
+                continue
+            if l["left"] is not None:
+                rows = rows[rows["k"].astype(int) <= l["left"]]
+            out.append(_rows(l["name"], rows, src["clock"] if src else rec["clock"]))
+    else:
+        out = [_rows(name, rows, rec["clock"]) for name, rows in rec["cameras"].items() if len(rows)]
     ev = [[round(float(e.get("t") or 0), 3), str(e.get("type") or ""), str(e.get("camera") or "")] for e in rec["events"][:EVENTS_MAX]]
     return {"cameras": out, "events": ev}
 
@@ -172,23 +224,35 @@ def _lens(cam: dict) -> dict | None:
             "c": [round(float(K[0, 2]), 3), round(float(K[1, 2]), 3)], "size": size, "far": float(scene.get("R_max") or 0)}
 
 
-def pass_data(run: Path, pass_id: str, root: Path | None = None) -> dict:
-    """The pass for the page (the keys of the page's graph.js: P, S, F, T, V, H, K, C, start, len, cam, ramp)."""
-    from .colors import cmap
+def pass_frame(run: Path, pass_id: str, root: Path | None = None) -> dict:
+    """The pass's drawn points (live_pass_export.pass_points, with where the tracker put them), a path's points together
+    by frame, its cameras, and the page's frame: metres from the drawing's own centre (cx, cy: the median of its solid
+    points), heights from z0 (its lowest tenth). What pass_data and pass_more are made from."""
     from .live_pass_export import pass_points
     from .live_passes import read_pass
 
-    run = Path(run)
-    df, cams = pass_points(run, pass_id, root, true=True)
+    df, cams = pass_points(Path(run), pass_id, root, true=True)
     if df is None or not len(df):
         raise ValueError("this pass has no drawn points")
+    # each point's layer: pass_points reads the camera entries in order, their points one after the other
+    layers, drawn = pass_layers(read_pass(Path(run), pass_id), pass_id), [int(c.get("drawn") or 0) for c in cams]
+    if len(layers) == len(cams) and sum(drawn) == len(df):
+        df["layer"] = np.repeat(np.arange(len(cams)), drawn)
+    else:
+        layers = []
     df = df.sort_values(["track_id", "frame"]).reset_index(drop=True)
+    solid = (df.kind == "solid").to_numpy()
+    ref = solid if solid.any() else np.ones(len(df), bool)
+    return {"df": df, "cams": cams, "layers": layers, "cx": float(df.x[ref].median()), "cy": float(df.y[ref].median()),
+            "z0": float(np.percentile(np.nan_to_num(df.z.to_numpy()), 10))}
+
+
+def _paths(fr: dict) -> dict:
+    """The drawn paths in the page's frame: P, S, F, T, V, H, K, C, start, len, cam, cls (base64), their names, counts."""
+    df, cx, cy, z0 = fr["df"], fr["cx"], fr["cy"], fr["z0"]
     names = sorted(df.camera.astype(str).unique())
     cam_of = df.camera.astype(str).map({c: i for i, c in enumerate(names)}).to_numpy()
     solid = (df.kind == "solid").to_numpy()
-    ref = solid if solid.any() else np.ones(len(df), bool)
-    cx, cy = float(df.x[ref].median()), float(df.y[ref].median())
-    z0 = float(np.percentile(np.nan_to_num(df.z.to_numpy()), 10))
     x, y, z = df.x.to_numpy() - cx, df.y.to_numpy() - cy, np.nan_to_num(df.z.to_numpy()) - z0
     tid, frame = df.track_id.to_numpy(), df.frame.to_numpy()
     first = np.ones(len(df), bool)
@@ -202,32 +266,99 @@ def pass_data(run: Path, pass_id: str, root: Path | None = None) -> dict:
     flags = (~solid).astype(np.uint8) | ((~joined).astype(np.uint8) << 1)
     v = np.nan_to_num(df.speed.to_numpy())
     speed = np.clip(np.log(np.maximum(v, 1.0)) / np.log(40.0), 0, 1)
-    ramp = (cmap()(np.linspace(0, 1, 256))[:, :3] * 255).round().astype(np.uint8)
     kind = df.kind.astype(str).map({k: i for i, k in enumerate(KINDS)}).fillna(0).to_numpy().astype(np.uint8)
     cause = df.cause.astype(str).map({k: i for i, k in enumerate(CAUSES)}).fillna(0).to_numpy().astype(np.uint8)
     classes = sorted(df["class"].astype(str).unique()) if "class" in df else ["person"]      # a path's class: the view draws a bird beige
     cls = (df["class"].astype(str).map({c: i for i, c in enumerate(classes)}).to_numpy() if "class" in df else np.zeros(len(df), int))[start]
+    more = {}
+    if fr.get("layers") and "layer" in df:            # a path's layer, and the pass it was drawn in
+        L = fr["layers"]
+        src = list(dict.fromkeys(l["pass"] for l in L))
+        named = [when(p) for p in src]
+        if len(set(named)) < len(named):
+            named = [f"{when(p)}:{p[13:15]}" for p in src]
+        lay = df.layer.to_numpy()[start]
+        more = {"lay": _b64(lay.astype("<u2")), "layers": [l["name"] for l in L], "passes": named,
+                "lpass": _b64(np.array([src.index(l["pass"]) for l in L], int)[lay].astype("<u2"))}
+    return {**more, "cameras": names, "kinds": KINDS, "causes": CAUSES, "K": _b64(kind), "C": _b64(cause),
+            "H": _b64(np.nan_to_num(df.heading.to_numpy()).astype("<f4")),
+            "centre": [round(cx, 3), round(cy, 3), round(z0, 3)], "points": int(len(df)), "paths": int(len(start)),
+            "duration": round(float(df.time_s.max()), 2),
+            "P": _b64(np.column_stack([x, y, z]).astype("<f4")), "S": _b64((speed * 255).round().astype(np.uint8)),
+            "F": _b64(flags), "T": _b64(df.time_s.to_numpy().astype("<f4")), "V": _b64(v.astype("<f4")),
+            "start": _b64(np.append(start, len(df)).astype("<u4")), "len": _b64(length.astype("<f4")),
+            "cam": _b64(cam_of[start].astype(np.uint8)), "cls": _b64(cls.astype(np.uint8)), "classes": classes}
+
+
+def pass_data(run: Path, pass_id: str, root: Path | None = None, frame: dict | None = None) -> dict:
+    """The pass for the page (the keys of the page's graph.js: P, S, F, T, V, H, K, C, start, len, cam, ramp), the true
+    points, aerial and grounds. Not the clips' full tracks or the recording: a Run or Recording node asks for them
+    (pass_more); `has` says whether the pass has them. frame: pass_frame's, when it was made already."""
+    from .colors import cmap
+    from .live_passes import read_pass
+
+    run = Path(run)
+    fr = frame or pass_frame(run, pass_id, root)
+    df, cams, cx, cy, z0 = fr["df"], fr["cams"], fr["cx"], fr["cy"], fr["z0"]
+    ramp = (cmap()(np.linspace(0, 1, 256))[:, :3] * 255).round().astype(np.uint8)
     most = max(cams, key=lambda c: c.get("drawn") or 0)                      # the aerial of the camera that drew most
-    site = read_pass(run, pass_id).get("site") or run.parent.name
+    meta = read_pass(run, pass_id)
+    site = meta.get("site") or run.parent.name
     Pt = np.column_stack([df.x_true.to_numpy() - cx, df.y_true.to_numpy() - cy, np.nan_to_num(df.z_true.to_numpy()) - z0])
     off = {c["name"]: (round(c["origin"][0] - cx, 3), round(c["origin"][1] - cy, 3), round(c["origin"][2] - z0, 3)) for c in cams}
     return {
         "site": str(site)[:1].upper() + str(site)[1:], "run": f"{run.parent.name}/{run.name}", "id": pass_id, "when": when(pass_id),
-        "cameras": names, "kinds": KINDS, "causes": CAUSES, "K": _b64(kind), "C": _b64(cause),
-        "H": _b64(np.nan_to_num(df.heading.to_numpy()).astype("<f4")),
-        "centre": [round(cx, 2), round(cy, 2), round(z0, 2)], "points": int(len(df)), "paths": int(len(start)),
-        "duration": round(float(df.time_s.max()), 2),
-        "P": _b64(np.column_stack([x, y, z]).astype("<f4")), "S": _b64((speed * 255).round().astype(np.uint8)),
-        "F": _b64(flags), "T": _b64(df.time_s.to_numpy().astype("<f4")), "V": _b64(v.astype("<f4")),
-        "start": _b64(np.append(start, len(df)).astype("<u4")), "len": _b64(length.astype("<f4")),
-        "cam": _b64(cam_of[start].astype(np.uint8)), "cls": _b64(cls.astype(np.uint8)), "classes": classes, "ramp": _b64(ramp), "aerial": _aerial(most, cx, cy, z0),
+        **_paths(fr), "ramp": _b64(ramp), "aerial": _aerial(most, cx, cy, z0),
         # the same points where the run's tracker put them (the Pass node's True paths), and their speed
         "Pt": _b64(Pt.astype("<f4")), "Vt": _b64(np.nan_to_num(df.speed_true.to_numpy()).astype("<f4")),
         # each camera's Live package (the view makes its ground as Live does), where its frame sits in the page's, its terrain
         "grounds": [{"name": c["name"], "run": str(c["run"]), "camera": _lens(c), "offset": list(off[c["name"]]), "terrain": _terrain(c, off[c["name"]])}
                     for c in cams if c.get("drawn")],
-        "recording": _recording(run, pass_id), "tracks": _run_tracks(cams, cx, cy, z0),
+        # what a node loads when it is placed (pass_more): whether the pass has it at all
+        "has": {"tracks": any((Path(c["run"]) / "live" / "tracks.bin").is_file() for c in cams), "recording": bool(meta.get("recording"))},
     }
+
+
+MORE = ("tracks", "recording", "layer")
+
+
+def pass_more(run: Path, pass_id: str, what: str, root: Path | None = None, frame: dict | None = None) -> dict | None:
+    """What the page loads only when a node asks for it (nodes/motus.js want), in the pass's frame:
+    tracks     every track of the pass's packages, the whole clip (the Run node); None: none
+    recording  the performance at every recorded row (the Recording node); None: a pass without one
+    layer      the pass's drawn paths for a Collage (P, T, V, K, F, start, cam, cls, their names, counts) in its own
+               frame, and where that frame is (centre: E, N, Z0): the page moves them into the open pass's
+    frame: pass_frame's (cams, cx, cy, z0), when it was made already."""
+    if what not in MORE:
+        raise ValueError(f"a pass gives {', '.join(MORE)}")
+    run = Path(run)
+    if what == "recording":
+        return _recording(run, pass_id)
+    fr = frame or pass_frame(run, pass_id, root)
+    if what == "tracks":
+        return _run_tracks(fr["cams"], fr["cx"], fr["cy"], fr["z0"])
+    p = _paths(fr)
+    return {"id": pass_id, "when": when(pass_id), **{k: p[k] for k in ("cameras", "kinds", "centre", "points", "paths", "duration",
+                                                                        "P", "T", "V", "K", "F", "start", "cam", "cls", "classes")}}
+
+
+PICTURES = {".png", ".jpg", ".jpeg", ".bmp", ".gif", ".webp"}
+PICTURES_MAX = 48
+
+
+def picture_list(root: Path, folder: Path) -> dict:
+    """The pictures in a folder (Image Gallery), by name, PICTURES_MAX at most. A run's own folder is not listed: what
+    it holds beside its package (overlays, checks, frames) is footage."""
+    folder, root = Path(folder).resolve(), Path(root).resolve()
+    if not folder.is_dir():
+        raise FileNotFoundError(f"{folder} is not a folder")
+    for q in [folder, *folder.parents]:
+        if (q / "live" / "scene.json").is_file() or q.name in ("live", "_working"):
+            raise PermissionError("a run's own folder holds its footage: its pictures are not shown here")
+        if q == root:
+            break
+    files = sorted((f for f in folder.iterdir() if f.is_file() and f.suffix.lower() in PICTURES), key=lambda f: f.name.lower())
+    return {"folder": str(folder), "pictures": [str(f) for f in files[:PICTURES_MAX]], "more": max(0, len(files) - PICTURES_MAX)}
 
 
 # --------------------------------------------------------------------------- definitions as files

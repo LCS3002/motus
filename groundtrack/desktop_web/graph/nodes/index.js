@@ -21,3 +21,6 @@ import "./mesh2.js";
 import "./surface2.js";
 import "./display2.js";
 import "./kangaroo.js";
+import "./morph2.js";
+import "./surface3.js";
+import "./curves4.js";

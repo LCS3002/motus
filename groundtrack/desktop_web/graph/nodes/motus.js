@@ -19,16 +19,42 @@ const one = (t, fallback) => (t && t.count ? t.values[0] : fallback);
 const paths = (nick, name, more = {}) => ({ nick, name, type: "curve", access: "tree", ...more });
 
 /* ---------- the pass the page has open ---------- */
-let PASS = { drawn: null, truth: null, cameras: null, info: null, duration: 0, rigs: [], aerial: null, recording: null, tracks: null };
+let PASS = { drawn: null, truth: null, cameras: null, info: null, duration: 0, rigs: [], aerial: null, centre: [0, 0, 0] };
 /** The pass as it was set: for the nodes of other files that read it (nodes/data.js, the Camera; nodes/source.js). */
 export const passNow = () => PASS;
+/* ---------- what a node loads only when it is placed ---------- */
+/* The clips' full tracks (Run), the recording (Recording), the cameras' clouds (Cloud), other passes (Collage) are not
+   in the pass the page opens with. A node asks for them by a key (want); the page fetches what was asked once
+   (ui/graph.js, More), hands it over here and to the worker (setMore), and the node solves again. A value: what came;
+   null: there is none; { error }: it could not be had; not there (undefined): on its way. */
+const MORE = new Map();
+/** What has come for a key so far (undefined: nothing yet). */
+export const moreNow = (key) => MORE.get(key);
+export function setMore(key, value) { MORE.set(key, value); }
+/** A node's run asks for keys: their values, in order (undefined where one is not here yet); node.need: the keys
+    not here yet, which the page fetches. */
+export function want(node, keys) {
+  const got = keys.map((k) => MORE.get(k));
+  if (node) node.need = keys.filter((_, i) => got[i] === undefined);
+  return got;
+}
+/** A node whose data is on its way: it says so (a warning) and gives nothing, out outputs. */
+export function waiting(node, what, out) {
+  if (node) { node.status = "warning"; node.message = "Loading " + what + " …"; }
+  return Array.from({ length: out }, () => null);
+}
 /** A camera's or a pass's paths as the Pass node gives them: `batch` ordered so that branch i is paths offsets[i]..offsets[i+1];
-    `truth` the same paths where the run's tracker put them. aerial, recording, tracks: graph.py pass_data's, as they came. */
-export function setPass({ batch, truth, offsets, cameras, info, duration, rigs, grounds, aerial, recording, tracks }) {
+    `truth` the same paths where the run's tracker put them. aerial: graph.py pass_data's, as it came. What is loaded
+    later starts again with every pass; recording and tracks, when given (graph.py pass_more's; null: the pass has none),
+    are as if loaded. */
+export function setPass({ batch, truth, offsets, cameras, info, duration, rigs, grounds, aerial, centre, recording, tracks }) {
   const shape = batch ? new Shape(cameras.map((_, i) => [i]), offsets) : null;
   PASS = { drawn: batch ? new Tree(batch, shape) : null, truth: batch && truth ? new Tree(truth, shape) : null,
     cameras: cameras ? new Tree(cameras.slice(), Shape.list(cameras.length)) : null, info: info ? Tree.item(info) : null, duration: duration || 0, rigs: rigs || [],
-    grounds: grounds || [], aerial: aerial || null, recording: recording || null, tracks: tracks || null };
+    grounds: grounds || [], aerial: aerial || null, centre: centre || [0, 0, 0] };
+  MORE.clear();
+  if (recording !== undefined) MORE.set("recording", recording);
+  if (tracks !== undefined) MORE.set("tracks", tracks);
 }
 /** The speed's place on the ramp, 0-255 (as graph.py's S). */
 const toneOf = (V) => { const S = new Uint8Array(V.length), L = Math.log(40); for (let i = 0; i < V.length; i++) S[i] = Math.round(Math.min(1, Math.max(0, Math.log(Math.max(V[i], 1)) / L)) * 255); return S; };
@@ -49,12 +75,19 @@ export { toneOf, headings };
 /** The page's pass data (ui/graph.js D: P, start, V, T, H, K, C, F, cam, cams, kinds, causes) as the Pass node's batch. */
 export function passFromPage(D) {
   /* flags: 1 a guess, 2 not joined to the point before (a gap in the footage). tone: the speed's place on the ramp, 0-255. */
-  const cols = (V, H, S) => Object.freeze({ speed: column("number", V), time: column("number", D.T), heading: column("angle", H),
+  /* speed: as drawn (the line's own speed on the ground, the hand's moves in it, as Live colours it); true_speed: the
+     person's, where the run's tracker put them */
+  const Vt = D.Vt && D.Vt.length === D.V.length ? D.Vt : D.V;
+  const cols = (V, H, S) => Object.freeze({ speed: column("number", V), true_speed: column("number", Vt), time: column("number", D.T), heading: column("angle", H),
     kind: column("name", D.K, D.kinds), cause: column("name", D.C, D.causes), flags: column("number", D.F), tone: column("number", S) });
-  const per = Object.freeze(D.cls && D.classes ? { camera: column("name", D.cam, D.cams), class: column("name", D.cls, D.classes) } : { camera: column("name", D.cam, D.cams) });
+  /* a path's camera, class, layer (a stacked camera's drawings, one a layer) and the pass it was drawn in (graph.py) */
+  const per = { camera: column("name", D.cam, D.cams) };
+  if (D.cls && D.classes) per.class = column("name", D.cls, D.classes);
+  if (D.lay && D.layers && D.lay.length === D.np) per.layer = column("name", D.lay, D.layers);
+  if (D.lpass && D.passes && D.lpass.length === D.np) per.pass = column("name", D.lpass, D.passes);
+  Object.freeze(per);
   const base = new Paths(D.P, D.start, cols(D.V, D.H, D.S), per);
   /* True paths: the same points where the run's tracker put them (graph.py Pt), their own speed and heading; the rest as drawn */
-  const Vt = D.Vt && D.Vt.length === D.V.length ? D.Vt : D.V;
   const truth = D.Pt && D.Pt.length === D.P.length ? new Paths(D.Pt, D.start, cols(Vt, headings(D.Pt, D.start), Vt === D.V ? D.S : toneOf(Vt)), per) : null;
   const ids = Array.from({ length: D.np }, (_, i) => i).sort((a, b) => D.cam[a] - D.cam[b] || a - b), same = ids.every((v, i) => v === i);
   const offsets = new Uint32Array(D.cams.length + 1);
@@ -62,7 +95,8 @@ export function passFromPage(D) {
   for (let c = 0; c < D.cams.length; c++) offsets[c + 1] += offsets[c];
   return { batch: same ? base : gather(base, ids), truth: truth && (same ? truth : gather(truth, ids)), offsets, cameras: D.cams, duration: D.duration,
     rigs: (D.grounds || []).filter((g) => g && g.camera).sort((a, b) => D.cams.indexOf(a.name) - D.cams.indexOf(b.name)),   // each camera as it was calibrated (graph.py pass_data)
-    grounds: (D.grounds || []).filter((g) => g && g.terrain).sort((a, b) => D.cams.indexOf(a.name) - D.cams.indexOf(b.name)), aerial: D.aerial, recording: D.recording, tracks: D.tracks };
+    grounds: (D.grounds || []).filter((g) => g && g.terrain).sort((a, b) => D.cams.indexOf(a.name) - D.cams.indexOf(b.name)), aerial: D.aerial, centre: D.centre,
+    recording: D.recording, tracks: D.tracks };
 }
 define({ id: "motus.pass", name: "Pass", nick: "Pass", tab: "motus", panel: "Source", form: "tree",
   inputs: [{ nick: "P", name: "Pass", type: "text", access: "tree", optional: true }],

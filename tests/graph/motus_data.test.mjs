@@ -200,3 +200,24 @@ test("Camera: each calibrated camera's plane, frustum and lens, where the page h
   none.load({ nodes: [node("c", "motus.camera")], wires: [] }); none.solve();
   assert.equal(none.output("c", "P"), null);
 });
+
+test("a stacked pass: each path's layer and the pass it was drawn in, and the person's true speed beside the drawn", () => {
+  const D = { ...page(), lay: Uint16Array.of(2, 0, 1), layers: ["South", "21:39 · South", "21:42 · North"], lpass: Uint16Array.of(1, 0, 1), passes: ["28 Nov 21:39", "28 Nov 21:42"],
+    Vt: new Float32Array(19).fill(0.8) };
+  setPass(passFromPage(D));
+  const s = new Solver();
+  s.load({ nodes: [pass, node("l", "motus.split_by", { B: { value: "layer" } }), node("p2", "motus.attribute", { N: { value: "pass" } }),
+    node("t", "motus.attribute", { N: { value: "true_speed" } }), node("s", "motus.attribute")],
+  wires: [wire("p", "D", "l", "C"), wire("p", "D", "p2", "C"), wire("p", "D", "t", "C"), wire("p", "D", "s", "C")] });
+  s.solve();
+  ok(s, "l"); ok(s, "p2"); ok(s, "t");
+  assert.deepEqual([...s.output("l", "V").values].sort(), ["21:39 · South", "21:42 · North", "South"]);
+  assert.deepEqual(s.output("p2", "V").rows().map((r) => r[1][0]), ["28 Nov 21:39", "28 Nov 21:42", "28 Nov 21:42"]);
+  assert.ok(s.output("t", "V").values.every((v) => Math.abs(v - 0.8) < 1e-6));
+  assert.deepEqual(s.output("s", "V").rows()[1], ["{1;0}", [2, 2, 2]]);              // speed stays as drawn
+  setPass(passFromPage(page()));                                                     // a pass without layers: no layer datum, nothing fails
+  const s2 = new Solver();
+  s2.load({ nodes: [pass, node("l", "motus.attribute", { N: { value: "layer" } })], wires: [wire("p", "D", "l", "C")] });
+  s2.solve();
+  assert.equal(s2.state("l").status, "error");
+});
