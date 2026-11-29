@@ -221,7 +221,9 @@ motus app                               # motus live from the start menu; phones
   - Frame: 16:9, 2.39, 3:2, 4:3, 1:1, 4:5, 9:16, A landscape / portrait, or custom. Size: 4K to 24K pixels, or
     A4–A0 at a dpi.
   - Looks: width and opacity of the drawn and the guessed lines, the guesses' colour, the moving dots, the cameras,
-    the video, the ground's and the context's brightness and width. Widths are pixels of the preview; a render
+    the video. The ground (aerial, contours, grid) and the context lines each have their opacity, width and fade
+    from the cameras (the vignette: full up to Fade at, gone at Gone at, in metres; the context also how much it
+    keeps 45 m up). Live's fade is one click back. Widths are pixels of the preview; a render
     keeps the look at any size.
   - Colour: speed stays the variable, remapped by range (m/s), log or linear, gamma, invert and gradient (motus,
     Viridis, Magma, Inferno, Plasma, Grey, or custom stops).

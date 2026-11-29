@@ -20,6 +20,7 @@
 import * as THREE from "three";
 import { setRampMap, RAMP_MAP, RAMP_DEFAULT, GRADIENTS } from "./projection.js";
 import { GUESS_RGB } from "./tracks.js";
+import { FADE, HEIGHT_FADE } from "./context.js";
 
 const KEY = "motus-photo-v1";
 const PANEL_W = 300, BAR_H = 44, MARGIN = 28;
@@ -38,6 +39,8 @@ const DEF = {
   drawnW: 1.15, drawnA: 1, guessOn: true, guessW: 1.15, guessA: 1, guessCol: "#ffffff", heads: true, headSize: 4,
   cams: true, camsW: 1, camsA: 1, video: false,
   groundB: 1, groundW: 1, ctxB: 1, ctxW: 1,
+  gFade0: null, gFade1: null,                     // the ground's fade from its camera (m); null: Live's (each camera's own)
+  cFade0: FADE[0], cFade1: FADE[1], cKeep: HEIGHT_FADE[2],   // the context's: from, to (m), kept 45 m up
   grad: "motus", stops: ["#3b1a6b", "#ff8a3d"], lo: 1, hi: 40, log: true, gamma: 1, invert: false,
   cam: null,                                      // the photo camera, kept for the site it was set on
 };
@@ -189,6 +192,12 @@ export function makePhoto(api) {
       g.majorCol.value.setScalar(hi * st.groundB);
       g.aerialGain.value = look.aerial * st.groundB;
       g.lineScale.value = st.groundW * kDev;
+      const f0 = liveFade(s);                     // the vignette: Live's, or the panel's (never past the ground's edge)
+      if (st.gFade0 == null) g.fade.value.copy(f0);
+      else {
+        const b = Math.min(Math.max(st.gFade1 ?? f0.y, 1), f0.y), a = Math.min(Math.max(0, st.gFade0), b - 0.5);
+        g.fade.value.set(a, b);
+      }
     }
     const p = api.past;
     p.solidMat.linewidth = st.drawnW * k; p.solidMat.opacity = st.drawnA;
@@ -196,7 +205,22 @@ export function makePhoto(api) {
     p.guessMat.visible = p.ghostGuess.visible = st.guessOn;
     p._ghosts();
     const cv = api.contextView();
-    if (cv) { cv.setBrightness(st.ctxB); cv.setWidth(st.ctxW * k); }
+    if (cv) { cv.setBrightness(st.ctxB); cv.setWidth(st.ctxW * k); cv.setFade(st.cFade0, st.cFade1, st.cKeep); }
+  }
+
+  /** The ground's fade the panel shows: the panel's, or Live's (the first camera's: each has its own). */
+  function groundFade() {
+    if (st.gFade0 != null) return [st.gFade0, st.gFade1];
+    const L = api.L(), s = L && [...L.spots, ...L.parked][0];
+    if (!s) return [FADE[0], FADE[1]];
+    const f = liveFade(s);
+    return [Math.round(f.x), Math.round(f.y)];
+  }
+
+  /** A spot's ground fade as Live has it (kept on its material the first time the mode changes it). */
+  function liveFade(s) {
+    const m = s.ground.material;
+    return (m.userData.liveFade ??= m.uniforms.fade.value.clone());
   }
 
   /** Live's own visibility and widths again (applyLook does the rest). */
@@ -207,10 +231,11 @@ export function makePhoto(api) {
       const t = s.tracks;
       for (const m of [t.guess.material, t.headMat, ...t.ghost.map((o) => o.material), ...s.cams.materials()]) m.visible = true;
       s.ground.material.uniforms.lineScale.value = 1;
+      s.ground.material.uniforms.fade.value.copy(liveFade(s));
     }
     api.past.guessMat.visible = api.past.ghostGuess.visible = true;
     const cv = api.contextView();
-    if (cv) { cv.setBrightness(1); cv.setWidth(1); }
+    if (cv) { cv.setBrightness(1); cv.setWidth(1); cv.setFade(); }
   }
 
   /** The dotted lines' dots for ppm pixels a metre at the target (the size on screen as Live's). */
@@ -567,8 +592,16 @@ export function makePhoto(api) {
         num("gamma", "Gamma", 0.1, 5, 0.01, "Below 1: more of the gradient's end; above 1: more of its start") +
         `<div class="row">${chk("invert", "Invert")}<div class="grow"></div><button class="btn sm" id="ph-col-reset" title="The colours as Live draws them: motus, log 1 to 40 m/s">Live's colours</button></div>`),
       sec("Ground", opts("ground", [["A", "Aerial"], ["B", "Contours"], ["C", "Grid"], ["D", "Context"], ["none", "Off"]]) +
-        num("groundB", "Bright", 0, 4, 0.01, "The ground's brightness (1: Live's)") + num("groundW", "Width", 0.25, 8, 0.05, "The contours' and the grid's lines (1: a pixel)") +
-        `<div data-show="ctx">${chk("ctxflat", "Context flat", "Only what lies on the ground")}${num("ctxB", "Bright", 0, 4, 0.01, "The context lines' brightness (1: Live's)")}${num("ctxW", "Width", 0.1, 8, 0.05, "The context lines' width (px)")}</div>`),
+        `<div data-show="gnd">${num("groundB", "Opacity", 0, 4, 0.01, "The ground's opacity (1: Live's; above 1 brighter). On black, and in a transparent render's alpha, its brightness is its opacity")}` +
+        `<div data-show="gline">${num("groundW", "Width", 0.25, 8, 0.05, "The contours' and the grid's lines (1: a pixel)")}</div>` +
+        num("gFade0", "Fade at", 0, 1000, 1, "Vignette: the ground full up to this far from its camera, then fading (m)") +
+        num("gFade1", "Gone at", 1, 1000, 1, "Vignette: gone this far from its camera (m; at most the ground's edge)") +
+        `<div class="row"><p class="hint grow" id="ph-gfade"></p><button class="btn sm" data-fade-reset title="The ground's fade as Live has it (each camera's own)">Live's fade</button></div></div>` +
+        `<div data-show="ctx">${chk("ctxflat", "Context flat", "Only what lies on the ground")}${num("ctxB", "Opacity", 0, 4, 0.01, "The context lines' opacity (1: Live's; above 1 brighter). On black, and in a transparent render's alpha, their brightness is their opacity")}${num("ctxW", "Width", 0.1, 8, 0.05, "The context lines' width (px)")}` +
+        num("cFade0", "Fade at", 0, 2000, 1, "Vignette: the context lines full up to this far from the nearest camera, then fading (m; Live's 90)") +
+        num("cFade1", "Gone at", 1, 2000, 1, "Vignette: gone this far from the nearest camera (m; Live's 240)") +
+        num("cKeep", "Up high", 0, 1, 0.01, "How much of their brightness the lines keep 45 m up (1: none lost with height; Live's 0.55)") +
+        `<div class="row"><div class="grow"></div><button class="btn sm" data-fade-reset title="The context's fade as Live has it">Live's fade</button></div></div>`),
       sec("Render", opts("bg", [["black", "Black"], ["transparent", "Transparent", "Alpha from brightness: over black it is the black render exactly"]]) +
         `<label class="pslider wide" title="The file's name (runs/_photos/<day>/); empty: site, view and time"><span class="label">Name</span><input type="text" class="ptext" id="ph-name" placeholder="site_view_time" spellcheck="false"></label>` +
         `<button class="btn" id="ph-render" title="Render the frame at the output's size into runs/_photos/">Render PNG</button><p class="hint ph-say" id="ph-say"></p>`),
@@ -599,6 +632,18 @@ export function makePhoto(api) {
       else if (k === "el") V.el = v;
       else if (k === "worldH") V.worldH = Math.max(0.5, v);
       else if (k === "ctxflat") api.setContextFlat(v);
+      else if (k === "gFade0" || k === "gFade1") {
+        const f = groundFade();
+        if (st.gFade0 == null) { st.gFade0 = f[0]; st.gFade1 = f[1]; }
+        st[k] = v;
+        if (k === "gFade0" && st.gFade1 <= v) st.gFade1 = v + 1;
+        if (k === "gFade1" && st.gFade0 >= v) st.gFade0 = Math.max(0, v - 1);
+      }
+      else if (k === "cFade0" || k === "cFade1") {
+        st[k] = v;
+        if (k === "cFade0" && st.cFade1 <= v) st.cFade1 = v + 1;
+        if (k === "cFade1" && st.cFade0 >= v) st.cFade0 = Math.max(0, v - 1);
+      }
       else st[k] = v;
       if (["lo", "hi", "gamma", "invert", "guessCol"].includes(k)) colours(true);
       sync(el);
@@ -612,6 +657,11 @@ export function makePhoto(api) {
     $("#ph-fit").onclick = () => fit();
     $("#ph-live").onclick = () => { fromLive(); sync(); };
     $("#ph-render").onclick = () => renderOut();
+    for (const b of panel.querySelectorAll("[data-fade-reset]")) b.onclick = () => {
+      if (api.S.ground === "D") Object.assign(st, { cFade0: FADE[0], cFade1: FADE[1], cKeep: HEIGHT_FADE[2] });
+      else Object.assign(st, { gFade0: null, gFade1: null });
+      sync();
+    };
     $("#ph-col-reset").onclick = () => { Object.assign(st, { grad: "motus", lo: 1, hi: 40, log: true, gamma: 1, invert: false }); colours(true); sync(); };
     stopsUi();
   }
@@ -647,7 +697,8 @@ export function makePhoto(api) {
   /** The panel shows the settings (not the field being typed in: from). */
   function sync(from) {
     if (!built) return;
-    const vals = { ...st, az: azNow(), el: elNow(), worldH: V.worldH };
+    const gf = groundFade();
+    const vals = { ...st, az: azNow(), el: elNow(), worldH: V.worldH, gFade0: gf[0], gFade1: gf[1] };
     for (const el of panel.querySelectorAll("[data-k]")) {
       const k = el.dataset.k;
       if (el === from && el.type === "number") continue;
@@ -662,9 +713,11 @@ export function makePhoto(api) {
     pressed("longpre", String(st.long)); pressed("grad", st.grad); pressed("scale", st.log ? "log" : "lin"); pressed("bg", st.bg);
     pressed("ground", api.S.ground); pressed("axopre", Math.abs(V.el - ISO) < 0.01 ? "iso" : String(Math.round(V.el * 100) / 100));
     const show = { elev: st.view === "elev", axo: st.view === "axo", persp: st.view === "persp", ortho: ortho(), custom: st.aspect === "custom",
-                   long: st.size === "long", paper: st.size === "paper", gcustom: st.grad === "custom", ctx: api.S.ground === "D" };
+                   long: st.size === "long", paper: st.size === "paper", gcustom: st.grad === "custom", ctx: api.S.ground === "D",
+                   gnd: ["A", "B", "C"].includes(api.S.ground), gline: api.S.ground === "B" || api.S.ground === "C" };
     for (const el of panel.querySelectorAll("[data-show]")) el.hidden = !show[el.dataset.show];
     for (const el of panel.querySelectorAll('[data-k="el"]')) el.disabled = st.view === "plan" || st.view === "elev";
+    $("#ph-gfade").textContent = st.gFade0 == null ? "Live's: each camera's own" : "the same for every camera";
     const nm = $("#ph-name");
     if (document.activeElement !== nm) nm.value = st.name;
     drawRamp();

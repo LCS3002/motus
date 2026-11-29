@@ -210,3 +210,19 @@ def test_the_window_does_not_watch_the_pages_requests():
     assert "def loaded():\n            from . import desktop_frame\n\n            unwatch_requests()" in src
     js = (ROOT / "groundtrack" / "desktop_web" / "live" / "photo.js").read_text(encoding="utf-8")
     assert "const BAND = 8 * 1024 * 1024;" in js and "ctl.abort(), 60000" in js and "y=${y + h - r1}" in js
+
+
+def test_the_ground_and_the_context_fade_as_the_panel_says():
+    """29 Nov, the user: adjust the vignette and the opacity of the context or the heightfields, whichever is shown.
+    The photo mode sets each ground's fade (from its camera; the panel's metres the same for every camera, never past
+    the ground's edge) and the context lines' (from, to, kept 45 m up); leaving puts Live's back."""
+    js = (ROOT / "groundtrack" / "desktop_web" / "live" / "photo.js").read_text(encoding="utf-8")
+    ctx = (ROOT / "groundtrack" / "desktop_web" / "live" / "context.js").read_text(encoding="utf-8")
+    for k in ("gFade0", "gFade1", "cFade0", "cFade1", "cKeep"):
+        assert f'num("{k}"' in js
+    assert "gFade0: null, gFade1: null," in js and "cFade0: FADE[0], cFade1: FADE[1], cKeep: HEIGHT_FADE[2]" in js
+    assert "cv.setFade(st.cFade0, st.cFade1, st.cKeep)" in js and "cv.setFade(); }" in js
+    assert "s.ground.material.uniforms.fade.value.copy(liveFade(s));" in js
+    assert 'gnd: ["A", "B", "C"].includes(api.S.ground)' in js
+    assert "export const FADE = [90, 240];" in ctx and "smooth(this.fade[0], this.fade[1], Math.sqrt(d))" in ctx
+    assert "1 - (1 - this.keep) * smooth(HEIGHT_FADE[0], HEIGHT_FADE[1], P[j + 2])" in ctx

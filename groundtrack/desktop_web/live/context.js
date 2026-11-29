@@ -15,8 +15,8 @@ import { lineMaterial } from "./lines.js";
 import { GROUND_LOOK } from "./scene.js";
 
 const BUILT = new Set([1, 2, 4]);         // roofs, uprights, points: the lighter grey
-const FADE = [90, 240];                   // full up to 90 m from the nearest camera, gone at 240 m
-const HEIGHT_FADE = [0, 45, 0.55];        // and down to 55 % by 45 m up
+export const FADE = [90, 240];            // full up to 90 m from the nearest camera, gone at 240 m
+export const HEIGHT_FADE = [0, 45, 0.55]; // and down to 55 % by 45 m up (the photo mode can set all three)
 
 /** context.bin -> {positions (2n vertices x 3), kinds (n), n}. */
 export function parseContext(buf, n) {
@@ -46,6 +46,7 @@ export class ContextView {
     this.lines.frustumCulled = false;
     this.lines.name = "context";
     this.look = "laptop"; this.flat = false; this.bright = 1; this.cams = [];
+    this.fade = FADE.slice(); this.keep = HEIGHT_FADE[2];
     this._recolour();
   }
 
@@ -59,6 +60,15 @@ export class ContextView {
   /** The photo mode: brightness (1: as the contours) and width (px; 1 as drawn). */
   setBrightness(b) { if (b !== this.bright) { this.bright = b; this._recolour(); } }
   setWidth(px) { this.material.linewidth = px; }
+
+  /** The photo mode (29 Nov, the user: "adjust the vignette"): the fade from the cameras, full up to from (m), gone at
+      to, and the brightness kept 45 m up (1: none lost with height). No arguments: Live's. */
+  setFade(from = FADE[0], to = FADE[1], keep = HEIGHT_FADE[2]) {
+    from = Math.max(0, from); to = Math.max(to, from + 0.01); keep = Math.min(1, Math.max(0, keep));
+    if (from === this.fade[0] && to === this.fade[1] && keep === this.keep) return;
+    this.fade = [from, to]; this.keep = keep;
+    this._recolour();
+  }
 
   /** The cameras the lines fade from (scene coordinates). */
   setCameras(points) {
@@ -82,8 +92,8 @@ export class ContextView {
         if (base > 0) {
           let d = cams.length ? 1e18 : 0;
           for (const c of cams) { const dx = P[j] - c[0], dy = P[j + 1] - c[1]; d = Math.min(d, dx * dx + dy * dy); }
-          k = base * (1 - smooth(FADE[0], FADE[1], Math.sqrt(d)));
-          k *= 1 - (1 - HEIGHT_FADE[2]) * smooth(HEIGHT_FADE[0], HEIGHT_FADE[1], P[j + 2]);
+          k = base * (1 - smooth(this.fade[0], this.fade[1], Math.sqrt(d)));
+          k *= 1 - (1 - this.keep) * smooth(HEIGHT_FADE[0], HEIGHT_FADE[1], P[j + 2]);
         }
         C[j] = C[j + 1] = C[j + 2] = k;
       }
