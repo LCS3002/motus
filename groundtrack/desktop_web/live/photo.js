@@ -54,6 +54,9 @@ export function makePhoto(api) {
   const oc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.5, 12000);
   const V = { target: new THREE.Vector3(), az: 0, el: 35, dist: 100, worldH: 100, plan: 0 };   // the photo camera
   let active = false, built = false, saved = null, busy = false, drag = null, rect = { x: 0, y: 0, w: 1, h: 1 };
+  // Walk (the user, 29 Nov: "give me a WASD walking mode"): the view first person, its pivot at the eye (G)
+  let walk = false, walkT = 0;
+  const held = new Set();
   const $ = (s) => document.querySelector(s);
   const panel = $("#photo-panel"), frameEl = $("#photo-frame");
 
@@ -308,6 +311,7 @@ export function makePhoto(api) {
 
   // ------------------------------------------------------------------------------------------------ the preview
   function render() {
+    walkStep();
     layout();
     const el = renderer.domElement, Wc = el.clientWidth, Hc = el.clientHeight;
     style(1, 1);
@@ -494,7 +498,7 @@ export function makePhoto(api) {
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     drag.x = e.clientX; drag.y = e.clientY;
     if (drag.kind === "pan") {
-      const c = cam(rect.w / rect.h), m = mpp();
+      const c = cam(rect.w / rect.h), m = walk ? 0.03 : mpp();
       const right = new THREE.Vector3().setFromMatrixColumn(c.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(c.matrixWorld, 1);
       V.target.addScaledVector(right, -dx * m).addScaledVector(up, dy * m);
     } else if (st.view === "plan") V.plan = (V.plan - dx * 0.3 + 360) % 360;
@@ -516,14 +520,54 @@ export function makePhoto(api) {
       const right = new THREE.Vector3().setFromMatrixColumn(c.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(c.matrixWorld, 1);
       V.target.addScaledVector(right, u * m * (1 - f)).addScaledVector(up, v * m * (1 - f));
       V.worldH = Math.max(0.5, Math.min(20000, V.worldH * f));
-    } else V.dist = Math.max(0.5, Math.min(20000, V.dist * f));
+    } else if (walk) V.target.addScaledVector(dirOf(V.az, V.el), -e.deltaY * 0.01 * (e.shiftKey ? 4 : 1));   // a step along the view
+    else V.dist = Math.max(0.5, Math.min(20000, V.dist * f));
     sync(true);
+    if (walk) save();
   }
   window.addEventListener("pointerdown", (e) => { if (active) onDown(e); }, true);
   window.addEventListener("pointermove", (e) => { if (active) onMove(e); }, true);
   window.addEventListener("pointerup", (e) => { if (active) onUp(e); }, true);
   window.addEventListener("contextmenu", (e) => { if (active && overView(e)) e.preventDefault(); }, true);
   window.addEventListener("wheel", (e) => { if (active) onWheel(e); }, { capture: true, passive: false });
+  window.addEventListener("keyup", (e) => {
+    const had = held.size;
+    held.delete(e.code);
+    if (e.key === "Shift") held.delete("Shift");
+    if (active && walk && had && !held.size) save();
+  }, true);
+  window.addEventListener("blur", () => held.clear());
+
+  /** Walk on / off. On: the pivot comes to the eye (0.3 m ahead), the camera where it is; off: the pivot 20 m ahead. */
+  function setWalk(on) {
+    if (!active) return;
+    if (on && st.view !== "persp") setView("persp");
+    const d = dirOf(V.az, V.el), C = V.target.clone().addScaledVector(d, -V.dist);
+    walk = !!on; held.clear();
+    V.dist = walk ? 0.3 : 20;
+    V.target.copy(C).addScaledVector(d, V.dist);
+    const b = $("#ph-walk");
+    if (b) b.setAttribute("aria-pressed", String(walk));
+    const h = $("#ph-walk-hint");
+    if (h) h.hidden = !walk;
+    sync(); save();
+  }
+
+  /** Each frame while walking: W A S D along the ground, Q / E down / up, Shift faster (4 m/s, 16). */
+  function walkStep() {
+    const now = performance.now(), dt = Math.min(0.1, (now - (walkT || now)) / 1000);
+    walkT = now;
+    if (!walk || !held.size || busy) return;
+    const fw = dirOf(V.az, 0), rt = dirOf(V.az + 90, 0), m = new THREE.Vector3();
+    if (held.has("KeyW")) m.add(fw);
+    if (held.has("KeyS")) m.sub(fw);
+    if (held.has("KeyD")) m.add(rt);
+    if (held.has("KeyA")) m.sub(rt);
+    if (held.has("KeyE")) m.z += 0.6;
+    if (held.has("KeyQ")) m.z -= 0.6;
+    if (m.lengthSq() < 1e-9) return;
+    V.target.addScaledVector(m, (held.has("Shift") ? 16 : 4) * dt);
+  }
 
   /** Live's keys while the mode is on (live.js hands them here). */
   function key(e) {
@@ -531,6 +575,9 @@ export function makePhoto(api) {
     if (busy) { e.preventDefault(); return; }         // rendering: nothing changes mid-way
     if (e.key === "Escape") { if (typing) t.blur(); else leave(); e.preventDefault(); return; }
     if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "Shift") held.add("Shift");
+    if (walk && /^Key[WASDQE]$/.test(e.code)) { held.add(e.code); e.preventDefault(); return; }
+    if (e.key === "g" || e.key === "G") { setWalk(!walk); e.preventDefault(); return; }
     const views = { 1: "plan", 2: "axo", 3: "elev", 4: "persp" };
     if (views[e.key]) { setView(views[e.key]); e.preventDefault(); }
     else if (e.key === "f" || e.key === "F") { fit(); e.preventDefault(); }
@@ -539,6 +586,7 @@ export function makePhoto(api) {
 
   function setView(v) {
     if (v === st.view) return;
+    if (walk && v !== "persp") { walk = false; held.clear(); V.dist = 20; const b = $("#ph-walk"); if (b) b.setAttribute("aria-pressed", "false"); const h = $("#ph-walk-hint"); if (h) h.hidden = true; }
     const h = viewH(), was = ortho();
     st.view = v;
     if (ortho() && !was) V.worldH = h;                                  // the same size of view
@@ -567,7 +615,8 @@ export function makePhoto(api) {
         `<div data-show="persp">${num("fov", "FOV", 5, 120, 0.1, "The field of view: degrees, top to bottom of the frame")}<p class="hint" id="ph-lens"></p></div>` +
         `<div data-show="ortho">${num("worldH", "Height", 1, 2000, 0.1, "The frame's height in metres")}` +
         `<label class="pslider" title="The scale on the output at its dpi; type one to set it"><span class="label">Scale</span><span class="ph-one">1 :</span><input type="number" class="pnum" id="ph-scale" min="1" step="1"></label></div>` +
-        `<div class="row"><button class="btn sm" id="ph-fit" title="Frame what is drawn (F)">Fit <span class="key">F</span></button><button class="btn sm" id="ph-live" title="Where Live's view looked from">Live's view</button><div class="grow"></div>${chk("guides", "Thirds", "Thirds and the centre over the frame (not rendered)")}</div>`),
+        `<div class="row"><button class="btn sm" id="ph-fit" title="Frame what is drawn (F)">Fit <span class="key">F</span></button><button class="btn sm" id="ph-live" title="Where Live's view looked from">Live's view</button><div class="grow"></div>${chk("guides", "Thirds", "Thirds and the centre over the frame (not rendered)")}</div>` +
+        `<div class="row"><button class="btn sm" id="ph-walk" aria-pressed="false" title="Walk: the view first person (G)">Walk <span class="key">G</span></button><p class="hint grow" id="ph-walk-hint" hidden>W A S D · Q / E down / up · Shift faster · drag looks · wheel steps</p></div>`),
       sec("Frame", opts("aspect", [["16:9", "16:9"], ["2.39:1", "2.39"], ["3:2", "3:2"], ["4:3", "4:3"], ["1:1", "1:1"], ["4:5", "4:5"], ["9:16", "9:16"]]) +
         opts("aspect", [["A land", "A ↔", "A paper, landscape (√2)"], ["A port", "A ↕", "A paper, portrait"], ["custom", "Custom"]]) +
         `<div data-show="custom">${num("customW", "W", 0.1, 10, 0.01, "Width")}${num("customH", "H", 0.1, 10, 0.01, "Height")}</div>` +
@@ -655,6 +704,7 @@ export function makePhoto(api) {
     $("#ph-name").addEventListener("input", (e) => { st.name = e.target.value; save(); });
     $("#ph-leave").onclick = () => leave();
     $("#ph-fit").onclick = () => fit();
+    $("#ph-walk").onclick = () => setWalk(!walk);
     $("#ph-live").onclick = () => { fromLive(); sync(); };
     $("#ph-render").onclick = () => renderOut();
     for (const b of panel.querySelectorAll("[data-fade-reset]")) b.onclick = () => {

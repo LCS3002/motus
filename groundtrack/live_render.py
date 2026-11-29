@@ -47,14 +47,14 @@ def probe_frames(path: Path) -> dict:
             "seconds": float((d.get("format") or {}).get("duration") or 0)}
 
 
-def encode(frames_dir: Path, fps: int, out: Path) -> None:
-    """%06d.png at fps -> H.264 MP4 (every frame once, in order)."""
+def encode(frames_dir: Path, fps: int, out: Path, vf: str | None = None) -> None:
+    """%06d.png at fps -> H.264 MP4 (every frame once, in order); vf: an ffmpeg filter (the film's letterbox)."""
     if not shutil.which("ffmpeg"):
         raise RuntimeError("ffmpeg is not on PATH (needed to render a pass)")
     tmp = out.with_name(out.stem + ".part.mp4")
     r = subprocess.run(
         ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-framerate", str(fps), "-start_number", "0",
-         "-i", str(frames_dir / "%06d.png"), "-c:v", "libx264", "-preset", "medium", "-crf", "16",
+         "-i", str(frames_dir / "%06d.png"), *(["-vf", vf] if vf else []), "-c:v", "libx264", "-preset", "medium", "-crf", "16",
          "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(tmp)],
         capture_output=True, text=True, check=False)
     if r.returncode != 0:
@@ -98,6 +98,29 @@ class Renders:
                                  "frames": frames, "view": view, "dir": d, "got": set()}
         return {"token": token, "frames": frames, "dir": str(d)}
 
+    def begin_film(self, out: Path, fps: int, width: int, height: int, frames: int, box: tuple[int, int] | None = None) -> dict:
+        """A film (live/film.js): frames as a pass's render, encoded into `out` (an .mp4), letterboxed into box (w, h),
+        e.g. 2.39:1 frames into 1920 x 1080 for a monitor."""
+        fps, width, height, frames = int(fps), int(width), int(height), int(frames)
+        if not (1 <= fps <= 120 and 16 <= width <= 7680 and 16 <= height <= 4320 and 1 <= frames <= MAX_FRAMES):
+            raise ValueError(f"fps 1-120, size 16-7680 x 16-4320, frames 1-{MAX_FRAMES}")
+        if width % 2 or height % 2:
+            raise ValueError("width and height must be even (yuv420p)")
+        vf = None
+        if box:
+            bw, bh = int(box[0]), int(box[1])
+            if bw < width or bh < height or bw % 2 or bh % 2:
+                raise ValueError("the letterbox must be even and hold the frame")
+            vf = f"pad={bw}:{bh}:{(bw - width) // 2}:{(bh - height) // 2}:black"
+        out = Path(out)
+        token = secrets.token_hex(8)
+        d = out.parent / f".frames-{out.stem}-{token}"
+        d.mkdir(parents=True, exist_ok=False)
+        with self._lock:
+            self._jobs[token] = {"run": out.parent, "id": out.stem, "fps": fps, "width": width, "height": height,
+                                 "frames": frames, "view": "film", "dir": d, "got": set(), "out": out, "vf": vf}
+        return {"token": token, "frames": frames, "dir": str(d), "path": str(out)}
+
     def _job(self, token: str) -> dict:
         with self._lock:
             j = self._jobs.get(str(token))
@@ -129,8 +152,8 @@ class Renders:
         missing = sorted(set(range(j["frames"])) - j["got"])
         if missing:
             raise ValueError(f"{len(missing)} frames missing (first {missing[0]})")
-        out = renders_dir(j["run"]) / f"{j['id']}_{j['view']}.mp4"
-        encode(j["dir"], j["fps"], out)
+        out = j.get("out") or renders_dir(j["run"]) / f"{j['id']}_{j['view']}.mp4"
+        encode(j["dir"], j["fps"], out, j.get("vf"))
         info = probe_frames(out)
         if info["frames"] != j["frames"]:
             raise RuntimeError(f"{out.name}: {info['frames']} frames, {j['frames']} rendered")

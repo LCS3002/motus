@@ -535,8 +535,59 @@ class DesktopApp(App):
         d = json.loads(f.read_text(encoding="utf-8"))
         run = (self.root / d["run"]).resolve()
         m = self.live_pass(str(run), d["id"])
+        lay = f.parent / "layers.json"            # each layer's source pass and clock window (the film mode replays them)
+        layer_list = (json.loads(lay.read_text(encoding="utf-8")).get("layers") or []) if lay.is_file() else []
         return {**d, "run_path": str(run), "site": d.get("site") or m.get("site"), "layers": len(m.get("cameras") or []),
-                "cameras": sorted({c["name"] for c in m.get("cameras") or []})}
+                "cameras": sorted({c["name"] for c in m.get("cameras") or []}), "layer_list": layer_list}
+
+    # the film mode (film.js; 29 Nov, the user: "film as an extra mode copying what you need from photo"): its films
+    FILMS = Path("runs") / "_film"
+
+    def live_film(self, body: dict) -> dict:
+        """The film mode's films, runs/_film/<name>.json: {action: "list"} -> {films}; {action: "load", name} -> {film}
+        (None when there is none); {action: "save", name, film} -> {path} (the one before kept in runs/_film/_prev/).
+        {action: "opening", run, f0, f1} -> the opening's footage (live_film.py; made once, ~1 min).
+        {action: "render", name, draft, fps, width, height, frames, box} -> a render token (frames to /api/live/render/frame,
+        then /api/live/render finish): runs/_film/renders/<name>_<draft|full>_<time>.mp4."""
+        import re
+
+        d = self.root / self.FILMS
+        act = body.get("action")
+        if act == "list":
+            return {"films": sorted(p.stem for p in d.glob("*.json"))}
+        if act == "opening":
+            from .live_film import opening_footage
+
+            run = Path(self.check_file(str(Path(body["run"]) / "live" / "video.mp4"))).parents[1]
+            return opening_footage(self.root, run, int(body.get("f0", 0)), int(body.get("f1", 177)))
+        if act == "render":
+            stamp = time.strftime("%Y%m%d-%H%M%S")
+            name = str(body.get("name") or "film")
+            if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name):
+                raise ValueError("a film's name: letters, digits, _ and - (at most 64)")
+            out = d / "renders" / f"{name}_{'draft' if body.get('draft') else 'full'}_{stamp}.mp4"
+            box = body.get("box")
+            return self.renders().begin_film(out, body.get("fps", 30), body.get("width", 1920), body.get("height", 804),
+                                             body.get("frames", 0), tuple(box) if box else None)
+        name = str(body.get("name") or "")
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name):
+            raise ValueError("a film's name: letters, digits, _ and - (at most 64)")
+        f = d / f"{name}.json"
+        if act == "load":
+            return {"film": json.loads(f.read_text(encoding="utf-8")) if f.is_file() else None}
+        if act == "save":
+            film = body.get("film")
+            if not isinstance(film, dict):
+                raise ValueError("no film to save")
+            d.mkdir(parents=True, exist_ok=True)
+            if f.is_file():
+                (d / "_prev").mkdir(exist_ok=True)
+                os.replace(f, d / "_prev" / f.name)
+            tmp = f.with_suffix(".tmp")
+            tmp.write_text(json.dumps(film, indent=1), encoding="utf-8")
+            os.replace(tmp, f)
+            return {"path": str(f)}
+        raise ValueError(f"the film store: no action {act!r}")
 
     def _is_final(self, run: Path, pass_id: str) -> bool:
         try:
@@ -825,6 +876,7 @@ def make_desktop_handler(app: DesktopApp, port: int):
         "/api/live/render": app.live_render, "/api/live/export": app.live_export,
         "/api/live/cloud": app.live_cloud,
         "/api/live/photo": app.live_photo, "/api/live/photo/tile": None,   # the photo mode: begin / end, tiles (binary)
+        "/api/live/film": app.live_film,                                 # the film mode: its films (runs/_film/)
         "/api/graph/definition/save": app.graph_definition_save,       # Nodes: a definition, runs/_graphs/ only
         "/api/graph/definition/rename": app.graph_definition_rename,
         "/api/graph/out/video/begin": app.graph_video_begin, "/api/graph/out/video/end": app.graph_video_end,
@@ -922,6 +974,10 @@ def make_desktop_handler(app: DesktopApp, port: int):
                     self._json(app.live_pass(q["run"], q["id"]))
                 elif u.path == "/api/live/final":
                     self._json(app.live_final())
+                elif u.path == "/api/live/film/asset":                  # the film mode's opening footage (live_film.py)
+                    from .live_film import asset_path
+
+                    self._file(asset_path(app.root, q["name"]), 0, False)
                 elif u.path == "/live/passdata":
                     self._file(app.live_pass_file(q["run"], q["id"], q["file"]), 0, False)
                 elif u.path == "/api/live/rules":

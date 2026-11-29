@@ -38,6 +38,7 @@
     <button data-view="4" title="From the virtual camera (4)">4 Virtual</button>
   </div>
   <button class="bar-btn" id="photo-btn" aria-pressed="false" title="Photo mode: plan, axonometric, elevations and perspective, the looks and the colours set exactly, renders up to 32768 px (R)">Photo <span class="key">R</span></button>
+  <button class="bar-btn" id="film-btn" aria-pressed="false" title="Film mode: the final piece's making as a film, the layers drawn again in the order they were drawn, the camera keyed on a timeline (only on the final piece: Final in the start menu)">Film</button>
   <button class="bar-btn" id="whole-scene" title="The view flies back out to frame every camera of the collage, in the plan or the perspective (W; Solo off)">Whole scene <span class="key">W</span></button>
   <button class="icon-btn" id="fs-btn" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>
   <button class="icon-btn" id="panel-btn" title="Panel (P)" aria-label="Panel" aria-pressed="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1"><rect x="2.5" y="2.5" width="11" height="11"/><path d="M10 2.5v11"/></svg></button>
@@ -261,6 +262,10 @@
 <!-- the photo mode (photo.js): its panel and the frame of what is rendered -->
 <aside class="panel photo-panel" id="photo-panel" hidden aria-label="Photo mode"></aside>
 <div class="photo-frame" id="photo-frame" hidden></div>
+<!-- the film mode (film.js): its panel, the frame of the film and its timeline -->
+<aside class="panel photo-panel film-panel" id="film-panel" hidden aria-label="Film mode"></aside>
+<div class="photo-frame film-frame" id="film-frame" hidden></div>
+<div class="film-tl" id="film-tl" hidden></div>
 <!-- the phones (31 Oct; was the panel's Players): a button bottom left, its popup the QR code -->
 <button class="phones-btn" id="phones-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="phone"
         title="Phones: the QR code a phone scans to join, who holds which camera, a new code"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><rect x="4.5" y="1.5" width="7" height="13" rx="1"/><path d="M7 12.5h2"/></svg><span class="label">Phones</span><span class="num" id="phones-n">0</span></button>

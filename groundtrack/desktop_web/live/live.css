@@ -357,6 +357,24 @@ select option { background: var(--bg); color: var(--fg); }
   radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.3) 0 1.5px, transparent 2px); }
 .bar-btn[aria-pressed="true"] { color: var(--fg); }
 .photo-hold { position: fixed; inset: 0; z-index: 2; background: #0c0c0e; }
+/* The film mode (film.js): as the photo mode, a timeline under the frame. */
+.film-on .panel:not(.film-panel), .film-on .hud, .film-on .timeline, .film-on .phones-btn, .film-on .phone-pop,
+.film-on .players, .film-on .labels, .film-on .pmenu, .film-on #views, .film-on #whole-scene, .film-on #panel-btn,
+.film-on #fs-btn, .film-on #photo-btn { display: none !important; }
+.film-on .bar { transform: none; }
+.film-tl { position: fixed; z-index: 3; }
+.film-tl canvas { display: block; cursor: pointer; }
+.film-tl .fm-time { margin-top: 6px; font: var(--t-mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.film-tl .fm-time.bad, .film-panel .bad { color: var(--warn); }
+.fm-keys { display: flex; flex-direction: column; gap: 1px; max-height: 180px; overflow-y: auto; margin: 6px 0 2px; }
+.fm-krow { display: flex; gap: 8px; align-items: center; height: 20px; padding: 0 5px; border: 0; background: none; text-align: left;
+           font: var(--t-mono); color: var(--muted); cursor: pointer; }
+.fm-krow span:first-child { width: 56px; color: var(--fg-2); }
+.fm-krow b { margin-left: auto; font-weight: normal; color: var(--warn); }
+.fm-krow:hover, .fm-krow.on { color: var(--fg); background: rgb(255 255 255 / 0.06); }
+.fm-parts { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
+.pslider.fm-part { grid-template-columns: 1fr auto 58px; }
+.pslider.fm-part .label { text-transform: none; letter-spacing: 0; color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .photo-hold canvas { position: fixed; }
 .photo-hold .ph-bar { position: fixed; height: 2px; background: var(--line); }
 .photo-hold .ph-bar i { display: block; height: 100%; width: 0; background: var(--fg); transition: width 0.3s; }

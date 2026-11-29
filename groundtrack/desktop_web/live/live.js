@@ -73,6 +73,7 @@ import { prepareScene, spaceMatrix } from "./projection.js";
 import { createProjectionPool, defaultWorkers } from "./projection_worker.js";
 import { makeGround, makeCameras, makeDragGrid, GROUND_LOOK } from "./scene.js";
 import { makePhoto } from "./photo.js";
+import { makeFilm } from "./film.js";
 import { parseTracks, appendTracks, TrackView, Past, BIRD } from "./tracks.js";
 import { Timeline, fmtTime } from "./timeline.js";
 import { Section } from "./section.js";
@@ -195,6 +196,27 @@ const photo = makePhoto({
   setContextFlat: (on) => { S.contextFlat = !!on; syncContext(); },
   restore: () => { applyLook(); resize(); },
   resize: () => resize(),
+});
+
+/* The film mode (film.js; 29 Nov): the final piece's making as a film, a page of its own (/live?final=1&film=1). */
+const FILM_PAGE = params.get("film") === "1" && params.get("final") === "1";
+const film = makeFilm({
+  renderer, scene3, past, postJson, fetchOk, fetchRecording,
+  get S() { return S; },
+  L: () => L,
+  mouse: () => mouse,
+  orbit,
+  look: () => LOOKS[S.look],
+  groundLook: () => GROUND_LOOK[S.look] || GROUND_LOOK.laptop,
+  contextView: () => (L && L.context && L.context.view) || null,
+  pause: () => { if (timeline.playing) timeline.pause(); },
+  camOf: (n) => spotOf(n) || parkedOf(n),
+  applyLook: (k) => applyLook(k),
+  setGround: (v) => { S.ground = v; applyLook(); syncPanel(); publishState(); },
+  setContextFlat: (on) => { S.contextFlat = !!on; syncContext(); },
+  filmPage: FILM_PAGE,
+  openFilmPage: () => leaveTo("/live?final=1&film=1"),
+  leave: () => { location.href = "/live?final=1"; },
 });
 
 /** What the photo mode's Fit frames: the drawn layers in the view (their boxes' corners), the cameras; with
@@ -3150,6 +3172,7 @@ function bindPanel() {
   $("#cm-video").onclick = () => { const s = selSpot(); if (s) toggleBox(s); };
   $("#whole-scene").onclick = () => wholeScene();
   $("#photo-btn").onclick = () => photo.toggle();
+  $("#film-btn").onclick = () => film.toggle();
   $("#cm-clear").onclick = () => { const s = selSpot(); if (s) clearCamera(s.name); };
   $("#cm-smooth").onchange = (e) => { const s = selSpot(); if (s) setSmooth(e.target.checked, s); else syncCamSel(); };
   for (const k of Object.keys(POPS)) $(POPS[k][1]).onclick = () => togglePop(k);
@@ -3305,6 +3328,7 @@ window.addEventListener("pointermove", (e) => { $("#bar").classList.toggle("peek
 // ---------------------------------------------------------------------------- keys
 window.addEventListener("keydown", (e) => {
   if (photo.active) { photo.key(e); return; }      // the photo mode's keys only (1 to 4, F, R, Esc)
+  if (film.active || FILM_PAGE) { if (film.active) film.key(e); return; }   // the film mode's keys only
   const t = e.target;
   if (t && (t.tagName === "INPUT" && t.type !== "range" && t.type !== "checkbox" || t.tagName === "SELECT" || t.tagName === "TEXTAREA")) return;
   if (e.ctrlKey || e.metaKey) return;
@@ -3539,6 +3563,11 @@ function frame(now) {
   if (R && R.mode === "render") return;            // renderPass draws the frames
   if (SHEET && SHEET.busy) return;                 // sheetView draws its one frame
   if (photo.busy) return;                          // the photo mode renders its tiles
+  if (FILM_PAGE) {                                 // the film mode: its clock, its camera; Live's own play stands still
+    if (film.active) { film.tick(dt); film.render(); }
+    else renderer.render(scene3, camera);
+    return;
+  }
   const w0 = performance.now();
   if (mouse) mouse.tick(dt);
   if (bench.on) bench.drive(now);
@@ -3954,11 +3983,12 @@ async function devPlayers(words) {
   publishState();
   startHub();
   if (L && final) await openFinal(final);
+  if (L && final && FILM_PAGE) await film.enter();
   window.live = { get L() { return L; }, S, P, past, timeline, input, mouse, setView, setTrails, setGain, setScale, setSmooth, zero, bench,
                   get link() { return link; }, spacePress, spaceRelease, spaceLevel, toggleCause, cycleUnder, onControl, onPose,
                   setFocus, setPlayers, panels, camera, orbit, undoPass, clearPasses, clearCamera, collageLayers, setSolo, setFramed, toggleBox, toggleBoxes, markCamera, removeCamera, selectCamera, addCamera, setLock, toggleHidden, cameraAt, loadPass, deletePass, switchSite, setStack, setThreshold,
                   refreshPasses, get sites() { return sites; }, startReplay, stopReplay, finishReplay, checkReplay, renderPass,
-                  passExport, passSheet, sheetView, collageSheet, collageExport, get rec() { return rec; }, get R() { return R; }, RT, ready: true };
+                  passExport, passSheet, sheetView, collageSheet, collageExport, get rec() { return rec; }, get R() { return R; }, RT, film, ready: true };
   if (SHEET) sheetPage();
   if (params.get("bench") === "1") setTimeout(() => bench.run(+(params.get("secs") || 8)), 1500);
 })();
