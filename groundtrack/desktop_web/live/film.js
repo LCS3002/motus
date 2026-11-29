@@ -29,7 +29,7 @@
    16:9 by ffmpeg: runs/_film/renders/. The film: runs/_film/<name>.json, saved as it changes.
    A page of its own (/live?final=1&film=1); Leave opens the final piece again. */
 import * as THREE from "three";
-import { RAMP, groundHeight } from "./projection.js";
+import { RAMP, RAMP_MAP, GRADIENTS, setRampMap, groundHeight } from "./projection.js";
 import { Replay } from "./replay.js";
 import { PERFORMED } from "./record.js";
 import { SOLID } from "./rules.js";
@@ -49,11 +49,11 @@ const FILM_MAX = 180;                               // the film's longest (the u
 const GHOST_LEN = 19, SCORE = [OPEN + 0.8, OPEN + 11.6], DISS = 0.7, NO_DISS = 25, EASE_A = 0.45, FILLK = 2.2, CAMS_NEAR = 24;
 const FOOT = { f0: 0, f1: 177 };                    // the clip's frames the opening plays (film.py's clip: 176)
 const DOC = { format: "motus-live-film", version: 2, name: "final", finale: 60, parts: {}, keys: [], labels: [],
-              look: { kmul: 1, ctx: 1, flat: true }, openCam: null, context: { back: 70, len: 5 } };
+              look: { kmul: 1, ctx: 1, flat: true, ramp: null }, openCam: null, context: { back: 70, len: 5 } };
 const BIN = 0.5;
 const S_LAB = ["TURN", "TILT", "ROLL", "CLIP"];
 const FONT = "Consolas, ui-monospace, monospace";
-const VIOLET_RGBA = (a) => `rgba(155,130,217,${a})`;
+const VIOLET_RGBA = (a) => `rgba(155,130,217,${a})`, VIOLET_RGB = "155,130,217";
 
 /** "North-west 2 · trafalgar6847" -> "NW2 6847". */
 export function shortName(name) {
@@ -811,28 +811,44 @@ export function makeFilm(api) {
 
   function script() {
     F.finale = 66;
-    defaultDurations(150);                                          // the creation as it was (59.8 s); the showcase then as long as its shots
+    defaultDurations(145);                                          // the creation (54.8 s; 5 s off its repetitive middle, my review); the showcase then as long as its shots
     const keys = [], labels = [], G = SS.geo, op = openingKeys();
-    keys.push(...op.keys);
+    /* (the user, 29 Nov, on the 3:00 draft: "the first transitions all should be seamless in the explanatory stuff, and the
+       distance and fov should make it possible that you see the process better: wider and further".) The opening flows on
+       into the creation without a cut (its own pull-back out dropped), and the creation is one flight, no cuts: a slow orbit
+       about the square (FLY_W deg a second), high, wide (FLY_HF), the view sliding 0.45 of the way from the whole piece toward
+       each part's camera and what it draws, as far back as it takes to keep both in frame (the cameras are 30-150 m apart:
+       framing each up close would race across the square). The PHONE part nearer (its camera, its first lines, the traces),
+       about 1.7x further back than before. A key at each part's first third; the curve (monotone) between. */
+    const opKeep = op.keys.filter((k) => k.t < 16), kL = opKeep[opKeep.length - 1];   // (from the plane's three-quarter view at 15.4 on: the flight; the pace even, no rush)
+    keys.push(...opKeep);
     labels.push(op.label);
-    // the performance (part 1), on a cut: its white and violet cameras and the lines being drawn, then wider as it grows
     const sp1 = api.camOf(SS.parts[0].cams[0]), f0 = sp1 ? new THREE.Vector3(sp1.sc.R_wc[2], sp1.sc.R_wc[5], sp1.sc.R_wc[8]) : OP.fwd;
-    const Cc = sp1 ? world(sp1, sp1.sc.C) : OP.C, g0 = G.parts[0] || G.whole;
-    const both = (t, azf, el, hfov, extra) => {
-      const m = Cc.clone().add(g0.c).multiplyScalar(0.5).add(new THREE.Vector3(0, 0, 1.5));
-      return around(t, m, Math.max(g0.R, 0.5 * g0.c.distanceTo(Cc) + 4), azf, el, hfov, 1.4, extra);
+    const FLY_W = 1.6, FLY_HF = 62, azf0 = 270 - kL.az, WcF = G.whole.c, a1 = partStart(1);
+    const flight = (t, i) => {
+      const p = SS.parts[i], g = G.parts[i] || G.whole, sp = api.camOf(p.cams[0]);
+      const C = sp ? world(sp, sp.sc.C) : g.c, m = C.clone().add(g.c).multiplyScalar(0.5), near = i === 0;
+      const T = near ? m.clone() : WcF.clone().lerp(m, 0.3);
+      T.z = m.z + (near ? 1.5 : 2);
+      const r = near ? Math.max(g.R, 0.5 * g.c.distanceTo(C) + 4) / 0.55
+        : Math.max(G.whole.R * (0.9 + 0.5 * i / Math.max(1, SS.parts.length - 1)), C.distanceTo(T) + 12, g.c.distanceTo(T) + 0.8 * g.R);   // (further as the piece grows)
+      const el = near ? 20 : 30 + 4 * Math.sin((t - OPEN) / 9);
+      return around(t, T, r, azf0 + FLY_W * (t - kL.t), el, FLY_HF, 1.0);
     };
-    const a1 = partStart(1);
-    keys.push(both(OPEN, azOf(f0) + 110, 6, 56, { cut: true, cams: "active" }), both(OPEN + 11, azOf(f0) + 135, 8, 52));
-    if (a1 - (OPEN + 11) > 4) keys.push(around(a1 - 0.2, g0.c, g0.R, azOf(f0) + 150, 6, 50, 1.0));
-    // the build: each part from the side of its camera, drifting 25°
-    for (let i = 1; i < SS.parts.length; i++) {
-      const p = SS.parts[i], a = partStart(i), D = dur(p), g = G.parts[i] || G.whole, sp = api.camOf(p.cams[0]);
-      const C = sp ? world(sp, sp.sc.C) : g.c, fw = sp ? new THREE.Vector3(sp.sc.R_wc[2], sp.sc.R_wc[5], sp.sc.R_wc[8]) : new THREE.Vector3(1, 0, 0);
-      const m = C.clone().add(g.c).multiplyScalar(0.5).add(new THREE.Vector3(0, 0, 2)), R = Math.max(g.R, 0.5 * g.c.distanceTo(C) + 4);
-      const side = azOf(fw) + (i % 2 ? 100 : -100), dr = Math.min(25, 3 * D), pb = 1 + Math.min(0.1, 0.015 * D);   // (slower: 3 deg a second)
-      keys.push(around(a, m, R, side, 7, 50, 1.1, { cut: true, cams: "active" }), around(a + D - 0.05, m, R * pb, side + (i % 2 ? dr : -dr), 5, 48, 1.1));
-    }
+    // from the opening's last view (the clip's plane, three-quarter) back and over to the first part's camera
+    // (the clip's plane kept in frame while it goes: back from it first, then over)
+    // (never an empty frame: as the plane goes, both cameras in view, the opening's and the first part's)
+    const P0v = flight(OPEN + 3.5, 0), midOp = new THREE.Vector3(...kL.target).lerp(new THREE.Vector3(...P0v.target), 0.25);
+    keys.push(K(kL.t + 4.0, midOp, azf0 + FLY_W * 4.0, 17, Math.max(kL.dist, P0v.dist) * 1.4, 50));
+    // (the rollback, 20.2-22.2, and the removal, 22.2-24.2, kept in frame: the clip's plane and the first part's camera both)
+    const C0f = sp1 ? world(sp1, sp1.sc.C) : OP.C, Pl = new THREE.Vector3(...kL.target), both2 = Pl.clone().lerp(C0f, 0.5).add(new THREE.Vector3(0, 0, 2));
+    keys.push(around(OPEN - 0.6, both2, 0.5 * Pl.distanceTo(C0f) + 10, azf0 + FLY_W * (OPEN - 0.6 - kL.t), 19, 56, 1.0));
+    // the PHONE part pulling back gently through its 14 s (its camera, its label kept), so the way out to the next is not a rush
+    const P1v = flight(a1 + 0.5 * dur(SS.parts[1]), 1), P0b = flight(OPEN + 9.5, 0);
+    P0b.target = P0b.target.map((v, k) => +(v + 0.2 * (P1v.target[k] - v)).toFixed(3)); P0b.dist = +(P0b.dist * 1.8).toFixed(3);
+    keys.push(P0v, P0b, P1v);
+    for (let i = 2; i < SS.parts.length; i++) keys.push(flight(partStart(i) + 0.35 * dur(SS.parts[i]), i));
+    keys.push(flight(partStart(SS.parts.length) - 0.05, SS.parts.length - 1));
     // the showcase
     const fa = partStart(SS.parts.length), Wg = G.whole, Wc = Wg.c, RR = Wg.R, a0 = azOf(f0), gz = groundAt();
     // a key from where the camera stands (my turn from north, down; hfov)
@@ -854,9 +870,9 @@ export function makeFilm(api) {
         head: [[0, -14 * sd, el(pk.el + 10)], [0.5, 0, pk.el], [1, 14 * sd, el(pk.el - 10)]], mine: true };
     });
     // the user's own shots (set in the photo mode, 29 Nov: F.userShots, each from its view a to b) first, after the dive
-    const users = (F.userShots || []).filter((u) => u && u.a && u.b).map((u) => ["user", u.dur || 7, u]);
+    const users = (F.userShots || []).filter((u) => u && u.a && u.b).map((u) => ["user", +(USER_SLOW * (u.dur || 7)).toFixed(2), u]);
     const mid = [...users, ...[...mine, ...walks(Math.max(0, 5 - users.length - mine.length), gz)].map((x) => ["walk", 6.2, x])];   // (x.n: the head move walks() gave it)
-    const plan = [["est", 7], ["plan", users.length ? 25 : 12], ...mid, ["by", 5.5], ["skim", 4.5], ["orbit", 4.5], ["out", F.picks && F.picks.end ? 12.5 : 6]];   // (the user's ending: a ~6 s move into it, held ~4.5 s)
+    const plan = [["est", 7], ["plan", users.length ? 25 : 12], ...mid, ["by", 5.5], ["skim", 4.5], ["orbit", 4.5], ["out", F.picks && F.picks.end ? 14 : 6]];   // (the user's ending: a 6 s move back to its eye, 3.5 s the lens widening, held 4.5 s)
     // the establishing shot: the whole piece in frame at every key, turning arc deg (pace() sets the arc)
     const estAt = (a, b, arc) => [0, 0.25, 0.5, 0.75, 1].map((u, i) => ({ t: +(a + u * (b - a)).toFixed(3), ...fitAll(270 - (a0 + 200 + arc * u), 5 - u, 60, 0.06),
       cut: i === 0, ...(i === 0 ? { cams: "none", mono: true } : {}), shot: "est" }));
@@ -878,11 +894,18 @@ export function makeFilm(api) {
            same ratio closer), sliding over the point 8 m behind where that shot starts, to 16 m; then tilting up and gliding
            the 8 m into it, the lens to its lens. Its last key is the next shot's first view: no cut, the move goes on. */
         const bj = a + d0 * sc, E = plan[n + 1][2].a, dE = dirOf(E.az, E.el), CE = new THREE.Vector3(...E.target).addScaledVector(dE, -E.dist);
-        const Q = CE.clone().addScaledVector(flat(E.az), -8), gQ = gz(Q.x, Q.y), hE = CE.z - gz(CE.x, CE.y);
+        /* (my review, 29 Nov: it ended over bare floor for ~8 s, straight down at 16 m, 8 m behind A.) Now down only to 40 m,
+           above what hovers (A's line: 90 % of the drawing below 22-40 m), over the drawing 25 m behind A; then a long tilt
+           (eased: starting from still, ending at A's own turn) and glide, 25 m at about A's walking pace, into it. */
+        const Q = CE.clone().addScaledVector(flat(E.az), -25), gQ = gz(Q.x, Q.y), hE = CE.z - gz(CE.x, CE.y);
         const hfE = 2 * Math.atan(ASPECT * Math.tan(E.fov * DEG / 2)) / DEG;
         const P0 = fitAll(E.az, 88, 84, 0.05), dv0 = dirOf(P0.az, 88), C0 = new THREE.Vector3(...P0.target).addScaledVector(dv0, -P0.dist);
-        const g0 = gz(C0.x, C0.y), h0 = C0.z - g0, hM = 16, U = 0.55, azE = (((E.az % 360) + 360) % 360);
-        for (const u of [0, 0.11, 0.22, 0.33, 0.44, 0.55, 0.64, 0.73, 0.82, 0.91]) {
+        const g0 = gz(C0.x, C0.y), h0 = C0.z - g0, hM = Math.min(40, 0.5 * h0), U = 0.4, azE = (((E.az % 360) + 360) % 360);
+        // the tilt's rate at its end matched to A's own (el per second, as a share of the tilt over the glide's time)
+        const B = plan[n + 1][2].b, tG = (1 - U) * d0 * sc, rA = Math.abs(B.el - E.el) / Math.max(1, plan[n + 1][1] * sc);
+        const kE = Math.max(0, Math.min(0.6, rA * tG / Math.max(1, Math.abs(88 - E.el))));
+        const tilt = (w) => (3 * w * w - 2 * w * w * w) + kE * (w * w * w - w * w);   // Hermite: from still, out at A's own rate
+        for (const u of [0, 0.1, 0.2, 0.3, 0.4, 0.475, 0.55, 0.625, 0.7, 0.775, 0.85, 0.925]) {
           let C, el, hf, dist;
           if (u <= U + 1e-9) {
             const v = u / U, h = h0 * Math.pow(hM / h0, v), m = (h0 - h) / Math.max(1e-6, h0 - hM);
@@ -891,7 +914,7 @@ export function makeFilm(api) {
           } else {
             const w = (u - U) / (1 - U), h = hM + (hE - hM) * w;
             C = Q.clone().lerp(CE, w); C.z = gz(C.x, C.y) + h;
-            el = 88 + (E.el - 88) * w; hf = 84 + (hfE - 84) * w; dist = hM * (1 - w) + E.dist * w;
+            el = 88 + (E.el - 88) * tilt(w); hf = 84 + (hfE - 84) * w; dist = hM * (1 - w) + E.dist * w;
           }
           const T = C.clone().addScaledVector(dirOf(azE, el), dist);
           keys.push({ t: +(a + u * (bj - a)).toFixed(3), target: T.toArray().map((x) => +x.toFixed(3)), az: +azE.toFixed(3), el: +el.toFixed(3),
@@ -939,9 +962,15 @@ export function makeFilm(api) {
         }
       }
       else if (kind === "walk") {                                   // a cathedral walk: a straight line, the head looking about
-        const H = x.head || HEADS[x.n % HEADS.length](x.side), head = (u) => headAt(H, u);
+        /* (the user, 29 Nov: "the walking animation is bad": pace() had shrunk it to 3.6 m in 6.2 s and re-timed it into
+           lurches, 0.3 m in 0.06 s then a crawl; the head stopped at each of its waypoints.) Now a steady walk, WALK_V, about
+           the line's middle (a picked view stays in the middle), the head going on through its waypoints (straight between
+           them; the keys' monotone curve rounds the corners, no stop), and pace() only ever softens the head's turns. */
+        const H = x.head || HEADS[x.n % HEADS.length](x.side), head = (u) => headLin(H, u);
+        const mid = x.P0.clone().lerp(x.P1, 0.5), wd = x.P1.clone().sub(x.P0); wd.z = 0; wd.normalize();
+        const Lw = Math.min(x.P0.distanceTo(x.P1), WALK_V * (b - a)), Q0 = mid.clone().addScaledVector(wd, -Lw / 2), Q1 = mid.clone().addScaledVector(wd, Lw / 2);
         for (let j = 0; j <= 12; j++) {
-          const u = j / 12, P = x.P0.clone().lerp(x.P1, u), [da, el] = head(u), az = x.az + da;
+          const u = j / 12, P = Q0.clone().lerp(Q1, u), [da, el] = head(u), az = x.az + da;
           P.z = gz(P.x, P.y) + (x.hgt != null ? x.hgt : 1.6);
           const T = P.clone().addScaledVector(dirOf(az, el), 0.3);
           keys.push({ t: +(a + u * (b - a)).toFixed(3), target: T.toArray().map((v) => +v.toFixed(3)), az: +((((az % 360) + 360) % 360)).toFixed(3),
@@ -981,7 +1010,10 @@ export function makeFilm(api) {
           E = { ...E, target: C.addScaledVector(d, D).toArray().map((v) => +v.toFixed(3)), dist: +D.toFixed(3) };
         }
         delete E.source;
-        keys.push({ t: +(b - 4.5).toFixed(3), ...E, cut: false }, { t: +b.toFixed(3), ...E, dist: +(E.dist * 1.04).toFixed(3), cut: false });
+        // (my review, 29 Nov: halfway the lens widened as the camera pulled back, a jumble) back first with the orbit's lens to
+        // the ending's eye, then only the lens widens there (no parallax), then held
+        const vfO = vfovOf(55), Ew = { ...E, fov: +Math.min(E.fov, vfO).toFixed(2) }, tw = Math.max(a + 2, b - 4.5 - 3.5);
+        keys.push({ t: +tw.toFixed(3), ...Ew, cut: false }, { t: +(b - 4.5).toFixed(3), ...E, cut: false }, { t: +b.toFixed(3), ...E, dist: +(E.dist * 1.04).toFixed(3), cut: false });
       } else if (kind === "out") {                                  // the orbit goes on, no cut, out to the whole piece, the fade (the user)
         const O = fitAll(270 - (a0 + 96), 26, 55, 0.08);
         keys.push({ t: +(b - 1.3).toFixed(3), ...O, cut: false }, { t: +b.toFixed(3), ...O, az: +((((270 - (a0 + 100)) % 360) + 360) % 360).toFixed(3), dist: +(O.dist * 1.04).toFixed(3), cut: false });
@@ -992,10 +1024,11 @@ export function makeFilm(api) {
     F.context = { back: fa - 0.5, len: 3 };                          // the context comes back with the establishing shot
     // labels: one at a time, about 6 s (film.py's wording); the cameras' short names as each begins to draw
     labels.push({ t0: OPEN + 2.5, t1: OPEN + 8.5, kind: "ghost", label: "ORIGINAL TRACKS", cap: "the ghost: where people actually walked, unbent" });
-    if (a1 - OPEN > 12.5) labels.push({ t0: OPEN + 8.8, t1: Math.min(OPEN + 14.8, a1 - 0.3), kind: "phone", cam: SS.parts[0].cams[0], label: "PHONE", cap: "the hand turns the camera" });
+    if (a1 - OPEN > 12.5) labels.push({ t0: OPEN + 8.8, t1: Math.min(OPEN + 14.8, a1 - 0.3), kind: "phone", cam: SS.parts[0].cams[0], label: "PHONE", cap: "the hand turns the camera", part: 0 });
     for (let i = 1; i < SS.parts.length; i++) {
       const p = SS.parts[i], a = partStart(i), D = dur(p);
-      labels.push({ t0: a + 0.4, t1: a + Math.min(4.4, D - 0.2), kind: "cam", cam: p.cams[0], label: p.label, cap: clock(p.started + 1000 * p.t0).slice(0, 5) });
+      // (its phone's path drawn in the label, the ring going along it: held as long as the part where nothing follows it)
+      labels.push({ t0: a + 0.4, t1: a + (i <= 2 ? Math.min(4.4, D - 0.2) : Math.min(8, D - 0.3)), kind: "cam", cam: p.cams[0], label: p.label, cap: clock(p.started + 1000 * p.t0).slice(0, 5), part: i });
       const e1 = Math.min(a + 10.6, a + D - 0.3);
       if (i === 1 && e1 - (a + 4.6) >= 3) labels.push({ t0: a + 4.6, t1: e1, kind: "seen", cam: p.cams[0], label: "SEEN", cap: "tracked in the film. colour is speed", ramp: true });
       if (i === 2 && e1 - (a + 4.6) >= 3) labels.push({ t0: a + 4.6, t1: e1, kind: "guess", cam: p.cams[0], label: "GUESSED", cap: "the dashed lines: filled in where no one is seen" });
@@ -1015,7 +1048,7 @@ export function makeFilm(api) {
      shot: its arc, the whole piece kept in frame; a walk: its length first, its head's turns only past that and never below
      0.6 of them), then its keys re-timed so the speed is even through it (the dive too). The orbit and its move out: as they
      are. Returns each shot's pace before and after. */
-  const PACE = { est: 0.025, walk: 0.04, by: 0.04, skim: 0.035 };   // (slower, the user 29 Nov: "all the fastest scenes must be quite slower")
+  const PACE = { est: 0.025, walk: 0.03, by: 0.028, skim: 0.025 };   // (my review, 29 Nov: inside the drawing the near lines sweep: slower again)   // (slower, the user 29 Nov: "all the fastest scenes must be quite slower")
   let MP = null;
   function speedAt(sh, t, h = 0.05) {
     if (!MP) MP = samplePoints(3000).map((q) => new THREE.Vector3(q[0], q[1], q[2]));
@@ -1084,18 +1117,18 @@ export function makeFilm(api) {
         report.push({ kind, t0: +sh.t0.toFixed(1), before: m0, after: m, arc: +arc.toFixed(1) });
         continue;
       }
-      if (kind === "walk" && m) {
-        let kp = 1, ka = 1;
-        for (let it = 0; it < 6 && m; it++) {
+      if (kind === "walk") {                                         // a steady walk: only its head's turns softened, never re-timed
+        let ka = 1;
+        for (let it = 0; it < 4 && m; it++) {
           const f = PACE.walk / Math.max(1e-4, m.med);
-          if (Math.abs(f - 1) < 0.1) break;
-          if (f < 1 && kp * f < 0.3) {
-            const fp = 0.3 / kp;
-            if (fp < 0.99) { scale(sh, fp, true, false); kp *= fp; }
-            else { const fa_ = Math.max(0.4 / ka, f); if (fa_ > 0.99) break; scale(sh, fa_, false, true); ka *= fa_; }   // (slower: turns to 0.4)
-          } else { const fp = Math.min(f, 3 / kp); scale(sh, fp, true, false); kp *= fp; }
+          if (f >= 0.95) break;
+          const fa_ = Math.max(0.4 / ka, f);
+          if (fa_ > 0.99) break;
+          scale(sh, fa_, false, true); ka *= fa_;
           sh = shotOf(first); m = measure(sh);
         }
+        report.push({ kind, t0: +sh.t0.toFixed(1), before: m0, after: m, turns: +ka.toFixed(2) });
+        continue;
       } else if ((kind === "by" || kind === "skim") && m) {
         for (let it = 0; it < 4 && m; it++) {
           const f = Math.max(0.2, Math.min(4, PACE[kind] / Math.max(1e-4, m.med)));
@@ -1241,6 +1274,15 @@ export function makeFilm(api) {
     (sd) => [[0, -60 * sd, -18], [0.5, 0, -35], [1, 60 * sd, -18]],        // a sweep across what is above
     (sd) => [[0, 0, 26], [0.45, 0, 4], [1, 0, -30]],                       // down, level, up: the whole height
   ];
+  const WALK_V = 0.8;                                               // m/s: a walk's steady pace (my review: inside, the near lines sweep)
+  const USER_SLOW = 1.25;                                           // the user's shots: their moves in 25 % more time (my review)
+  /** A head move straight between its waypoints (the keys' monotone curve rounds the corners): no stop at a waypoint. */
+  function headLin(H, u) {
+    let i = 0;
+    while (i < H.length - 2 && u > H[i + 1][0]) i++;
+    const [u0, a0, e0] = H[i], [u1, a1, e1] = H[i + 1], w = Math.min(1, Math.max(0, (u - u0) / Math.max(1e-6, u1 - u0)));
+    return [a0 + (a1 - a0) * w, e0 + (e1 - e0) * w];
+  }
   function headAt(H, u) {
     let i = 0;
     while (i < H.length - 2 && u > H[i + 1][0]) i++;
@@ -1321,13 +1363,15 @@ export function makeFilm(api) {
   function traces(g, vis, ft, W, H) {
     const tr = SS.trace;
     if (!tr || !tr.t.length) return false;
-    const sx = W / 1920, x0 = 0.07 * W, x1 = 0.95 * W, y0 = 0.70 * H, y1 = 0.95 * H, xa = x0 + 105 * sx, rh = (y1 - y0) / 4;
+    // (the user, 29 Nov: "show the 2D performance thing right next to the line performance sheet") the runs appendix's path, where
+    // the phone pointed (turn against tilt), in a square at the sheet's left, drawn up to the playhead as the lines are
+    const sx = W / 1920, y0 = 0.70 * H, y1 = 0.95 * H, PS = y1 - y0, px = 0.07 * W, x0 = px + PS + 26 * sx, x1 = 0.95 * W, xa = x0 + 105 * sx, rh = (y1 - y0) / 4;
     const axis = SCORE[1] - OPEN, now = Math.min(ft - OPEN, axis);
     // each channel on its own range over what the traces show (the user, 29 Nov: "remap the performance parameter showers,
     // the moves aren't showing"): its 2nd-98th percentiles to 90 % of its row, never finer than TR_MIN (deg / frames)
     const nk = `${dur(SS.parts[0])}|${partStart(0)}`;
     if (tr.nk !== nk) {
-      tr.nk = nk; tr.ft = tr.t.map((t) => filmOf(0, t) - OPEN);
+      tr.nk = nk; tr.ft = tr.t.map((t) => filmOf(0, t) - OPEN); tr.pp = null;
       tr.norm = tr.v.map((v, k) => {
         const w = v.filter((_, i) => tr.ft[i] >= 0 && tr.ft[i] <= axis).sort((a, b) => a - b);
         if (!w.length) return [0, 1];
@@ -1337,7 +1381,17 @@ export function makeFilm(api) {
     }
     const xp = xa + (x1 - xa) * Math.max(0, now) / axis, ftOf = tr.ft;
     g.fillStyle = `rgba(0,0,0,${(95 / 255) * vis})`;
-    g.fillRect(x0 - 20 * sx, y0 - 14 * sx, x1 + 14 * sx - (x0 - 20 * sx), y1 + 10 * sx - (y0 - 14 * sx));
+    g.fillRect(px - 20 * sx, y0 - 14 * sx, x1 + 14 * sx - (px - 20 * sx), y1 + 10 * sx - (y0 - 14 * sx));
+    if (!tr.pp) {
+      const q = { t: [], x: [], y: [] };
+      tr.ft.forEach((tt, i) => { if (tt >= 0 && tt <= axis) { q.t.push(tt); q.x.push(tr.v[0][i]); q.y.push(tr.v[1][i]); } });
+      tr.pp = q.t.length > 1 ? [q] : null;
+    }
+    if (tr.pp) {
+      drawPath(g, tr.pp, px, y0, PS, vis, sx, Math.max(0, now), VIOLET_RGB);
+      g.font = `${Math.max(9, Math.round(17 * sx))}px ${FONT}`; g.textBaseline = "alphabetic"; g.fillStyle = `rgba(255,255,255,${0.6 * vis})`;
+      g.fillText("where it pointed", px + 8 * sx, y1 - 8 * sx);
+    }
     g.font = `${Math.max(10, Math.round(21 * sx))}px ${FONT}`; g.textBaseline = "middle";
     for (let k = 0; k < 4; k++) {
       const yc = y0 + (k + 0.5) * rh;
@@ -1382,6 +1436,83 @@ export function makeFilm(api) {
       out.t.push(t); out.v[0].push(pan); out.v[1].push(tilt); out.v[2].push(roll); out.v[3].push(rows.frame(r));   // degrees, frames (traces() scales)
     }
     return out;
+  }
+
+  /* (the user, 29 Nov: "the labels should also show this 2D path thing we have in the run appendix") Where the phone pointed
+     in a part: turn against tilt, degrees, each of its cameras (a stacked part has several), over what the part shows (as
+     traceData: only while the clip moves on). Cached per part. */
+  const phoneCache = new Map();
+  function phonePath(i) {
+    if (phoneCache.has(i)) return phoneCache.get(i);
+    const p = SS.parts[i], c = p.rec.clock, [s0, s1] = p.span || [p.t0, p.t1], out = [];
+    for (const name of p.cams) {
+      const rows = p.rec.cams.get(name), sp = api.camOf(name), keep = p.keep && p.keep.get(name);
+      if (!rows || !sp) continue;
+      const R0 = sp.sc.R_wc, a0 = Math.atan2(R0[5], R0[2]), q = { t: [], x: [], y: [] };
+      let prev = null;
+      for (let r = 0; r < rows.n; r++) {
+        if (keep && !keep[r]) continue;
+        const t = c.t[Math.min(rows.k(r), c.n - 1)];
+        if (t < Math.max(p.t0, s0)) continue;
+        if (t > Math.min(p.t1, s1)) break;
+        const R = rows.R(r);
+        let pan = -(Math.atan2(R[5], R[2]) - a0) / DEG;
+        pan = ((pan + 180) % 360 + 360) % 360 - 180;
+        if (prev != null) pan = prev + wrap180(pan - prev);
+        prev = pan;
+        q.t.push(t); q.x.push(pan); q.y.push(Math.asin(Math.max(-1, Math.min(1, R[8]))) / DEG);
+      }
+      if (q.t.length > 1) out.push(q);
+    }
+    const r = out.length ? out : null;
+    phoneCache.set(i, r);
+    return r;
+  }
+  /** The part a label names (a camera's or the phone's label in the creation), or -1. */
+  function labelPart(l) {
+    if (l.kind !== "cam") return -1;                                  // (the PHONE part's path is beside the sheet)
+    if (l.part != null) return l.part;
+    const w = at(l.t0 + 0.01);
+    return w.phase === "part" ? w.i : -1;
+  }
+  /** The 2D path in a square (x, y, side): the whole path dim, what was performed by now bright, dot start, square end,
+      a ring where the phone is now. */
+  function drawPath(g, P, x, y, S, a, sx, tNow, col = "255,255,255") {
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const q of P) for (let k = 0; k < q.x.length; k++) { x0 = Math.min(x0, q.x[k]); x1 = Math.max(x1, q.x[k]); y0 = Math.min(y0, q.y[k]); y1 = Math.max(y1, q.y[k]); }
+    const span = Math.max(x1 - x0, y1 - y0, 4), m = 8 * sx, k = (S - 2 * m) / span, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const X = (v) => x + S / 2 + (v - cx) * k, Y = (v) => y + S / 2 - (v - cy) * k;
+    g.fillStyle = `rgba(0,0,0,${0.78 * a})`; g.fillRect(x, y, S, S);                    // darker behind the path (the 3D shows through the label)
+    g.strokeStyle = `rgba(255,255,255,${0.22 * a})`; g.lineWidth = Math.max(1, sx);
+    g.strokeRect(x + 0.5, y + 0.5, S - 1, S - 1);
+    g.lineJoin = "round"; g.lineCap = "round";
+    const line = (q, n, alpha, w) => {
+      if (n < 2) return;
+      g.strokeStyle = `rgba(${col},${alpha})`; g.lineWidth = w;
+      g.beginPath(); g.moveTo(X(q.x[0]), Y(q.y[0]));
+      for (let j = 1; j < n; j++) g.lineTo(X(q.x[j]), Y(q.y[j]));
+      g.stroke();
+    };
+    const lw = Math.max(1, 2.2 * sx), r = Math.max(2, 4.5 * sx);
+    if (x1 - x0 < 0.5 && y1 - y0 < 0.5) {                                             // a camera that did not move
+      g.font = `${Math.max(9, Math.round(18 * sx))}px ${FONT}`; g.fillStyle = `rgba(255,255,255,${0.6 * a})`;
+      g.fillText("held still", x + m, y + S - m);
+    }
+    for (const q of P) {
+      line(q, q.x.length, 0.45 * a, lw);
+      let n = 0;
+      while (n < q.t.length && q.t[n] <= tNow) n++;
+      line(q, n, 0.95 * a, lw);
+      g.fillStyle = `rgba(255,255,255,${a})`;
+      g.beginPath(); g.arc(X(q.x[0]), Y(q.y[0]), r, 0, 2 * Math.PI); g.fill();       // start: a dot
+      const ex = X(q.x[q.x.length - 1]), ey = Y(q.y[q.y.length - 1]);
+      g.strokeStyle = `rgba(255,255,255,${0.9 * a})`; g.lineWidth = Math.max(1, 1.4 * sx);
+      g.strokeRect(ex - r, ey - r, 2 * r, 2 * r);                                     // end: a square
+      if (n > 0 && n < q.t.length) {                                                  // now: a ring
+        g.strokeStyle = `rgba(255,255,255,${a})`; g.lineWidth = Math.max(1, 2 * sx);
+        g.beginPath(); g.arc(X(q.x[n - 1]), Y(q.y[n - 1]), 1.8 * r, 0, 2 * Math.PI); g.stroke();
+      }
+    }
   }
 
   /** Where a label points: chosen once (a real point of what it names), then followed. Screen point or null. */
@@ -1445,7 +1576,11 @@ export function makeFilm(api) {
     g.font = small; const cm = g.measureText(l.cap || ""), cw = cm.width, ch = cm.actualBoundingBoxAscent + cm.actualBoundingBoxDescent;
     const smh = g.measureText("SLOW").actualBoundingBoxAscent;
     const [rw, rhh] = l.ramp ? [Math.round(190 * sx), Math.max(5, Math.round(9 * sx))] : [0, 0];
-    const pad = 8 * sx, bw = Math.max(lw, cw, rw), bh = lh + 10 * sx + ch + (l.ramp ? 12 * sx + rhh + 4 * sx + smh : 0) + 2 * pad;
+    const pi = labelPart(l), PP = pi >= 0 ? phonePath(pi) : null, KEY = "where the phone pointed";
+    const kw = PP ? g.measureText(KEY).width : 0;
+    const pad = 8 * sx, tw = Math.max(lw, cw, rw, kw), tH = lh + 10 * sx + ch + (l.ramp ? 12 * sx + rhh + 4 * sx + smh : 0) + (PP ? 8 * sx + ch : 0);
+    const PS = PP ? Math.round(Math.max(190 * sx, tH)) : 0, PG = PP ? 18 * sx : 0;   // the path's square, beside the words
+    const bw = PS + PG + tw, bh = Math.max(tH, PS) + 2 * pad;
     const mx = 0.04 * W, my = 0.05 * H, gap = 68 * sx;
     const rx = q[0] + gap, lx = q[0] - gap - bw, rOk = rx + bw + pad <= W - mx, lOk = lx - pad >= mx;
     let x0, side;
@@ -1457,19 +1592,22 @@ export function makeFilm(api) {
     g.beginPath(); g.moveTo(q[0], q[1]); g.lineTo(elbow, ey); g.lineTo(edge, ey); g.stroke();
     g.beginPath(); g.arc(q[0], q[1], Math.max(3, 6 * sx), 0, 2 * Math.PI); g.stroke();
     g.fillStyle = `rgba(0,0,0,${0.45 * a})`; g.fillRect(x0 - pad, y0, bw + 2 * pad, bh);
-    g.font = big; g.fillStyle = `rgba(255,255,255,${a})`; g.fillText(l.label, x0, y0 + pad + lm.actualBoundingBoxAscent);
+    if (PP) { const w = at(ft); drawPath(g, PP, x0, y0 + pad, PS, a, sx, w.phase === "part" && w.i === pi ? w.t : (ft < partStart(pi) ? -Infinity : Infinity)); }
+    const tx = x0 + PS + PG;
+    g.font = big; g.fillStyle = `rgba(255,255,255,${a})`; g.fillText(l.label, tx, y0 + pad + lm.actualBoundingBoxAscent);
     const cy = y0 + pad + lh + 10 * sx;
-    g.font = small; g.fillStyle = `rgba(255,255,255,${0.85 * a})`; g.fillText(l.cap || "", x0, cy + cm.actualBoundingBoxAscent);
+    g.font = small; g.fillStyle = `rgba(255,255,255,${0.85 * a})`; g.fillText(l.cap || "", tx, cy + cm.actualBoundingBoxAscent);
+    if (PP) { g.fillStyle = `rgba(255,255,255,${0.55 * a})`; g.fillText(KEY, tx, cy + ch + 8 * sx + cm.actualBoundingBoxAscent); }
     if (l.ramp) {                                                    // the colour ramp: slow -> fast (Live's own)
       const by = cy + ch + 12 * sx;
       for (let k = 0; k < rw; k++) {
         const j = 3 * Math.round(255 * k / Math.max(1, rw - 1));
         g.fillStyle = `rgba(${Math.round(255 * RAMP[j])},${Math.round(255 * RAMP[j + 1])},${Math.round(255 * RAMP[j + 2])},${a})`;
-        g.fillRect(x0 + k, by, 1, rhh);
+        g.fillRect(tx + k, by, 1, rhh);
       }
       g.fillStyle = `rgba(255,255,255,${0.8 * a})`;
-      g.fillText("SLOW", x0, by + rhh + 4 * sx + smh);
-      g.fillText("FAST", x0 + rw - g.measureText("FAST").width, by + rhh + 4 * sx + smh);
+      g.fillText("SLOW", tx, by + rhh + 4 * sx + smh);
+      g.fillText("FAST", tx + rw - g.measureText("FAST").width, by + rhh + 4 * sx + smh);
     }
     return true;
   }
@@ -1534,6 +1672,7 @@ export function makeFilm(api) {
       if (items.length !== SS.layers.length || items.some((it, i) => it.cam !== SS.layers[i].cam))
         throw new Error(`the view has ${items.length} layers, the final piece ${SS.layers.length}: open Final again`);
       F = await loadDoc(DOC.name);
+      await filmColours();
       for (const p of SS.parts) if (!(F.parts[p.key] > 0)) { defaultDurations(); break; }
       SS.geo = geometry();
       api.setContextFlat(F.look.flat !== false);                     // the user, 29 Nov: "context must be flat throughout the video"
@@ -1548,9 +1687,28 @@ export function makeFilm(api) {
     finally { busy = false; syncAll(); }
   }
 
+  /* The film's colours (29 Nov, my review: the film had gone all orange; the user's photo-mode views show the whole speed
+     palette): the speed ramp as the photo mode maps it (runs/_photos/photo_mode.json: log 10.7-48 m/s, not Live's 1-40),
+     copied into the film once (F.look.ramp: later photo-mode changes do not move a film already judged). Live's back on leaving. */
+  let rampBefore = null;
+  async function filmColours() {
+    if (!F.look.ramp) {
+      try {
+        const r = await api.postJson("/api/live/photo", { action: "prefs" }), q = r && r.prefs;
+        if (q && Number.isFinite(+q.lo) && Number.isFinite(+q.hi))
+          F.look.ramp = { lo: +q.lo, hi: +q.hi, log: q.log !== false, gamma: +q.gamma || 1, invert: !!q.invert,
+            stops: !q.grad || q.grad === "motus" ? null : q.grad === "custom" ? q.stops : (GRADIENTS[q.grad] || null) };
+      } catch {}
+    }
+    if (!F.look.ramp) return;
+    if (!rampBefore) rampBefore = { lo: RAMP_MAP.lo, hi: RAMP_MAP.hi, log: RAMP_MAP.log, gamma: RAMP_MAP.gamma, invert: RAMP_MAP.invert, stops: RAMP_MAP.stops || null };
+    if (setRampMap(F.look.ramp)) api.recolour();
+  }
+
   function leave() {
     if (!active || rendering) return;
     if (F) saveNow();
+    if (rampBefore && setRampMap(rampBefore)) api.recolour();
     api.leave();                                                    // Live opens the final piece again
   }
 
@@ -2080,7 +2238,7 @@ export function makeFilm(api) {
     get busy() { return false; },
     enter, leave, key, tick, render, shot, seek, play, setKey, fit, script, renderFilm, setOpenCam, setWalk, pickNow,
     get time() { return f; },
-    get _dbg() { return { OP, SS, F, cur }; },
+    get _dbg() { return { OP, SS, F, cur, samplePoints, groundAt, phonePath, camOf: api.camOf, world }; },
     /** How fast the drawing moves on screen in each shot: the median (over 4000 of its points in frame) of their speed in frame
         widths per second, sampled every dt s; per shot its median and its fastest. */
     _motion(dt = 0.2, prof = false) {

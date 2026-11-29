@@ -211,6 +211,7 @@ const film = makeFilm({
   contextView: () => (L && L.context && L.context.view) || null,
   pause: () => { if (timeline.playing) timeline.pause(); },
   camOf: (n) => spotOf(n) || parkedOf(n),
+  recolour: () => { past.recolour(); if (L) for (const s of L.spots) s.rebuild = true; },   // (the film's colours: the photo mode's mapping)
   applyLook: (k) => applyLook(k),
   setGround: (v) => { S.ground = v; applyLook(); syncPanel(); publishState(); },
   setContextFlat: (on) => { S.contextFlat = !!on; syncContext(); },
