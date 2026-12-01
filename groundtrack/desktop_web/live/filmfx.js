@@ -167,8 +167,8 @@ export function makeFx(renderer) {
     u.tSrc.value = T.acc.texture; u.tB1.value = T.b1a.texture; u.tB2.value = T.b2a.texture;
     u.uSize.value.set(W, H); u.uPlain.value = plain; u.uFade.value = fade; u.uSeed.value = seed % 1000;
     u.uFlip.value = 0;                                                                      // a CanvasTexture is flipped already
-    if (rect) {
-      const el = renderer.domElement, Hc = el.clientHeight;
+    if (rect) {                                                     // (rect.canvasW / canvasH: the canvas in the renderer's units, where they are not its CSS size: Nodes' view)
+      const el = renderer.domElement, Hc = rect.canvasH ?? el.clientHeight;
       quad.material = mGrade;
       renderer.setRenderTarget(null);
       renderer.setViewport(rect.x, Hc - rect.y - rect.h, rect.w, rect.h);
@@ -176,7 +176,7 @@ export function makeFx(renderer) {
       renderer.setScissorTest(true);
       renderer.render(sc, cam);
       renderer.setScissorTest(false);
-      renderer.setViewport(0, 0, el.clientWidth, Hc);
+      renderer.setViewport(0, 0, rect.canvasW ?? el.clientWidth, Hc);
     } else pass(mGrade, T.out);
     renderer.setRenderTarget(null);
   }

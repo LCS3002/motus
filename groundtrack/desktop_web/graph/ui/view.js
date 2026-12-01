@@ -1,9 +1,10 @@
 /* motus · Nodes: the view. What the definition gives (the engine's paths, core/paths.js) drawn as Live draws
    a pass, with Live's own parts (ui/engine.js hands them over: live/lines.js, live/scene.js,
    live/projection.js on three.js): solid lines 1.15 px in the speed ramp as Live reads it (log, 1-40 m/s),
-   the machine's guesses as white dots, a head on every path the clock is on, each camera's own ground (its
-   terrain with 1 m contours, its aerial at 30 % where it has no relief; ?ground=A, B or C) and Live's lens
-   (35 degrees).
+   the machine's guesses as white dots, a head on every path the clock is on, the site's context lines as the
+   ground (Live's Ground › D, live/context.js, as the photo and film modes show it: fading out past the cameras;
+   a site without them: each camera's own ground, its terrain with 1 m contours, its aerial at 30 % where it has
+   no relief; ?ground=A, B or C asks for that) and Live's lens (35 degrees).
    A node's paths are written once into Live's segment buffers, in the order of their time, so the clock
    only says how many are drawn. Walls (Extrude By: the datum "height") are the one thing Live has not.
    What other nodes give is drawn too (what, extras): points as Live's heads (4 px dots), planes as a small frame
@@ -30,6 +31,16 @@
   const here = typeof document !== "undefined" && document.currentScript ? document.currentScript.src : "";
   const asked = typeof location !== "undefined" ? new URLSearchParams(location.search) : new Map();
   V.cause = asked.get("cause") === "1"; V.cameras = asked.get("cameras") !== "0";
+  /* The film's look (1 Dec, the user: "the graphics look, the lines etc ... should also be how we see things then so it
+     looks same as movie"): live/film.js's, with the film's own settings (runs/_film/final.json look): the speed colours
+     as the film maps them (its ramp: the photo mode's, log 10.7-48 m/s), the lines Live's at the film's width (frame
+     width / 1500 x its Lines), the dashes fixed in the world at the film's scale, the context flat at its brightness,
+     the cameras as bodies only (no reach over the ground), then the film's grade (live/filmfx.js: bloom, a faint cool
+     ground, a gentle curve, vignette, grain). A transparent still is drawn without the grade. ?look=live: Live's plain look. */
+  const FILM = asked.get("look") !== "live";
+  const FILM_W = 1500, FILLK = 2.2;                                     // film.js: k = width / 1500; the dashes' scale (ppm = h/2 0.95 FILLK / R)
+  let fx = null, fl = { kmul: 1, ctx: 1, flat: true }, Rwhole = 0, plain = false;
+  V.film = FILM;
   let liveParts = null;          // Live's scene.js and tracks.js, asked for once (init)
   const draws = new Map();       // node id -> what it draws: Live's segments of its paths, and how it fades in or out
   let pick = null, lens = null;  // while a picture is made (capture): the only entries drawn, a View node's camera
@@ -461,9 +472,77 @@ void main() { gl_FragColor = vec4(vC, uAlpha); }`;
     q.group.add(...q.segs.map((s) => s.obj), q.heads);
   }
 
-  /* ---------- the ground: each camera's own, as Live makes it (its package's scene, terrain and aerial) ---------- */
+  /* ---------- the ground: the site's context lines where it has them (Live's Ground › D, as the photo and film modes
+     show the final piece; 1 Dec, the user: Nodes' view "the same we alr have from photo/cinematic mode"), else each
+     camera's own, as Live makes it (its package's scene, terrain and aerial). ?ground=A, B or C: each camera's own. ---------- */
+  const pkgOf = (run, name) => "/live/pkg/" + name + "?run=" + encodeURIComponent(run);
+  const wantGround = asked.get("ground");
+  const OWN = wantGround === "A" || wantGround === "B" || wantGround === "C";
+  let ctx = null, ctxState = OWN ? "none" : "loading";                  // the context's ContextView (live/context.js)
+  /* Live's context (syncContext): from the first camera whose package has it (every camera of a site has the same
+     lines, each in its own frame), drawn once, fading out past the cameras; the cameras' grounds draw nothing (D) */
+  async function context() {
+    try {
+      for (const g of D.grounds || []) {
+        if (!g || !g.run) continue;
+        const r = await fetch(pkgOf(g.run, "context.json"));
+        if (!r.ok) continue;
+        const head = await r.json(), b = await fetch(pkgOf(g.run, "context.bin"));
+        if (!b.ok) throw new Error("context.bin: " + b.status);
+        const view = new L.ContextView(L.parseContext(await b.arrayBuffer(), head.segments));
+        view.lines.position.set(g.offset[0], g.offset[1], g.offset[2]);
+        view.setCameras((D.grounds || []).filter((c) => c && c.camera && c.camera.C).map((c) => [c.camera.C[0] + c.offset[0], c.camera.C[1] + c.offset[1], c.camera.C[2] + c.offset[2]]));
+        scene.add(view.lines); ctx = view; ctxState = "on"; ctxLook();
+        dirty = true; M.wake();
+        return;
+      }
+    } catch (e) { V.groundError = String(e.message || e); }
+    ctxState = "none";                                                  // no context: each camera's own ground, as before
+    for (const g of grounds) g.setMode(g.own);
+    dirty = true; M.wake();
+  }
+  /** The context as the film has it: flat, at its brightness (film.js look). */
+  function ctxLook() {
+    if (!ctx || !FILM) return;
+    ctx.setFlat(fl.flat !== false);
+    ctx.material.opacity = fl.ctx ?? 1;
+  }
+  /** The film's settings (its look; its ramp, or the photo mode's where the film has none yet, as film.js filmColours). */
+  async function filmLook() {
+    const post = (url, body) => fetch(url, { method: "POST", headers: { "X-Groundtrack": "1", "Content-Type": "application/json" }, body: JSON.stringify(body) }).then((r) => (r.ok ? r.json() : {}));
+    try { const r = await post("/api/live/film", { action: "load", name: "final" }); if (r && r.film && r.film.look) fl = { ...fl, ...r.film.look }; } catch (e) { /* the film's defaults */ }
+    let ramp = fl.ramp || null;
+    if (!ramp) try {
+      const q = (await post("/api/live/photo", { action: "prefs" })).prefs;
+      if (q && Number.isFinite(+q.lo) && Number.isFinite(+q.hi))
+        ramp = { lo: +q.lo, hi: +q.hi, log: q.log !== false, gamma: +q.gamma || 1, invert: !!q.invert,
+                 stops: !q.grad || q.grad === "motus" ? null : q.grad === "custom" ? q.stops : (L.GRADIENTS[q.grad] || null) };
+    } catch (e) { /* Live's ramp */ }
+    if (ramp && L.setRampMap(ramp)) { for (const q of draws.values()) q.stale = true; V.setDraws(G.draws || []); }
+    ctxLook();
+    dirty = true; M.wake();
+  }
+  /** The drawing's size as film.js geometry() takes it: the 90th percentile radius of the 85 % core about its median. */
+  function radius() {
+    const P = D.P, n = Math.floor((P ? P.length : 0) / 3), step = Math.max(1, Math.floor(n / 6000)), Q = [];
+    for (let i = 0; i < n; i += step) { const x = P[3 * i], y = P[3 * i + 1], z = P[3 * i + 2]; if (Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(z)) Q.push([x, y, z]); }
+    if (Q.length < 10) return 50;
+    const med = (A) => [0, 1, 2].map((a) => { const v = A.map((p) => p[a]).sort((m, k) => m - k); return v[v.length >> 1]; });
+    const m = med(Q), dd = Q.map((p) => Math.hypot(p[0] - m[0], p[1] - m[1], p[2] - m[2])), sd = [...dd].sort((a, b) => a - b);
+    const core = Q.filter((_, i) => dd[i] <= sd[Math.floor(0.85 * (sd.length - 1))]), c = med(core);
+    const rr = core.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2])).sort((a, b) => a - b);
+    return Math.max(5, rr[Math.floor(0.9 * (rr.length - 1))]);
+  }
+  /** A camera as the film draws it (film.js bodies): the body only, its rays to the ground and its reach gone. */
+  function bodies(cl) {
+    cl.foot.obj.visible = false;
+    const [r, g, b] = cl.rgb, fr = cl.frame;
+    for (let i = 0; i < 4; i++) { const j = 3 * i + 1, x = fr.pos[6 * j], y = fr.pos[6 * j + 1], z = fr.pos[6 * j + 2]; fr.set(j, x, y, z, x, y, z, r, g, b); }
+    fr.commit(12);
+    fr.obj.renderOrder = 20; fr.material.depthTest = false; fr.material.opacity = 0.95; fr.material.filmW = 1.5;
+  }
   async function ground(g) {
-    const pkg = (name) => "/live/pkg/" + name + "?run=" + encodeURIComponent(g.run);
+    const pkg = (name) => pkgOf(g.run, name);
     const ok = async (name) => { const r = await fetch(pkg(name)); if (!r.ok) throw new Error(name + ": " + r.status); return r; };
     try {
       const meta = await (await ok("scene.json")).json(), heights = new Float32Array(await (await ok("terrain.f32")).arrayBuffer());
@@ -472,8 +551,8 @@ void main() { gl_FragColor = vec4(vC, uAlpha); }`;
       /* Live's own default is B, dark contours; on a ground with no relief there is nothing for contours to show: its aerial */
       let z0 = Infinity, z1 = -Infinity;
       for (let i = 0; i < heights.length; i += 7) { const z = heights[i]; if (z < z0) z0 = z; if (z > z1) z1 = z; }
-      const want = new URLSearchParams(location.search).get("ground");
-      made.setMode(want === "A" || want === "B" || want === "C" ? want : z1 - z0 < 1.5 ? "A" : "B");
+      made.own = OWN ? wantGround : z1 - z0 < 1.5 ? "A" : "B";
+      made.setMode(ctxState === "none" ? made.own : "D");                // D: the context draws the ground (Live's mode 3: nothing of its own)
       made.mesh.position.set(g.offset[0], g.offset[1], g.offset[2]);
       scene.add(made.mesh); grounds.push(made);
       dirty = true; M.wake();
@@ -481,6 +560,7 @@ void main() { gl_FragColor = vec4(vC, uAlpha); }`;
       const parts = await liveParts, blank = document.createElement("canvas");
       blank.width = blank.height = 2;                                     // makeCameras wants a picture for its video plane: not shown here
       const ghost = parts.makeCameras(sc, blank).ghost;
+      if (FILM) bodies(ghost);
       ghost.group.position.set(g.offset[0], g.offset[1], g.offset[2]);
       ghost.group.visible = V.cameras;
       scene.add(ghost.group); frames.push(ghost);
@@ -642,7 +722,8 @@ void main() { gl_FragColor = vec4(vC, uAlpha); }`;
     renderer.setViewport(0, 0, cv.width, cv.height);
     renderer.clear();
     renderer.setViewport(Math.round(ox * dpr), cv.height - Math.round(oy * dpr) - vh, vw, vh);      // the pane, on a canvas as large as the stage
-    const far = aim(vw, vh), ppm = (vh / 2) / (Math.max(far, 1) * TAN), w = WIDTH * dpr;           // pixels a metre where it looks
+    const far = aim(vw, vh), k = FILM ? cw / FILM_W * (fl.kmul || 1) : 1, w = (FILM ? k : WIDTH) * dpr;      // the film's: Live's 1 px x width / 1500
+    const ppm = FILM && Rwhole ? (vh / 2) * 0.95 * FILLK / Rwhole : (vh / 2) / (Math.max(far, 1) * TAN);       // pixels a metre: the film's, fixed in the world; else where it looks
     let hudAt = lens ? 12 : 72;                                           // the Legends in the lower right corner, one over the other (css px from the bottom: over the clock's bar)
     camera.updateMatrixWorld();
     for (const q of draws.values()) {
@@ -674,8 +755,14 @@ void main() { gl_FragColor = vec4(vC, uAlpha); }`;
       if (at !== q.at) { q.headsAt(at); q.at = at; }
       q.heads.material.size = HEAD * dpr; q.heads.material.opacity = al; q.heads.visible = al > 0.5;
     }
-    for (const f of frames) for (const m of f.materials()) { m.linewidth = m.baseWidth * dpr; m.resolution.set(vw, vh); }
-    renderer.render(scene, camera);
+    for (const f of frames) for (const m of f.materials()) { m.linewidth = (m.filmW ? m.filmW * k : m.baseWidth) * dpr; m.resolution.set(vw, vh); }
+    if (ctx) { ctx.setWidth(k * dpr); ctx.material.resolution.set(vw, vh); }   // Live's: 1 px (the film's: k)
+    if (fx && !plain) {                                                  // the film's grade, into the pane
+      fx.begin(vw, vh);
+      fx.add(scene, camera, 1);
+      fx.overlay(null);
+      fx.finish({ seed: Math.random() * 1000, rect: { x: Math.round(ox * dpr), y: Math.round(oy * dpr), w: vw, h: vh, canvasW: cv.width, canvasH: cv.height } });
+    } else renderer.render(scene, camera);
     V.ms = performance.now() - t0;
   }
   V.resize = (bw, bh) => {                                             // as the node canvas: stage-sized, the pane is what shows
@@ -735,6 +822,12 @@ void main() { gl_FragColor = vec4(vC, uAlpha); }`;
       return s;
     });
     liveParts.catch((e) => { V.groundError = String(e.message || e); });
+    if (FILM) {
+      try { fx = L.makeFx(renderer); } catch (e) { fx = null; V.fxError = String(e.message || e); }      // Live's plain look then
+      Rwhole = radius();
+      filmLook();
+    }
+    if (!OWN) context();
     for (const g of D.grounds || []) ground(g);
     addEventListener("keydown", (e) => {                                 // C, as in Live: cause mode
       if (e.ctrlKey || e.metaKey || e.altKey || e.key.toLowerCase() !== "c" || /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
@@ -851,7 +944,8 @@ void main() { gl_FragColor = vec4(vC, uAlpha); }`;
       dpr = cv.height / keep.ch; cw = cv.width / dpr; ch = keep.ch; ox = 0; oy = 0;
       if (o.only) pick = outs(o.only);
       lens = o.camera || null;
-      if (o.clear) for (const g of grounds) if (g.mesh.visible) { g.mesh.visible = false; hid.push(g.mesh); }
+      plain = !!o.clear;                                                 // a transparent still: without the grade (its alpha is what differs over black and white)
+      if (o.clear) for (const m of [...grounds.map((g) => g.mesh), ...(ctx ? [ctx.lines] : [])]) if (m.visible) { m.visible = false; hid.push(m); }
       const shot = (behind) => {
         renderer.setClearColor(behind, 1);
         render();
@@ -864,7 +958,7 @@ void main() { gl_FragColor = vec4(vC, uAlpha); }`;
       out = shot(0x000000);
       if (o.clear) out = cut(out, shot(0xffffff));
     } finally {
-      pick = null; lens = null; camera.fov = FOV;
+      pick = null; lens = null; plain = false; camera.fov = FOV;
       for (const m of hid) m.visible = true;
       renderer.setClearColor(0x000000, 1);
       cw = keep.cw; ch = keep.ch; ox = keep.ox; oy = keep.oy; dpr = keep.dpr;

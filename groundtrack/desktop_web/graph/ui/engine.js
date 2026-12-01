@@ -6,7 +6,9 @@ import { engine } from "./engine_core.js";
 import * as THREE from "three";
 import { Segs, lineMaterial, dotTexture } from "../../live/lines.js";
 import { makeGround } from "../../live/scene.js";
-import { prepareScene, rampColor, RAMP } from "../../live/projection.js";
+import { prepareScene, rampColor, RAMP, setRampMap, GRADIENTS } from "../../live/projection.js";
+import { ContextView, parseContext } from "../../live/context.js";
+import { makeFx } from "../../live/filmfx.js";
 
 window.MotusEngine = { ...engine,
-  live: { THREE, Segs, lineMaterial, dotTexture, makeGround, prepareScene, rampColor, RAMP } };
+  live: { THREE, Segs, lineMaterial, dotTexture, makeGround, prepareScene, rampColor, RAMP, setRampMap, GRADIENTS, ContextView, parseContext, makeFx } };

@@ -113,7 +113,7 @@ canvas:focus-visible { outline: none; }
 .boot .vseg, .boot .tl, .boot .readout { opacity: 0; }
 [data-mode="over"] .vseg { opacity: 0; pointer-events: none; }
 /* how the view is moved: one faint line, as the node pane has its own */
-.vkeys { position: absolute; left: calc(var(--margin) - 8px); top: 8px; z-index: 2; padding: 4px 8px 5px; background: rgb(0 0 0 / 0.72); font: var(--t-mono); color: var(--faint);
+.vkeys { position: absolute; left: calc(var(--margin) - 8px); top: 8px; z-index: 2; padding: 4px 8px 5px; background: none; text-shadow: 0 0 3px #000, 0 0 8px #000; font: var(--t-mono); color: var(--faint);
   pointer-events: none; white-space: nowrap; transition: opacity var(--t) var(--ease); }
 .vkeys b { color: var(--muted); font-weight: 400; }
 [data-mode="over"] .vkeys, .boot .vkeys { opacity: 0; }
