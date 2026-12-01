@@ -630,9 +630,22 @@ def _map(st, v, lo, hi, pad=0.12):
     return st["y0"] + st["h"] * (1 - pad - (1 - 2 * pad) * (v - lo) / max(hi - lo, 1e-9))
 
 
-def _score(sh, x, y, w, h, sc: dict, th: dict, marks: dict, players_colors: dict):
-    """The score in the box (mm): label column + the time area."""
+def _short_cam(name) -> str:
+    """'North-west 2 · trafalgar6847' -> 'NW2 6847' (the side's initials, the camera's number)."""
+    import re
+
+    side, _, cam = str(name).rpartition(" · ")
+    num = (re.search(r"(\d+)\s*$", cam) or re.search(r"", "")).group(0) or cam
+    ini = "".join(w[0].upper() if not w.isdigit() else w for w in re.split(r"[\s-]+", side) if w)
+    return f"{ini} {num}".strip()
+
+
+def _score(sh, x, y, w, h, sc: dict, th: dict, marks: dict, players_colors: dict, opts: dict | None = None):
+    """The score in the box (mm): label column + the time area. opts: {"short": the cameras by side
+    and number (NW2 6847), "stagger": a play's label under the one before where they would meet}."""
     import matplotlib.transforms as mt
+
+    opts = opts or {}
 
     lab_w = 44.0
     ax = sh.ax(x + lab_w, y, w - lab_w, h - 6.0, frame=False)
@@ -701,10 +714,14 @@ def _score(sh, x, y, w, h, sc: dict, th: dict, marks: dict, players_colors: dict
         for i in (i for i in cuts if i not in starts):
             ax.plot([t[i], t[i]], _map(clock, [T[i - 1], T[i]], 0, sc["duration"]), color=th["fg"], lw=0.35,
                     ls=(0, (1, 1.2)), zorder=3)
+    last_end, row = -1e9, 0
     for t0, _, text in sc.get("plays", []):                     # a collage: each play labelled where it begins
         ax.plot([t0, t0], [0, total], color=th["rule"], lw=0.3, zorder=0)
-        ax.text(t0 + t_end * 0.003, 0.08, text, fontsize=3.9, color=th["fg2"], family=sh.font, ha="left", va="top",
-                zorder=5)
+        if opts.get("stagger"):                                   # ~0.85 mm a character at 3.9 pt
+            row = row + 1 if t0 < last_end and row < 2 else 0
+            last_end = t0 + (len(text) + 2) * 0.85 * t_end / (w - lab_w)
+        ax.text(t0 + t_end * 0.003, 0.08 + 0.42 * row, text, fontsize=3.9, color=th["fg2"], family=sh.font, ha="left",
+                va="top", zorder=5)
     for ts, Tv in c["seeks"]:
         guide(ts)
         marks["seek"].append(round(ts, 3))
@@ -724,6 +741,8 @@ def _score(sh, x, y, w, h, sc: dict, th: dict, marks: dict, players_colors: dict
         ax.plot([fx(41.5), fx(41.5)], [top, bot], transform=lab, color=col, lw=0.6, clip_on=False, zorder=2,
                 solid_capstyle="butt")
         cams = " ".join(sorted({str(cn).split(" · ")[-1] for cn, *_ in p["cameras"]}))
+        if opts.get("short"):
+            cams = " ".join(sorted({_short_cam(cn).split(" ")[-1] for cn, *_ in p["cameras"]}))
         ax.text(fx(40), top + 0.05, p["label"], transform=lab, fontsize=6.4, color=col, ha="left", va="top",
                 family=sh.font, weight="medium")
         ax.text(fx(40), top + 0.95, cams, transform=lab, fontsize=4.2, color=th["muted"], ha="left", va="top",
@@ -783,8 +802,8 @@ def _score(sh, x, y, w, h, sc: dict, th: dict, marks: dict, players_colors: dict
                 solid_capstyle="butt")
         ax.text(fx(40), top + 0.05, "MACHINE", transform=lab, fontsize=4.6, color=th["fg"], ha="left", va="top",
                 family=sh.font, weight="medium")
-        ax.text(fx(40), top + 0.7, str(mc["camera"]).split(" · ")[-1], transform=lab, fontsize=4.2,
-                color=th["muted"], ha="left", va="top", family=sh.font)
+        ax.text(fx(40), top + 0.7, _short_cam(mc["camera"]) if opts.get("short") else str(mc["camera"]).split(" · ")[-1],
+                transform=lab, fontsize=4.2, color=th["muted"], ha="left", va="top", family=sh.font)
         mm = marks["machine"].setdefault(str(mc["camera"]), {})
         for st in items:
             if st["key"] == "counts":
@@ -956,9 +975,10 @@ def _fmt_dur(s: float) -> str:
 
 
 def _draw(out_dir: Path, name: str, themes, layout: str, view, dr: dict, sc: dict | None, title: str,
-          header: str, note=("NO SCORE", "")) -> tuple[dict, dict]:
+          header: str, note=("NO SCORE", ""), top: bool = True, opts: dict | None = None) -> tuple[dict, dict]:
     """The sheet in each theme: <out_dir>/<name>_<theme>.pdf and .png. Returns (files, the marks
-    the score drew)."""
+    the score drew). top False: no drawing, the score the whole sheet (and no speed ramp in the
+    legend)."""
     import matplotlib
 
     matplotlib.use("Agg", force=False)
@@ -991,14 +1011,17 @@ def _draw(out_dir: Path, name: str, themes, layout: str, view, dr: dict, sc: dic
             # the header
             sh.text(MARGIN + 3, MARGIN + 5.2, title, size=6.2, weight="medium")
             sh.text(MARGIN + 62, MARGIN + 5.2, header, size=4.6, color=th["fg2"])
-            _legend(sh, W - MARGIN - 3, MARGIN + 5.2, th)
+            _legend(sh, W - MARGIN - 3, MARGIN + 5.2, th, ramp=top)
             band_y, band_h = MARGIN + 9.5, 86.0
-            seq = [sc["t_end"] * k / 3 for k in (1, 2, 3)] if sc and layout == "B" else None
-            _top(sh, layout, MARGIN + 3, band_y, W - 2 * MARGIN - 6, band_h, dr, view, th, seq=seq)
-            sy = band_y + band_h + 5.0
+            if top:
+                seq = [sc["t_end"] * k / 3 for k in (1, 2, 3)] if sc and layout == "B" else None
+                _top(sh, layout, MARGIN + 3, band_y, W - 2 * MARGIN - 6, band_h, dr, view, th, seq=seq)
+                sy = band_y + band_h + 5.0
+            else:
+                sy = band_y + 2.5
             sh.line(MARGIN + 3, sy - 2.5, W - MARGIN - 3, sy - 2.5, color=th["rule"], lw=0.3)
             if sc:
-                _score(sh, MARGIN + 3, sy, W - 2 * MARGIN - 6, H - MARGIN - sy - 1.0, sc, th, marks, colors)
+                _score(sh, MARGIN + 3, sy, W - 2 * MARGIN - 6, H - MARGIN - sy - 1.0, sc, th, marks, colors, opts)
             else:
                 sh.text(W / 2, sy + 40, note[0], size=5.5, color=th["muted"], ha="center")
                 sh.text(W / 2, sy + 46, note[1], size=4.6, color=th["faint"], ha="center")
@@ -1145,12 +1168,15 @@ def _shift_terrain(t, d):
 
 
 def build_collage(layers: list, camera: str | None = None, themes=DEFAULT_THEMES, layout: str = DEFAULT_LAYOUT,
-                  view: str | Path | None = None, out_dir: Path | None = None, site: str = "") -> dict:
+                  view: str | Path | None = None, out_dir: Path | None = None, site: str = "", top: bool = True,
+                  title: str | None = None, play_label=None, header: str | None = None, opts: dict | None = None) -> dict:
     """The sheet of the collage (08 sandbox) or of one camera's layer: the layers' drawings on top
     (view: the Live view's render of them), the score of the plays that made them below, one after
     another. layers: [{run, id, camera, key, kind, stacked}] (saved passes; live.js collageLayers),
     kept to `camera` when given. Written to <run of the first layer>/live/sheets/<stamp>-<collage |
-    camera id>/ (sheet_<theme>.pdf / .png, layers.json). Returns {"files", "info", "dir"}."""
+    camera id>/ (sheet_<theme>.pdf / .png, layers.json). top False: the score alone, the whole
+    sheet. title, header: in place of the sheet's own. play_label(i, run, id, cameras) -> each play's
+    label on the score. opts: the score's (_score). Returns {"files", "info", "dir"}."""
     if camera:
         layers = [ly for ly in layers if ly.get("camera") == camera]
     if not layers:
@@ -1165,6 +1191,9 @@ def build_collage(layers: list, camera: str | None = None, themes=DEFAULT_THEMES
     rec, spans = collage_recording(plays)
     sc = score_data(rec) if rec else None
     if sc:
+        if play_label:
+            labs = {pid: play_label(i, r, pid, keep) for i, (r, pid, keep) in enumerate(plays)}
+            spans = [(a, b, next((v for k, v in labs.items() if k in lab), lab)) for a, b, lab in spans]
         sc["plays"] = spans
         sc["clock"]["starts"] = rec["starts"][1:]
     dr = collage_drawing(plays)
@@ -1188,13 +1217,14 @@ def build_collage(layers: list, camera: str | None = None, themes=DEFAULT_THEMES
         view = out_dir / VIEW_FILE
     cams = sorted({ly["camera"] for ly in layers})
     secs = sc["t_end"] if sc else 0.0
-    header = (f"{site.upper() + ' · ' if site else ''}{_counted(len(layers), 'LAYER')} FROM {_counted(len(plays), 'PLAY')} · "
+    header = header or (f"{site.upper() + ' · ' if site else ''}{_counted(len(layers), 'LAYER')} FROM {_counted(len(plays), 'PLAY')} · "
               + (f"{_fmt_dur(secs)} PLAYED · {_counted(len(sc['players']), 'PLAYER')} · " if sc else "NO RECORDING · ")
               + _counted(len(cams), "CAMERA"))
-    title = f"MOTUS · CAMERA SHEET · {camera}" if camera else "MOTUS · COLLAGE SHEET"
+    title = title or (f"MOTUS · CAMERA SHEET · {camera}" if camera else "MOTUS · COLLAGE SHEET")
     files, info = _draw(out_dir, "sheet", themes, layout, view, dr, sc, title, header,
                         ("NO SCORE: NONE OF THESE PLAYS WAS RECORDED (SAVED BEFORE 29 OCT)",
-                         "their drawing is above; their moves, buttons and the machine's counts were not kept"))
+                         "their drawing is above; their moves, buttons and the machine's counts were not kept"), top=top,
+                        opts=opts)
     meta = {"kind": "camera" if camera else "collage", "camera": camera, "layout": layout, "themes": list(themes),
             "view": str(view) if view else None, "layers": [
                 {**{k: ly.get(k) for k in ("camera", "id", "key", "kind", "stacked")}, "run": str(ly["run"])} for ly in layers],
@@ -1207,8 +1237,9 @@ def build_collage(layers: list, camera: str | None = None, themes=DEFAULT_THEMES
     return {"files": files, "info": meta, "dir": str(out_dir)}
 
 
-def _legend(sh, x_right, y, th):
-    """Top right: the lexicon (the speed ramp, guesses, the players)."""
+def _legend(sh, x_right, y, th, ramp: bool = True):
+    """Top right: the lexicon (the speed ramp, guesses, the players). ramp False: without the speed
+    ramp (a sheet without the drawing)."""
     from matplotlib.colors import LogNorm
 
     from .colors import cmap
@@ -1217,14 +1248,15 @@ def _legend(sh, x_right, y, th):
     norm = LogNorm(SPEED_LO, SPEED_HI)
     bw = 34.0
     x0 = x_right - bw
-    for i in range(48):
-        v = SPEED_LO * (SPEED_HI / SPEED_LO) ** ((i + 0.5) / 48)
-        sh.line(x0 + bw * i / 48, y - 1.4, x0 + bw * (i + 1) / 48, y - 1.4, color=cm(norm(v)), lw=1.6,
-                solid_capstyle="butt")
-    sh.text(x0, y + 1.6, "1", size=3.6, color=th["muted"])
-    sh.text(x0 + bw, y + 1.6, "40 m/s", size=3.6, color=th["muted"], ha="right")
-    sh.text(x0 - 2, y - 0.6, "AS DRAWN", size=4.2, color=th["muted"], ha="right")
-    gx = x0 - 30
+    if ramp:
+        for i in range(48):
+            v = SPEED_LO * (SPEED_HI / SPEED_LO) ** ((i + 0.5) / 48)
+            sh.line(x0 + bw * i / 48, y - 1.4, x0 + bw * (i + 1) / 48, y - 1.4, color=cm(norm(v)), lw=1.6,
+                    solid_capstyle="butt")
+        sh.text(x0, y + 1.6, "1", size=3.6, color=th["muted"])
+        sh.text(x0 + bw, y + 1.6, "40 m/s", size=3.6, color=th["muted"], ha="right")
+        sh.text(x0 - 2, y - 0.6, "AS DRAWN", size=4.2, color=th["muted"], ha="right")
+    gx = x0 - 30 if ramp else x_right - 20
     sh.line(gx, y - 1.4, gx + 6, y - 1.4, color=th["guess"], lw=0.5, ls=(0, (2, 1.6)))
     sh.text(gx + 7, y - 0.6, "GUESSED", size=4.2, color=th["muted"])
     vx = gx - 34
