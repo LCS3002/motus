@@ -81,6 +81,40 @@ test("Extrude By: a height at every point, drawn as walls", () => {
   assert.equal(b.P, solve([pass], []).output("p", "D").values.P.constructor === Float32Array ? b.P : null);
 });
 
+test("Extrude By's Direction: up by default, -Z, or a vector made 1 long (e.g. skewed down)", () => {
+  const walls = (D) => solve([pass, { id: "e", type: "motus.extrude_by", inputs: { H: { value: 2 }, ...(D === undefined ? {} : { D: { value: D } }) }, params: {} }], [wire("p", "D", "e", "C")]).output("e", "W").values.look;
+  assert.equal(walls(undefined).wallDir, undefined);
+  assert.equal(walls("Z").wallDir, undefined);
+  assert.deepEqual(Array.from(walls("-Z").wallDir), [0, 0, -1]);
+  const d = walls("{3, 0, -4}").wallDir;
+  assert.ok(Math.abs(d[0] - 0.6) < 1e-9 && d[1] === 0 && Math.abs(d[2] + 0.8) < 1e-9);
+  assert.equal(walls("{3, 0, -4}").walls, true);
+  const bad = solve([pass, { id: "e", type: "motus.extrude_by", inputs: { H: { value: 2 }, D: { value: "sideways" } }, params: {} }], [wire("p", "D", "e", "C")]);
+  assert.equal(bad.state("e").status, "error");
+  assert.match(bad.state("e").message, /Direction takes/);
+});
+
+test("Extrude By's Thickness: the walls become solids (look.thick, metres); none or 0: walls as before", () => {
+  const look = (T) => { const s = solve([pass, { id: "e", type: "motus.extrude_by", inputs: { H: { value: 2 }, D: { value: "{0.3, 0, -1}" }, ...(T === undefined ? {} : { T: { value: T } }) }, params: {} }], [wire("p", "D", "e", "C")]);
+    return s.state("e").status === "ok" ? s.output("e", "W").values.look : s.state("e").message; };
+  assert.equal(look(undefined).thick, undefined);
+  assert.equal(look(0).thick, undefined);
+  assert.equal(look(1.5).thick, 1.5);
+  assert.ok(look(1.5).wallDir[2] < 0);
+  assert.match(look(-1), /Thickness/);
+});
+
+test("Extrude By's Shade: stone by default (no look.shade), colour, plaster or dark; anything else an error", () => {
+  const run = (S) => solve([pass, { id: "e", type: "motus.extrude_by", inputs: { H: { value: 2 }, T: { value: 0.2 }, ...(S === undefined ? {} : { S: { value: S } }) }, params: {} }], [wire("p", "D", "e", "C")]);
+  assert.equal(run(undefined).output("e", "W").values.look.shade, undefined);
+  assert.equal(run("stone").output("e", "W").values.look.shade, undefined);
+  for (const k of ["colour", "plaster", "dark"]) assert.equal(run(k).output("e", "W").values.look.shade, k);
+  assert.equal(run(" Dark ").output("e", "W").values.look.shade, "dark");
+  const bad = run("gold");
+  assert.equal(bad.state("e").status, "error");
+  assert.match(bad.state("e").message, /Shade takes stone, colour, plaster, dark/);
+});
+
 test("Time Trim and Colour By say how the paths are drawn; the Clock's time is live", () => {
   const s = solve([pass, { id: "c", type: "motus.clock", inputs: { t: { value: 1.5 }, p: { value: false } }, params: {} },
     { id: "t", type: "motus.time_trim", inputs: {}, params: {} }, { id: "t2", type: "motus.time_trim", inputs: { T: { value: 2 } }, params: {} },

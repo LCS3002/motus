@@ -142,7 +142,7 @@
     "motus/Filter": (n) => { n.ins[1].expr = "length > x"; n.ins[1].exprs = Object.keys(EXPR); n.ins[1].value = 0; n.preview = true; },
     "motus/Extrude By": (n) => {
       n.ins[1].expr = "speed × x"; n.ins[1].exprs = Object.keys(HEIGHT); n.ins[1].value = 0.5;
-      n.ins[2].value = "Z"; n.ins[2].fixed = true; n.ins[3].value = "the path"; n.ins[3].fixed = true; n.preview = true;
+      n.ins[2].value = "Z"; n.ins[3].value = "the path"; n.ins[3].fixed = true; n.preview = true;         // Direction: Z, -Z or a vector ({0.3, 0, -1})
     },
     "Transform/Rotate": (n) => { n.ins[1].deg = false; n.ins[1].canDeg = true; n.ins[2].value = "XY"; n.ins[2].fixed = true; n.preview = true; },
     "motus/Time Trim": (n) => { n.preview = true; },

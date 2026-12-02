@@ -7,7 +7,7 @@ import { gh } from "./kit.js";
 import { define, get } from "../core/registry.js";
 import { Paths, distances } from "../core/paths.js";
 import { add, sub, mul, dot, cross, len, unit, O, X, Y, Z, plane, planeN, perp, turn } from "./vector.js";
-import { need, closed, pts, poly, at, tangent, closest, paramAt, arcPts, nurbsPts, nurbsLength, FINE } from "./curve.js";
+import { need, closed, pts, poly, through, at, tangent, closest, paramAt, arcPts, nurbsPts, nurbsLength, FINE } from "./curve.js";
 import { loop, circle3, angleIn, arcOf, curveOf, sampled, cubicThrough, spacing, spread } from "./curves2.js";
 
 const E = "each", TAU = 2 * Math.PI, CURVE = { type: "curve" }, XY = [0, 0, 0, 1, 0, 0, 0, 1, 0];
@@ -421,20 +421,23 @@ gh("Curve/Spline/Catenary", { form: E, run: ([a, b, L, g]) => {      // the chai
 /* ---------- Util: fillets, a loose offset, projections ---------- */
 /** c with its corners rounded: size(turn) gives [how far back the arc starts, its radius]; a corner without room stays. */
 function rounded(c, size, only = null) {
-  const P = pts(need(c)), shut = closed(c), m = shut ? P.length - 1 : P.length, out = [];
+  const P = pts(need(c)), shut = closed(c), m = shut ? P.length - 1 : P.length, out = [], at = [];      // at: each new point's parameter on c (its data comes from there)
   for (let i = 0; i < m; i++) {
     const prev = shut ? P[(i - 1 + m) % m] : P[i - 1], next = shut ? P[(i + 1) % m] : P[i + 1];
-    if (!prev || !next || (only !== null && i !== only)) { out.push([P[i]]); continue; }
-    const a = unit(sub(P[i], prev)), b = unit(sub(next, P[i])), phi = Math.acos(clamp(dot(a, b), -1, 1));
-    const [t, r] = phi > 1e-9 ? size(phi, Math.min(len(sub(P[i], prev)), len(sub(next, P[i])))) : [0, 0];
-    if (!(r > 0) || t > len(sub(P[i], prev)) + 1e-9 || t > len(sub(next, P[i])) + 1e-9) { out.push([P[i]]); continue; }
+    if (!prev || !next || (only !== null && i !== only)) { out.push([P[i]]); at.push([i]); continue; }
+    const a = unit(sub(P[i], prev)), b = unit(sub(next, P[i])), phi = Math.acos(clamp(dot(a, b), -1, 1)), lp = len(sub(P[i], prev)), ln = len(sub(next, P[i]));
+    const [t, r] = phi > 1e-9 ? size(phi, Math.min(lp, ln)) : [0, 0];
+    if (!(r > 0) || t > lp + 1e-9 || t > ln + 1e-9) { out.push([P[i]]); at.push([i]); continue; }
     const t1 = sub(P[i], mul(a, t)), inward = unit(sub(b, mul(a, dot(a, b)))), o = add(t1, mul(inward, r)), q = arcPts(plane(o, mul(inward, -1), a), r, 0, phi);
     q[0] = t1; q[q.length - 1] = add(P[i], mul(b, t));
     out.push(q);
+    const u0 = i - t / lp, u1 = i + t / ln, k = q.length - 1;
+    at.push(q.map((_, j) => { const u = u0 + (u1 - u0) * (k ? j / k : 0); return shut ? (u + m) % m : u; }));
   }
-  const flat = (shut && only !== null ? out.slice(only).concat(out.slice(0, only)) : out).flat();      // closed, one corner: it starts where that corner's arc does (as Grasshopper)
-  if (shut) flat.push(flat[0].slice());
-  return poly(flat);
+  const turn = (x) => (shut && only !== null ? x.slice(only).concat(x.slice(0, only)) : x);      // closed, one corner: it starts where that corner's arc does (as Grasshopper)
+  const flat = turn(out).flat(), us = turn(at).flat();
+  if (shut) { flat.push(flat[0].slice()); us.push(us[0]); }
+  return typeof c.keep === "function" && c.point && Object.keys(c.point).length ? through(c, us).keep(Float32Array.from(flat.flat())) : poly(flat);      // a path's data goes with it (motus' lines keep their speed)
 }
 gh("Curve/Util/Fillet", { form: E, run: ([c, r]) => [rounded(c, (phi, side) => { const t = Math.min(r * Math.tan(phi / 2), side / 2); return [t, t / Math.tan(phi / 2)]; })] });      // an arc reaches half its shorter side at most (as Grasshopper)
 gh("Curve/Util/Fillet #2", { form: E, run: ([c, t, r]) => {      // the corner nearest the parameter only, the radius as given; t: that corner's parameter. Past the curve's end: the curve as it was, no t

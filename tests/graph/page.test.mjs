@@ -114,7 +114,7 @@ test("the definition as it is written: nodes, wires, values, layout and the pass
   const longer = d.nodes.find((n) => n.name === "Longer than");
   assert.deepEqual(longer.params, { value: 12, min: 0, max: 40, dec: 1 }); assert.equal(longer.type, "Params/Input/Number Slider");
   const walls = d.nodes.find((n) => n.type === "motus/Shape/Extrude By");
-  assert.deepEqual(walls.inputs, { H: { value: 0.5, expr: "speed × x" } });            // what cannot be set (the axis) is not written
+  assert.deepEqual(walls.inputs, { H: { value: 0.5, expr: "speed × x" }, D: { value: "Z" } });      // the Direction (up, or a vector) is written; what cannot be set (the base) is not
   assert.deepEqual(d.nodes.find((n) => n.type === "motus/Source/Pass").inputs, {});    // which pass is open is the page's, not the definition's
   assert.deepEqual(d.wires[0], { from: ["n1", "D"], to: ["n3", "C"], id: d.wires[0].id });
   for (const n of d.nodes) for (const v of [...Object.values(n.params), ...Object.values(n.inputs).flatMap((c) => Object.values(c))]) assert.ok(["number", "string", "boolean"].includes(typeof v));
@@ -355,6 +355,18 @@ test("without a worker, or when it fails, the page solves on its own thread", as
   // a small definition stays on the page's thread by itself
   const S = page({ thread: "" });
   S.demo(); assert.equal(S.thread, "page"); assert.equal(S.workers.length, 0);
+});
+
+test("Extrude By's Direction, Thickness and Shade typed on the page reach the solver", () => {
+  const G = page(), row = (k) => G.ROW.get(k);
+  const pass = G.add(row("motus/Source/Pass"), 0, 0), ex = G.add(row("motus/Shape/Extrude By"), 200, 0);
+  G.connect(pass.id, 0, ex.id, 0);
+  ex.ins[2].value = "{3, 0, -4}"; ex.ins[4].value = 0.5; ex.ins[5].value = "plaster";
+  G.touch();
+  const look = G.value(ex.id, 0).values.look;
+  assert.equal(look.shade, "plaster");
+  assert.ok(Math.abs(look.wallDir[0] - 0.6) < 1e-9 && Math.abs(look.wallDir[2] + 0.8) < 1e-9, JSON.stringify(look));
+  assert.equal(look.thick, 0.5);
 });
 
 test("previews with a colour an item, Display tags as marks, MD Slider and Control Knob kept in the file", () => {

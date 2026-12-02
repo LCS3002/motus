@@ -94,7 +94,7 @@ export function transformed(m, M) {
   return out;
 }
 /** The same mesh with moved vertices (a surface keeps its U and V, read from the moved grid). */
-export const moved = (m, P) => { const out = mesh(P, m.tri, m.colour, m.quad); if (m.grid) out.grid = m.grid; if (m.part) out.part = m.part; return out; };
+export const moved = (m, P) => { const out = mesh(P, m.tri, m.colour, m.quad); if (m.grid) out.grid = m.grid; if (m.part) out.part = m.part; if (m.solid) out.solid = m.solid; return out; };      // solid: a body drawn opaque and lit, in its shade (Fuse)
 /** Every face turned round (a b c d becomes a d c b). */
 export function flipped(m) {
   const t = m.tri, q = m.quad, o = new Uint32Array(t.length);

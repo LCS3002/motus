@@ -4,7 +4,10 @@
    - Filter: keeps the paths (or, where the answer changes along a path, the stretches of it) where an
      expression is true: length > x, speed > 2, kind == solid.
    - Extrude By: a height at every point from an expression (speed × x), carried as the datum "height"; the
-     view stands a wall of that height on the path (look.walls).
+     view stands a wall of that height on the path (look.walls), up or along the Direction (look.wallDir: a
+     vector made 1 long, e.g. skewed down); with a Thickness the wall is pushed out along its normal into a slab,
+     drawn solid (look.thick, metres: opaque, lit); its Shade (look.shade): stone (one grey, the default), colour (the
+     paths' own colours on the slabs), plaster (warm white), dark (near-black slabs, their top edges in the paths' colours).
    - Time Trim, Colour By: how the paths are drawn (look.trim, look.colour); the geometry is not cut.
      A Time Trim fed by the Clock follows the view's clock without solving again.
    - Rotate: about Z through the origin (Grasshopper's Rotate with the XY plane), real geometry.
@@ -156,14 +159,44 @@ define({ id: "motus.filter", name: "Filter", nick: "Filter", tab: "motus", panel
 
 define({ id: "motus.extrude_by", name: "Extrude By", nick: "Extrude", tab: "motus", panel: "Shape", form: "tree",
   inputs: [paths("C", "Paths"), { nick: "H", name: "Height", type: "number", access: "tree", optional: true, value: 1 },
-    { nick: "D", name: "Direction", access: "tree", optional: true }, { nick: "B", name: "Base", access: "tree", optional: true }],
+    { nick: "D", name: "Direction", type: "text", access: "tree", optional: true }, { nick: "B", name: "Base", access: "tree", optional: true },
+    { nick: "T", name: "Thickness", type: "number", access: "tree", optional: true },
+    { nick: "S", name: "Shade", type: "text", access: "tree", optional: true }],
   outputs: [{ nick: "W", name: "Walls", type: "curve" }],
-  run: ([c, h], node) => {
+  run: ([c, h, d, _b, th, sh], node) => {
     if (!isPaths(c)) return [null];
     const b = c.values, r = perPoint(node, 1, b, one(h, 0));
     if (r.kind !== "number") throw new Error("Height needs a number at every point");
-    return [new Tree(b.withPoint("height", column("number", Float32Array.from(r.values))).withLook({ walls: true }), c.shape)];
+    const dir = wallDirection(d), t = +one(th, 0);
+    if (!Number.isFinite(t) || t < 0) throw new Error("Thickness is metres, 0 or more");
+    const look = { walls: true };
+    if (dir) look.wallDir = dir;
+    if (t > 0) look.thick = t;                                        // each wall pushed out along its normal: a solid, drawn opaque
+    const shade = String(one(sh, "") || "").trim().toLowerCase();
+    if (shade && !SHADES.includes(shade)) throw new Error("Shade takes " + SHADES.join(", "));
+    if (shade && shade !== "stone") look.shade = shade;
+    return [new Tree(b.withPoint("height", column("number", Float32Array.from(r.values))).withLook(look), c.shape)];
   } });
+export const SHADES = ["stone", "colour", "plaster", "dark"];
+/** Extrude By's Direction: Z (up, the default), -Z, or a vector ({x, y, z}, three numbers, a wired vector), made 1 long.
+    null: straight up, as before. */
+export function wallDirection(d) {
+  if (!d || !d.count) return null;
+  let v = d.stride === 3 ? [d.values[0], d.values[1], d.values[2]] : d.values[0];
+  if (typeof v === "string") {
+    const s = v.trim().toUpperCase();
+    if (s === "" || s === "Z" || s === "+Z") return null;
+    if (s === "-Z") return Object.freeze([0, 0, -1]);
+    const m = s.replace(/[{}()[\]]/g, "").split(/[,;\s]+/).filter(Boolean).map(Number);
+    if (m.length !== 3 || m.some((x) => !Number.isFinite(x))) throw new Error("Direction takes Z, -Z or a vector such as {0.3, 0, -1}");
+    v = m;
+  }
+  if (!Array.isArray(v) && !(v && v.length === 3)) throw new Error("Direction takes Z, -Z or a vector such as {0.3, 0, -1}");
+  const n = Math.hypot(+v[0], +v[1], +v[2]);
+  if (!(n > 0)) throw new Error("Direction cannot be a vector of no length");
+  const u = [+v[0] / n, +v[1] / n, +v[2] / n];
+  return u[0] === 0 && u[1] === 0 && u[2] === 1 ? null : Object.freeze(u);
+}
 
 define({ id: "motus.time_trim", name: "Time Trim", nick: "Trim", tab: "motus", panel: "Data", form: "tree",
   inputs: [paths("C", "Paths"), { nick: "T", name: "Until", type: "number", access: "tree", optional: true }],

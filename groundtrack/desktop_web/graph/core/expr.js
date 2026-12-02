@@ -226,6 +226,7 @@ export function pathEnv(b, x = undefined) {
     along: () => { const d = distances(b), o = new Float64Array(b.points); for (let i = 0; i < b.count; i++) { const L = b.size(i) ? d[b.start[i + 1] - 1] : 0; for (let j = b.start[i]; j < b.start[i + 1]; j++) o[j] = L ? d[j] / L : 0; } return o; },
     length: () => spread(b, lengths(b)),
     points: () => spread(b, Float64Array.from({ length: b.count }, (_, i) => b.size(i))),
+    z: () => { const o = new Float64Array(b.points); for (let j = 0; j < b.points; j++) o[j] = b.P[3 * j + 2]; return o; },      // the point's height
   };
   return (id) => {
     if (id === "x") return x;

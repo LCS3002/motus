@@ -96,6 +96,18 @@ void main() { vC = col; vUp = up; vT = tt; gl_Position = projectionMatrix * mode
 void main() { if (vT > uTrim) discard; gl_FragColor = vec4(vC, uAlpha * ${WALL} * (0.34 + 0.66 * vUp * vUp)); }`;
   const ramp = (x, out, o) => { const i = 3 * Math.min(255, Math.floor(clamp(x, 0, 1) * 256)); out[o] = L.RAMP[i]; out[o + 1] = L.RAMP[i + 1]; out[o + 2] = L.RAMP[i + 2]; };
   const upTo = (a, t) => { let lo = 0, hi = a.length; while (lo < hi) { const m = (lo + hi) >> 1; if (a[m] <= t) lo = m + 1; else hi = m; } return lo; };      // how many of a (rising) are <= t
+  /* Extrude By with a Thickness: the walls as solids, one colour, lit from the south-west and above, flat (each face's
+     own normal from the screen's derivatives: no normals to send), the far side a little darker */
+  const SOLID_VS = `attribute vec3 col; attribute vec3 nrm; varying vec3 vW; varying vec3 vC; varying vec3 vN;
+void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vC = col; vN = mat3(modelMatrix) * nrm; gl_Position = projectionMatrix * viewMatrix * w; }`;
+  /* each shade its light: uK key, uF fill, uA ambient, uS the sky's cool bounce from above, uE the camera-facing sheen */
+  const SOLID_FS = `uniform float uAlpha; uniform float uK; uniform float uF; uniform float uA; uniform float uS; uniform float uE; uniform float uSm; varying vec3 vW; varying vec3 vC; varying vec3 vN;
+void main() { vec3 n = uSm > 0.5 && dot(vN, vN) > 0.0 ? normalize(vN) : normalize(cross(dFdx(vW), dFdy(vW))); vec3 l = normalize(vec3(-0.45, -0.6, 0.66)), l2 = normalize(vec3(0.6, 0.5, 0.25));
+  vec3 v = normalize(cameraPosition - vW); if (dot(n, v) < 0.0) n = -n;
+  float k = max(dot(n, l), 0.0), f = max(dot(n, l2), 0.0), rim = pow(1.0 - max(dot(n, v), 0.0), 3.0);
+  vec3 c = vC * (uA + uK * k + uF * f) + uS * vec3(0.62, 0.72, 0.95) * max(n.z, 0.0) * vC + uE * rim * vC;
+  gl_FragColor = vec4(c, uAlpha); }`;
+  const SHADE_LIGHT = { stone: [0.78, 0.14, 0.16, 0.06, 0.0], colour: [0.62, 0.16, 0.34, 0.08, 0.35], plaster: [0.68, 0.12, 0.12, 0.1, 0.04], dark: [0.5, 0.1, 0.5, 0.1, 0.6] };
   const MESH_VS = `attribute vec3 col; varying vec3 vC;
 void main() { vC = col; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
   const MESH_FS = `uniform float uAlpha; varying vec3 vC;
@@ -109,6 +121,70 @@ void main() { gl_FragColor = vec4(vC, uAlpha); }`;
     g.setIndex(new THREE.BufferAttribute(tri, 1));
     const o = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: MESH_VS, fragmentShader: FILL_FS, transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uAlpha: { value: 1 } } }));
     o.frustumCulled = false; o.renderOrder = order; o.userData.alpha = alpha;
+    return o;
+  }
+  const SOLID_COLOUR = [0.72, 0.71, 0.68], PLASTER = [0.88, 0.84, 0.78], DARK = [0.075, 0.075, 0.085];
+  /** The walls as closed slabs: on every run of sure segments (sure(i, p): point i-1 to i), at each point the base, the
+      top (base + dir × height) and both again pushed out along the wall's normal (the path's tangent × dir, averaged
+      at a bend) by the thickness; faces: the wall, its back, the top and bottom edges, the two ends of the run. */
+  function solidWalls(P, H, st, np, sure, dir, thick, colAt, shade) {
+    const [ux, uy, uz] = dir, pos = [], idx = [], cs = [];
+    for (let p = 0; p < np; p++) {
+      let i = st[p] + 1;
+      while (i < st[p + 1]) {
+        if (!sure(i, p)) { i++; continue; }
+        let e = i;
+        while (e + 1 < st[p + 1] && sure(e + 1, p)) e++;                 // the run: points i-1 .. e
+        const v0 = pos.length / 3, n = e - i + 2;
+        for (let j = i - 1; j <= e; j++) {
+          const a = 3 * Math.max(j - 1, i - 1), b = 3 * Math.min(j + 1, e);
+          let tx = P[b] - P[a], ty = P[b + 1] - P[a + 1], tz = P[b + 2] - P[a + 2];
+          let nx = ty * uz - tz * uy, ny = tz * ux - tx * uz, nz = tx * uy - ty * ux;
+          const l = Math.hypot(nx, ny, nz) || 1; nx = nx / l * thick; ny = ny / l * thick; nz = nz / l * thick;
+          const x = P[3 * j], y = P[3 * j + 1], z = P[3 * j + 2] + LIFT, h = H[j], X = x + ux * h, Y = y + uy * h, Z = z + uz * h;
+          pos.push(x, y, z, X, Y, Z, x + nx, y + ny, z + nz, X + nx, Y + ny, Z + nz);       // 0 base, 1 top, 2 base out, 3 top out
+          const k3 = colAt(j); cs.push(...k3, ...k3, ...k3, ...k3);
+        }
+        const quad = (a, b, c, d) => idx.push(a, b, c, a, c, d);
+        for (let k = 0; k + 1 < n; k++) {
+          const A = v0 + 4 * k, B = A + 4;
+          quad(A, B, B + 1, A + 1); quad(A + 2, A + 3, B + 3, B + 2);    // the wall, its back
+          quad(A + 1, B + 1, B + 3, A + 3); quad(A, A + 2, B + 2, B);    // its far edge, its base
+        }
+        quad(v0, v0 + 1, v0 + 3, v0 + 2);                                 // the run's two ends
+        const E = v0 + 4 * (n - 1); quad(E, E + 2, E + 3, E + 1);
+        i = e + 1;
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(Float32Array.from(pos), 3));
+    g.setAttribute("col", new THREE.BufferAttribute(Float32Array.from(cs), 3));
+    g.setIndex(new THREE.BufferAttribute(pos.length / 3 > 65535 ? Uint32Array.from(idx) : Uint16Array.from(idx), 1));
+    const [K, F, A, S, E] = SHADE_LIGHT[shade] || SHADE_LIGHT.stone;
+    const o = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: SOLID_VS, fragmentShader: SOLID_FS, side: THREE.DoubleSide,
+      uniforms: { uAlpha: { value: 1 }, uTrim: { value: 1e9 }, uK: { value: K }, uF: { value: F }, uA: { value: A }, uS: { value: S }, uE: { value: E }, uSm: { value: 0 } } }));
+    o.frustumCulled = false; o.renderOrder = 8; o.userData.solid = true;
+    return o;
+  }
+  /** A body (Fuse; m.solid: its shade): opaque, lit as the solids, smooth (its vertex normals), in its own colours for
+      "colour", else the shade's one colour or the preview's. */
+  function solidBody(m, tint) {
+    const n = Math.floor(m.P.length / 3), P = new Float32Array(3 * n), C = new Float32Array(3 * n), N3 = new Float32Array(3 * n), T = m.tri, shade = m.solid;
+    const one3 = tint || (shade === "plaster" ? PLASTER : shade === "dark" ? DARK : SOLID_COLOUR), own = shade === "colour" && !tint && m.colour && m.colour.length >= 3 * n;
+    for (let i = 0; i < 3 * n; i++) { P[i] = m.P[i] + (i % 3 === 2 ? LIFT : 0); C[i] = own ? m.colour[i] / 255 : one3[i % 3]; }
+    for (let f = 0; f + 2 < T.length; f += 3) {
+      const a = 3 * T[f], b = 3 * T[f + 1], c = 3 * T[f + 2];
+      const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2];
+      const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+      for (const v of [a, b, c]) { N3[v] += nx; N3[v + 1] += ny; N3[v + 2] += nz; }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(P, 3)); g.setAttribute("col", new THREE.BufferAttribute(C, 3)); g.setAttribute("nrm", new THREE.BufferAttribute(N3, 3));
+    g.setIndex(new THREE.BufferAttribute(Uint32Array.from(T), 1));
+    const [K, F, A, S, E] = SHADE_LIGHT[shade] || SHADE_LIGHT.stone;
+    const o = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: SOLID_VS, fragmentShader: SOLID_FS, side: THREE.DoubleSide,
+      uniforms: { uAlpha: { value: 1 }, uK: { value: K }, uF: { value: F }, uA: { value: A }, uS: { value: S }, uE: { value: E }, uSm: { value: 1 } } }));
+    o.frustumCulled = false; o.renderOrder = 8; o.userData.solid = true;
     return o;
   }
   /** A preview node's one colour (d.tint, 0xrrggbb; ui/graph.js solve) as [r, g, b] 0 to 1; null: the look's own colours. */
@@ -171,7 +247,8 @@ void main() { gl_FragColor = vec4(vC, uAlpha); }`;
       s.commit(k);
       q.segs.push(s); q.parts.push({ s, t: null, a: 1 }); q.group.add(s.obj);
     }
-    const ms = (d.meshes || []).filter((m) => !m.opaque);
+    const ms = (d.meshes || []).filter((m) => !m.opaque && !m.solid);
+    for (const m of d.meshes || []) if (m.solid && !m.opaque && m.tri.length) { const o = solidBody(m, tint); q.faces.push(o); q.group.add(o); }
     for (const m of d.meshes || []) if (m.opaque) {                      // a picture's mesh (Import Image): solid, in its own colours, no edges
       const n = Math.floor(m.P.length / 3), P = new Float32Array(3 * n), C = new Float32Array(3 * n).fill(1);
       for (let i = 0; i < 3 * n; i++) { P[i] = m.P[i] + (i % 3 === 2 ? LIFT : 0); if (m.colour && m.colour.length >= 3 * n) C[i] = m.colour[i] / 255; }
@@ -424,27 +501,40 @@ void main() { gl_FragColor = vec4(vC, uAlpha); }`;
     if (H) {                                                              // a wall on every sure segment, its top edge, its posts
       const m = solid.length, pos = new Float32Array(12 * m), cc = new Float32Array(12 * m), up = new Float32Array(4 * m), tt = new Float32Array(4 * m), idx = new Uint32Array(6 * m);
       const sT = new L.Segs(m, line({}), { order: 10 }), sP = new L.Segs(posts.length, line({}), { order: 9 });
+      const [ux, uy, uz] = (b.look && b.look.wallDir) || [0, 0, 1];      // Extrude By's Direction: up, or e.g. skewed down
       solid.forEach((i, k) => {
-        const a = 3 * (i - 1), e = 3 * i, o = 12 * k, v = 4 * k, za = P[a + 2] + LIFT, ze = P[e + 2] + LIFT;
+        const a = 3 * (i - 1), e = 3 * i, o = 12 * k, v = 4 * k, za = P[a + 2] + LIFT, ze = P[e + 2] + LIFT, ha = H[i - 1], he = H[i];
         colour(i - 1, 0); colour(i, 3);
-        pos.set([P[a], P[a + 1], za, P[e], P[e + 1], ze, P[a], P[a + 1], za + H[i - 1], P[e], P[e + 1], ze + H[i]], o);
+        pos.set([P[a], P[a + 1], za, P[e], P[e + 1], ze, P[a] + ux * ha, P[a + 1] + uy * ha, za + uz * ha, P[e] + ux * he, P[e + 1] + uy * he, ze + uz * he], o);
         cc.set([c[0], c[1], c[2], c[3], c[4], c[5], c[0], c[1], c[2], c[3], c[4], c[5]], o);
         up[v + 2] = up[v + 3] = 1;
         tt.fill(T ? T[i] : 0, v, v + 4);
         idx.set([v, v + 1, v + 2, v + 2, v + 1, v + 3], 6 * k);
-        sT.set(k, P[a], P[a + 1], za + H[i - 1], P[e], P[e + 1], ze + H[i], c[0], c[1], c[2], c[3], c[4], c[5]);
+        sT.set(k, P[a] + ux * ha, P[a + 1] + uy * ha, za + uz * ha, P[e] + ux * he, P[e + 1] + uy * he, ze + uz * he, c[0], c[1], c[2], c[3], c[4], c[5]);
       });
-      posts.forEach((i, k) => { const e = 3 * i; colour(i, 0); sP.set(k, P[e], P[e + 1], P[e + 2] + LIFT, P[e], P[e + 1], P[e + 2] + LIFT + H[i], c[0], c[1], c[2]); });
+      posts.forEach((i, k) => { const e = 3 * i, h = H[i]; colour(i, 0); sP.set(k, P[e], P[e + 1], P[e + 2] + LIFT, P[e] + ux * h, P[e + 1] + uy * h, P[e + 2] + LIFT + uz * h, c[0], c[1], c[2]); });
       sT.commit(m); sP.commit(posts.length);
-      const g = new THREE.BufferGeometry();
-      g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("col", new THREE.BufferAttribute(cc, 3));
-      g.setAttribute("up", new THREE.BufferAttribute(up, 1)); g.setAttribute("tt", new THREE.BufferAttribute(tt, 1));
-      g.setIndex(new THREE.BufferAttribute(idx, 1));
-      q.walls3 = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: WALL_VS, fragmentShader: WALL_FS, transparent: true, depthWrite: false, side: THREE.DoubleSide,
-        uniforms: { uAlpha: { value: 1 }, uTrim: { value: 1e9 } } }));
-      q.walls3.frustumCulled = false; q.walls3.renderOrder = 8;
-      q.segs.push(sT, sP);
-      q.parts.push({ s: sT, t: times(solid), a: 1 }, { s: sP, t: times(posts), a: 0.36 });
+      const thick = b.look && b.look.thick > 0 ? b.look.thick : 0;
+      if (thick) {                                                        // solids: each wall pushed out along its normal by the Thickness
+        const shade = (b.look && b.look.shade) || "stone";
+        const one3 = shade === "plaster" ? PLASTER : shade === "dark" ? DARK : (tint || SOLID_COLOUR);
+        const colAt = shade === "colour" && !tint ? (j) => { colour(j, 0); return [c[0], c[1], c[2]]; } : () => one3;
+        q.walls3 = solidWalls(P, H, st, np, sure, [ux, uy, uz], thick, colAt, shade);
+        q.parts[0].a = 0;                                                 // the paths' own lines would sit on the slabs' edges
+        if (shade === "dark") {                                           // dark slabs: their top edges drawn in the paths' colours
+          q.segs.push(sT); q.parts.push({ s: sT, t: times(solid), a: 1 }); sP.dispose();
+        } else { sT.dispose(); sP.dispose(); }
+      } else {
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("col", new THREE.BufferAttribute(cc, 3));
+        g.setAttribute("up", new THREE.BufferAttribute(up, 1)); g.setAttribute("tt", new THREE.BufferAttribute(tt, 1));
+        g.setIndex(new THREE.BufferAttribute(idx, 1));
+        q.walls3 = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: WALL_VS, fragmentShader: WALL_FS, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+          uniforms: { uAlpha: { value: 1 }, uTrim: { value: 1e9 } } }));
+        q.walls3.frustumCulled = false; q.walls3.renderOrder = 8;
+        q.segs.push(sT, sP);
+        q.parts.push({ s: sT, t: times(solid), a: 1 }, { s: sP, t: times(posts), a: 0.36 });
+      }
       q.group.add(q.walls3);
     }
     /* heads, as Live's: a dot where each path is now (the clock's time), in its colour there; a guess's is white */
@@ -618,11 +708,12 @@ void main() { gl_FragColor = vec4(vC, uAlpha); }`;
     for (const q of all) { for (const a of q.points || []) put(a, 3); for (const a of q.planes || []) put(a, 9); if (!d) for (const m of q.meshes || []) put(m.P, 3); }      // meshes frame only without paths (a ground mesh would take the frame)
     if (d) {
       const b = d.batch, P = b.P, F = b.point.flags ? b.point.flags.values : null, H = d.walls && b.point.height ? b.point.height.values : null;
+      const [ux, uy, uz] = (b.look && b.look.wallDir) || [0, 0, 1];
       for (let j = 0, n = b.points, step = n > 40000 ? 4 : 2; j < n; j += step) {
         if (F && F[j] & 1) continue;                                      // a guess may leave the frame
         const x = P[j * 3], y = P[j * 3 + 1], z = P[j * 3 + 2];
         xs.push(fy * x - fx * y); ys.push(fx * s * x + fy * s * y + c * z);
-        if (H) tops.push(ys[ys.length - 1] + c * H[j]);
+        if (H) tops.push(ys[ys.length - 1] + H[j] * (fx * s * ux + fy * s * uy + c * uz));     // the wall's far edge, along its Direction
       }
     }
     if (xs.length < (d ? 8 : 1)) return { az: p.az, el: p.el, h: 40, tx: 0, ty: 0 };
@@ -736,8 +827,9 @@ void main() { gl_FragColor = vec4(vC, uAlpha); }`;
         m.linewidth = w; m.opacity = part.a * al; m.resolution.set(vw, vh);
         if (m.dashed) { m.dashSize = 1.6 * w / ppm; m.gapSize = 3.2 * dpr / ppm + m.dashSize; }      // tracks.js setDashScale: dots about 1.6 px long, 4 px apart
       }
-      if (q.walls3) { q.walls3.material.uniforms.uAlpha.value = al; q.walls3.material.uniforms.uTrim.value = t === null ? 1e9 : t; }
-      for (const o of q.faces) if (o.material.uniforms) o.material.uniforms.uAlpha.value = al * (o.userData.alpha || 1); else o.material.opacity = 0.85 * al;      // an image: its own opacity; a fill its own
+      if (q.walls3 && q.walls3.userData.solid) q.walls3.visible = al > 0.05;                   // a solid stays opaque
+      else if (q.walls3) { q.walls3.material.uniforms.uAlpha.value = al; q.walls3.material.uniforms.uTrim.value = t === null ? 1e9 : t; }
+      for (const o of q.faces) if (o.userData.solid) o.visible = al > 0.05; else if (o.material.uniforms) o.material.uniforms.uAlpha.value = al * (o.userData.alpha || 1); else o.material.opacity = 0.85 * al;      // an image: its own opacity; a fill its own
       for (const o of q.dots) {                                           // a dot of a size: that many metres across where it is (three scales by the canvas's half height)
         o.material.size = o.userData.across ? o.userData.across * vh / (cv.height * Math.tan(camera.fov / 2 * RAD)) : HEAD * dpr;
         o.material.opacity = o.userData.soft ? 0.45 * al : al; o.visible = al > 0.1;

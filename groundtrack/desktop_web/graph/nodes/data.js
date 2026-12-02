@@ -6,6 +6,7 @@
    - Evaluate Data: a datum at a share (0 to 1) of each path's length.
    - Split By: a branch a value; a path is cut where a point datum changes. Sort By: the paths of a branch in order.
    - Promote: a point datum summed up into a path datum (speed -> speed_mean), a path datum spread to the points.
+   - Smooth Data: a number datum averaged along each path (a bell so many metres wide): speed as swells, not spikes.
    - Resample: new points by count, length or time; the data follows (interpolate).
    - Shift: from one set of paths to another laid out alike, a vector and a distance a point.
    - Camera: the plane, frustum and lens of the pass's cameras (the page hands them over: passFromPage rigs).
@@ -273,6 +274,39 @@ define({ id: "motus.promote", name: "Promote", nick: "Promote", tab: "motus", pa
     if (!SUMMARIES.includes(how)) throw new Error("Promote knows " + SUMMARIES.join(", ") + ", not " + how);
     const d = datum(b, key);
     return [new Tree(b.withPath((WORD.test(key) ? key : "value") + "_" + how, columnOf(summed(b, d, how), Float64Array)), c.shape)];
+  } });
+
+define({ id: "motus.smooth_data", name: "Smooth Data", nick: "Smooth", tab: "motus", panel: "Data", form: "tree",
+  tip: "A number datum averaged along each path: a bell curve so many metres wide (Width), by distance along the path, the ends kept. Written back under its name, or under Out. Speed calmed from spikes to swells, e.g. for Extrude By.",
+  inputs: [paths("C", "Paths"), name("N", "Name", "speed"), { nick: "W", name: "Width", type: "number", access: "tree", optional: true, value: 10 }, name("O", "Out")],
+  outputs: [paths("C", "Paths")],
+  run: ([c, n, w, o]) => {
+    if (!isPaths(c)) return [null];
+    const b = c.values, key = String(one(n, "speed")).trim(), out = String(one(o, "") || (WORD.test(key) ? key : "smooth")).trim(), W = +one(w, 10);
+    if (!WORD.test(out)) throw new Error("Smooth Data writes under a name of letters and digits, as an expression would read it");
+    const d = datum(b, key);
+    if (d.kind === "name") throw new Error("Smooth Data smooths numbers: " + key + " is a name");
+    const v = d.values, r = new Float32Array(b.points);
+    if (!(W > 0)) { for (let j = 0; j < b.points; j++) r[j] = v[j]; return [new Tree(b.withPath(out, null).withPoint(out, column("number", r)), c.shape)]; }
+    const s = distances(b), sig = W / 4, reach = W / 2;          // the bell: half its weight within W/4 either side, cut at W/2
+    for (let i = 0; i < b.count; i++) {
+      const a = b.start[i], e = b.start[i + 1];
+      let lo = a, hi = a;
+      for (let j = a; j < e; j++) {
+        while (s[j] - s[lo] > reach) lo++;
+        while (hi + 1 < e && s[hi + 1] - s[j] <= reach) hi++;
+        let sw = 0, sv = 0;
+        for (let q = lo; q <= hi; q++) {
+          const x = v[q];
+          if (!Number.isFinite(x)) continue;
+          const ds = (s[q] - s[j]) / sig, len = ((q + 1 < e ? s[q + 1] : s[q]) - (q > a ? s[q - 1] : s[q])) / 2 || 1e-6;   // each point by the length it stands for
+          const wt = Math.exp(-0.5 * ds * ds) * len;
+          sw += wt; sv += wt * x;
+        }
+        r[j] = sw > 0 ? sv / sw : v[j];
+      }
+    }
+    return [new Tree(b.withPath(out, null).withPoint(out, column("number", r)), c.shape)];
   } });
 
 define({ id: "motus.resample", name: "Resample", nick: "Resample", tab: "motus", panel: "Data", form: "tree",

@@ -35,7 +35,7 @@ const ok = (s, id) => assert.equal(s.state(id).status, "ok", id + ": " + s.state
 const near = (a, b, eps = 1e-5) => assert.ok(Math.abs(a - b) < eps, a + " is not " + b);
 
 test("the catalogue's names find the Data nodes and the Camera", () => {
-  for (const n of ["Attribute", "Set Attribute", "Attribute List", "Deconstruct Paths", "Construct Paths", "Evaluate Data", "Split By", "Sort By", "Promote", "Resample", "Shift", "Colour By"]) assert.ok(ofKey("motus/Data/" + n), n);
+  for (const n of ["Attribute", "Set Attribute", "Attribute List", "Deconstruct Paths", "Construct Paths", "Evaluate Data", "Split By", "Sort By", "Promote", "Smooth Data", "Resample", "Shift", "Colour By"]) assert.ok(ofKey("motus/Data/" + n), n);
   assert.ok(ofKey("motus/Source/Camera"));
 });
 
@@ -220,4 +220,19 @@ test("a stacked pass: each path's layer and the pass it was drawn in, and the pe
   s2.load({ nodes: [pass, node("l", "motus.attribute", { N: { value: "layer" } })], wires: [wire("p", "D", "l", "C")] });
   s2.solve();
   assert.equal(s2.state("l").status, "error");
+});
+
+test("Smooth Data averages a datum along each path, by distance: the step from 1 to 3 m/s becomes a slope", () => {
+  const s = solve([pass, node("m", "motus.smooth_data", { W: { value: 4 } }), node("o", "motus.smooth_data", { W: { value: 4 }, O: { value: "calm" } }),
+    node("z", "motus.smooth_data", { W: { value: 0 } }), node("bad", "motus.smooth_data", { N: { value: "camera" } })],
+  [wire("p", "D", "m", "C"), wire("p", "D", "o", "C"), wire("p", "D", "z", "C"), wire("p", "D", "bad", "C")]);
+  ok(s, "m");
+  const v = Array.from(s.output("m", "C").values.point.speed.values.slice(0, 11));
+  near(v[0], 1, 1e-3); near(v[10], 3, 1e-3);                                  // far from the step: as they were
+  assert.ok(v[5] > 1.2 && v[5] < 2 && v[6] > 2 && v[6] < 2.8, v.join(" "));   // at the step: in between
+  for (let j = 1; j < 11; j++) assert.ok(v[j] >= v[j - 1] - 1e-6);            // and it only rises
+  assert.equal(s.output("m", "C").values.point.speed.values[11], 2);          // the other paths: 2 throughout
+  assert.ok(s.output("o", "C").values.point.calm && s.output("o", "C").values.point.speed.values[6] === 3);   // under Out: speed kept
+  assert.equal(s.output("z", "C").values.point.speed.values[6], 3);           // Width 0: as it was
+  assert.match(s.state("bad").message, /numbers/);
 });
