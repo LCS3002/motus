@@ -584,12 +584,17 @@ export function makeFilm(api) {
       const C = world(sp, sp.sc.C), mine = s.shownCams.includes(sp.name);
       // never in the showcase (the user, 29 Nov: "important: in the showcase don't show the cameras")
       const on = s.phase !== "finale" && (mode === "all" || (mode === "active" && mine && (camPos.distanceTo(C) > CAMS_NEAR || ft >= OPEN)));
-      sp.cams.group.visible = on;
-      if (on) bodies(sp, k);
+      // (2 Dec) the opening's camera goes with its footage, the first part's comes in after it: they swapped in one frame
+      const swap = OP && OP.sp !== OP.ghost.sp;
+      const ca = !swap ? 1 : ft < OPEN ? (sp === OP.sp ? removed : 1) : sp === OP.ghost.sp ? smooth((ft - OPEN) / 1.2) : 1;
+      sp.cams.group.visible = on && ca > 0.01;
+      if (on) bodies(sp, k, ca);
     }
     if (OP) { OP.proj.material.linewidth = 1.5 * k; OP.ghost.segs.material.linewidth = 1.5 * k; }
     const cv = api.contextView();
-    if (cv) { cv.material.opacity = (F.look.ctx ?? 1) * gOp; cv.lines.visible = gOp > 0.01; cv.setWidth(k); }
+    // (2 Dec, the user: "a few transitions are bugged") faded by brightness: the context blends brightest-wins, which drops
+    // the opacity, so it went out (and came back at the build) in one frame at full brightness
+    if (cv) { const b = Math.round(100 * (F.look.ctx ?? 1) * gOp) / 100; cv.setBrightness(b); cv.lines.visible = b > 0; cv.setWidth(k); }
     // dashes fixed in the world: one scale for the whole film (film.py PPM_REF)
     const ppm = (cssH / 2) * 0.95 * FILLK / Math.max(5, SS.geo.whole.R);
     for (const sp of spotsAll()) sp.tracks.setDashScale(ppm);
@@ -597,7 +602,7 @@ export function makeFilm(api) {
   }
 
   /** A camera drawn as its body only: no reach over the ground, the rays to the image corners collapsed (packCams). */
-  function bodies(sp, k) {
+  function bodies(sp, k, a = 1) {
     sp.cams.plane.visible = false;
     for (const cl of [sp.cams.ghost, sp.cams.virt]) {
       cl.foot.obj.visible = false;
@@ -609,7 +614,7 @@ export function makeFilm(api) {
       fr.commit(12);
       for (const [seg, w] of [[cl.frame, 1.5], [cl.axes, 1.8]]) {
         if (!seg) continue;
-        seg.obj.renderOrder = 20; seg.material.depthTest = false; seg.material.linewidth = w * k; seg.material.opacity = 0.95;
+        seg.obj.renderOrder = 20; seg.material.depthTest = false; seg.material.linewidth = w * k; seg.material.opacity = 0.95 * a;
       }
     }
   }
@@ -690,6 +695,18 @@ export function makeFilm(api) {
     const g = s.f, ft = raw ? ft0 : easeT(s, ft0);
     return { target: new THREE.Vector3(g.x(ft), g.y(ft), g.z(ft)), az: ((g.az(ft) % 360) + 360) % 360, el: g.el(ft), dist: Math.exp(g.ld(ft)), fov: g.fov(ft), roll: g.roll(ft) };
   };
+
+  /** A shot's view at ft, also before it begins or after it ends (a dissolve shows it there): carried on at its edge's
+      pace, not held (2 Dec, the user: "a few transitions are bugged or the motion is kinda weird and jumps": held, the
+      incoming shot stood still through the first half of the dissolve, then set off at once at the cut). */
+  function viewOut(s, ft) {
+    if (ft >= s.t0 && ft <= s.t1) return viewIn(s, ft);
+    const e = ft < s.t0 ? s.t0 : s.t1, h = Math.min(0.05, Math.max(1e-3, (s.t1 - s.t0) / 4)) * (ft < s.t0 ? 1 : -1);
+    const a = viewIn(s, e), b = viewIn(s, e + h), k = (ft - e) / h, on = (x, y) => x + (y - x) * k;
+    const daz = ((b.az - a.az + 540) % 360) - 180;
+    return { target: a.target.clone().lerp(b.target, k), az: (((a.az + daz * k) % 360) + 360) % 360, el: on(a.el, b.el),
+             dist: Math.exp(on(Math.log(a.dist), Math.log(b.dist))), fov: on(a.fov, b.fov), roll: on(a.roll, b.roll) };
+  }
 
   /** The view at film time ft from the keys (null without keys). */
   function pathAt(ft) { const s = shotAt(ft); return s ? viewIn(s, ft) : null; }
@@ -1631,7 +1648,7 @@ export function makeFilm(api) {
       nsub = mv < 0.0015 ? 1 : mv < 0.01 ? 3 : 5;
     }
     let wNb = 0, nb = null;
-    if (diss && ft > NO_DISS) {                                      // a short dissolve between shots, the other held at rest
+    if (diss && ft > NO_DISS) {                                      // a short dissolve between shots, the other moving on (viewOut)
       const { shots } = paths(), si = shots.indexOf(shotAt(ft)), sh = shots[si];
       if (sh && si + 1 < shots.length && shots[si + 1].t0 - ft < DISS) { nb = shots[si + 1]; wNb = smooth((ft - (nb.t0 - DISS)) / (2 * DISS)); }
       else if (sh && si > 0 && ft - sh.t0 < DISS) { nb = shots[si - 1]; wNb = 1 - smooth((ft - (sh.t0 - DISS)) / (2 * DISS)); }
@@ -1640,7 +1657,7 @@ export function makeFilm(api) {
       const tj = ft + ((j + 0.5) / nsub - 0.5) * 0.5 / fps;
       fx.add(scene3, camFor(nsub > 1 ? at_(tj) : view, aspect), (1 - wNb) / nsub);
     }
-    if (nb && wNb > 0.003) fx.add(scene3, camFor(viewIn(nb, Math.min(Math.max(ft, nb.t0), nb.t1)), aspect), wNb);
+    if (nb && wNb > 0.003) fx.add(scene3, camFor(viewOut(nb, ft), aspect), wNb);
     fx.overlay(overlay(ft, s, view, Wd, Hd));
     const plain = 1 - smooth((ft - 2.0) / 1.2), T = total(), fade = 1 - smooth((ft - (T - 1.5)) / 1.5);
     fx.finish({ plain, fade, seed: (frameNo++ * 7.31) % 997, rect: r });

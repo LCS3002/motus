@@ -22,7 +22,7 @@ FILMS = Path("runs") / "_film"
 SUB = 4                                   # in-between frames per frame of the clip
 OUT_W, OUT_H = 1280, 720
 NAME_RE = re.compile(r"^[A-Za-z0-9_.-]{1,96}$")
-PRIVACY = 2                               # the opening's own blur pass (a footage made without it is made again)
+PRIVACY = 3                               # the opening's own blur pass (a footage made without it is made again); 3: B's drawing kept sharp
 
 
 def asset_path(root: Path, name: str) -> Path:
@@ -47,7 +47,10 @@ def _writer(path: Path, w: int, h: int):
 def _privacy(root: Path, A: list, B: list, log=print) -> None:
     """Every person in the opening's footage blurred (the user: blur people). Live's video blurs those its tracker saw;
     someone cut by the frame's edge can be missed there. Found again on each frame of A (YOLO, people, low confidence),
-    each box grown and held 3 frames either side, and blurred in A and B alike (debug_video.blur_boxes, Live's blur)."""
+    each box grown and held 3 frames either side, and blurred in A and B alike (debug_video.blur_boxes, Live's blur).
+    B's drawing (the boxes, dots and trails: where B, already at A's exposure, differs from A) is laid back on top after
+    the blur, sharp (the user, 2 Dec: the first footage showed no tracking outlines; the blur had smeared them)."""
+    import cv2
     import numpy as np
     from ultralytics import YOLO
     from .debug_video import blur_boxes
@@ -64,10 +67,13 @@ def _privacy(root: Path, A: list, B: list, log=print) -> None:
         if not bs:
             continue
         b = np.concatenate(bs)
+        drawn = cv2.dilate((np.abs(B[i].astype(np.int16) - A[i].astype(np.int16)).max(2) > 45).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+        sharp = B[i][drawn]
         bw, bh = b[:, 2] - b[:, 0], b[:, 3] - b[:, 1]
         g = np.stack([b[:, 0] - 0.15 * bw, b[:, 1] - 0.1 * bh, b[:, 2] + 0.15 * bw, b[:, 3] + 0.1 * bh], 1)
         blur_boxes(A[i], g)
         blur_boxes(B[i], g)
+        B[i][drawn] = sharp
         n += len(found[i])
     log(f"opening footage: {n} people blurred again over {len(A)} frames")
 
