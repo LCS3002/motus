@@ -10,6 +10,7 @@
      Carve         a mass with the paths carved out of it (wide where slow): the volume the movement left
      Rooms         where the paths lingered as rooms, the paths between them as decks
      Camera Rooms  what each camera saw as a room, from the lens to where it saw people
+     Anamorph      the drawing from one eye exactly, a volume from anywhere else: ribbons along the sight rays, or picture planes
      Blend Paths   between two sets of paths: point by point where they are laid out alike, else by the share of the way
    A mesh a path, in the tree of the paths (core/mesh.js). The data stays: every vertex takes the colour of the path
    point it came from (the speed ramp as Live draws it, white where the machine guessed; a "colour" datum first).
@@ -1058,6 +1059,121 @@ define({ id: "motus.camera_rooms", name: "Camera Rooms", nick: "CamRooms", tab: 
     if (!by.size) throw new Error("no camera of the pass drew these paths");
     const keys = [...by.keys()].sort(), meshes = keys.map((k) => shaded(cameraRoom(b.P, by.get(k).js, rigs.get(k), col, o), shade));
     return [Tree.list(meshes), Tree.list(keys.map((k) => by.get(k).name))];
+  } });
+
+/* ---------- Anamorph: a volume that is the film's frame from one eye, and opens up from anywhere else ---------- */
+/** The view's frame: axis (the eye to the target), right (level), up. */
+function eyeFrame(eye, target) {
+  let ax = target[0] - eye[0], ay = target[1] - eye[1], az = target[2] - eye[2];
+  const l = Math.hypot(ax, ay, az) || 1; ax /= l; ay /= l; az /= l;
+  const hl = Math.hypot(ax, ay) || 1, right = [ay / hl, -ax / hl, 0];
+  return { axis: [ax, ay, az], right, up: [right[1] * az - right[2] * ay, right[2] * ax - right[0] * az, right[0] * ay - right[1] * ax] };
+}
+/** Rays: every path swept along its own sight rays from the eye: at each point a ribbon from D·F m nearer the eye to D·(1-F)
+    m beyond (D: a point's depth). From the eye each ribbon is seen edge-on: the drawing exactly; from anywhere else, a volume. */
+export function anamorphRays(P, start, count, eye, D, F, col = null) {
+  const V = [], tri = [], C = col ? [] : null;
+  for (let i = 0; i < count; i++) {
+    const a = start[i], e = start[i + 1];
+    if (e - a < 2) continue;
+    const v0 = V.length / 3;
+    for (let j = a; j < e; j++) {
+      let ux = P[3 * j] - eye[0], uy = P[3 * j + 1] - eye[1], uz = P[3 * j + 2] - eye[2];
+      const l = Math.hypot(ux, uy, uz) || 1; ux /= l; uy /= l; uz /= l;
+      const n = D[j] * F, f = D[j] * (1 - F);
+      V.push(P[3 * j] - ux * n, P[3 * j + 1] - uy * n, P[3 * j + 2] - uz * n, P[3 * j] + ux * f, P[3 * j + 1] + uy * f, P[3 * j + 2] + uz * f);
+      if (C) C.push(col[3 * j], col[3 * j + 1], col[3 * j + 2], col[3 * j], col[3 * j + 1], col[3 * j + 2]);
+    }
+    for (let k = 0; k + 1 < e - a; k++) { const p = v0 + 2 * k; tri.push(p, p + 1, p + 3, p, p + 3, p + 2); }
+  }
+  return MS.mesh(Float32Array.from(V), Uint32Array.from(tri), C ? Uint8Array.from(C) : null);
+}
+/** Planes: the drawing on N picture planes square to the view (from the eye to the target), spread over the depths it really
+    has (2-98 %): each point slid along its sight ray onto the nearest plane, a path broken where it changes plane. From the eye
+    nothing moves. Returns { P, cut (the points after which a path breaks), depths, panels: per plane the points' extent in its
+    right / up [r0, r1, u0, u1] (null: none) }. Points behind the eye (nearer than 0.5 m along the view) stay where they are. */
+export function anamorphPlanes(P, start, count, eye, target, N) {
+  const { axis } = eyeFrame(eye, target), fr = eyeFrame(eye, target), n = start[count];
+  const zv = new Float64Array(n);
+  for (let j = 0; j < n; j++) zv[j] = (P[3 * j] - eye[0]) * axis[0] + (P[3 * j + 1] - eye[1]) * axis[1] + (P[3 * j + 2] - eye[2]) * axis[2];
+  const front = Array.from(zv).filter((z) => z > 0.5).sort((x, y) => x - y);
+  if (!front.length) return { P: Float32Array.from(P), cut: new Uint8Array(n), depths: [], panels: [] };
+  const pc = (f) => front[Math.min(front.length - 1, Math.max(0, Math.round(f * (front.length - 1))))], d0 = pc(0.02), d1 = pc(0.98);
+  const depths = Array.from({ length: N }, (_, k) => (N === 1 ? (d0 + d1) / 2 : d0 + (d1 - d0) * k / (N - 1)));
+  const Q = Float32Array.from(P), plane = new Int32Array(n).fill(-1), ext = depths.map(() => [Infinity, -Infinity, Infinity, -Infinity]);
+  for (let j = 0; j < n; j++) {
+    if (!(zv[j] > 0.5)) continue;
+    let k = 0;
+    for (let q = 1; q < N; q++) if (Math.abs(depths[q] - zv[j]) < Math.abs(depths[k] - zv[j])) k = q;
+    const s = depths[k] / zv[j];
+    for (let c = 0; c < 3; c++) Q[3 * j + c] = eye[c] + (P[3 * j + c] - eye[c]) * s;
+    plane[j] = k;
+    const dx = Q[3 * j] - eye[0], dy = Q[3 * j + 1] - eye[1], dz = Q[3 * j + 2] - eye[2], r = dx * fr.right[0] + dy * fr.right[1] + dz * fr.right[2], u = dx * fr.up[0] + dy * fr.up[1] + dz * fr.up[2], x = ext[k];
+    x[0] = Math.min(x[0], r); x[1] = Math.max(x[1], r); x[2] = Math.min(x[2], u); x[3] = Math.max(x[3], u);
+  }
+  const cut = new Uint8Array(n);
+  for (let i = 0; i < count; i++) for (let j = start[i]; j + 1 < start[i + 1]; j++) if (plane[j] !== plane[j + 1]) cut[j] = 1;
+  return { P: Q, cut, depths, panels: ext.map((x) => (x[0] <= x[1] ? x : null)), frame: fr };
+}
+/** The panels: per plane a rectangle (or a slab T thick, behind the plane) in the view's right / up, at its depth; frame W > 0:
+    only its edge, four bars W m square. */
+export function anamorphPanels(eye, fr, depths, rects, T, W = 0) {
+  const V = [], tri = [];
+  depths.forEach((d, k) => {
+    const r = rects[k];
+    if (!r) return;
+    const at = (a, b, back) => [0, 1, 2].map((c) => eye[c] + fr.axis[c] * (d + back) + fr.right[c] * a + fr.up[c] * b);
+    if (W > 0) {
+      const bar = (a0, a1, b0, b1) => pushBox(V, tri, (p, q, s) => at(a0 + (a1 - a0) * p, b0 + (b1 - b0) * q, 0.05 + s * W));
+      bar(r[0], r[1], r[2], r[2] + W); bar(r[0], r[1], r[3] - W, r[3]); bar(r[0], r[0] + W, r[2] + W, r[3] - W); bar(r[1] - W, r[1], r[2] + W, r[3] - W);
+      return;
+    }
+    if (T > 0) pushBox(V, tri, (p, q, s) => at(r[0] + (r[1] - r[0]) * p, r[2] + (r[3] - r[2]) * q, 0.05 + s * T));
+    else { const v0 = V.length / 3; for (const [p, q] of [[0, 0], [1, 0], [1, 1], [0, 1]]) V.push(...at(r[0] + (r[1] - r[0]) * p, r[2] + (r[3] - r[2]) * q, 0.05)); tri.push(v0, v0 + 1, v0 + 2, v0, v0 + 2, v0 + 3); }
+  });
+  return MS.mesh(Float32Array.from(V), Uint32Array.from(tri));
+}
+/** The same points as paths broken after every point marked in cut (the data kept; a path's own data to each of its parts). */
+function breakPaths(b, cut, P) {
+  const st = [0], from = [];
+  for (let i = 0; i < b.count; i++) {
+    for (let j = b.start[i]; j < b.start[i + 1]; j++) if (cut[j] && j + 1 < b.start[i + 1]) { st.push(j + 1); from.push(i); }
+    st.push(b.start[i + 1]); from.push(i);
+  }
+  const pathCols = {};
+  for (const [k, c] of Object.entries(b.path)) { const v = new c.values.constructor(from.length); from.forEach((i, q) => { v[q] = c.values[i]; }); pathCols[k] = Object.freeze({ kind: c.kind, values: v, names: c.names }); }
+  const closed = b.closed ? Uint8Array.from(from.map((i) => b.closed[i])) : null;
+  return { paths: new Paths(P, Uint32Array.from(st), b.point, Object.freeze(pathCols), closed, null, b.look), from };
+}
+const xyz = (t, what) => {
+  const v = t && t.count ? (t.stride === 3 ? Array.from(t.values.subarray ? t.values.subarray(0, 3) : t.values.slice(0, 3)) : String(t.values[0]).trim().replace(/[{}]/g, "").split(/[\s,]+/).map(Number)) : null;
+  if (!v || v.length < 3 || !v.slice(0, 3).every(Number.isFinite)) throw new Error(what + ": x y z (m), e.g. -196 -173 48");
+  return v.slice(0, 3);
+};
+
+define({ id: "motus.anamorph", name: "Anamorph", nick: "Anamorph", tab: "motus", panel: "Shape", form: "tree",
+  tip: "A volume that is exactly the drawing from one eye (a film camera's place) and opens up from anywhere else. Kind rays: every path swept along its own sight rays from the Eye into a ribbon Depth m long (from the data: slow longer), Front the share of it nearer the eye; edge-on from the eye. Kind planes: the drawing slid along its sight rays onto Planes picture planes square to the view (Eye to Target), spread over the depths it really has, each path broken where it changes plane; Lines: the drawing so moved; Panels: each plane's board round its lines (Margin m), Thickness m (0: a sheet); Kind frames: the same planes, each board only its frame, bars Thickness m square (0.4). Shade as Extrude By's, or glass.",
+  inputs: [paths("C", "Paths"), { nick: "E", name: "Eye", type: "text", access: "tree" }, { nick: "T", name: "Target", type: "text", access: "tree", optional: true },
+    { nick: "K", name: "Kind", type: "text", access: "tree", optional: true }, { nick: "D", name: "Depth", type: "number", access: "tree", optional: true, value: 6 },
+    { nick: "F", name: "Front", type: "number", access: "tree", optional: true, value: 0.5 }, { nick: "N", name: "Planes", type: "integer", access: "tree", optional: true, value: 6 },
+    { nick: "M", name: "Margin", type: "number", access: "tree", optional: true, value: 2 }, { nick: "Th", name: "Thickness", type: "number", access: "tree", optional: true, value: 0 },
+    { nick: "Sh", name: "Shade", type: "text", access: "tree", optional: true }],
+  outputs: [{ nick: "B", name: "Body", ...MESH }, { nick: "L", name: "Lines", type: "curve" }],
+  run: ([c, e, t, k, d, f, n, m, th, sh], node) => {
+    if (!isPaths(c)) return [null, null];
+    const b = c.values, eye = xyz(e, "Eye"), kind = String(one(k, "") || "rays").trim().toLowerCase() || "rays";
+    if (!["rays", "planes", "frames"].includes(kind)) throw new Error("Kind takes rays, planes, frames");
+    if (kind === "rays") {
+      const shade = spaceShade(sh, "colour"), D = perPoint(node, 4, b, one(d, 6), "Depth"), F = Math.min(1, Math.max(0, +one(f, 0.5)));
+      return [Tree.item(shaded(anamorphRays(b.P, b.start, b.count, eye, D, F, shade === "colour" || shade === "glass" ? pathColours(b) : null), shade)), c];
+    }
+    const target = xyz(t, "Target"), N = Math.max(1, Math.min(64, Math.round(one(n, 6)))), M = +one(m, 2), T = Math.max(0, +one(th, 0)), shade = spaceShade(sh, "glass");
+    const out = anamorphPlanes(b.P, b.start, b.count, eye, target, N), br = breakPaths(b, out.cut, out.P);
+    const offsets = [0];                                                // the tree's branches over the broken paths
+    for (let q = 0, i = 0; q < c.shape.paths.length; q++) { const end = c.shape.offsets[q + 1]; while (i < br.from.length && br.from[i] < end) i++; offsets.push(i); }
+    const rects = out.panels.map((r) => (r ? [r[0] - M, r[1] + M, r[2] - M, r[3] + M] : null));
+    const panels = shaded(anamorphPanels(eye, out.frame || eyeFrame(eye, target), out.depths, rects, T, kind === "frames" ? Math.max(0.05, T || 0.4) : 0), kind === "frames" && !(sh && sh.count) ? "plaster" : shade);
+    return [Tree.item(panels), new Tree(br.paths, new Shape(c.shape.paths, offsets))];
   } });
 
 define({ id: "motus.blend_paths", name: "Blend Paths", nick: "Blend", tab: "motus", panel: "Shape", form: "tree",

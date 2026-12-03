@@ -88,3 +88,42 @@ test("camera room: one cell, smoothed: a clean truncated pyramid (no smoothing o
   assert.ok(Array.from(m.P).every(Number.isFinite), "all finite");
   assert.ok(MS.closed(MS.welded(m, 1e-4)) && MS.volume(m).volume > 0, "closed, outwards");
 });
+
+import { anamorphRays, anamorphPlanes, anamorphPanels } from "../../groundtrack/desktop_web/graph/nodes/shape.js";
+
+test("anamorph, rays: every ribbon lies on the sight rays from the eye (edge-on there), D m long", () => {
+  const P = Float32Array.of(10, 5, 2, 20, 8, 3, 30, 4, 6), eye = [0, 0, 1.5];
+  const m = anamorphRays(P, [0, 3], 1, eye, Float64Array.of(4, 4, 4), 0.25, null);
+  assert.equal(MS.vertices(m), 6);
+  assert.equal(MS.triangles(m), 4);
+  for (let j = 0; j < 3; j++) {
+    const a = [0, 1, 2].map((c) => m.P[6 * j + c] - eye[c]), b = [0, 1, 2].map((c) => m.P[6 * j + 3 + c] - eye[c]), p = [0, 1, 2].map((c) => P[3 * j + c] - eye[c]);
+    const cr = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    assert.ok(Math.hypot(...cr) < 1e-3 * Math.hypot(...a) * Math.hypot(...b), "on one ray");
+    assert.ok(Math.abs(Math.hypot(...b) - Math.hypot(...a) - 4) < 1e-4, "4 m long");
+    assert.ok(Math.abs(Math.hypot(...p) - Math.hypot(...a) - 1) < 1e-4, "a quarter in front");
+  }
+});
+
+test("anamorph, planes: each point slid along its ray onto the nearest plane, the path broken where it changes plane", () => {
+  const eye = [0, 0, 0], target = [100, 0, 0];
+  const P = Float32Array.of(10, 1, 1, 12, 2, 1, 50, 3, 2, 52, 4, 2, 90, 5, 3, 95, 6, 3);
+  const out = anamorphPlanes(P, [0, 6], 1, eye, target, 2);
+  assert.equal(out.depths.length, 2);
+  for (let j = 0; j < 6; j++) {
+    const q = [out.P[3 * j], out.P[3 * j + 1], out.P[3 * j + 2]], p = [P[3 * j], P[3 * j + 1], P[3 * j + 2]];
+    assert.ok(out.depths.some((d) => Math.abs(q[0] - d) < 1e-3), "on a plane: " + q[0]);
+    assert.ok(Math.abs(q[1] / q[0] - p[1] / p[0]) < 1e-5 && Math.abs(q[2] / q[0] - p[2] / p[0]) < 1e-5, "the same ray");
+  }
+  assert.equal(Array.from(out.cut).reduce((s, v) => s + v, 0), 1, "one break");
+  const panels = anamorphPanels(eye, out.frame, out.depths, out.panels, 0.2);
+  assert.equal(MS.vertices(panels), 2 * 24);
+});
+
+test("anamorph, frames: a plane's board as four bars round its edge", () => {
+  const fr = { axis: [1, 0, 0], right: [0, -1, 0], up: [0, 0, 1] };
+  const m = anamorphPanels([0, 0, 0], fr, [50], [[-10, 10, -5, 5]], 0, 0.5);
+  assert.equal(MS.vertices(m), 4 * 24);
+  const b = MS.bounds(m);
+  assert.ok(Math.abs(b[1] + 10) < 1e-4 && Math.abs(b[4] - 10) < 1e-4 && Math.abs(b[5] - 5) < 1e-4, "the rectangle's extent");
+});
