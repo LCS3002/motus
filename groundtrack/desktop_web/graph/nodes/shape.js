@@ -6,6 +6,10 @@
      Scatter Along points on and around a path, so many a metre, a spread across, a seed
      Fuse          spheres (or hanging capsules) along every path, unioned softly into one closed body (a field, surface nets)
      Slabs         thin rectangular slabs along every path, hanging along a direction, along the path or turned across it
+     Floors        the paths cut at a level every so many m: a plate round where they cross (a soft outline), so thick
+     Carve         a mass with the paths carved out of it (wide where slow): the volume the movement left
+     Rooms         where the paths lingered as rooms, the paths between them as decks
+     Camera Rooms  what each camera saw as a room, from the lens to where it saw people
      Blend Paths   between two sets of paths: point by point where they are laid out alike, else by the share of the way
    A mesh a path, in the tree of the paths (core/mesh.js). The data stays: every vertex takes the colour of the path
    point it came from (the speed ramp as Live draws it, white where the machine guessed; a "colour" datum first).
@@ -17,7 +21,7 @@ import { Paths, blend, distances, interpolate } from "../core/paths.js";
 import { onPaths } from "../core/expr.js";
 import { RAMP } from "../../live/projection.js";
 import * as MS from "../core/mesh.js";
-import { wallDirection, SHADES } from "./motus.js";
+import { wallDirection, SHADES, passNow } from "./motus.js";
 
 const isPaths = (t) => t && t.values instanceof Paths;
 const one = (t, fallback) => (t && t.count ? (t.stride === 1 ? t.values[0] : Array.from(t.values.subarray ? t.values.subarray(0, t.stride) : t.values.slice(0, t.stride))) : fallback);
@@ -219,14 +223,16 @@ define({ id: "motus.walls", name: "Walls", nick: "Walls", tab: "motus", panel: "
   } });
 
 define({ id: "motus.pipe_by", name: "Pipe By", nick: "Pipe", tab: "motus", panel: "Shape", form: "tree",
-  tip: "A tube along every path, its radius at every point from the paths' data (speed * 0.1). Caps: 0 open, 1 flat, 2 round.",
+  tip: "A tube along every path, its radius at every point from the paths' data (speed * 0.1). Caps: 0 open, 1 flat, 2 round. Shade (optional) as Extrude By's: stone, colour, plaster, dark; empty: the paths' colours.",
   inputs: [paths("C", "Paths"), { nick: "R", name: "Radius", type: "number", access: "tree", optional: true, value: 0.25 }, { nick: "S", name: "Sides", type: "integer", access: "tree", optional: true, value: 8 },
-    { nick: "E", name: "Caps", type: "integer", access: "tree", optional: true, value: 1 }],
+    { nick: "E", name: "Caps", type: "integer", access: "tree", optional: true, value: 1 }, { nick: "Sh", name: "Shade", type: "text", access: "tree", optional: true }],
   outputs: [{ nick: "P", name: "Pipes", ...MESH }],
-  run: ([c, r, s, e], node) => {
+  run: ([c, r, s, e, sh], node) => {
     if (!isPaths(c)) return [null];
     const b = c.values, R = perPoint(node, 1, b, one(r, 0.25), "Radius"), sides = Math.max(3, Math.min(64, Math.round(one(s, 8)))), caps = Math.round(one(e, 1)), col = pathColours(b);
-    return [eachPath(c, (a, z) => tube(b.P, a, z, R, sides, caps, col))];
+    const shade = String(one(sh, "") || "").trim().toLowerCase();
+    if (shade && !SHADES.includes(shade)) throw new Error("Shade takes " + SHADES.join(", "));
+    return [eachPath(c, (a, z) => { const m = tube(b.P, a, z, R, sides, caps, col); if (shade) m.solid = shade; return m; })];
   } });
 
 define({ id: "motus.ribbon", name: "Ribbon", nick: "Ribbon", tab: "motus", panel: "Shape", form: "tree",
@@ -305,27 +311,33 @@ function alongShares(b, k, shares, len) {
     crosses, a quad on each grid edge it crosses), its faces turned outwards. The grid is sparse: only bricks of 8 × 8 × 8
     cells near a shape are kept, so a site 500 m wide costs what its paths cover. A, B: x y z a shape (B = A: a sphere),
     R: radii, C: r g b a shape (0-255) or null. maxCells: more cells than that say so instead. */
-export function fuse(A, B, R, C, K, V, maxCells = 2.4e7) {
-  const n = R.length;
-  let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity, rmax = 0, any = false;
-  for (let p = 0; p < n; p++) {
-    if (!(R[p] > 0)) continue;
-    any = true;
-    for (const S of [A, B]) {
-      const x = S[3 * p], y = S[3 * p + 1], z = S[3 * p + 2];
-      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z;
-    }
-    if (R[p] > rmax) rmax = R[p];
-  }
-  if (!any) return MS.EMPTY();
-  const pad = rmax + K + 3 * V;
-  x0 -= pad; y0 -= pad; z0 -= pad; x1 += pad; y1 += pad; z1 += pad;
+/** A sparse grid of cells V m wide over x0..x1, y0..y1, z0..z1: only bricks of 8 x 8 x 8 cells that are made (make) are kept,
+    each with a field F (1e9 = far outside) and the nearest shape O; more fields by extra(brick). */
+function sparse(x0, y0, z0, x1, y1, z1, V, maxCells, extra = null) {
   const nx = Math.ceil((x1 - x0) / V) + 1, ny = Math.ceil((y1 - y0) / V) + 1, nz = Math.ceil((z1 - z0) / V) + 1;
-  const BX = (nx + 7) >> 3, BY = (ny + 7) >> 3, FAR = 1e9, bricks = new Map(), list = [];
+  const BX = (nx + 7) >> 3, BY = (ny + 7) >> 3, bricks = new Map(), list = [];
   const key = (bi, bj, bk) => bi + BX * (bj + BY * bk);
   const brickOf = (i, j, k) => (i < 0 || j < 0 || k < 0 || i >= nx || j >= ny || k >= nz ? null : bricks.get(key(i >> 3, j >> 3, k >> 3)) || null);
   const cellOf = (i, j, k) => (i & 7) | ((j & 7) << 3) | ((k & 7) << 6);
-  const Fat = (i, j, k) => { const b = brickOf(i, j, k); return b ? b.F[cellOf(i, j, k)] : FAR; };
+  const make = (bi, bj, bk) => {
+    const kk = key(bi, bj, bk);
+    let br = bricks.get(kk);
+    if (!br) {
+      if ((list.length + 1) * 512 > maxCells) throw new Error(`more than ${(maxCells / 1e6).toFixed(1)} million cells: make the Voxel bigger, or take fewer paths`);
+      br = { bi, bj, bk, F: new Float32Array(512).fill(FAR), O: new Int32Array(512).fill(-1), I: null };
+      if (extra) extra(br);
+      bricks.set(kk, br); list.push(br);
+    }
+    return br;
+  };
+  return { nx, ny, nz, x0, y0, z0, V, list, brickOf, cellOf, make, get: (bi, bj, bk) => bricks.get(key(bi, bj, bk)) || null };
+}
+const FAR = 1e9;
+/** Round shapes into a field of the grid g (sparse): the distance to each capsule A -> B of radius R, joined by a soft minimum
+    (K m; 0: hard) into g's field `field`; make: new bricks where a shape reaches (else only the bricks there are); own: the
+    nearest shape's number into O. */
+function stamp(g, field, A, B, R, K, make = true, own = true) {
+  const { nx, ny, nz, x0, y0, z0, V } = g, n = R.length;
   for (let p = 0; p < n; p++) {
     const r = R[p];
     if (!(r > 0)) continue;
@@ -333,15 +345,11 @@ export function fuse(A, B, R, C, K, V, maxCells = 2.4e7) {
     const i0 = Math.max(0, Math.floor((Math.min(ax, ax + bx) - reach - x0) / V)), i1 = Math.min(nx - 1, Math.ceil((Math.max(ax, ax + bx) + reach - x0) / V));
     const j0 = Math.max(0, Math.floor((Math.min(ay, ay + by) - reach - y0) / V)), j1 = Math.min(ny - 1, Math.ceil((Math.max(ay, ay + by) + reach - y0) / V));
     const k0 = Math.max(0, Math.floor((Math.min(az, az + bz) - reach - z0) / V)), k1 = Math.min(nz - 1, Math.ceil((Math.max(az, az + bz) + reach - z0) / V));
+    if (i0 > i1 || j0 > j1 || k0 > k1) continue;
     for (let bk = k0 >> 3; bk <= k1 >> 3; bk++) for (let bj = j0 >> 3; bj <= j1 >> 3; bj++) for (let bi = i0 >> 3; bi <= i1 >> 3; bi++) {
-      const kk = key(bi, bj, bk);
-      let br = bricks.get(kk);
-      if (!br) {
-        if ((list.length + 1) * 512 > maxCells) throw new Error(`more than ${(maxCells / 1e6).toFixed(1)} million cells: make the Voxel bigger, or take fewer paths`);
-        br = { bi, bj, bk, F: new Float32Array(512).fill(FAR), O: new Int32Array(512).fill(-1), I: null };
-        bricks.set(kk, br); list.push(br);
-      }
-      const F = br.F, O = br.O;
+      const br = make ? g.make(bi, bj, bk) : g.get(bi, bj, bk);
+      if (!br) continue;
+      const F = br[field], O = br.O;
       for (let k = Math.max(k0, bk << 3), ke = Math.min(k1, (bk << 3) + 7); k <= ke; k++) {
         const pz = z0 + k * V - az;
         for (let j = Math.max(j0, bj << 3), je = Math.min(j1, (bj << 3) + 7); j <= je; j++) {
@@ -350,7 +358,7 @@ export function fuse(A, B, R, C, K, V, maxCells = 2.4e7) {
             const px = x0 + i * V - ax, q = (i & 7) | ((j & 7) << 3) | ((k & 7) << 6);
             const h = bb > 0 ? Math.min(1, Math.max(0, (px * bx + py * by + pz * bz) / bb)) : 0;
             const dx = px - bx * h, dy = py - by * h, dz = pz - bz * h, d = Math.sqrt(dx * dx + dy * dy + dz * dz) - r, a = F[q];
-            if (d < a) O[q] = p;                                     // the nearest shape: its colour
+            if (own && d < a) O[q] = p;                                // the nearest shape: its colour
             if (d < a + K) {
               if (K > 0) { const w = Math.max(K - Math.abs(a - d), 0) / K; F[q] = Math.min(a, d) - w * w * K * 0.25; }
               else F[q] = d;
@@ -360,10 +368,17 @@ export function fuse(A, B, R, C, K, V, maxCells = 2.4e7) {
       }
     }
   }
-  // surface nets: a vertex a crossed cell, at the mean of the crossings on its 12 edges (a cell further than 2 V from the surface crosses none)
+}
+/** Surface nets on the sparse grid g: a vertex in each cell its field F crosses 0 (at the mean of the crossings on its 12
+    edges; a cell further than 2 V from the surface crosses none), a quad on each grid edge it crosses (the four cells round
+    it), faces outwards. colourOf(i, j, k): r g b (0-255) at the grid point i j k (the cell's most inside corner), or null: white;
+    no colourOf: no colours. */
+function nets(g, colourOf = null) {
+  const { list, brickOf, cellOf, nx, ny, nz, x0, y0, z0, V } = g;
+  const Fat = (i, j, k) => { const b = brickOf(i, j, k); return b ? b.F[cellOf(i, j, k)] : FAR; };
   const CO = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]];
   const ED = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
-  const INNER = [0, 1, 8, 9, 64, 65, 72, 73], g = new Float64Array(8), near = 2 * V, P = [], col = C ? [] : null;
+  const INNER = [0, 1, 8, 9, 64, 65, 72, 73], gv = new Float64Array(8), near = 2 * V, P = [], col = colourOf ? [] : null;
   for (const br of list) br.I = new Int32Array(512).fill(-1);
   for (const br of list) {
     const F = br.F, I0 = br.bi << 3, J0 = br.bj << 3, K0 = br.bk << 3;
@@ -374,26 +389,22 @@ export function fuse(A, B, R, C, K, V, maxCells = 2.4e7) {
       const own = (c & 7) < 7 && ((c >> 3) & 7) < 7 && (c >> 6) < 7;
       let mask = 0, lo = 0;
       for (let e = 0; e < 8; e++) {
-        g[e] = own ? F[c + INNER[e]] : Fat(i + CO[e][0], j + CO[e][1], k + CO[e][2]);
-        if (g[e] < 0) mask |= 1 << e;
-        if (g[e] < g[lo]) lo = e;
+        gv[e] = own ? F[c + INNER[e]] : Fat(i + CO[e][0], j + CO[e][1], k + CO[e][2]);
+        if (gv[e] < 0) mask |= 1 << e;
+        if (gv[e] < gv[lo]) lo = e;
       }
       if (mask === 0 || mask === 255) continue;
       let vx = 0, vy = 0, vz = 0, m = 0;
       for (const [e0, e1] of ED) {
         if (((mask >> e0) & 1) === ((mask >> e1) & 1)) continue;
-        const t = g[e0] / (g[e0] - g[e1]), a = CO[e0], b = CO[e1];
+        const t = gv[e0] / (gv[e0] - gv[e1]), a = CO[e0], b = CO[e1];
         vx += a[0] + t * (b[0] - a[0]); vy += a[1] + t * (b[1] - a[1]); vz += a[2] + t * (b[2] - a[2]); m++;
       }
       br.I[c] = P.length / 3;
       P.push(x0 + (i + vx / m) * V, y0 + (j + vy / m) * V, z0 + (k + vz / m) * V);
-      if (col) {
-        const li = i + CO[lo][0], lj = j + CO[lo][1], lk = k + CO[lo][2], lb = brickOf(li, lj, lk), o = lb ? lb.O[cellOf(li, lj, lk)] : -1;
-        if (o >= 0) col.push(C[3 * o], C[3 * o + 1], C[3 * o + 2]); else col.push(255, 255, 255);
-      }
+      if (col) { const q = colourOf(i + CO[lo][0], j + CO[lo][1], k + CO[lo][2]); if (q) col.push(q[0], q[1], q[2]); else col.push(255, 255, 255); }
     }
   }
-  // a quad on every grid edge the surface crosses: the four cells round it
   const Iat = (i, j, k) => { const b = brickOf(i, j, k); return b ? b.I[cellOf(i, j, k)] : -1; }, tri = [], at = [0, 0, 0], AX = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
   for (const br of list) {
     const F = br.F, I0 = br.bi << 3, J0 = br.bj << 3, K0 = br.bk << 3;
@@ -411,15 +422,40 @@ export function fuse(A, B, R, C, K, V, maxCells = 2.4e7) {
       }
     }
   }
-  let vol = 0;                                                       // faces outwards: the volume they close is positive
-  const ox = (x0 + x1) / 2, oy = (y0 + y1) / 2, oz = (z0 + z1) / 2;
+  return outwards(MS.mesh(Float32Array.from(P), Uint32Array.from(tri), col ? Uint8Array.from(col) : null));
+}
+/** The same mesh with its faces turned so that the volume they close is positive (in place: a fresh mesh). */
+function outwards(m) {
+  const P = m.P, tri = m.tri;
+  let vol = 0, ox = 0, oy = 0, oz = 0;
+  const n = P.length / 3;
+  for (let i = 0; i < n; i++) { ox += P[3 * i] / n; oy += P[3 * i + 1] / n; oz += P[3 * i + 2] / n; }
   for (let t = 0; t < tri.length; t += 3) {
     const a = 3 * tri[t], b = 3 * tri[t + 1], c = 3 * tri[t + 2];
     const ax = P[a] - ox, ay = P[a + 1] - oy, az = P[a + 2] - oz, bx = P[b] - ox, by = P[b + 1] - oy, bz = P[b + 2] - oz, cx = P[c] - ox, cy = P[c + 1] - oy, cz = P[c + 2] - oz;
     vol += ax * (by * cz - bz * cy) - ay * (bx * cz - bz * cx) + az * (bx * cy - by * cx);
   }
   if (vol < 0) for (let t = 0; t < tri.length; t += 3) { const x = tri[t + 1]; tri[t + 1] = tri[t + 2]; tri[t + 2] = x; }
-  return MS.mesh(Float32Array.from(P), Uint32Array.from(tri), col ? Uint8Array.from(col) : null);
+  return m;
+}
+export function fuse(A, B, R, C, K, V, maxCells = 2.4e7) {
+  const n = R.length;
+  let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity, rmax = 0, any = false;
+  for (let p = 0; p < n; p++) {
+    if (!(R[p] > 0)) continue;
+    any = true;
+    for (const S of [A, B]) {
+      const x = S[3 * p], y = S[3 * p + 1], z = S[3 * p + 2];
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z;
+    }
+    if (R[p] > rmax) rmax = R[p];
+  }
+  if (!any) return MS.EMPTY();
+  const pad = rmax + K + 3 * V;
+  const g = sparse(x0 - pad, y0 - pad, z0 - pad, x1 + pad, y1 + pad, z1 + pad, V, maxCells);
+  stamp(g, "F", A, B, R, K, true, true);
+  const colourOf = C ? (i, j, k) => { const b = g.brickOf(i, j, k), o = b ? b.O[g.cellOf(i, j, k)] : -1; return o >= 0 ? [C[3 * o], C[3 * o + 1], C[3 * o + 2]] : null; } : null;
+  return nets(g, colourOf);
 }
 
 /** For every path a place every S m along it, the first at its start: each(j, t, i), the share t of the way from point j
@@ -545,6 +581,483 @@ define({ id: "motus.slabs", name: "Slabs", nick: "Slabs", tab: "motus", panel: "
     const body = MS.mesh(Float32Array.from(V), Uint32Array.from(tri), C ? Uint8Array.from(C) : null);
     body.solid = shade;
     return [Tree.item(body)];
+  } });
+
+/* ---------- Floors: the paths cut at every level, a plate where they cross ---------- */
+/** The plates: at every level z (from, from + S, ... up to the paths' top) the points where the paths cross it; round them a
+    soft field (a disc of radius R at each, summed, cut at half: near points merge, a lone one gives a disc of 0.54 R); its
+    outline (marching squares on a grid of V m) closed into a plate T thick, its top at the level. One closed mesh. */
+export function floors(P, start, count, S, from, R, T, V, maxCells = 6e6) {
+  const lv = new Map();                                               // level index -> [x, y, x, y, ...]
+  let top = -Infinity;
+  for (let i = 0; i < count; i++) for (let j = start[i]; j + 1 < start[i + 1]; j++) {
+    const z0 = P[3 * j + 2], z1 = P[3 * j + 5];
+    top = Math.max(top, z0, z1);
+    const lo = Math.min(z0, z1), hi = Math.max(z0, z1);
+    if (!(hi > lo)) continue;
+    for (let k = Math.max(0, Math.floor((lo - from) / S) + 1); from + k * S <= hi; k++) {   // levels above lo, up to hi: a point on a level once
+      const z = from + k * S;
+      const t = (z - z0) / (z1 - z0);
+      if (!lv.has(k)) lv.set(k, []);
+      lv.get(k).push(P[3 * j] + (P[3 * j + 3] - P[3 * j]) * t, P[3 * j + 1] + (P[3 * j + 4] - P[3 * j + 1]) * t);
+    }
+  }
+  const Pv = [], tri = [], keyOf = new Map();
+  const vert = (x, y, z) => {                                          // welded: the plate is closed
+    const key = Math.round(x * 1e4) + "," + Math.round(y * 1e4) + "," + Math.round(z * 1e4);
+    let v = keyOf.get(key);
+    if (v === undefined) { v = Pv.length / 3; Pv.push(x, y, z); keyOf.set(key, v); }
+    return v;
+  };
+  const r2 = R * R, reach = Math.ceil(R / V), ISO = 0.5;
+  for (const k of [...lv.keys()].sort((a, b) => a - b)) {
+    const X = lv.get(k), z = from + k * S;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (let q = 0; q < X.length; q += 2) { x0 = Math.min(x0, X[q]); x1 = Math.max(x1, X[q]); y0 = Math.min(y0, X[q + 1]); y1 = Math.max(y1, X[q + 1]); }
+    x0 -= R + 2 * V; y0 -= R + 2 * V; x1 += R + 2 * V; y1 += R + 2 * V;
+    const nx = Math.ceil((x1 - x0) / V) + 1, ny = Math.ceil((y1 - y0) / V) + 1;
+    if (nx * ny > maxCells) throw new Error("Floors: the grid at " + z.toFixed(1) + " m is " + nx + " x " + ny + " cells: a bigger Voxel");
+    const F = new Float32Array(nx * ny);
+    for (let q = 0; q < X.length; q += 2) {
+      const ix = Math.round((X[q] - x0) / V), iy = Math.round((X[q + 1] - y0) / V);
+      for (let gy = Math.max(0, iy - reach); gy <= Math.min(ny - 1, iy + reach); gy++) for (let gx = Math.max(0, ix - reach); gx <= Math.min(nx - 1, ix + reach); gx++) {
+        const dx = x0 + gx * V - X[q], dy = y0 + gy * V - X[q + 1], d2 = dx * dx + dy * dy;
+        if (d2 < r2) { const w = 1 - d2 / r2; F[gy * nx + gx] += w * w; }
+      }
+    }
+    const zb = z - T;
+    for (let gy = 0; gy + 1 < ny; gy++) for (let gx = 0; gx + 1 < nx; gx++) {
+      const c = [[gx, gy], [gx + 1, gy], [gx + 1, gy + 1], [gx, gy + 1]], f = c.map(([a, b]) => F[b * nx + a]);
+      if (f[0] < ISO && f[1] < ISO && f[2] < ISO && f[3] < ISO) continue;
+      const poly = [];                                                 // the inside of the cell, its corners anticlockwise: [x, y, on an edge]
+      for (let e = 0; e < 4; e++) {
+        const n = (e + 1) & 3, [ax, ay] = c[e], [bx, by] = c[n];
+        if (f[e] >= ISO) poly.push([x0 + ax * V, y0 + ay * V, false]);
+        if ((f[e] >= ISO) !== (f[n] >= ISO)) { const t = (ISO - f[e]) / (f[n] - f[e]); poly.push([x0 + (ax + (bx - ax) * t) * V, y0 + (ay + (by - ay) * t) * V, true]); }
+      }
+      const up = poly.map(([x, y]) => vert(x, y, z)), dn = poly.map(([x, y]) => vert(x, y, zb)), m = poly.length;
+      for (let q = 1; q + 1 < m; q++) { tri.push(up[0], up[q], up[q + 1]); tri.push(dn[0], dn[q + 1], dn[q]); }
+      for (let q = 0; q < m; q++) {                                    // the outline: from where it leaves the cell's inside to where it comes back
+        const r = (q + 1) % m;
+        if (poly[q][2] && poly[r][2]) tri.push(dn[q], dn[r], up[r], dn[q], up[r], up[q]);
+      }
+    }
+  }
+  return { mesh: MS.mesh(Float32Array.from(Pv), Uint32Array.from(tri)), levels: lv.size, top };
+}
+
+define({ id: "motus.floors", name: "Floors", nick: "Floors", tab: "motus", panel: "Shape", form: "tree",
+  tip: "The paths cut at a level every Spacing m (the first at From): at each a plate round where they cross, Thickness m thick under the level. Reach: the soft outline's radius round a crossing (m; near crossings merge into one plate, a lone one is a disc of about half the Reach); Voxel: the outline's grid (m; smaller: finer, slower). Shade as Extrude By's: stone, colour, plaster, dark.",
+  inputs: [paths("C", "Paths"), { nick: "S", name: "Spacing", type: "number", access: "tree", optional: true, value: 3.5 },
+    { nick: "F", name: "From", type: "number", access: "tree", optional: true }, { nick: "R", name: "Reach", type: "number", access: "tree", optional: true, value: 4 },
+    { nick: "T", name: "Thickness", type: "number", access: "tree", optional: true, value: 0.35 }, { nick: "V", name: "Voxel", type: "number", access: "tree", optional: true, value: 0.5 },
+    { nick: "Sh", name: "Shade", type: "text", access: "tree", optional: true }],
+  outputs: [{ nick: "B", name: "Floors", ...MESH }, { nick: "N", name: "Levels", type: "integer" }],
+  run: ([c, s, f, r, t, v, sh]) => {
+    if (!isPaths(c)) return [null, null];
+    const b = c.values, S = +one(s, 3.5), R = +one(r, 4), T = +one(t, 0.35), V = +one(v, 0.5), from = f && f.count ? +one(f, S) : S;
+    if (!(S > 0)) throw new Error("Spacing is metres, more than 0");
+    if (!(R > 0)) throw new Error("Reach is metres, more than 0");
+    if (!(T > 0)) throw new Error("Thickness is metres, more than 0");
+    if (!(V >= 0.05)) throw new Error("Voxel is metres, 0.05 or more");
+    const shade = String(one(sh, "") || "stone").trim().toLowerCase() || "stone";
+    if (!SHADES.includes(shade)) throw new Error("Shade takes " + SHADES.join(", "));
+    const out = floors(b.P, b.start, b.count, S, from, R, T, V);
+    out.mesh.solid = shade;
+    return [Tree.item(out.mesh), Tree.item(out.levels)];
+  } });
+
+/* ---------- Space: volumes made from the movement (Carve, Rooms, Camera Rooms) ---------- */
+const PLASTER8 = [224, 214, 199];
+/** A mass with the paths carved out of it. The mass: every place within E m of a sample capsule (A -> B; a soft union, K m)
+    or, with o.top, a block from o.bottom (0) to o.top over the paths' plan (within E m of them in plan); cut flat at o.cut;
+    o.slices [S, T, from]: only plates T m thick under every level from + k S; o.engrave (with o.top): the channels laid flat,
+    so many m under the top (the plan of the paths cut into the block). The channels: the capsules again, of radius R
+    each (wide where slow, narrow where fast, say), taken away, their edges rounded (o.edge m). C: r g b a capsule (0-255) or
+    null: the channels' walls in their colours, the mass plaster; null: no colours. One closed body (surface nets). */
+export function carve(A, B, R, C, o, maxCells = 3e7) {
+  const n = R.length, V = o.V, E = o.E, K = o.K || 0, KC = o.edge === undefined ? 0.5 : o.edge, block = Number.isFinite(o.top);
+  const bottom = Number.isFinite(o.bottom) ? o.bottom : 0, cut = Number.isFinite(o.cut) ? o.cut : Infinity, sl = o.slices || null;
+  let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+  for (let p = 0; p < n; p++) for (const S of [A, B]) {
+    const x = S[3 * p], y = S[3 * p + 1], z = S[3 * p + 2];
+    if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z;
+  }
+  if (!(n > 0) || !(x1 >= x0)) return MS.EMPTY();
+  const pad = E + K + 3 * V;
+  let zlo = z0 - pad, zhi = z1 + pad;
+  if (block) { zlo = bottom - 3 * V; zhi = o.top + 3 * V; }
+  zhi = Math.min(zhi, cut + 3 * V);
+  if (!(zhi > zlo)) return MS.EMPTY();
+  const g = sparse(x0 - pad, y0 - pad, zlo, x1 + pad, y1 + pad, zhi, V, maxCells, (br) => { br.M = new Float32Array(512).fill(FAR); br.H = new Float32Array(512).fill(FAR); });
+  const { nx, ny, nz } = g;
+  if (!block) stamp(g, "M", A, B, new Float64Array(n).fill(E), K, true, false);
+  else {                                                               // the plan's distance to the paths, then the block over it
+    const D2 = new Float32Array(nx * ny).fill(FAR), reach = E + K + 2 * V, gx0 = g.x0, gy0 = g.y0;
+    for (let p = 0; p < n; p++) {
+      const ax = A[3 * p], ay = A[3 * p + 1], bx = B[3 * p] - ax, by = B[3 * p + 1] - ay, bb = bx * bx + by * by;
+      const i0 = Math.max(0, Math.floor((Math.min(ax, ax + bx) - reach - gx0) / V)), i1 = Math.min(nx - 1, Math.ceil((Math.max(ax, ax + bx) + reach - gx0) / V));
+      const j0 = Math.max(0, Math.floor((Math.min(ay, ay + by) - reach - gy0) / V)), j1 = Math.min(ny - 1, Math.ceil((Math.max(ay, ay + by) + reach - gy0) / V));
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+        const px = gx0 + i * V - ax, py = gy0 + j * V - ay, h = bb > 0 ? Math.min(1, Math.max(0, (px * bx + py * by) / bb)) : 0;
+        const d = Math.hypot(px - bx * h, py - by * h) - E, q = j * nx + i, a = D2[q];
+        if (d < a + K) { if (K > 0) { const w = Math.max(K - Math.abs(a - d), 0) / K; D2[q] = Math.min(a, d) - w * w * K * 0.25; } else D2[q] = d; }
+      }
+    }
+    for (let bj = 0; bj << 3 < ny; bj++) for (let bi = 0; bi << 3 < nx; bi++) {
+      let near = false;
+      for (let j = bj << 3; j < Math.min(ny, (bj << 3) + 8) && !near; j++) for (let i = bi << 3; i < Math.min(nx, (bi << 3) + 8); i++) if (D2[j * nx + i] < 3 * V) { near = true; break; }
+      if (!near) continue;
+      for (let bk = 0; bk << 3 < nz; bk++) {
+        const br = g.make(bi, bj, bk);
+        for (let c = 0; c < 512; c++) {
+          const i = (bi << 3) + (c & 7), j = (bj << 3) + ((c >> 3) & 7), k = (bk << 3) + (c >> 6);
+          if (i >= nx || j >= ny || k >= nz) continue;
+          const z = g.z0 + k * V;
+          br.M[c] = Math.max(D2[j * nx + i], bottom - z, z - o.top);
+        }
+      }
+    }
+  }
+  for (const br of g.list) {                                           // the cut and the slices: in z only
+    if (!(cut < Infinity) && !sl) continue;
+    for (let c = 0; c < 512; c++) {
+      const z = g.z0 + ((br.bk << 3) + (c >> 6)) * V;
+      let m = br.M[c];
+      if (cut < Infinity) m = Math.max(m, z - cut);
+      if (sl) { const [S, T, from] = sl, kk = Math.round((z - from + T / 2) / S), cz = from + kk * S - T / 2; m = Math.max(m, Math.abs(z - cz) - T / 2); }
+      br.M[c] = m;
+    }
+  }
+  if (block && Number.isFinite(o.engrave)) {                           // engraved: the channels laid flat, o.engrave m under the top
+    const zt = o.top - o.engrave;
+    A = Float64Array.from(A); B = Float64Array.from(B);
+    for (let p = 0; p < n; p++) { A[3 * p + 2] = zt; B[3 * p + 2] = zt; }
+  }
+  stamp(g, "H", A, B, R, Math.min(KC, 1), false, true);
+  for (const br of g.list) {                                           // the mass less the channels, a round edge where they meet
+    const M = br.M, H = br.H, F = br.F;
+    for (let c = 0; c < 512; c++) {
+      const a = M[c], b = -H[c];
+      if (KC > 0) { const w = Math.max(KC - Math.abs(a - b), 0) / KC; F[c] = Math.max(a, b) + w * w * KC * 0.25; } else F[c] = Math.max(a, b);
+    }
+  }
+  const colourOf = C ? (i, j, k) => {
+    const br = g.brickOf(i, j, k);
+    if (!br) return null;
+    const c = g.cellOf(i, j, k), q = br.O[c];
+    return q >= 0 && -br.H[c] >= br.M[c] ? [C[3 * q], C[3 * q + 1], C[3 * q + 2]] : PLASTER8;
+  } : null;
+  return nets(g, colourOf);
+}
+
+/** Where the paths lingered, as rooms; how they went on between rooms, as passages. speed: a point's speed; a point slower
+    than o.slow lingers there for the time it stands for (half the way to each neighbour, at its speed). The lingering summed
+    in cells o.cell m wide (each cell with its 26 neighbours), the strongest o.keep share of the cells kept, joined where they
+    touch: a room each (the o.most biggest by time; a box round its lingering points, turned to their main direction in plan or
+    to o.align degrees, o.margin m more each side, at least o.minH m high). A path that leaves a room and later enters another
+    links the two. Returns { rooms: [{ c: [x, y], u: [x, y], a: [lo, hi], b: [lo, hi], z: [lo, hi], dwell }], links: [[i, j, n]] }. */
+export function rooms(P, start, count, speed, o) {
+  const N = start[count], w = new Float64Array(N), cell = o.cell, slow = o.slow;
+  const dist = (j, k) => Math.hypot(P[3 * k] - P[3 * j], P[3 * k + 1] - P[3 * j + 1], P[3 * k + 2] - P[3 * j + 2]);
+  for (let i = 0; i < count; i++) for (let j = start[i]; j < start[i + 1]; j++) {
+    const l = (j > start[i] ? dist(j - 1, j) / 2 : 0) + (j + 1 < start[i + 1] ? dist(j, j + 1) / 2 : 0);
+    w[j] = l / Math.max(speed[j], 1);
+  }
+  const K3 = (a, b, c) => ((a + 2048) * 4096 + (b + 2048)) * 4096 + (c + 2048);
+  const ci = (j) => [Math.floor(P[3 * j] / cell), Math.floor(P[3 * j + 1] / cell), Math.floor(P[3 * j + 2] / cell)];
+  const own = new Map();
+  for (let j = 0; j < N; j++) if (speed[j] < slow) { const [a, b, c] = ci(j), k = K3(a, b, c); own.set(k, (own.get(k) || 0) + w[j]); }
+  if (!own.size) return { rooms: [], links: [] };
+  const blur = new Map(), un = (k) => [Math.floor(k / 4096 / 4096) - 2048, (Math.floor(k / 4096) % 4096) - 2048, (k % 4096) - 2048];
+  for (const [k, v] of own) { const [a, b, c] = un(k); for (let dz = -1; dz <= 1; dz++) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const q = K3(a + dx, b + dy, c + dz); blur.set(q, (blur.get(q) || 0) + v); } }
+  const vals = Array.from(blur.values()).sort((x, y) => x - y), thr = vals[Math.min(vals.length - 1, Math.max(0, Math.floor((1 - o.keep) * (vals.length - 1))))];
+  const comp = new Map();
+  let nc = 0;
+  for (const [k, v] of blur) {                                         // the kept cells, joined where they touch (26 neighbours)
+    if (v < thr || comp.has(k)) continue;
+    const id = nc++, stack = [k];
+    comp.set(k, id);
+    while (stack.length) {
+      const [a, b, c] = un(stack.pop());
+      for (let dz = -1; dz <= 1; dz++) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const q = K3(a + dx, b + dy, c + dz);
+        if (!comp.has(q) && (blur.get(q) || 0) >= thr) { comp.set(q, id); stack.push(q); }
+      }
+    }
+  }
+  const pts = Array.from({ length: nc }, () => []), dw = new Float64Array(nc);
+  for (let j = 0; j < N; j++) if (speed[j] < slow) { const [a, b, c] = ci(j), id = comp.get(K3(a, b, c)); if (id !== undefined) { pts[id].push(j); dw[id] += w[j]; } }
+  const order = Array.from({ length: nc }, (_, i) => i).filter((i) => pts[i].length >= 3).sort((x, y) => dw[y] - dw[x]).slice(0, o.most);
+  const out = order.map((id) => {
+    const js = pts[id];
+    let sw = 0, mx = 0, my = 0;
+    for (const j of js) { sw += w[j]; mx += w[j] * P[3 * j]; my += w[j] * P[3 * j + 1]; }
+    mx /= sw; my /= sw;
+    let th;
+    if (Number.isFinite(o.align)) th = o.align * Math.PI / 180;
+    else {
+      let xx = 0, xy = 0, yy = 0;
+      for (const j of js) { const dx = P[3 * j] - mx, dy = P[3 * j + 1] - my; xx += w[j] * dx * dx; xy += w[j] * dx * dy; yy += w[j] * dy * dy; }
+      th = 0.5 * Math.atan2(2 * xy, xx - yy);
+    }
+    const ux = Math.cos(th), uy = Math.sin(th);
+    let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+    for (const j of js) {
+      const dx = P[3 * j] - mx, dy = P[3 * j + 1] - my, a = dx * ux + dy * uy, b = -dx * uy + dy * ux, z = P[3 * j + 2];
+      a0 = Math.min(a0, a); a1 = Math.max(a1, a); b0 = Math.min(b0, b); b1 = Math.max(b1, b); z0 = Math.min(z0, z); z1 = Math.max(z1, z);
+    }
+    const m = o.margin;
+    z0 -= m / 2; z1 = Math.max(z1 + m / 2, z0 + o.minH);
+    return { c: [mx, my], u: [ux, uy], a: [a0 - m, a1 + m], b: [b0 - m, b1 + m], z: [z0, z1], dwell: dw[id] };
+  });
+  const inside = (r, x, y, z) => { const dx = x - r.c[0], dy = y - r.c[1], a = dx * r.u[0] + dy * r.u[1], b = -dx * r.u[1] + dy * r.u[0]; return a >= r.a[0] && a <= r.a[1] && b >= r.b[0] && b <= r.b[1] && z >= r.z[0] && z <= r.z[1]; };
+  const links = new Map();
+  for (let i = 0; i < count; i++) {
+    let last = -1;
+    for (let j = start[i]; j < start[i + 1]; j++) {
+      let r = -1;
+      for (let q = 0; q < out.length; q++) if (inside(out[q], P[3 * j], P[3 * j + 1], P[3 * j + 2])) { r = q; break; }
+      if (r < 0 || r === last) continue;
+      if (last >= 0) { const k = Math.min(last, r) + "," + Math.max(last, r); links.set(k, (links.get(k) || 0) + 1); }
+      last = r;
+    }
+  }
+  return { rooms: out, links: Array.from(links, ([k, v]) => [...k.split(",").map(Number), v]).sort((x, y) => y[2] - x[2]) };
+}
+/** A room's corner: s, t, h in 0..1 along its length, width and height. */
+const roomAt = (r, s, t, h) => {
+  const a = r.a[0] + (r.a[1] - r.a[0]) * s, b = r.b[0] + (r.b[1] - r.b[0]) * t;
+  return [r.c[0] + a * r.u[0] - b * r.u[1], r.c[1] + a * r.u[1] + b * r.u[0], r.z[0] + (r.z[1] - r.z[0]) * h];
+};
+/** The rooms as boxes (kind solid or glass), or as open pavilions (open: a floor and a roof T thick, four posts). */
+export function roomMeshes(list, kind, T) {
+  const V = [], tri = [];
+  for (const r of list) {
+    if (kind !== "open") { pushBox(V, tri, (p, q, s) => roomAt(r, p, q, s)); continue; }
+    const H = r.z[1] - r.z[0], h = Math.min(0.45, T / Math.max(H, 1e-6)), L = r.a[1] - r.a[0], W = r.b[1] - r.b[0], ps = Math.min(0.45, 2 * T / Math.max(L, 1e-6)), pt = Math.min(0.45, 2 * T / Math.max(W, 1e-6));
+    pushBox(V, tri, (p, q, s) => roomAt(r, p, q, s * h));
+    pushBox(V, tri, (p, q, s) => roomAt(r, p, q, 1 - h + s * h));
+    for (const [s0, t0] of [[0, 0], [1 - ps, 0], [0, 1 - pt], [1 - ps, 1 - pt]]) pushBox(V, tri, (p, q, s) => roomAt(r, s0 + p * ps, t0 + q * pt, h + s * (1 - 2 * h)));
+  }
+  return MS.mesh(Float32Array.from(V), Uint32Array.from(tri));
+}
+/** A deck between the floors of two linked rooms (centre to centre), W m wide (× the root of how many paths link them), T thick. */
+export function passageMeshes(list, links, W, T, least = 1) {
+  const V = [], tri = [];
+  for (const [i, j, n] of links) {
+    if (n < least) continue;
+    const A = [list[i].c[0], list[i].c[1], list[i].z[0]], B = [list[j].c[0], list[j].c[1], list[j].z[0]];
+    const dx = B[0] - A[0], dy = B[1] - A[1], dz = B[2] - A[2], L = Math.hypot(dx, dy, dz), hl = Math.hypot(dx, dy);
+    if (!(L > 1e-6)) continue;
+    const ux = hl > 1e-9 ? -dy / hl : 1, uy = hl > 1e-9 ? dx / hl : 0, w = W * Math.sqrt(n) / 2;
+    const tx = dx / L, ty = dy / L, tz = dz / L, nx = ty * 0 - tz * uy, ny = tz * ux - tx * 0, nz = tx * uy - ty * ux;
+    pushBox(V, tri, (p, q, s) => [A[0] + dx * p + ux * (2 * q - 1) * w + nx * T * s, A[1] + dy * p + uy * (2 * q - 1) * w + ny * T * s, A[2] + dz * p + nz * T * s]);
+  }
+  return MS.mesh(Float32Array.from(V), Uint32Array.from(tri));
+}
+
+/** What one camera saw, as a room: from the camera at `at`, towards the points js of P (the paths it drew), framed on them
+    (the mean way they lie; 2-98 % of them across and up), cut in o.nu x o.nv cells; in each the room reaches as far as
+    o.reach (a share: 0.85 = past 85 % of the points seen there; cells with none take their neighbours'), smoothed o.smooth
+    times; from the camera itself (a pyramid) or from o.near m; not below o.floor. The far wall in the colours seen there
+    (col: r g b a point, 0-255), the rest plaster. One closed mesh. */
+export function cameraRoom(P, js, at, col, o) {
+  let tx = 0, ty = 0, tz = 0;
+  for (const j of js) { const dx = P[3 * j] - at[0], dy = P[3 * j + 1] - at[1], dz = P[3 * j + 2] - at[2], l = Math.hypot(dx, dy, dz); if (l > 1e-6) { tx += dx / l; ty += dy / l; tz += dz / l; } }
+  const tl = Math.hypot(tx, ty, tz);
+  if (!(tl > 0)) return MS.EMPTY();
+  const to = [tx / tl, ty / tl, tz / tl], hl = Math.hypot(to[0], to[1]) || 1, right = [to[1] / hl, -to[0] / hl, 0];
+  const up = [right[1] * to[2] - right[2] * to[1], right[2] * to[0] - right[0] * to[2], right[0] * to[1] - right[1] * to[0]];
+  const U = [], Vv = [], D = [], J = [];
+  for (const j of js) {
+    const dx = P[3 * j] - at[0], dy = P[3 * j + 1] - at[1], dz = P[3 * j + 2] - at[2], zc = dx * to[0] + dy * to[1] + dz * to[2];
+    if (!(zc > 0.5)) continue;
+    U.push((dx * right[0] + dy * right[1] + dz * right[2]) / zc); Vv.push((dx * up[0] + dy * up[1] + dz * up[2]) / zc); D.push(Math.hypot(dx, dy, dz)); J.push(j);
+  }
+  if (U.length < 3) return MS.EMPTY();
+  const pc = (a, f) => { const s = a.slice().sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.max(0, Math.round(f * (s.length - 1))))]; };
+  const u0 = pc(U, 0.02), u1 = pc(U, 0.98), v0 = pc(Vv, 0.02), v1 = pc(Vv, 0.98), nu = o.nu, nv = o.nv;
+  if (!(u1 > u0) || !(v1 > v0)) return MS.EMPTY();
+  const bins = Array.from({ length: nu * nv }, () => []), cs = new Float64Array(3 * nu * nv), cn = new Float64Array(nu * nv);
+  for (let q = 0; q < U.length; q++) {
+    const iu = Math.min(nu - 1, Math.max(0, Math.floor((U[q] - u0) / (u1 - u0) * nu))), iv = Math.min(nv - 1, Math.max(0, Math.floor((Vv[q] - v0) / (v1 - v0) * nv))), b = iv * nu + iu;
+    bins[b].push(D[q]);
+    if (col) { const j = J[q]; cs[3 * b] += col[3 * j]; cs[3 * b + 1] += col[3 * j + 1]; cs[3 * b + 2] += col[3 * j + 2]; cn[b]++; }
+  }
+  const far = new Float64Array(nu * nv).fill(NaN), rgb = new Float64Array(3 * nu * nv).fill(NaN);
+  bins.forEach((a, b) => { if (a.length) { far[b] = pc(a, o.reach); if (cn[b]) for (let k = 0; k < 3; k++) rgb[3 * b + k] = cs[3 * b + k] / cn[b]; } });
+  const nb = (b) => { const iu = b % nu, iv = (b / nu) | 0, out = []; for (let dv = -1; dv <= 1; dv++) for (let du = -1; du <= 1; du++) { const a = iu + du, c = iv + dv; if ((du || dv) && a >= 0 && a < nu && c >= 0 && c < nv) out.push(c * nu + a); } return out; };
+  for (let pass = 0; pass < nu + nv; pass++) {                         // the empty cells take their neighbours'
+    let left = 0;
+    const f2 = far.slice(), r2 = rgb.slice();
+    for (let b = 0; b < nu * nv; b++) {
+      if (far[b] === far[b]) continue;
+      let s = 0, m = 0, sr = 0, sg = 0, sb = 0, mc = 0;
+      for (const q of nb(b)) { if (far[q] === far[q]) { s += far[q]; m++; } if (rgb[3 * q] === rgb[3 * q]) { sr += rgb[3 * q]; sg += rgb[3 * q + 1]; sb += rgb[3 * q + 2]; mc++; } }
+      if (m) f2[b] = s / m; else left++;
+      if (mc) { r2[3 * b] = sr / mc; r2[3 * b + 1] = sg / mc; r2[3 * b + 2] = sb / mc; }
+    }
+    far.set(f2); rgb.set(r2);
+    if (!left) break;
+  }
+  for (let s = 0; s < o.smooth; s++) {
+    const f2 = far.slice();
+    for (let b = 0; b < nu * nv; b++) { const q = nb(b).filter((x) => Math.abs((x % nu) - (b % nu)) + Math.abs(((x / nu) | 0) - ((b / nu) | 0)) === 1); if (q.length) f2[b] = 0.5 * far[b] + 0.5 * q.reduce((t, x) => t + far[x], 0) / q.length; }
+    far.set(f2);
+  }
+  const corner = (iu, iv, arr, k = 0, st = 1) => {                     // a corner's value: the mean of the cells round it
+    let s = 0, m = 0;
+    for (const [a, c] of [[iu - 1, iv - 1], [iu, iv - 1], [iu - 1, iv], [iu, iv]]) if (a >= 0 && a < nu && c >= 0 && c < nv) { const v = arr[st * (c * nu + a) + k]; if (v === v) { s += v; m++; } }
+    return m ? s / m : NaN;
+  };
+  const dir = (iu, iv) => {
+    const u = u0 + (u1 - u0) * iu / nu, v = v0 + (v1 - v0) * iv / nv, x = right[0] * u + up[0] * v + to[0], y = right[1] * u + up[1] * v + to[1], z = right[2] * u + up[2] * v + to[2], l = Math.hypot(x, y, z);
+    return [x / l, y / l, z / l];
+  };
+  const floor = Number.isFinite(o.floor) ? o.floor : -Infinity, near = o.near > 0 ? o.near : 0;
+  const Pv = [], Cv = [], tri = [];
+  const put = (p, c) => { Pv.push(p[0], p[1], Math.max(floor, p[2])); Cv.push(c[0], c[1], c[2]); return Pv.length / 3 - 1; };
+  const at3 = (iu, iv, d) => { const q = dir(iu, iv); return [at[0] + q[0] * d, at[1] + q[1] * d, at[2] + q[2] * d]; };
+  const W = nu + 1, farAt = (iu, iv) => corner(iu, iv, far), seen = (iu, iv) => { const c = [0, 1, 2].map((k) => corner(iu, iv, rgb, k, 3)); return c[0] === c[0] ? c.map(Math.round) : PLASTER8; };
+  const fv = [], nvx = [];
+  for (let iv = 0; iv <= nv; iv++) for (let iu = 0; iu <= nu; iu++) fv.push(put(at3(iu, iv, Math.max(near + 0.5, farAt(iu, iv))), col ? seen(iu, iv) : PLASTER8));
+  if (near) for (let iv = 0; iv <= nv; iv++) for (let iu = 0; iu <= nu; iu++) nvx.push(put(at3(iu, iv, near), PLASTER8));
+  for (let iv = 0; iv < nv; iv++) for (let iu = 0; iu < nu; iu++) {
+    const a = iv * W + iu, b = a + 1, c = a + W + 1, d = a + W;
+    tri.push(fv[a], fv[b], fv[c], fv[a], fv[c], fv[d]);
+    if (near) tri.push(nvx[a], nvx[c], nvx[b], nvx[a], nvx[d], nvx[c]);
+  }
+  const ring = [];                                                     // the frame's edge, once round
+  for (let iu = 0; iu < nu; iu++) ring.push([iu, 0]);
+  for (let iv = 0; iv < nv; iv++) ring.push([nu, iv]);
+  for (let iu = nu; iu > 0; iu--) ring.push([iu, nv]);
+  for (let iv = nv; iv > 0; iv--) ring.push([0, iv]);
+  const apex = near ? -1 : put(at, PLASTER8);
+  for (let k = 0; k < ring.length; k++) {                              // the sides: their own vertices (a crisp edge), plaster
+    const [a, b] = [ring[k], ring[(k + 1) % ring.length]];
+    const fa = put(at3(a[0], a[1], Math.max(near + 0.5, farAt(a[0], a[1]))), PLASTER8), fb = put(at3(b[0], b[1], Math.max(near + 0.5, farAt(b[0], b[1]))), PLASTER8);
+    if (near) { const na = put(at3(a[0], a[1], near), PLASTER8), nb2 = put(at3(b[0], b[1], near), PLASTER8); tri.push(fa, nb2, fb, fa, na, nb2); }
+    else tri.push(fa, apex, fb);
+  }
+  for (let t = 0; t < tri.length; t += 3) {                            // each face outwards: away from the camera's axis, or from the camera
+    const a = 3 * tri[t], b = 3 * tri[t + 1], c = 3 * tri[t + 2];
+    const ex = Pv[b] - Pv[a], ey = Pv[b + 1] - Pv[a + 1], ez = Pv[b + 2] - Pv[a + 2], fx = Pv[c] - Pv[a], fy = Pv[c + 1] - Pv[a + 1], fz = Pv[c + 2] - Pv[a + 2];
+    const nx = ey * fz - ez * fy, ny = ez * fx - ex * fz, nz = ex * fy - ey * fx;
+    const mx = (Pv[a] + Pv[b] + Pv[c]) / 3 - at[0], my = (Pv[a + 1] + Pv[b + 1] + Pv[c + 1]) / 3 - at[1], mz = (Pv[a + 2] + Pv[b + 2] + Pv[c + 2]) / 3 - at[2];
+    const along = mx * to[0] + my * to[1] + mz * to[2], side = t >= 6 * nu * nv * (near ? 2 : 1);
+    const ox = side ? mx - to[0] * along : mx, oy = side ? my - to[1] * along : my, oz = side ? mz - to[2] * along : mz;
+    const nearFace = !side && near && Math.floor(t / 6) % 2 === 1;
+    if ((nx * ox + ny * oy + nz * oz > 0) === !!nearFace) { const x = tri[t + 1]; tri[t + 1] = tri[t + 2]; tri[t + 2] = x; }
+  }
+  return MS.mesh(Float32Array.from(Pv), Uint32Array.from(tri), col ? Uint8Array.from(Cv) : null);
+}
+
+/** Every S m along each path a sample; a capsule from each to the next (A -> B), its radius the two's mean (Rr: a point's),
+    its colour the first's (col: r g b a point, or null). */
+function capsules(b, S, Rr, col) {
+  const A = [], B = [], R = [], C = col ? [] : null, P = b.P;
+  let last = null, was = -1;
+  everyAlong(b, S, (j, t, i) => {
+    const e = t > 0 ? j + 1 : j, lerp = (x, y) => x + (y - x) * t;
+    const p = [lerp(P[3 * j], P[3 * e]), lerp(P[3 * j + 1], P[3 * e + 1]), lerp(P[3 * j + 2], P[3 * e + 2])], r = lerp(Rr[j], Rr[e]);
+    const c = col ? [0, 1, 2].map((k) => Math.round(lerp(col[3 * j + k], col[3 * e + k]))) : null;
+    if (i === was && last) { A.push(...last.p); B.push(...p); R.push((last.r + r) / 2); if (C) C.push(...last.c); }
+    last = { p, r, c }; was = i;
+  });
+  return { A: Float64Array.from(A), B: Float64Array.from(B), R: Float64Array.from(R), C: C ? Uint8Array.from(C) : null };
+}
+const SPACE_SHADES = [...SHADES, "glass"];
+/** A shade input: one of SPACE_SHADES (glass: drawn see-through, its edges as lines). */
+function spaceShade(sh, fallback) {
+  const s = String(one(sh, "") || fallback).trim().toLowerCase() || fallback;
+  if (!SPACE_SHADES.includes(s)) throw new Error("Shade takes " + SPACE_SHADES.join(", "));
+  return s;
+}
+const shaded = (m, s) => { if (s !== "glass") m.solid = s; return m; };
+
+define({ id: "motus.carve", name: "Carve", nick: "Carve", tab: "motus", panel: "Shape", form: "tree",
+  tip: "A mass with the paths carved out of it: the volume is what the movement left, the paths the voids through it. The mass: everything within Reach m of the paths (Blend: its softness), or, with a Height, a block from the ground (0) up to it over the paths' plan; Cut: flat at that height; Slices \"S T\": only plates T m thick every S m (a sliced model); Engrave (with a Height): the paths laid flat that many m under the block's top, their plan cut into it. The channels: a tube along every path, its Radius at every point from the data (wide where slow: 2.5 - 2 * speed share), rounded where they meet the mass. Spacing: the samples along the paths (m); Voxel: the grid (m). Shade: colour (the channels in the paths' colours, the mass plaster), stone, plaster, dark, glass.",
+  inputs: [paths("C", "Paths"), { nick: "R", name: "Radius", type: "number", access: "tree", optional: true, value: 1.5 },
+    { nick: "E", name: "Reach", type: "number", access: "tree", optional: true, value: 6 }, { nick: "H", name: "Height", type: "number", access: "tree", optional: true },
+    { nick: "K", name: "Blend", type: "number", access: "tree", optional: true, value: 3 }, { nick: "Cu", name: "Cut", type: "number", access: "tree", optional: true },
+    { nick: "Sl", name: "Slices", type: "text", access: "tree", optional: true }, { nick: "S", name: "Spacing", type: "number", access: "tree", optional: true, value: 2 },
+    { nick: "V", name: "Voxel", type: "number", access: "tree", optional: true, value: 0.8 }, { nick: "Sh", name: "Shade", type: "text", access: "tree", optional: true },
+    { nick: "En", name: "Engrave", type: "number", access: "tree", optional: true }],
+  outputs: [{ nick: "B", name: "Body", ...MESH }],
+  run: ([c, r, e, h, k, cu, sl, s, v, sh, en], node) => {
+    if (!isPaths(c)) return [null];
+    const b = c.values, Rr = perPoint(node, 1, b, one(r, 1.5), "Radius"), E = +one(e, 6), K = +one(k, 3), S = +one(s, 2), V = +one(v, 0.8);
+    if (!(E > 0)) throw new Error("Reach is metres, more than 0");
+    if (!(S > 0)) throw new Error("Spacing is metres, more than 0");
+    if (!(V >= 0.1)) throw new Error("Voxel is metres, 0.1 or more");
+    const top = h && h.count ? +one(h) : NaN, cut = cu && cu.count ? +one(cu) : NaN;
+    let slices = null;
+    const st = String(one(sl, "") || "").trim();
+    if (st) {
+      const q = st.split(/[\s,]+/).map(Number);
+      if (!(q[0] > 0) || !(q[1] > 0) || q[1] >= q[0]) throw new Error("Slices: \"S T\": a plate T m thick every S m (T less than S), from an optional third number");
+      slices = [q[0], q[1], Number.isFinite(q[2]) ? q[2] : q[0]];
+    }
+    const shade = spaceShade(sh, "colour"), cap = capsules(b, S, Rr, shade === "colour" ? pathColours(b) : null);
+    const engrave = en && en.count ? +one(en) : NaN;
+    if (Number.isFinite(engrave) && !Number.isFinite(top)) throw new Error("Engrave cuts the paths' plan into a block: give it a Height");
+    const body = carve(cap.A, cap.B, cap.R, cap.C, { E, K, V, top, cut, slices, bottom: 0, engrave });
+    return [Tree.item(shaded(body, shade))];
+  } });
+
+define({ id: "motus.rooms", name: "Rooms", nick: "Rooms", tab: "motus", panel: "Shape", form: "tree",
+  tip: "Where the paths lingered, as rooms; where they went on from one to another, as passages. A point slower than Slow lingers for the time it stands for; the lingering summed in cells Cell m wide, the strongest Keep share of them kept and joined where they touch: a room each (the Most biggest), a box round its lingering, turned to its main direction (or to Align degrees, the same for all), Margin m more each side, at least Height m high. Kind: solid, open (a floor, a roof and four posts) or glass. A path that leaves one room and later enters another links them: a deck between their floors, Width m wide (x the root of how many paths), when at least Least paths do. Thickness: the plates and decks (m). Shade as Extrude By's, or glass.",
+  inputs: [paths("C", "Paths"), { nick: "Sl", name: "Slow", type: "number", access: "tree", optional: true, value: 15 },
+    { nick: "Ce", name: "Cell", type: "number", access: "tree", optional: true, value: 4 }, { nick: "Kp", name: "Keep", type: "number", access: "tree", optional: true, value: 0.3 },
+    { nick: "N", name: "Most", type: "integer", access: "tree", optional: true, value: 12 }, { nick: "M", name: "Margin", type: "number", access: "tree", optional: true, value: 1 },
+    { nick: "H", name: "Height", type: "number", access: "tree", optional: true, value: 3 }, { nick: "A", name: "Align", type: "number", access: "tree", optional: true },
+    { nick: "Ki", name: "Kind", type: "text", access: "tree", optional: true }, { nick: "W", name: "Width", type: "number", access: "tree", optional: true, value: 1.2 },
+    { nick: "T", name: "Thickness", type: "number", access: "tree", optional: true, value: 0.4 }, { nick: "L", name: "Least", type: "integer", access: "tree", optional: true, value: 2 },
+    { nick: "Sh", name: "Shade", type: "text", access: "tree", optional: true }],
+  outputs: [{ nick: "R", name: "Rooms", ...MESH }, { nick: "P", name: "Passages", ...MESH }, { nick: "N", name: "Count", type: "integer" }],
+  run: ([c, sl, ce, kp, n, m, h, al, ki, w, t, l, sh]) => {
+    if (!isPaths(c)) return [null, null, null];
+    const b = c.values;
+    if (!b.point.speed) throw new Error("the paths carry no speed");
+    const o = { slow: +one(sl, 15), cell: +one(ce, 4), keep: +one(kp, 0.3), most: Math.max(1, Math.round(one(n, 12))), margin: +one(m, 1), minH: +one(h, 3), align: al && al.count ? +one(al) : NaN };
+    if (!(o.cell > 0)) throw new Error("Cell is metres, more than 0");
+    if (!(o.keep > 0 && o.keep <= 1)) throw new Error("Keep is a share, more than 0, at most 1");
+    const kind = String(one(ki, "") || "solid").trim().toLowerCase() || "solid";
+    if (!["solid", "open", "glass"].includes(kind)) throw new Error("Kind takes solid, open, glass");
+    const T = +one(t, 0.4), shade = spaceShade(sh, kind === "glass" ? "glass" : "plaster");
+    const out = rooms(b.P, b.start, b.count, b.point.speed.values, o);
+    const R = shaded(roomMeshes(out.rooms, kind, T), shade), Ps = shaded(passageMeshes(out.rooms, out.links, +one(w, 1.2), T, Math.round(one(l, 2))), shade === "glass" ? "plaster" : shade);
+    return [Tree.item(R), Tree.item(Ps), Tree.item(out.rooms.length)];
+  } });
+
+define({ id: "motus.camera_rooms", name: "Camera Rooms", nick: "CamRooms", tab: "motus", panel: "Shape", form: "tree",
+  tip: "What each camera saw, as a room (a camera obscura): from the camera, towards the paths it drew (each path's camera), framed on them; cut in Grid \"u v\" cells across and up, in each the room reaching as far as Reach (a share: 0.85 = past 85 % of the paths seen there), Smooth times calmed; from the camera itself or from Near m on; not below Floor. The far wall in the colours seen there (Shade colour), the rest plaster; stone, plaster, dark, glass. A room a camera.",
+  inputs: [paths("C", "Paths"), { nick: "G", name: "Grid", type: "text", access: "tree", optional: true }, { nick: "R", name: "Reach", type: "number", access: "tree", optional: true, value: 0.85 },
+    { nick: "Sm", name: "Smooth", type: "integer", access: "tree", optional: true, value: 2 }, { nick: "N", name: "Near", type: "number", access: "tree", optional: true, value: 0 },
+    { nick: "F", name: "Floor", type: "number", access: "tree", optional: true }, { nick: "Sh", name: "Shade", type: "text", access: "tree", optional: true }],
+  outputs: [{ nick: "R", name: "Rooms", ...MESH }, { nick: "N", name: "Names", type: "text" }],
+  run: ([c, gr, re, sm, ne, fl, sh]) => {
+    if (!isPaths(c)) return [null, null];
+    const b = c.values, cam = b.path.camera;
+    if (!cam || cam.kind !== "name") throw new Error("the paths carry no camera");
+    const q = String(one(gr, "") || "12 6").trim().split(/[\s,x]+/).map((x) => Math.round(+x)), nu = q[0] || 12, nv = q[1] || nu;
+    if (!(nu >= 1 && nv >= 1 && nu * nv <= 10000)) throw new Error("Grid: \"u v\", whole numbers from 1");
+    const o = { nu, nv, reach: Math.min(1, Math.max(0, +one(re, 0.85))), smooth: Math.max(0, Math.round(one(sm, 2))), near: Math.max(0, +one(ne, 0)), floor: fl && fl.count ? +one(fl) : NaN };
+    const shade = spaceShade(sh, "colour"), col = shade === "colour" || shade === "glass" ? pathColours(b) : null;
+    const num = (s) => { const m = /(\d{3,})\D*$/.exec(String(s)); return m ? m[1] : String(s); };
+    const rigs = new Map();
+    for (const g of passNow().rigs || []) if (g && g.camera && !rigs.has(num(g.name))) { const k = g.camera, off = g.offset || [0, 0, 0]; rigs.set(num(g.name), [k.C[0] + off[0], k.C[1] + off[1], k.C[2] + off[2]]); }
+    const by = new Map();
+    for (let i = 0; i < b.count; i++) {
+      const name = cam.names[cam.values[i]], key = num(name);
+      if (!rigs.has(key)) continue;
+      if (!by.has(key)) by.set(key, { name, js: [] });
+      for (let j = b.start[i]; j < b.start[i + 1]; j++) by.get(key).js.push(j);
+    }
+    if (!by.size) throw new Error("no camera of the pass drew these paths");
+    const keys = [...by.keys()].sort(), meshes = keys.map((k) => shaded(cameraRoom(b.P, by.get(k).js, rigs.get(k), col, o), shade));
+    return [Tree.list(meshes), Tree.list(keys.map((k) => by.get(k).name))];
   } });
 
 define({ id: "motus.blend_paths", name: "Blend Paths", nick: "Blend", tab: "motus", panel: "Shape", form: "tree",
